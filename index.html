@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভোট প্রচার নমুনা ভিডিও</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A Bangla demo page of sample election campaign videos for Union Parishad candidates. Visitors tap a big thumbnail and the vertical video plays full screen, with buttons for the next video and to close. Green and red page in Bangla with large text, like a simple video gallery or showreel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#006a4e;--gd:#004d38;--r:#f42a41;--bg:light-dark(#f3f6f2,#0a1a12);--card:light-dark(#fff,#13261c);--ink:light-dark(#10201a,#eef5f0);--mut:light-dark(#4b5d54,#a9bdb2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff;padding:22px 16px 26px}
+.top{max-width:900px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.brand svg{width:52px;height:52px;flex:none}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.15;margin:18px 0 8px}
+.how{display:flex;align-items:center;gap:12px;background:#fff;color:var(--gd);border-radius:16px;padding:12px 16px;font-size:20px;font-weight:600;margin-top:14px}
+.how b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--r);display:grid;place-items:center}
+.how b svg{width:18px;height:18px;fill:#fff;margin-left:3px}
+</style>
+<header><div class="top">
+  <div class="brand">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f42a41"/><rect x="13" y="22" width="26" height="18" rx="3" fill="#fff"/><rect x="21" y="23" width="10" height="3" fill="#0d5c3a"/><rect x="20" y="10" width="12" height="15" rx="1.5" fill="#fff" stroke="#0d5c3a" stroke-width="2" transform="rotate(-8 26 17)"/></svg>
+    ভোট প্রচার
+  </div>
+  <h1>আমাদের বানানো নমুনা ভিডিও</h1>
+  <div class="how"><b><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></b>যেকোনো ছবিতে চাপ দিন — ভিডিও চলবে। সাউন্ড চালু রাখুন।</div>
+</div></header>
+
+<style>
+main{max-width:900px;margin:auto;padding:8px 14px 40px}
+h2{font-size:26px;line-height:1.25;margin:30px 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{all:unset;display:block;cursor:pointer;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0002}
+.card:focus-visible{outline:4px solid var(--r);outline-offset:3px}
+.pic{position:relative;aspect-ratio:9/16;background:#0d5c3a center/cover no-repeat}
+.pic i{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000c)}
+.play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--r);display:grid;place-items:center;box-shadow:0 0 0 6px #fff6}
+.play svg{width:24px;fill:#fff;margin-left:5px}
+.len{position:absolute;right:8px;bottom:8px;background:#000b;color:#fff;font-size:15px;padding:0 8px;border-radius:8px}
+.num{position:absolute;left:8px;top:8px;background:#fff;color:var(--gd);font-weight:700;font-size:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.t{padding:10px 12px 12px;font-weight:600;font-size:18px;line-height:1.3}
+.feat .grid{grid-template-columns:minmax(0,1fr)}
+.feat .card{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);align-items:center}
+.feat .t{font-size:22px;padding:16px}
+.feat .t span{display:block;font-weight:500;font-size:17px;color:var(--mut);margin-top:6px}
+</style>
+<main>
+  <section class="feat">
+    <h2>প্রথমে এটি দেখুন</h2>
+    <div class="grid" id="g0"></div>
+  </section>
+  <section>
+    <h2>প্রার্থী পরিচিতি ভিডিও</h2>
+    <p class="sub">প্রার্থীর ছবি, নাম, পদ ও ইউনিয়ন দিয়ে শুরু — শেষে দোয়া ও ভোট চাওয়া।</p>
+    <div class="grid" id="g1"></div>
+  </section>
+  <section>
+    <h2>এলাকার সমস্যা ও প্রতিশ্রুতি</h2>
+    <p class="sub">একটি ভিডিওতে একটি বিষয় — ছবি ও হিসাব দিয়ে সহজ করে বোঝানো।</p>
+    <div class="grid" id="g2"></div>
+  </section>
+</main>
+
+<style>
+.contact{background:var(--g);color:#fff;text-align:center;padding:28px 16px 40px}
+.contact h2{margin:0 0 6px}
+.contact p{margin:0 0 16px;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btns a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:30px;font-weight:700;font-size:21px;text-decoration:none;color:#fff;background:var(--r)}
+.btns a.wa{background:#1fa855}
+.phone{font-size:26px;font-weight:700;margin-top:14px;letter-spacing:1px}
+</style>
+<section class="contact" id="contact" hidden>
+  <h2>আপনার ভিডিও বানাতে চান?</h2>
+  <p>ছবি আর তথ্য পাঠান — আমরা বানিয়ে দেব।</p>
+  <div class="btns" id="btns"></div>
+  <div class="phone" id="phone"></div>
+</section>
+
+<style>
+#pl{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:9}
+#pl.on{display:flex}
+#pl video{flex:1;width:100%;min-height:0;background:#000;-webkit-touch-callout:none;user-select:none}
+.bar{display:flex;gap:10px;padding:10px;background:#000}
+.bar button{flex:1;min-height:58px;border:0;border-radius:14px;font-size:20px;font-weight:700;color:#fff;background:#333}
+.bar .nx{background:var(--r)}
+.cap{color:#fff;text-align:center;font-size:18px;font-weight:600;padding:8px 12px 0}
+</style>
+<div id="pl" role="dialog" aria-label="ভিডিও">
+  <div class="cap" id="cap"></div>
+  <video id="vid" controls playsinline preload="none" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture disableRemotePlayback></video>
+  <div class="bar"><button id="cl">✕ বন্ধ করুন</button><button class="nx" id="nx">পরের ভিডিও ▶</button></div>
+</div>
+
+<script>
+{
+// Contact details: fill these in, then the green box appears at the bottom.
+const PHONE = "";      // e.g. "01XXXXXXXXX"
+const WHATSAPP = "";   // e.g. "8801XXXXXXXXX" (country code, no +)
+
+const V = [
+ ["00","ভোট প্রচার — আমরা কী করি","দুই প্রার্থী, একই দিন — কে আগে পৌঁছায়?",0],
+ ["01","পরিচিতি ভিডিও ১","",1],["02","পরিচিতি ভিডিও ২","",1],["03","পরিচিতি ভিডিও ৩ (নারী প্রার্থী)","",1],
+ ["04","পরিচিতি ভিডিও ৪","",1],["05","পরিচিতি ভিডিও ৫","",1],["06","পরিচিতি ভিডিও ৬","",1],
+ ["07","পরিচিতি ভিডিও ৭","",1],["08","পরিচিতি ভিডিও ৮","",1],["09","পরিচিতি ভিডিও ৯","",1],
+ ["10","বাজারের সমস্যা ও সমাধান","",2],["11","মাদকমুক্ত এলাকা","",2],["12","বন্যার আগে প্রস্তুতি","",2],
+ ["13","জন্ম নিবন্ধনে কত টাকা লাগে?","",2],["14","নতুন ভোটারদের প্রথম ভোট","",2],["15","ইউনিয়ন পরিষদের মালিক কে?","",2]
+];
+const DUR = {"00":106,"01":46,"02":80,"03":50,"04":68,"05":68,"06":47,"07":45,"08":84,"09":68,"10":36,"11":46,"12":52,"13":56,"14":52,"15":60};
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const len = s => bn(Math.floor(s/60)) + ":" + bn(String(s%60).padStart(2,"0"));
+const PLAY = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
+
+V.forEach((v,i) => {
+  const [id,title,sub,grp] = v;
+  const b = document.createElement("button");
+  b.className = "card"; b.dataset.i = i;
+  b.innerHTML = '<div class="pic" style="background-image:url(v/'+id+'.jpg)"><i></i>' +
+    (grp ? '<span class="num">'+bn(i)+'</span>' : '') +
+    '<span class="play">'+PLAY+'</span><span class="len">'+len(DUR[id])+'</span></div>' +
+    '<div class="t"></div>';
+  const t = b.querySelector(".t"); t.textContent = title;
+  if (sub) { const s = document.createElement("span"); s.textContent = sub; t.append(s); }
+  b.addEventListener("click", () => open(i));
+  document.getElementById("g"+grp).append(b);
+});
+
+document.addEventListener("contextmenu", e => { if (e.target.closest("video,.pic")) e.preventDefault(); });
+const pl = document.getElementById("pl"), vid = document.getElementById("vid"), cap = document.getElementById("cap");
+let cur = 0;
+function open(i){
+  cur = i; const [id,title] = V[i];
+  vid.src = "v/"+id+".mp4"; vid.poster = "v/"+id+".jpg";
+  cap.textContent = title + " (" + bn(i+1) + "/" + bn(V.length) + ")";
+  pl.classList.add("on"); document.body.style.overflow = "hidden";
+  const p = vid.play(); if (p) p.catch(()=>{});
+}
+function close(){ vid.pause(); pl.classList.remove("on"); document.body.style.overflow = ""; }
+document.getElementById("cl").addEventListener("click", close);
+document.getElementById("nx").addEventListener("click", () => open((cur+1) % V.length));
+vid.addEventListener("ended", () => { if (cur < V.length-1) open(cur+1); else close(); });
+addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+if (PHONE || WHATSAPP) {
+  const btns = document.getElementById("btns");
+  if (PHONE) { const a = document.createElement("a"); a.href = "tel:"+PHONE; a.textContent = "কল করুন"; btns.append(a);
+    document.getElementById("phone").textContent = bn(PHONE); }
+  if (WHATSAPP) { const a = document.createElement("a"); a.className = "wa"; a.href = "https://wa.me/"+WHATSAPP; a.textContent = "হোয়াটসঅ্যাপ"; btns.append(a); }
+  document.getElementById("contact").hidden = false;
+}
+}
+</script>
+</body>
+</html>
