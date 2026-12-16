@@ -94,6 +94,7 @@ h1{font-size:clamp(31px,8.3vw,50px);line-height:1.15;margin:18px 0 10px}
 .form label.f{display:block;font-weight:600;font-size:19px}
 .form label.f>input,.form label.f>textarea{display:block;margin-top:6px}
 .form small{font-weight:500;color:var(--mut);font-size:15px}
+.form label.f>input+small{display:block;margin-top:4px}
 .req{color:var(--r)}
 .form input[type=text],.form input[type=tel],.form textarea{min-height:54px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:19px;background:var(--bg);color:var(--ink);width:100%}
 .form textarea{min-height:84px;resize:vertical;line-height:1.45}
@@ -179,7 +180,7 @@ footer a{color:#fff}
   </section>
   <section>
     <h2>প্রার্থী পরিচিতি ভিডিও</h2>
-    <p class="sub">প্রতিটি ভিডিও আলাদা ধরনে বানানো — থ্রিডি ম্যাপ, আসল মিছিলের ভিডিও, নারী কণ্ঠ, পরিবার পরিচয়।</p>
+    <p class="sub">প্রতিটি ভিডিওর একটি নম্বর আছে — পছন্দেরটির নম্বর অর্ডারে লিখুন। প্রতিটি ভিডিও আলাদা ধরনে বানানো — থ্রিডি ম্যাপ, আসল মিছিলের ভিডিও, নারী কণ্ঠ, পরিবার পরিচয়।</p>
     <div class="grid" id="g1"></div>
   </section>
   <section>
@@ -266,6 +267,9 @@ footer a{color:#fff}
 
     <div class="box">
       <h3><i>২</i>কী ধরনের ভিডিও চান?</h3>
+      <label class="f">কোন নমুনা ভিডিওর মতো চান? <small>(না দিলেও চলবে)</small>
+        <input type="text" id="lk" inputmode="numeric" placeholder="উপরের ভিডিওর নম্বর লিখুন, যেমন: ১, ৫, ১২">
+        <small>ভিডিও দেখার সময় "এটার মতো চাই" চাপলে নম্বর নিজেই বসে যাবে।</small></label>
       <fieldset>
         <legend>ভিডিওর ধরন <small>(একাধিক বাছতে পারেন)</small></legend>
         <div class="chips">
@@ -445,14 +449,14 @@ const PLAY = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
 const $ = id => document.getElementById(id);
 const pick = n => (document.querySelector('input[name="'+n+'"]:checked') || {}).value || "";
 
-const cnt = {};
+const NO = []; let k = 0;
 V.forEach((v,i) => {
   const [id,title,sub,grp] = v;
-  cnt[grp] = (cnt[grp]||0) + 1;
+  NO[i] = grp ? ++k : 0;
   const b = document.createElement("button");
   b.type = "button"; b.className = "card";
   b.innerHTML = '<div class="pic" style="background-image:url(v/'+id+'.jpg)"><i></i>' +
-    (grp ? '<span class="num">'+bn(cnt[grp])+'</span>' : '') +
+    (grp ? '<span class="num">'+bn(NO[i])+'</span>' : '') +
     '<span class="play">'+PLAY+'</span>' + (DUR[id] ? '<span class="len">'+len(DUR[id])+'</span>' : '') + '</div><div class="t"></div>';
   const t = b.querySelector(".t"); t.textContent = title;
   if (sub) { const s = document.createElement("span"); s.textContent = sub; if (grp) s.className = "tag"; t.append(grp ? document.createElement("br") : "", s); }
@@ -466,14 +470,18 @@ let cur = 0;
 function open(i){
   cur = i; const [id,title] = V[i];
   vid.src = "v/"+id+".mp4"; vid.poster = "v/"+id+".jpg";
-  cap.textContent = title + " (" + bn(i+1) + "/" + bn(V.length) + ")";
+  cap.textContent = (NO[i] ? "নমুনা " + bn(NO[i]) + " — " : "") + title;
+  $("od").textContent = NO[i] ? "এটার মতো চাই" : "অর্ডার";
   pl.classList.add("on"); document.body.style.overflow = "hidden";
   const p = vid.play(); if (p) p.catch(()=>{});
 }
 function close(){ vid.pause(); vid.removeAttribute("src"); vid.load(); pl.classList.remove("on"); document.body.style.overflow = ""; }
 $("cl").addEventListener("click", close);
 $("nx").addEventListener("click", () => open((cur+1) % V.length));
-$("od").addEventListener("click", () => { close(); $("order").scrollIntoView(); setTimeout(() => $("nm").focus({preventScroll:true}), 400); });
+$("od").addEventListener("click", () => { const n = NO[cur];
+  if (n) { const f = $("lk"), have = en(f.value).split(/[^0-9]+/).filter(Boolean);
+    if (!have.includes(String(n))) f.value = (f.value.trim() ? f.value.trim() + ", " : "") + bn(n); }
+  close(); (NO[cur] ? $("lk") : $("order")).scrollIntoView({block:"center"}); });
 vid.addEventListener("ended", () => { if (cur < V.length-1) open(cur+1); else close(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && pl.classList.contains("on")) close(); });
 
@@ -512,6 +520,7 @@ $("f").addEventListener("submit", e => {
     line("নাম", name), line("পদ", pick("post")), line("এলাকা", place), line("প্রতীক", sym),
     "§",
     "*ভিডিও*",
+    line("যে নমুনার মতো চাই", v("lk") && "নমুনা নং " + bn(en(v("lk")))),
     line("ধরন", picks("kind") || "আপনারা ঠিক করুন"), line("সংখ্যা", pick("qty")), line("কণ্ঠ", pick("vc")),
     line("কে বলবে", pick("pv")), line("কবে লাগবে", pick("when")),
     "§",
