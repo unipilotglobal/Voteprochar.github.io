@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ফ্রি টুলস — ভোট প্রচার</title>
+<meta name="description" content="ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি টুলস: জিততে কত ভোট লাগবে, দিনে কয়টি বাড়ি, ফেসবুক পোস্টের লেখা, রিটার্নিং অফিসারের জন্য তথ্য।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="tools">
+<header class="pagehead"><div class="wrap">
+  <h1>🎁 প্রার্থীদের ফ্রি টুলস</h1>
+  <p>টাকা লাগবে না, রেজিস্ট্রেশন লাগবে না। সব হিসাব আপনার মোবাইলেই হয় — কোনো তথ্য আমাদের কাছে আসে না।</p>
+</div></header>
+<main>
+<section class="wrap" id="free">
+  
+  <div class="tools">
+
+    <details class="tool" open id="vote">
+      <summary><b>🗳️</b><div><strong>জিততে কত ভোট লাগবে?</strong><span>ভোটার সংখ্যা দিন — হিসাব সাথে সাথে</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">আপনার এলাকার মোট ভোটার<input type="text" inputmode="numeric" id="t1v" placeholder="যেমন: ২০০০০"></label>
+          <label class="f">কতজন প্রার্থী?<input type="text" inputmode="numeric" id="t1c" value="৩"></label>
+        </div>
+        <fieldset>
+          <legend>কত ভাগ ভোট পড়তে পারে? <small>(আনুমানিক)</small></legend>
+          <div class="chips">
+            <label><input type="radio" name="t1t" value="60"><span>৬০%</span></label>
+            <label><input type="radio" name="t1t" value="70" checked><span>৭০%</span></label>
+            <label><input type="radio" name="t1t" value="80"><span>৮০%</span></label>
+          </div>
+        </fieldset>
+        <div class="res" id="t1r"><p>উপরে ভোটার সংখ্যা লিখুন।</p></div>
+      </div>
+    </details>
+
+    <details class="tool" id="house">
+      <summary><b>🚶</b><div><strong>প্রতিদিন কয়টি বাড়িতে যেতে হবে?</strong><span>প্রচারের দিন ভাগ করে দৈনিক লক্ষ্য</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">এলাকার মোট বাড়ি / পরিবার<input type="text" inputmode="numeric" id="t2h" placeholder="যেমন: ৪০০০"></label>
+          <label class="f">আপনার দলে কতজন কর্মী?<input type="text" inputmode="numeric" id="t2w" value="১০"></label>
+        </div>
+        <fieldset><legend>আপনার ভোট কোন ধাপে?</legend><div class="chips" id="phs"></div></fieldset>
+        <div class="res" id="t2r"><p>উপরে বাড়ির সংখ্যা লিখুন।</p></div>
+        <p class="tiny">বাড়ির সংখ্যা না জানলে: মোট ভোটার ÷ ৩ ধরে নিতে পারেন (আনুমানিক)।</p>
+      </div>
+    </details>
+
+    <details class="tool" id="post">
+      <summary><b>✍️</b><div><strong>ফেসবুক পোস্টের লেখা বানান</strong><span>নাম দিন, বাছাই করুন — লেখা তৈরি, কপি করে পোস্ট দিন</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="t3n" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
+          <label class="f">পদ<input type="text" id="t3p" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী"></label>
+          <label class="f">ইউনিয়ন / ওয়ার্ড<input type="text" id="t3u" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
+          <label class="f">প্রতীক<input type="text" id="t3s" placeholder="যেমন: আনারস"></label>
+        </div>
+        <fieldset>
+          <legend>কোন পোস্ট?</legend>
+          <div class="chips" id="t3k">
+            <label><input type="radio" name="t3k" value="sym" checked><span>প্রতীক পেয়েছি</span></label>
+            <label><input type="radio" name="t3k" value="doa"><span>দোয়া ও সমর্থন</span></label>
+            <label><input type="radio" name="t3k" value="meet"><span>উঠান বৈঠকের দাওয়াত</span></label>
+            <label><input type="radio" name="t3k" value="day"><span>ভোটের দিন</span></label>
+            <label><input type="radio" name="t3k" value="thx"><span>ধন্যবাদ</span></label>
+          </div>
+        </fieldset>
+        <div class="out" id="t3o"></div>
+        <div class="btns"><button type="button" id="t3c">📋 কপি করুন</button><button type="button" class="w" id="t3w">হোয়াটসঅ্যাপে পাঠান</button></div>
+        <p class="tiny">মনে রাখবেন: প্রতীক বরাদ্দের আগে প্রচারমূলক পোস্ট দেওয়া নিয়মে নিষেধ।</p>
+      </div>
+    </details>
+
+    <details class="tool" id="ro">
+      <summary><b>📄</b><div><strong>রিটার্নিং অফিসারকে ফেসবুকের তথ্য</strong><span>প্রচারের আগে যে তথ্য দিতে হয় — সহজ তালিকা বানান</span></div></summary>
+      <div class="tbody form">
+        <p class="tiny">নিয়ম অনুযায়ী ফেসবুক বা অন্য মাধ্যমে প্রচারের আগে প্ল্যাটফর্মের নাম, অ্যাকাউন্ট আইডি, ই-মেইল আইডিসহ শনাক্তকরণ তথ্য রিটার্নিং অফিসারকে দিতে হয়। জমা দেওয়ার নিয়ম ও ফরম রিটার্নিং অফিসারের অফিসে জেনে নিন।</p>
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="t4n"></label>
+          <label class="f">পদ ও ইউনিয়ন<input type="text" id="t4p" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী, ৫ নং পাঁচথুবী"></label>
+          <label class="f">ফেসবুক পেজ / প্রোফাইলের নাম<input type="text" id="t4f"></label>
+          <label class="f">ফেসবুক লিংক বা আইডি<input type="text" id="t4l" placeholder="facebook.com/..."></label>
+          <label class="f">অন্য মাধ্যম <small>(ইউটিউব, টিকটক থাকলে)</small><input type="text" id="t4o"></label>
+          <label class="f">ই-মেইল<input type="text" id="t4e" inputmode="email"></label>
+          <label class="f">মোবাইল<input type="text" id="t4m" inputmode="tel"></label>
+        </div>
+        <div class="out" id="t4x"></div>
+        <div class="btns"><button type="button" id="t4c">📋 কপি করুন</button><button type="button" id="t4pr">🖨️ প্রিন্ট করুন</button></div>
+      </div>
+    </details>
+  </div>
+  <a class="share" id="shr" href="#">📤 এই ফ্রি সেবা অন্য প্রার্থীদের হোয়াটসঅ্যাপে পাঠান</a>
+</section>
+
+<section class="wrap">
+  <div class="big-cta"><b>আপনার প্রচারের ভিডিও বানাতে চান?</b><span>নমুনা দেখে পছন্দ করুন, হোয়াটসঅ্যাপে অর্ডার দিন।</span><a class="btn red" href="index.html#demo">নমুনা ভিডিও দেখুন</a></div>
+</section>
+</main>
+<div id="printarea"></div>
+<div id="vp-end"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+let phase = 0;
+PH.forEach((p,i) => { const l = document.createElement("label"); l.innerHTML = '<input type="radio" name="phs"'+(i?'':' checked')+'><span></span>'; l.querySelector("span").textContent = p.n; l.querySelector("input").addEventListener("change", () => { phase = i; calc2(); }); $("phs").append(l); });
+// ===== Free tool 1: votes to win =====
+const num = id => { const x = parseInt(en($(id).value).replace(/[^0-9]/g,""), 10); return isNaN(x) ? 0 : x; };
+function calc1() {
+  const v = num("t1v"), c = Math.max(2, num("t1c") || 2), t = +pick("t1t");
+  if (!v) { $("t1r").innerHTML = "<p>উপরে ভোটার সংখ্যা লিখুন।</p>"; return; }
+  const cast = Math.round(v * t / 100), half = Math.floor(cast/2) + 1, eq = Math.ceil(cast / c);
+  $("t1r").innerHTML = '<p>ভোট পড়তে পারে প্রায়</p><div class="big">'+bn(cast.toLocaleString("en-IN"))+' ভোট</div>' +
+    '<p>✅ <b>নিশ্চিত জয়ের লক্ষ্য:</b> '+bn(half.toLocaleString("en-IN"))+' ভোট (মোট ভোটের অর্ধেকের বেশি)</p>' +
+    '<p>📊 '+bn(c)+' জন প্রার্থী সমান ভাগ পেলে প্রত্যেকে পেতেন '+bn(eq.toLocaleString("en-IN"))+' — জিততে এর চেয়ে বেশি লাগবে।</p>' +
+    '<p class="tiny">এটি আনুমানিক হিসাব। একটি পরিবারে সাধারণত কয়েকটি ভোট থাকে — তাই প্রতিটি বাড়ি গুরুত্বপূর্ণ।</p>';
+}
+["t1v","t1c"].forEach(id => $(id).addEventListener("input", calc1));
+document.querySelectorAll('input[name="t1t"]').forEach(r => r.addEventListener("change", calc1));
+
+// ===== Free tool 2: houses per day =====
+function calc2() {
+  const h = num("t2h"), w = Math.max(1, num("t2w") || 1), p = PH[phase];
+  const start = p.sym && daysTo(p.sym) > 0 ? p.sym : null;
+  const fromDay = start ? daysTo(start) : 0;
+  const days = Math.max(1, daysTo(p.vote) - fromDay - 1);
+  if (!h) { $("t2r").innerHTML = "<p>উপরে বাড়ির সংখ্যা লিখুন।</p>"; return; }
+  const perDay = Math.ceil(h / days), perW = Math.ceil(perDay / w);
+  $("t2r").innerHTML = '<p>'+PH[phase].n+': প্রচারের জন্য প্রায় <b>'+bn(days)+' দিন</b></p>' +
+    '<div class="big">দিনে '+bn(perDay)+'টি বাড়ি</div>' +
+    '<p>👥 '+bn(w)+' জন কর্মী ভাগ করে নিলে <b>প্রত্যেকে দিনে '+bn(perW)+'টি বাড়ি</b></p>' +
+    '<p class="tiny">প্রতিটি বাড়িতে ভিডিওর লিংক হোয়াটসঅ্যাপে দিয়ে আসুন — পরে পরিবারের সবাই দেখবে।</p>';
+}
+["t2h","t2w"].forEach(id => $(id).addEventListener("input", calc2));
+
+// ===== Free tool 3: Facebook post writer =====
+function post() {
+  const n = $("t3n").value.trim() || "[আপনার নাম]", p = $("t3p").value.trim() || "[পদ]", u = $("t3u").value.trim() || "[ইউনিয়ন]", sy = $("t3s").value.trim() || "[প্রতীক]";
+  const T = {
+    sym: "আজ প্রতীক বরাদ্দ পেয়েছি।\n\n"+u+"-এর "+p+" হিসেবে আমার প্রতীক — "+sy+"।\n\nআপনাদের দোয়া, ভালোবাসা ও সমর্থন নিয়ে একসাথে এগিয়ে যেতে চাই। ভোটের দিন "+sy+" মার্কায় ভোট দিয়ে পাশে থাকবেন।\n\n— "+n,
+    doa: "আসসালামু আলাইকুম / আদাব।\n\nআমি "+n+", "+u+"-এর "+p+"। এলাকার মানুষের পাশে থেকে কাজ করতে চাই।\n\nআপনাদের দোয়া ও সমর্থন চাই। "+sy+" মার্কায় ভোট দিয়ে সেবা করার সুযোগ দিন।",
+    meet: "📢 উঠান বৈঠকের দাওয়াত\n\n"+u+"-এর "+p+" "+n+" আপনাদের সাথে সরাসরি কথা বলতে চান।\n\n📍 স্থান: [এখানে লিখুন]\n🕓 সময়: [এখানে লিখুন]\n\nএলাকার সমস্যা ও আপনার মতামত জানাতে সবাই আসবেন।\n"+sy+" মার্কা",
+    day: "আজ ভোটের দিন।\n\nসকাল সকাল ভোটকেন্দ্রে যান, পরিবারের সবাইকে নিয়ে যান। আপনার একটি ভোট এলাকার ভবিষ্যৎ ঠিক করবে।\n\n"+u+" — "+sy+" মার্কায় ভোট দিন।\n— "+n+", "+p,
+    thx: "কৃতজ্ঞতা।\n\n"+u+"-এর সকল ভোটার, কর্মী ও শুভাকাঙ্ক্ষীকে আন্তরিক ধন্যবাদ। আপনাদের ভালোবাসা কখনো ভুলব না।\n\nফলাফল যা-ই হোক, এলাকার মানুষের পাশে আছি, থাকব।\n— "+n
+  };
+  $("t3o").textContent = T[pick("t3k")];
+}
+["t3n","t3p","t3u","t3s"].forEach(id => $(id).addEventListener("input", post));
+document.querySelectorAll('input[name="t3k"]').forEach(r => r.addEventListener("change", post));
+post();
+$("t3c").addEventListener("click", e => copyText($("t3o").textContent, e.currentTarget));
+$("t3w").addEventListener("click", () => { location.href = "https://wa.me/?text=" + encodeURIComponent($("t3o").textContent); });
+
+// ===== Free tool 4: returning officer info sheet =====
+function ro() {
+  const v = id => $(id).value.trim() || "....................";
+  $("t4x").textContent = "সামাজিক যোগাযোগ মাধ্যমে নির্বাচনী প্রচারের তথ্য\n\nবরাবর: রিটার্নিং অফিসার\n\nপ্রার্থীর নাম: "+v("t4n")+"\nপদ ও ইউনিয়ন: "+v("t4p")+"\n\n১. প্ল্যাটফর্ম: ফেসবুক\n   পেজ/প্রোফাইলের নাম: "+v("t4f")+"\n   লিংক/আইডি: "+v("t4l")+"\n২. অন্য মাধ্যম: "+($("t4o").value.trim() || "নেই")+"\n৩. ই-মেইল আইডি: "+v("t4e")+"\n৪. মোবাইল: "+v("t4m")+"\n\nতারিখ: ....................\nস্বাক্ষর: ....................";
+}
+["t4n","t4p","t4f","t4l","t4o","t4e","t4m"].forEach(id => $(id).addEventListener("input", ro));
+ro();
+$("t4c").addEventListener("click", e => copyText($("t4x").textContent, e.currentTarget));
+$("t4pr").addEventListener("click", () => { $("printarea").textContent = $("t4x").textContent; window.print(); });
+
+// share free tools
+$("shr").addEventListener("click", e => { e.preventDefault();
+  const url = location.href.split("#")[0].split("?")[0];
+  location.href = "https://wa.me/?text=" + encodeURIComponent("ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি সেবা — জিততে কত ভোট লাগবে, দিনে কয়টি বাড়িতে যেতে হবে, ফেসবুক পোস্টের লেখা, ভোটের তারিখ ও আচরণবিধি:\n" + url); });
+
+
+// prefill from links like tools.html?sym=আনারস#post
+const q = new URLSearchParams(location.search);
+[["sym","t3s"],["name","t3n"],["post","t3p"],["union","t3u"]].forEach(([k,id]) => { if (q.get(k)) $(id).value = q.get(k); });
+post();
+if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === "DETAILS") d.open = true; }
+}
+</script>
+</body>
+</html>

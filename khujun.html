@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ইউনিয়ন খুঁজুন — আপনার ভোট কবে? | ভোট প্রচার</title>
+<meta name="description" content="বাংলাদেশের সব ইউনিয়ন খুঁজুন — কোন ধাপে, কবে ভোট, মনোনয়ন ও প্রতীক বরাদ্দের তারিখ, কত দিন বাকি।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.sbox{background:var(--card);border-radius:20px;box-shadow:0 2px 12px #0002;padding:16px;display:grid;gap:12px;margin-top:-18px;position:relative}
+.sbox input[type=search]{width:100%;min-height:60px;border:3px solid var(--g);border-radius:30px;padding:0 20px 0 52px;font-size:20px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23006a4e' stroke-width='3'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 18px center;color:var(--ink)}
+.sbox input[type=search]:focus{outline:none;box-shadow:0 0 0 4px var(--gl)}
+.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.sel select{min-height:52px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:18px;background:var(--bg);color:var(--ink);width:100%}
+.count{margin:14px 0 8px;font-weight:700;color:var(--mut)}
+.res-list{display:grid;gap:10px}
+.u{background:var(--card);border-radius:16px;box-shadow:0 1px 8px #0001;padding:14px 16px;display:grid;gap:6px;border-left:6px solid var(--line)}
+.u.p1{border-left-color:var(--r)}
+.u h3{margin:0;font-size:21px;line-height:1.3}
+.u .where{color:var(--mut);font-size:16px}
+.u .ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;border-radius:12px;padding:2px 10px;font-weight:700;font-size:15px}
+.pill.r{background:#fde7ea;color:#a1162a}.pill.g{background:var(--gl);color:var(--gd)}.pill.y{background:var(--y);color:#5c4400}
+.u .dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px;font-size:15px}
+.u .dates div{background:var(--bg);border-radius:10px;padding:6px 10px}
+.u .dates b{display:block;font-size:17px;color:var(--gd)}
+.u .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.u .act a{font-size:16px;min-height:44px;padding:0 16px}
+.more{margin:12px auto 0;display:flex}
+.empty{background:var(--card);border-radius:16px;padding:18px;text-align:center;color:var(--mut)}
+.phase-tbl{display:grid;gap:8px}
+.phase-tbl div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:12px 16px;box-shadow:0 1px 6px #0001;font-size:18px}
+.phase-tbl b{color:var(--gd)}
+</style>
+</head>
+<body data-page="khujun">
+<header class="pagehead"><div class="wrap">
+  <h1>🔍 আপনার ইউনিয়নের ভোট কবে?</h1>
+  <p>ইউনিয়ন, উপজেলা বা জেলার নাম লিখুন — বাংলায় বা ইংরেজিতে। দেশের সব ইউনিয়ন এখানে আছে।</p>
+</div></header>
+<main class="wrap">
+  <div class="sbox">
+    <input type="search" id="q" placeholder="যেমন: পাঁচথুবী, বুড়িচং, Feni" autocomplete="off" aria-label="ইউনিয়ন খুঁজুন">
+    <div class="sel">
+      <select id="sd" aria-label="জেলা"><option value="">সব জেলা</option></select>
+      <select id="su" aria-label="উপজেলা"><option value="">সব উপজেলা</option></select>
+    </div>
+    <div class="chips">
+      <label><input type="radio" name="f" value="all" checked><span>সব ইউনিয়ন</span></label>
+      <label><input type="radio" name="f" value="1"><span>শুধু ১ম ধাপ (২১ জানুয়ারি)</span></label>
+    </div>
+  </div>
+  <p class="count" id="cnt" role="status">তথ্য লোড হচ্ছে…</p>
+  <div class="res-list" id="out"></div>
+  <button class="btn light more" id="more" hidden>আরও দেখুন</button>
+
+  <h2>সব ধাপের ভোটের তারিখ</h2>
+  <div class="phase-tbl" id="ptbl"></div>
+
+  <h2>১ম ধাপের পুরো সময়সূচি</h2>
+  <div class="sched">
+    <div><span>মনোনয়নপত্র জমার শেষ দিন</span><b>২৪ ডিসেম্বর</b></div>
+    <div><span>মনোনয়নপত্র যাচাই-বাছাই</span><b>২৫–২৭ ডিসেম্বর</b></div>
+    <div><span>আপিল</span><b>২৮–৩০ ডিসেম্বর</b></div>
+    <div><span>আপিল নিষ্পত্তি</span><b>৩১ ডিসেম্বর – ২ জানুয়ারি</b></div>
+    <div><span>প্রার্থিতা প্রত্যাহারের শেষ দিন</span><b>৩ জানুয়ারি</b></div>
+    <div class="mark"><span>প্রতীক বরাদ্দ — প্রচার শুরু</span><b>৪ জানুয়ারি</b></div>
+    <div class="mark"><span>ভোটগ্রহণ</span><b>২১ জানুয়ারি</b></div>
+  </div>
+
+  <div class="note" style="margin-top:18px"><b>তথ্য কোথা থেকে:</b> ১ম ধাপের ইউনিয়নের তালিকা নির্বাচন কমিশনের ১৯ নভেম্বর ২০২৬-এ প্রকাশিত তালিকা (১,০৪২টি ইউনিয়ন, সংবাদমাধ্যমে প্রকাশিত) থেকে নেওয়া। ১০ ডিসেম্বরের তফসিলে ১,০৩৫টি ইউনিয়নে ভোট ঘোষণা হয়েছে — তাই কয়েকটি ইউনিয়ন বাদ পড়ে থাকতে পারে। ইউনিয়নের নামের বানান আলাদা হলে খুঁজে না-ও পেতে পারেন। নিজের ইউনিয়নের তারিখ অবশ্যই উপজেলা নির্বাচন অফিস বা <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">নির্বাচন কমিশনের ওয়েবসাইটে</a> নিশ্চিত হয়ে নিন।</div>
+
+  <div class="big-cta"><b>ভোটের আগে হাতে সময় কম</b><span>প্রতীক পাওয়ার দিনই ফেসবুকে ভিডিও ছাড়তে চাইলে এখনই বানিয়ে রাখুন।</span><a class="btn red" href="index.html#demo">নমুনা ভিডিও দেখুন</a></div>
+</main>
+<div id="vp-end"></div>
+<script src="assets/site.js"></script>
+<script>
+{
+// row: [union, upazila, district, division, phase(1 or 0), unionEn, upazilaEn, districtEn]
+let D = [], shown = 0, hits = [];
+const STEP = 30;
+const norm = s => String(s||"").normalize("NFC").toLowerCase()
+  .replace(/য়/g,"য়").replace(/ড়/g,"ড়").replace(/ঢ়/g,"ঢ়")
+  .replace(/পার্বত্য জেলা|ইউনিয়ন|পরিষদ|union|parishad|upazila|উপজেলা|জেলা|নং|no\.?/g,"")
+  .replace(/[০-৯0-9]/g,"")
+  .replace(/ী/g,"ি").replace(/ূ/g,"ু").replace(/ণ/g,"ন").replace(/ঁ|়|্|ঃ/g,"").replace(/ঙ/g,"ং").replace(/ৎ/g,"ত").replace(/[ষশ]/g,"স").replace(/য/g,"জ")
+  .replace(/[\s\-\.।,()]/g,"");
+
+// phase table + countdown
+PH.forEach(p => {
+  const n = daysTo(p.vote), d = document.createElement("div");
+  d.innerHTML = "<span></span><b></b><span class='pill'></span>";
+  d.children[0].textContent = p.n; d.children[1].textContent = bdate(p.vote);
+  d.children[2].textContent = n > 0 ? "আর " + bn(n) + " দিন" : n === 0 ? "আজ ভোট" : "শেষ";
+  d.children[2].className = "pill " + (n > 0 && n < 40 ? "r" : "g");
+  $("ptbl").append(d);
+});
+
+function card(r) {
+  const [u, uz, d, dv, p] = r;
+  const el = document.createElement("article");
+  el.className = "u" + (p ? " p1" : "");
+  const h = document.createElement("h3"); h.textContent = u + (/ইউনিয়ন/.test(u) ? "" : " ইউনিয়ন");
+  const w = document.createElement("div"); w.className = "where";
+  w.textContent = uz + " উপজেলা · " + d + " জেলা" + (dv ? " · " + dv + " বিভাগ" : "");
+  el.append(h, w);
+  const ph = document.createElement("div"); ph.className = "ph";
+  if (p) {
+    const n = daysTo(PH[0].vote);
+    ph.innerHTML = '<span class="pill r">১ম ধাপ</span><span class="pill y"></span>';
+    ph.lastChild.textContent = "ভোট " + bdate(PH[0].vote) + (n > 0 ? " — আর " + bn(n) + " দিন" : "");
+    const ds = document.createElement("div"); ds.className = "dates";
+    [["মনোনয়ন জমার শেষ দিন","২৪ ডিসেম্বর"],["প্রত্যাহারের শেষ দিন","৩ জানুয়ারি"],["প্রতীক বরাদ্দ ও প্রচার শুরু", bdate(PH[0].sym)]].forEach(([a,b]) => {
+      const x = document.createElement("div"); x.innerHTML = "<b></b>"; x.firstChild.textContent = b; x.append(a); ds.append(x);
+    });
+    el.append(ph, ds);
+  } else {
+    ph.innerHTML = '<span class="pill g">১ম ধাপের তালিকায় নেই</span>';
+    const t = document.createElement("div"); t.className = "where";
+    t.textContent = "২য় থেকে ৫ম ধাপে ভোট হতে পারে (৪ ফেব্রুয়ারি, ২৯ এপ্রিল, ১৩ মে বা ২৭ মে)। তারিখ উপজেলা নির্বাচন অফিসে নিশ্চিত হয়ে নিন।";
+    el.append(ph, t);
+  }
+  const a = document.createElement("div"); a.className = "act";
+  const q = "?union=" + encodeURIComponent(u) + "&upazila=" + encodeURIComponent(uz) + "&district=" + encodeURIComponent(d);
+  a.innerHTML = '<a class="btn" href="index.html' + q + '#order">এই ইউনিয়নের জন্য ভিডিও অর্ডার</a><a class="btn light" href="tools.html?union=' + encodeURIComponent(u + " ইউনিয়ন") + '#post">ফেসবুক পোস্ট লিখুন</a>';
+  el.append(a);
+  return el;
+}
+function render(reset) {
+  if (reset) { $("out").innerHTML = ""; shown = 0; }
+  const f = document.createDocumentFragment();
+  hits.slice(shown, shown + STEP).forEach(r => f.append(card(r)));
+  shown = Math.min(hits.length, shown + STEP);
+  $("out").append(f);
+  $("more").hidden = shown >= hits.length;
+  if (!hits.length) $("out").innerHTML = '<div class="empty">কিছু পাওয়া যায়নি। নামের অন্য বানান বা উপজেলার নাম দিয়ে চেষ্টা করুন।</div>';
+}
+function search() {
+  const q = norm($("q").value), d = $("sd").value, uz = $("su").value, only1 = pick("f") === "1";
+  hits = D.filter(r => (!d || r[2] === d) && (!uz || r[1] === uz) && (!only1 || r[4]) &&
+    (!q || r._u.includes(q) || r._z.includes(q) || r._d.includes(q)));
+  // exact/starting union matches first, then phase 1
+  if (q) hits.sort((a,b) => (b._u.startsWith(q) - a._u.startsWith(q)) || (b[4] - a[4]));
+  const p1 = hits.filter(r => r[4]).length;
+  $("cnt").textContent = (q || d || uz || only1)
+    ? bn(hits.length) + "টি ইউনিয়ন পাওয়া গেছে" + (p1 ? " — এর মধ্যে " + bn(p1) + "টিতে ১ম ধাপে ভোট" : "")
+    : "মোট " + bn(D.length) + "টি ইউনিয়ন · ১ম ধাপে " + bn(D.filter(r => r[4]).length) + "টি · নাম লিখে খুঁজুন";
+  if (!(q || d || uz || only1)) { hits = []; $("out").innerHTML = ""; $("more").hidden = true; return; }
+  render(true);
+}
+function fillUpz() {
+  const d = $("sd").value, set = [...new Set(D.filter(r => !d || r[2] === d).map(r => r[1]))].sort((a,b) => a.localeCompare(b, "bn"));
+  $("su").innerHTML = '<option value="">সব উপজেলা</option>' + set.map(x => '<option>' + esc(x) + '</option>').join("");
+}
+let t;
+$("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(search, 180); });
+$("sd").addEventListener("change", () => { fillUpz(); search(); });
+$("su").addEventListener("change", search);
+document.querySelectorAll('input[name="f"]').forEach(r => r.addEventListener("change", search));
+$("more").addEventListener("click", () => render(false));
+
+fetch("data/unions.json").then(r => r.json()).then(rows => {
+  D = rows.map(r => Object.assign(r, { _u: norm(r[0]) + "|" + norm(r[5]), _z: norm(r[1]) + "|" + norm(r[6]), _d: norm(r[2]) + "|" + norm(r[7]) }));
+  const ds = [...new Set(D.map(r => r[2]))].sort((a,b) => a.localeCompare(b, "bn"));
+  $("sd").innerHTML += ds.map(x => '<option>' + esc(x) + '</option>').join("");
+  fillUpz();
+  const qq = new URLSearchParams(location.search).get("q"); if (qq) $("q").value = qq;
+  search();
+}).catch(() => { $("cnt").textContent = "তথ্য লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে পাতাটি আবার খুলুন।"; });
+}
+</script>
+</body>
+</html>
