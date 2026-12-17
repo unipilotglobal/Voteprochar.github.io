@@ -67,6 +67,7 @@ var ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   play: '<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
   shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
   star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>'
 };
 function icon(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.star) + '</svg>'; }
@@ -93,6 +94,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
     ["protik.html", "protik", "tag", "প্রতীক"],
     ["niyom.html", "niyom", "book", "নিয়ম ও মনোনয়ন"],
     ["koushol.html", "koushol", "target", "জয়ের কৌশল"],
+    ["poster.html", "poster", "image", "পোস্টার ও লিফলেট"],
     ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
     ["tools.html", "tools", "grid", "ফ্রি টুলস"]
   ];

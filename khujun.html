@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ইউনিয়ন ও ভোটের তারিখ — আপনার ভোট কবে? | ভোট প্রচার</title>
 <meta name="description" content="বাংলাদেশের সব ইউনিয়ন খুঁজুন — কোন ধাপে, কবে ভোট, মনোনয়ন ও প্রতীক বরাদ্দের তারিখ, কত দিন বাকি।">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/fonts.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <style>
 .sbox{background:var(--card);border-radius:20px;box-shadow:0 2px 12px #0002;padding:16px;display:grid;gap:12px;margin-top:-18px;position:relative}
 .sbox input[type=search]{width:100%;min-height:60px;border:3px solid var(--g);border-radius:30px;padding:0 20px 0 52px;font-size:20px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23006a4e' stroke-width='3'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 18px center;color:var(--ink)}
@@ -24,6 +23,15 @@
 .phs span small{font-weight:500;opacity:.75;font-size:14px}
 .u .pill[class*=ph]{color:#fff}
 .why{margin:0;color:var(--mut);font-size:15.5px}
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.steps3 a{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);height:100%;box-sizing:border-box}
+.steps3 a:hover{border-color:var(--g);box-shadow:0 4px 14px rgba(16,24,40,.08)}
+.steps3 em{grid-row:1/3;font-style:normal;width:44px;height:44px;border-radius:12px;background:var(--gl);color:var(--g);display:grid;place-items:center;font-weight:800;font-size:20px}
+.steps3 b{font-size:18px;line-height:1.35}.steps3 span{color:var(--mut);font-size:15px;line-height:1.4}
+.vidcta{margin-top:14px;display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--gd);color:#fff;border-radius:16px;padding:16px 18px;text-decoration:none}
+.vidcta span{display:grid;gap:2px;font-size:15px;opacity:.95}.vidcta b{font-size:19px;color:var(--gold2)}
+.vidcta em{font-style:normal;flex:none;background:var(--r);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px}
+@media(max-width:520px){.vidcta{flex-direction:column;align-items:stretch;text-align:left}.vidcta em{text-align:center}}
 .dz{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
 .dz h3{margin:0 0 10px;font-size:20px}
 .dzg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
@@ -71,6 +79,20 @@
   <div class="res-list" id="out"></div>
   <button class="btn light more" id="more" hidden>আরও ৩০টি দেখুন</button>
 
+  <section id="next">
+    <h2>ইউনিয়ন পেলেন? এরপর যা করবেন</h2>
+    <p class="sub">ধাপ অনুযায়ী প্রস্তুতি — প্রতিটি কাজের জন্য ফ্রি সাহায্য এই সাইটেই আছে।</p>
+    <ol class="steps3">
+      <li><a href="niyom.html#kagoj"><em>১</em><b>মনোনয়নপত্রের কাগজ গোছান</b><span>কোন পদে কী কাগজ লাগে, জামানত কত — চেকলিস্ট প্রিন্ট করুন</span></a></li>
+      <li><a href="protik.html"><em>২</em><b>প্রতীক ঠিক করে রাখুন</b><span>আপনার পদের প্রতীকের তালিকা, পছন্দের ক্রম</span></a></li>
+      <li><a href="koushol.html#plan"><em>৩</em><b>দিনভিত্তিক প্রচার পরিকল্পনা</b><span>প্রতীক বরাদ্দ থেকে ভোটের আগের দিন পর্যন্ত</span></a></li>
+      <li><a href="tools.html#vote"><em>৪</em><b>জিততে কত ভোট লাগবে</b><span>ভোটার সংখ্যা দিন — লক্ষ্য আর দিনে কয়টি বাড়ি</span></a></li>
+      <li><a href="poster.html"><em>৫</em><b>পোস্টার ও লিফলেট বানান</b><span>১০টি ডিজিটাল পোস্টার, ৫টি সাদা-কালো লিফলেট — ফ্রি</span></a></li>
+      <li><a href="slip.html"><em>৬</em><b>ভোটার স্লিপ প্রিন্ট করুন</b><span>ভোটার তালিকা দিন — ছবি, প্রতীক ও QR সহ স্লিপ</span></a></li>
+    </ol>
+    <a class="vidcta" href="index.html#demo"><span><b>প্রতীক পেলেই প্রথম দিনে ভিডিও ছাড়ুন</b>পরিচিতি, প্রতিশ্রুতি আর এলাকার সমস্যা নিয়ে ভিডিও — এক দিনে ডেলিভারি, টাকা ভিডিও তৈরির পর।</span><em>নমুনা দেখুন</em></a>
+  </section>
+
   <h2>মানচিত্রে দেখুন: কোন জেলায় কবে ভোট</h2>
   <p class="sub">জেলায় চাপ দিন — সেই জেলার কোন উপজেলায় কোন ধাপে ভোট, সব দেখাবে।</p>
   <div id="map"></div>
@@ -91,13 +113,22 @@
   </div>
   <p class="sub">২য় থেকে ৫ম ধাপের মনোনয়ন ও প্রতীক বরাদ্দের তারিখ তফসিল ঘোষণার পর এখানে যোগ হবে।</p>
 
+
+  <h2>সাধারণ প্রশ্ন</h2>
+  <div class="faq">
+    <details><summary>আমার ইউনিয়ন কোনো ধাপেই নেই কেন?</summary><p>নতুন উপজেলা হলে, ইউনিয়নের কিছু অংশ পৌরসভায় গেলে, বা আগের পরিষদের মেয়াদ এখনো শেষ না হলে তালিকায় না-ও থাকতে পারে। মামলার কারণেও কিছু ইউনিয়নের ভোট আটকে থাকে। নিশ্চিত হতে উপজেলা নির্বাচন অফিসে জিজ্ঞেস করুন।</p></details>
+    <details><summary>২য়–৫ম ধাপের মনোনয়ন কবে জমা দিতে হবে?</summary><p>প্রতিটি ধাপের তফসিল আলাদা করে ঘোষণা হবে। সাধারণত ভোটের প্রায় এক মাস আগে মনোনয়নপত্র জমার শেষ দিন থাকে, আর ভোটের ১৭ দিন আগে প্রতীক বরাদ্দ হয়। তফসিল এলে এই পাতা হালনাগাদ হবে।</p></details>
+    <details><summary>ধাপ বা তারিখ কি বদলাতে পারে?</summary><p>হ্যাঁ। নির্বাচন কমিশন প্রয়োজনে কোনো ইউনিয়নের ভোট স্থগিত বা অন্য ধাপে নিতে পারে। এখানে কমিশনের সর্বশেষ প্রকাশিত তালিকা (৯ ডিসেম্বর ২০২৬) দেওয়া আছে।</p></details>
+    <details><summary>মেম্বার পদে কোন ওয়ার্ডে দাঁড়াব, সেটা কোথায় দেখব?</summary><p>প্রতিটি ইউনিয়নে ৯টি সাধারণ ওয়ার্ড আর ৩টি সংরক্ষিত নারী ওয়ার্ড। আপনার নাম যে ওয়ার্ডের ভোটার তালিকায়, শুধু সেখান থেকেই মেম্বার পদে দাঁড়াতে পারবেন। ভোটার তালিকার সিডি উপজেলা নির্বাচন অফিস থেকে ৫০০ টাকায় পাওয়া যায় — <a href="niyom.html">বিস্তারিত</a>।</p></details>
+    <details><summary>এই তথ্যের জন্য কি টাকা লাগবে?</summary><p>না। এই সাইটের সব তথ্য ও টুল ফ্রি। আমরা শুধু প্রচার ভিডিও বানিয়ে আয় করি।</p></details>
+  </div>
   <div class="note" style="margin-top:18px"><b>তথ্য কোথা থেকে:</b> ১ম ধাপের ইউনিয়ন-ভিত্তিক তালিকা নির্বাচন কমিশনের ১৯ নভেম্বরের তালিকা থেকে। ২য়–৫ম ধাপ কমিশনের “জেলা ভিত্তিক ধাপের সার-সংক্ষেপ” (৯ ডিসেম্বর ২০২৬) থেকে — সেখানে উপজেলা ধরে ধাপ দেওয়া আছে, তাই ২য়–৫ম ধাপের ক্ষেত্রে আপনার উপজেলার ধাপ দেখানো হচ্ছে। নতুন উপজেলা, পৌরসভায় পড়া বা মেয়াদ শেষ না হওয়া ইউনিয়নে ভোট নাও হতে পারে। চূড়ান্ত তারিখ তফসিল ও উপজেলা নির্বাচন অফিস থেকে মিলিয়ে নিন। <a href="https://ecs.gov.bd/category/union-parishad-election" target="_blank" rel="noopener">নির্বাচন কমিশনের পাতা</a></div>
 
   <div class="big-cta"><b>ভোটের আগে হাতে সময় কম</b><span>প্রতীক পাওয়ার দিনই ফেসবুকে ভিডিও ছাড়তে চাইলে এখনই অর্ডার দিন।</span><a class="btn red" href="index.html#order">ভিডিও অর্ডার করুন</a></div>
 </main>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=4"></script>
-<script src="assets/bdmap.js?v=4"></script>
+<script src="assets/site.js?v=6"></script>
+<script src="assets/bdmap.js?v=5"></script>
 <script>
 {
 // row: [union, upazila, district, division, phase code (1..5, 34 = 3rd or 4th, 0 = not found), unionEn, upazilaEn, districtEn]
@@ -168,7 +199,7 @@ function card(r) {
   el.append(h, w, phaseBlock(r));
   const a = document.createElement("div"); a.className = "act";
   const q = "?union=" + encodeURIComponent(u) + "&upazila=" + encodeURIComponent(uz) + "&district=" + encodeURIComponent(d);
-  a.innerHTML = '<a class="btn" href="index.html' + q + '#order">' + icon("film") + ' এই ইউনিয়নের জন্য ভিডিও</a><a class="btn light" href="tools.html?union=' + encodeURIComponent(u) + '#house">' + icon("calendar") + ' প্রচার পরিকল্পনা</a>';
+  a.innerHTML = '<a class="btn" href="index.html' + q + '#order">' + icon("film") + ' এই ইউনিয়নের জন্য ভিডিও</a><a class="btn light" href="poster.html' + q + '">' + icon("image") + ' পোস্টার বানান</a><a class="btn light" href="koushol.html#plan">' + icon("calendar") + ' প্রচার পরিকল্পনা</a>';
   el.append(a);
   return el;
 }

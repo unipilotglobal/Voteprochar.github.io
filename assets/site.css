@@ -453,3 +453,14 @@ input[type=search].rsearch,.sbox input[type=search]{border-width:2px}
 .bm-leg button[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 3px var(--gl);font-weight:700}
 .bm-leg .bm-h{margin:0;font-weight:700;color:var(--ink);font-size:15px}
 .bm-leg .pin{color:var(--ink);font-weight:600;margin-top:4px}
+
+/* cover-photo look: map silhouette + flag stripe */
+.vp-bar{border-top:3px solid var(--r)}
+header:not(.vp-bar),.pagehead{position:relative;overflow:hidden}
+header:not(.vp-bar)::before,.pagehead::before{content:"";position:absolute;right:max(-60px,calc(50% - 640px));top:-40px;width:340px;height:470px;background:url(bd.svg) no-repeat center/contain;opacity:.07;pointer-events:none}
+header:not(.vp-bar)>*,.pagehead>*{position:relative}
+.faq details p a{color:var(--g)}
+/* bottom order bar only on phones; the top bar has WhatsApp on wide screens */
+@media(min-width:900px){.dock{display:none}body{padding-bottom:0}}
+.cta .a3{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.cta .a3 .ic{width:20px;height:20px}
