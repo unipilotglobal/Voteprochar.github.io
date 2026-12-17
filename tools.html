@@ -7,19 +7,37 @@
 <meta name="description" content="ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি টুলস: জিততে কত ভোট লাগবে, দিনে কয়টি বাড়ি, ফেসবুক পোস্টের লেখা, রিটার্নিং অফিসারের জন্য তথ্য।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body data-page="tools">
 <header class="pagehead"><div class="wrap">
-  <h1>🎁 প্রার্থীদের ফ্রি টুলস</h1>
+  <span class="eyebrow">১৫টি টুল · সম্পূর্ণ ফ্রি</span>
+  <h1>প্রার্থীদের <span class="acc">ফ্রি টুলস</span></h1>
   <p>টাকা লাগবে না, রেজিস্ট্রেশন লাগবে না। সব হিসাব আপনার মোবাইলেই হয় — কোনো তথ্য আমাদের কাছে আসে না।</p>
 </div></header>
 <main>
 <section class="wrap" id="free">
-  
-  <div class="tools">
-
-    <details class="tool" open id="vote">
+  <div class="hub hub3">
+    <a href="#vote"><b>🗳️</b><strong>জিততে কত ভোট</strong></a>
+    <a href="#house"><b>🚶</b><strong>দিনে কয়টি বাড়ি</strong></a>
+    <a href="#budget"><b>💰</b><strong>বাজেট ক্যালকুলেটর</strong></a>
+    <a href="#ledger"><b>📒</b><strong>খরচের খাতা</strong></a>
+    <a href="#agent"><b>🧑‍🤝‍🧑</b><strong>পোলিং এজেন্ট</strong></a>
+    <a href="#post"><b>✍️</b><strong>ফেসবুক পোস্ট</strong></a>
+    <a href="#slogan"><b>📣</b><strong>স্লোগান</strong></a>
+    <a href="#letter"><b>📝</b><strong>সভার চিঠি</strong></a>
+    <a href="#ro"><b>📄</b><strong>রিটার্নিং অফিসারের তথ্য</strong></a>
+    <a href="#size"><b>📏</b><strong>ব্যানারের মাপ</strong></a>
+    <a href="#mic"><b>📢</b><strong>মাইকের সময়</strong></a>
+    <a href="#commit"><b>🤝</b><strong>প্রতিশ্রুতি পাতা ও QR</strong></a>
+    <a href="#qr"><b>🔳</b><strong>QR কোড</strong></a>
+    <a href="slip.html"><b>🧾</b><strong>ভোটার স্লিপ</strong></a>
+    <a href="khujun.html"><b>🔍</b><strong>ভোট কবে</strong></a>
+  </div>
+<h2 class="tg">📊 হিসাব ও পরিকল্পনা</h2>
+<p class="sub">ভোট, বাড়ি, বাজেট, খরচ আর এজেন্টের হিসাব — এক জায়গায়।</p>
+<div class="tools">
+<details class="tool" id="vote">
       <summary><b>🗳️</b><div><strong>জিততে কত ভোট লাগবে?</strong><span>ভোটার সংখ্যা দিন — হিসাব সাথে সাথে</span></div></summary>
       <div class="tbody form">
         <div class="two">
@@ -37,8 +55,7 @@
         <div class="res" id="t1r"><p>উপরে ভোটার সংখ্যা লিখুন।</p></div>
       </div>
     </details>
-
-    <details class="tool" id="house">
+<details class="tool" id="house">
       <summary><b>🚶</b><div><strong>প্রতিদিন কয়টি বাড়িতে যেতে হবে?</strong><span>প্রচারের দিন ভাগ করে দৈনিক লক্ষ্য</span></div></summary>
       <div class="tbody form">
         <div class="two">
@@ -50,8 +67,57 @@
         <p class="tiny">বাড়ির সংখ্যা না জানলে: মোট ভোটার ÷ ৩ ধরে নিতে পারেন (আনুমানিক)।</p>
       </div>
     </details>
+    <details class="tool" id="budget">
+      <summary><b>💰</b><div><strong>প্রচারের বাজেট ক্যালকুলেটর</strong><span>কোন খাতে কত লাগবে — ব্যয়সীমার মধ্যে আছেন কি না</span></div></summary>
+      <div class="tbody form">
+        <fieldset><legend>আপনার পদ</legend><div class="chips">
+          <label><input type="radio" name="bp" value="c" checked><span>চেয়ারম্যান (সীমা ৳১০ লাখ)</span></label>
+          <label><input type="radio" name="bp" value="m"><span>সদস্য (সীমা ৳২ লাখ)</span></label>
+        </div></fieldset>
+        <p class="tiny">প্রতিটি খাতে সংখ্যা আর আপনার এলাকার দাম বসান। দাম না জানলে খালি রাখুন। হিসাব এই মোবাইলেই সেভ থাকে।</p>
+        <div class="bud" id="bud"></div>
+        <div class="res" id="budr"></div>
+        <div class="btns"><button type="button" id="budp">🖨️ প্রিন্ট</button><button type="button" class="w" id="budw">হোয়াটসঅ্যাপে পাঠান</button></div>
+      </div>
+    </details>
 
-    <details class="tool" id="post">
+    <details class="tool" id="ledger">
+      <summary><b>📒</b><div><strong>খরচের খাতা</strong><span>প্রতিদিনের খরচ লিখে রাখুন — সীমা পার হওয়ার আগেই সতর্ক</span></div></summary>
+      <div class="tbody form">
+        <fieldset><legend>আপনার পদ</legend><div class="chips">
+          <label><input type="radio" name="lp" value="c" checked><span>চেয়ারম্যান (৳১০ লাখ)</span></label>
+          <label><input type="radio" name="lp" value="m"><span>সদস্য (৳২ লাখ)</span></label>
+        </div></fieldset>
+        <div class="two">
+          <label class="f">কী খাতে খরচ<input type="text" id="lgi" placeholder="যেমন: ২০০টি লিফলেট ছাপা"></label>
+          <label class="f">টাকা<input type="text" id="lga" inputmode="numeric" placeholder="যেমন: ১৫০০"></label>
+        </div>
+        <fieldset><legend>খাত</legend><div class="chips" id="lgc"></div></fieldset>
+        <button type="button" class="btn" id="lgadd">+ খাতায় যোগ করুন</button>
+        <div class="res" id="lgr"></div>
+        <div class="tbl"><table id="lgt"></table></div>
+        <div class="btns"><button type="button" id="lgx">⬇️ Excel/CSV নামান</button><button type="button" id="lgp">🖨️ প্রিন্ট</button></div>
+        <p class="tiny">খাতা শুধু এই মোবাইল/কম্পিউটারের ব্রাউজারে থাকে। নিয়ম অনুযায়ী আসল হিসাব নির্বাচনী এজেন্ট ও ব্যাংক হিসাব দিয়ে রাখতে হয় — এটি শুধু আপনার নিজের নজরদারির জন্য।</p>
+      </div>
+    </details>
+
+    <details class="tool" id="agent">
+      <summary><b>🧑‍🤝‍🧑</b><div><strong>পোলিং এজেন্ট কতজন লাগবে?</strong><span>কেন্দ্র আর বুথ দিন — এজেন্ট, বদলি ও খরচের হিসাব</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">ভোটকেন্দ্রের সংখ্যা<input type="text" id="agc" inputmode="numeric" placeholder="যেমন: ৯"></label>
+          <label class="f">প্রতি কেন্দ্রে গড়ে বুথ<input type="text" id="agb" inputmode="numeric" placeholder="যেমন: ৬"></label>
+          <label class="f">একজন এজেন্টের খাবার-যাতায়াত (৳)<input type="text" id="agf" inputmode="numeric" placeholder="যেমন: ৫০০"></label>
+        </div>
+        <div class="res" id="agr"><p>কেন্দ্র ও বুথের সংখ্যা লিখুন।</p></div>
+      </div>
+    </details>
+
+</div>
+<h2 class="tg">✍️ লেখা তৈরি</h2>
+<p class="sub">কপি করে ফেসবুকে দিন বা প্রিন্ট করে জমা দিন।</p>
+<div class="tools">
+<details class="tool" id="post">
       <summary><b>✍️</b><div><strong>ফেসবুক পোস্টের লেখা বানান</strong><span>নাম দিন, বাছাই করুন — লেখা তৈরি, কপি করে পোস্ট দিন</span></div></summary>
       <div class="tbody form">
         <div class="two">
@@ -75,8 +141,46 @@
         <p class="tiny">মনে রাখবেন: প্রতীক বরাদ্দের আগে প্রচারমূলক পোস্ট দেওয়া নিয়মে নিষেধ।</p>
       </div>
     </details>
+    <details class="tool" id="slogan">
+      <summary><b>📣</b><div><strong>স্লোগান বানান</strong><span>নাম, মার্কা আর মূল বিষয় দিন — কয়েকটি স্লোগান তৈরি</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="sgn" placeholder="যেমন: রহিম ভাই"></label>
+          <label class="f">মার্কা<input type="text" id="sgs" placeholder="যেমন: টেবিলঘড়ি"></label>
+          <label class="f">ইউনিয়ন / ওয়ার্ড<input type="text" id="sgu" placeholder="যেমন: পাঁচথুবী"></label>
+        </div>
+        <fieldset><legend>মূল বিষয়</legend><div class="chips" id="sgt"></div></fieldset>
+        <div class="sl" id="sgo"></div>
+      </div>
+    </details>
 
-    <details class="tool" id="ro">
+    <details class="tool" id="letter">
+      <summary><b>📝</b><div><strong>উঠান বৈঠক / পথসভার চিঠি</strong><span>অনুমতির আবেদন ও থানায় জানানোর চিঠি — প্রিন্ট করে দিন</span></div></summary>
+      <div class="tbody form">
+        <p class="tiny">আচরণবিধি অনুযায়ী পথসভা বা উঠান বৈঠকের জন্য লিখিত অনুমতি লাগে, আর অন্তত ২৪ ঘণ্টা আগে পুলিশকে জানাতে হয়। কার কাছে অনুমতি নিতে হবে, রিটার্নিং অফিসারের কাছে নিশ্চিত হয়ে নিন।</p>
+        <fieldset><legend>সভার ধরন</legend><div class="chips">
+          <label><input type="radio" name="mt" value="উঠান বৈঠক" checked><span>উঠান বৈঠক</span></label>
+          <label><input type="radio" name="mt" value="পথসভা"><span>পথসভা</span></label>
+        </div></fieldset>
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="lt1"></label>
+          <label class="f">পদ ও ইউনিয়ন<input type="text" id="lt2" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী, ৫ নং পাঁচথুবী ইউনিয়ন"></label>
+          <label class="f">মার্কা<input type="text" id="lt3"></label>
+          <label class="f">সভার স্থান<input type="text" id="lt4" placeholder="যেমন: চাঁনপুর মিয়াবাড়ির উঠান"></label>
+          <label class="f">তারিখ<input type="date" id="lt5"></label>
+          <label class="f">সময়<input type="time" id="lt6" value="15:00"></label>
+          <label class="f">আনুমানিক লোক<input type="text" id="lt7" inputmode="numeric" placeholder="যেমন: ৫০"></label>
+          <label class="f">থানার নাম<input type="text" id="lt8" placeholder="যেমন: কোতোয়ালি"></label>
+          <label class="f">অনুমতির জন্য আবেদন যাঁর কাছে<input type="text" id="lt9" value="রিটার্নিং অফিসার"></label>
+          <label class="f">যোগাযোগের মোবাইল<input type="text" id="lt10" inputmode="tel"></label>
+        </div>
+        <p class="err" id="ltw"></p>
+        <div class="out" id="lto"></div>
+        <div class="btns"><button type="button" id="ltc">📋 কপি</button><button type="button" id="ltp">🖨️ প্রিন্ট</button></div>
+      </div>
+    </details>
+
+<details class="tool" id="ro">
       <summary><b>📄</b><div><strong>রিটার্নিং অফিসারকে ফেসবুকের তথ্য</strong><span>প্রচারের আগে যে তথ্য দিতে হয় — সহজ তালিকা বানান</span></div></summary>
       <div class="tbody form">
         <p class="tiny">নিয়ম অনুযায়ী ফেসবুক বা অন্য মাধ্যমে প্রচারের আগে প্ল্যাটফর্মের নাম, অ্যাকাউন্ট আইডি, ই-মেইল আইডিসহ শনাক্তকরণ তথ্য রিটার্নিং অফিসারকে দিতে হয়। জমা দেওয়ার নিয়ম ও ফরম রিটার্নিং অফিসারের অফিসে জেনে নিন।</p>
@@ -93,8 +197,73 @@
         <div class="btns"><button type="button" id="t4c">📋 কপি করুন</button><button type="button" id="t4pr">🖨️ প্রিন্ট করুন</button></div>
       </div>
     </details>
-  </div>
-  <a class="share" id="shr" href="#">📤 এই ফ্রি সেবা অন্য প্রার্থীদের হোয়াটসঅ্যাপে পাঠান</a>
+</div>
+<h2 class="tg">✅ নিয়ম যাচাই</h2>
+<p class="sub">ছাপানোর আগে আর মাইক চালানোর আগে দেখে নিন।</p>
+<div class="tools">
+    <details class="tool" id="size">
+      <summary><b>📏</b><div><strong>ব্যানার-ফেস্টুনের মাপ ঠিক আছে?</strong><span>মাপ দিন — নিয়মের মধ্যে আছে কি না সাথে সাথে দেখুন</span></div></summary>
+      <div class="tbody form">
+        <fieldset><legend>কী ছাপাবেন?</legend><div class="chips" id="szt"></div></fieldset>
+        <div class="two">
+          <label class="f">লম্বা<input type="text" id="szw" inputmode="decimal"></label>
+          <label class="f">চওড়া<input type="text" id="szh" inputmode="decimal"></label>
+        </div>
+        <fieldset><legend>একক</legend><div class="chips">
+          <label><input type="radio" name="szu" value="ft" checked><span>ফুট</span></label>
+          <label><input type="radio" name="szu" value="in"><span>ইঞ্চি</span></label>
+        </div></fieldset>
+        <div class="res" id="szr"></div>
+      </div>
+    </details>
+
+    <details class="tool" id="mic">
+      <summary><b>📢</b><div><strong>আজ মাইক কতক্ষণ চালানো যাবে?</strong><span>আপনার জেলার সূর্যাস্তের সময় দেখে মাইকের সময়</span></div></summary>
+      <div class="tbody form">
+        <label class="f">আপনার জেলা<select id="mcd" class="sel1"></select></label>
+        <div class="res" id="mcr"></div>
+        <p class="tiny">নিয়ম: প্রতি ওয়ার্ডে একটি মাইক, দুপুর ১২টা থেকে সূর্যাস্ত পর্যন্ত, ৬০ ডেসিবেলের মধ্যে। সূর্যাস্তের সময় জেলা সদরের হিসাবে আনুমানিক — কয়েক মিনিট আগেই বন্ধ করুন।</p>
+      </div>
+    </details>
+
+</div>
+<h2 class="tg">📱 ডিজিটাল প্রচার</h2>
+<p class="sub">QR কোড ব্যানার, লিফলেট আর ভোটার স্লিপে দিন।</p>
+<div class="tools">
+    <details class="tool" id="commit">
+      <summary><b>🤝</b><div><strong>প্রতিশ্রুতি পাতা ও QR কোড</strong><span>আপনার অঙ্গীকারের সুন্দর পাতা — লিংক আর QR, ভোটার স্লিপেও বসবে</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="cmn"></label>
+          <label class="f">পদ<input type="text" id="cmp" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী"></label>
+          <label class="f">ইউনিয়ন / ওয়ার্ড<input type="text" id="cmu"></label>
+          <label class="f">মার্কা<input type="text" id="cms"></label>
+        </div>
+        <label class="f">প্রতিশ্রুতি <small>(প্রতি লাইনে একটি, ছোট করে — সর্বোচ্চ ৫টি)</small><textarea id="cmc" rows="5" placeholder="রাস্তা পাকা করব&#10;ভাতা সঠিক মানুষ পাবে&#10;মাদকমুক্ত ওয়ার্ড"></textarea></label>
+        <div class="two">
+          <label class="f">স্লোগান <small>(ইচ্ছা হলে)</small><input type="text" id="cmsl"></label>
+          <label class="f">ফেসবুক লিংক <small>(ইচ্ছা হলে)</small><input type="text" id="cmf" placeholder="https://facebook.com/..."></label>
+          <label class="f">মোবাইল <small>(ইচ্ছা হলে)</small><input type="text" id="cmm" inputmode="tel"></label>
+        </div>
+        <div class="qrbox" id="cmq"></div>
+        <div class="btns"><button type="button" id="cmo">👁️ পাতাটি দেখুন</button><button type="button" id="cmcp">📋 লিংক কপি</button><button type="button" id="cmd">⬇️ QR নামান</button><button type="button" class="w" id="cmw">হোয়াটসঅ্যাপে পাঠান</button></div>
+        <a class="btn red" href="slip.html?qr=commit">🧾 এই QR দিয়ে ভোটার স্লিপ বানান</a>
+        <p class="tiny">সব তথ্য লিংকের ভেতরেই থাকে — আমাদের কোনো সার্ভারে জমা হয় না। লিংক যার কাছে যাবে, সে-ই পাতাটি দেখবে।</p>
+      </div>
+    </details>
+
+    <details class="tool" id="qr">
+      <summary><b>🔳</b><div><strong>যেকোনো লিংকের QR কোড</strong><span>ফেসবুক পেজ, ভিডিও বা হোয়াটসঅ্যাপের QR — ব্যানার-লিফলেটে দিন</span></div></summary>
+      <div class="tbody form">
+        <label class="f">লিংক বা লেখা<input type="text" id="qrt" placeholder="https://facebook.com/আপনার পেজ"></label>
+        <button type="button" class="btn light" id="qrwa">💬 আমার হোয়াটসঅ্যাপ নম্বরের QR</button>
+        <div class="qrbox" id="qro"></div>
+        <div class="btns"><button type="button" id="qrd">⬇️ QR নামান (PNG)</button></div>
+      </div>
+    </details>
+
+</div>
+  <a class="share" id="shr" href="#">📤 এই ফ্রি টুলস অন্য প্রার্থীদের হোয়াটসঅ্যাপে পাঠান</a>
 </section>
 
 <section class="wrap">
@@ -103,7 +272,9 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
+<script src="assets/qrcode.js"></script>
+<script src="assets/vpqr.js?v=3"></script>
 <script>
 {
 let phase = 0;
@@ -168,8 +339,244 @@ $("t4pr").addEventListener("click", () => { $("printarea").textContent = $("t4x"
 // share free tools
 $("shr").addEventListener("click", e => { e.preventDefault();
   const url = location.href.split("#")[0].split("?")[0];
-  location.href = "https://wa.me/?text=" + encodeURIComponent("ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি সেবা — জিততে কত ভোট লাগবে, দিনে কয়টি বাড়িতে যেতে হবে, ফেসবুক পোস্টের লেখা, ভোটের তারিখ ও আচরণবিধি:\n" + url); });
+  location.href = "https://wa.me/?text=" + encodeURIComponent("ইউপি নির্বাচনের প্রার্থীদের জন্য ১৫টি ফ্রি টুল — ভোটের হিসাব, বাজেট, খরচের খাতা, স্লোগান, সভার চিঠি, মাইকের সময়, প্রতিশ্রুতির QR, ভোটার স্লিপ:\n" + url); });
 
+
+
+// ===== shared helpers for the new tools =====
+const N = s => { const x = parseFloat(en(String(s || "")).replace(/[^0-9.]/g, "")); return isNaN(x) ? 0 : x; };
+const tk = n => "৳" + bn(Math.round(n).toLocaleString("en-IN"));
+const LIMIT = { c: 1000000, m: 200000 };
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const printText = t => { $("printarea").textContent = t; window.print(); };
+const chipsInto = (box, name, items, type, checked) => items.forEach((v, i) => {
+  const l = document.createElement("label"); l.innerHTML = '<input type="' + (type || "radio") + '" name="' + name + '"><span></span>';
+  l.querySelector("input").value = v; l.querySelector("span").textContent = v;
+  if (checked ? checked.includes(i) : i === 0) l.querySelector("input").checked = true; $(box).append(l);
+});
+
+// ===== Budget calculator =====
+// [key, label, qty label, rate label, maxC, maxM]
+const BUD = [
+  ["ban", "ব্যানার (সাদা-কালো, সর্বোচ্চ ১০×৪ ফুট)", "কয়টি", "একটির দাম"],
+  ["lef", "লিফলেট / হ্যান্ডবিল (A4)", "কত হাজার", "প্রতি হাজারের দাম"],
+  ["fes", "ফেস্টুন (১৮×২৪ ইঞ্চি)", "কয়টি", "একটির দাম"],
+  ["bil", "বিলবোর্ড (ওয়ার্ডে ১টি)", "কয়টি", "একটির খরচ"],
+  ["sli", "ভোটার স্লিপ ছাপা", "কত হাজার", "প্রতি হাজারের দাম"],
+  ["mic", "মাইক / প্রচার গাড়ি", "কত দিন", "দৈনিক ভাড়া"],
+  ["cmp", "নির্বাচনী ক্যাম্প / অফিস", "কয়টি", "একটির মোট খরচ"],
+  ["wrk", "কর্মীদের খাবার-যাতায়াত", "কর্মী × দিন", "জনপ্রতি দৈনিক"],
+  ["agt", "পোলিং এজেন্ট", "কতজন", "জনপ্রতি"],
+  ["fb", "ফেসবুক বুস্ট (ব্যয়সীমার মধ্যে ধরতে হয়)", "কত দিন", "দৈনিক বাজেট"],
+  ["vid", "প্রচারের ভিডিও", "কয়টি", "একটির দাম"],
+  ["oth", "অন্যান্য", "", "মোট টাকা"]
+];
+const budSaved = store.get("vp-budget", {});
+BUD.forEach(([k, label, ql, rl]) => {
+  const row = document.createElement("div"); row.className = "brow";
+  row.innerHTML = '<b></b><div class="bin"></div><span class="bsum">—</span>';
+  row.querySelector("b").textContent = label;
+  const bin = row.querySelector(".bin");
+  if (ql) { const q = document.createElement("input"); q.type = "text"; q.inputMode = "decimal"; q.placeholder = ql; q.id = "bq_" + k; q.value = budSaved["bq_" + k] || ""; bin.append(q); }
+  const r = document.createElement("input"); r.type = "text"; r.inputMode = "decimal"; r.placeholder = rl; r.id = "br_" + k; r.value = budSaved["br_" + k] || ""; bin.append(r);
+  $("bud").append(row);
+});
+let budLines = [];
+function budget() {
+  const post = pick("bp"), lim = LIMIT[post]; let tot = 0; const sv = {}; budLines = [];
+  const warn = [];
+  BUD.forEach(([k, label, ql]) => {
+    const q = ql ? N($("bq_" + k).value) : 1, r = N($("br_" + k).value), s = q * r;
+    if (ql) sv["bq_" + k] = $("bq_" + k).value; sv["br_" + k] = $("br_" + k).value;
+    $("br_" + k).closest(".brow").querySelector(".bsum").textContent = s ? tk(s) : "—";
+    tot += s; if (s) budLines.push("• " + label + ": " + tk(s));
+    if (k === "cmp" && q > (post === "c" ? 3 : 1)) warn.push("ক্যাম্প সর্বোচ্চ " + (post === "c" ? "৩টি" : "১টি"));
+  });
+  store.set("vp-budget", sv);
+  const pct = Math.min(100, tot / lim * 100);
+  $("budr").innerHTML = '<p>মোট সম্ভাব্য খরচ</p><div class="big">' + tk(tot) + '</div>' +
+    '<div class="meter"><i style="width:' + pct + '%;background:' + (tot > lim ? "var(--r)" : pct > 80 ? "#e8a400" : "var(--wa)") + '"></i></div>' +
+    '<p>' + (tot > lim ? "⚠️ ব্যয়সীমা " + tk(lim) + " পার হয়ে গেছে — " + tk(tot - lim) + " কমাতে হবে।" : "ব্যয়সীমা " + tk(lim) + " — হাতে আছে " + tk(lim - tot) + " (" + bn(Math.round(pct)) + "% খরচ)") + '</p>' +
+    (warn.length ? '<p class="err">' + esc(warn.join(" · ")) + '</p>' : '') +
+    '<p class="tiny">এর বাইরে মনোনয়নের সময়: জামানত ' + (post === "c" ? "৳২৫,০০০" : "৳৫,০০০") + ' (১৫% ভোট পেলে ফেরত) এবং ভোটার তালিকার সিডি ৳৫০০।</p>';
+  budLines.unshift("প্রচারের বাজেট — " + (post === "c" ? "চেয়ারম্যান" : "সদস্য") + " পদ"); budLines.push("মোট: " + tk(tot) + " (ব্যয়সীমা " + tk(lim) + ")");
+}
+$("bud").addEventListener("input", budget);
+document.querySelectorAll('input[name="bp"]').forEach(r => r.addEventListener("change", budget));
+$("budp").addEventListener("click", () => printText(budLines.join("\n")));
+$("budw").addEventListener("click", () => { location.href = waLink(budLines.join("\n")); });
+budget();
+
+// ===== Expense ledger =====
+const LGC = ["প্রচারসামগ্রী", "মাইক/গাড়ি", "ক্যাম্প", "কর্মী", "ফেসবুক/ভিডিও", "এজেন্ট", "অন্যান্য"];
+chipsInto("lgc", "lgc", LGC);
+let LG = store.get("vp-ledger", []);
+function ledger() {
+  const lim = LIMIT[pick("lp")], tot = LG.reduce((s, x) => s + x.a, 0), pct = Math.min(100, tot / lim * 100);
+  const by = {}; LG.forEach(x => by[x.c] = (by[x.c] || 0) + x.a);
+  $("lgr").innerHTML = '<p>এ পর্যন্ত খরচ</p><div class="big">' + tk(tot) + '</div><div class="meter"><i style="width:' + pct + '%;background:' + (tot > lim ? "var(--r)" : pct > 80 ? "#e8a400" : "var(--wa)") + '"></i></div>' +
+    '<p>' + (tot > lim ? "⚠️ ব্যয়সীমা পার হয়ে গেছে!" : pct > 80 ? "⚠️ ব্যয়সীমার " + bn(Math.round(pct)) + "% খরচ হয়ে গেছে — সাবধান।" : "ব্যয়সীমা " + tk(lim) + " — বাকি " + tk(lim - tot)) + '</p>' +
+    (Object.keys(by).length ? '<p class="tiny">' + Object.entries(by).map(([c, a]) => esc(c) + ": " + tk(a)).join(" · ") + '</p>' : '');
+  $("lgt").innerHTML = LG.length ? "<tr><th>তারিখ</th><th>খাত</th><th>বিবরণ</th><th>টাকা</th><th></th></tr>" + LG.map((x, i) =>
+    "<tr><td>" + esc(x.d) + "</td><td>" + esc(x.c) + "</td><td>" + esc(x.i) + "</td><td>" + tk(x.a) + '</td><td><button type="button" class="del" data-i="' + i + '" aria-label="মুছুন">✕</button></td></tr>').join("") : "<tr><td>এখনো কোনো খরচ লেখা হয়নি।</td></tr>";
+}
+$("lgadd").addEventListener("click", () => {
+  const a = N($("lga").value); if (!a) { $("lga").focus(); return; }
+  const d = new Date(bdToday());
+  LG.unshift({ d: bn(d.getUTCDate()) + "/" + bn(d.getUTCMonth() + 1), c: pick("lgc"), i: $("lgi").value.trim(), a });
+  store.set("vp-ledger", LG); $("lgi").value = ""; $("lga").value = ""; ledger();
+});
+$("lgt").addEventListener("click", e => { const b = e.target.closest(".del"); if (!b) return; if (!confirm("এই খরচটি মুছবেন?")) return; LG.splice(+b.dataset.i, 1); store.set("vp-ledger", LG); ledger(); });
+document.querySelectorAll('input[name="lp"]').forEach(r => r.addEventListener("change", ledger));
+$("lgx").addEventListener("click", () => {
+  const csv = "\ufeffতারিখ,খাত,বিবরণ,টাকা\n" + LG.map(x => [x.d, x.c, '"' + x.i.replace(/"/g, '""') + '"', x.a].join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "election-expenses.csv"; a.click();
+});
+$("lgp").addEventListener("click", () => printText("খরচের খাতা\n\n" + LG.map(x => x.d + "  " + x.c + "  " + x.i + "  " + tk(x.a)).join("\n") + "\n\nমোট: " + tk(LG.reduce((s, x) => s + x.a, 0))));
+ledger();
+
+// ===== Polling agents =====
+function agents() {
+  const c = N($("agc").value), b = N($("agb").value), f = N($("agf").value);
+  if (!c || !b) { $("agr").innerHTML = "<p>কেন্দ্র ও বুথের সংখ্যা লিখুন।</p>"; return; }
+  const booth = Math.round(c * b), spare = Math.round(c), all = booth + spare;
+  $("agr").innerHTML = '<p>মোট বুথ ' + bn(booth) + 'টি — প্রতিটিতে একজন এজেন্ট</p><div class="big">' + bn(all) + ' জন</div>' +
+    '<p>' + bn(booth) + ' জন বুথে + প্রতি কেন্দ্রে ১ জন বদলি/দেখাশোনা (' + bn(spare) + ' জন)</p>' +
+    (f ? '<p>💵 খাবার-যাতায়াত মিলিয়ে প্রায় <b>' + tk(all * f) + '</b> — এটিও নির্বাচনী খরচের হিসাবে যাবে</p>' : '') +
+    '<p class="tiny">বুথের আসল সংখ্যা রিটার্নিং অফিসারের প্রকাশিত কেন্দ্রের তালিকায় দেখুন।</p>';
+}
+["agc", "agb", "agf"].forEach(id => $(id).addEventListener("input", agents));
+
+// ===== Slogans =====
+const SGT = ["উন্নয়ন", "সততা", "মাদকমুক্ত", "শিক্ষা", "তরুণ", "নারী", "কৃষক", "সেবা"];
+chipsInto("sgt", "sgt", SGT, "checkbox", [0, 1]);
+function slogans() {
+  const n = $("sgn").value.trim() || "[নাম]", s = $("sgs").value.trim() || "[মার্কা]", u = $("sgu").value.trim() || "[এলাকা]";
+  const t = picks("sgt");
+  const L = [
+    s + " মার্কায় ভোট দিন, " + u + " গড়ার সুযোগ দিন",
+    "কথায় নয়, কাজে পরিচয় — " + n,
+    "আপনার ভোট আপনার অধিকার, " + s + " মার্কায় দিন এবার",
+    u + "-এর মানুষের পাশে, সবসময় — " + n
+  ];
+  const T = {
+    "উন্নয়ন": ["রাস্তা-ঘাট, ড্রেন-কালভার্ট — উন্নয়নে " + s + " মার্কা", "উন্নত " + u + " গড়ব একসাথে"],
+    "সততা": ["সৎ মানুষ, সৎ নেতৃত্ব — " + s + " মার্কা", "দুর্নীতি নয়, সেবাই লক্ষ্য — " + n],
+    "মাদকমুক্ত": ["মাদকমুক্ত " + u + " গড়ি, " + s + " মার্কায় ভোট করি", "যুবসমাজ বাঁচাতে চাই — " + n],
+    "শিক্ষা": ["ঘরে ঘরে শিক্ষার আলো — " + s + " মার্কা", "শিক্ষিত " + u + ", আলোকিত আগামী"],
+    "তরুণ": ["তরুণের হাতে নতুন " + u, "নতুন প্রজন্ম, নতুন ভাবনা — " + s + " মার্কা"],
+    "নারী": ["নারীর সম্মান, নারীর অধিকার — " + n, "মা-বোনদের পাশে আছি, থাকব"],
+    "কৃষক": ["কৃষকের পাশে মাঠে-ঘাটে — " + s + " মার্কা", "সার, বীজ, সেচ — কৃষকের কথা আগে"],
+    "সেবা": ["নেতা নয়, সেবক হতে চাই — " + n, "দিনে-রাতে খোলা দরজা — " + s + " মার্কা"]
+  };
+  t.split(", ").filter(Boolean).forEach(k => (T[k] || []).forEach(x => L.push(x)));
+  $("sgo").innerHTML = "";
+  L.forEach(x => { const d = document.createElement("div"); d.innerHTML = "<span></span><button type='button'>📋</button>"; d.firstChild.textContent = x; d.lastChild.addEventListener("click", e => copyText(x, e.currentTarget)); $("sgo").append(d); });
+}
+["sgn", "sgs", "sgu"].forEach(id => $(id).addEventListener("input", slogans));
+document.querySelectorAll('input[name="sgt"]').forEach(r => r.addEventListener("change", slogans));
+slogans();
+
+// ===== Meeting letters =====
+function letters() {
+  const v = id => $(id).value.trim() || "....................";
+  const t = pick("mt"), dt = $("lt5").value, tm = $("lt6").value;
+  let when = "....................";
+  if (dt) { const [y, m, d] = dt.split("-").map(Number); when = bn(d) + " " + BM[m - 1] + " " + bn(y); }
+  let time = tm ? (() => { let [h, mi] = tm.split(":").map(Number); const ap = h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 18 ? "বিকাল" : "সন্ধ্যা"; return ap + " " + bn(h > 12 ? h - 12 : h) + ":" + bn(String(mi).padStart(2, "0")); })() : "....................";
+  // 24-hour notice and symbol-day check
+  const w = [];
+  if (dt && tm) { const at = Date.UTC(...dt.split("-").map((x, i) => i === 1 ? x - 1 : +x), ...tm.split(":").map(Number)) - 6 * 3600e3; if (at - Date.now() < 24 * 3600e3) w.push("⚠️ সভার ২৪ ঘণ্টা আগেই পুলিশকে জানাতে হয় — সময় কম।"); if (dayOf(dt) < dayOf(PH[0].sym)) w.push("⚠️ প্রতীক বরাদ্দের (১ম ধাপে ৪ জানুয়ারি) আগে প্রচারসভা করা যাবে না।"); }
+  $("ltw").textContent = w.join(" ");
+  const body = t + "টি " + when + " তারিখ " + time + " ঘটিকায় " + v("lt4") + "-এ অনুষ্ঠিত হবে। আনুমানিক " + ($("lt7").value.trim() ? bn($("lt7").value.trim()) : "....") + " জন উপস্থিত থাকবেন। সভায় রাস্তা বন্ধ করা হবে না এবং নির্বাচন আচরণ বিধিমালা মেনে চলা হবে।";
+  $("lto").textContent =
+    "১. অনুমতির আবেদন\n\nতারিখ: ....................\nবরাবর\n" + v("lt9") + "\n\nবিষয়: " + t + " আয়োজনের অনুমতির আবেদন।\n\nজনাব,\nআমি " + v("lt1") + ", " + v("lt2") + " (প্রতীক: " + v("lt3") + ")। আমার নির্বাচনী প্রচারের অংশ হিসেবে একটি " + body + "\n\nঅতএব, উক্ত " + t + " আয়োজনের অনুমতি দানে আপনার সদয় মর্জি কামনা করছি।\n\nবিনীত\n" + v("lt1") + "\nমোবাইল: " + v("lt10") +
+    "\n\n— — — — — — — — — —\n\n২. থানায় অবহিতকরণ\n\nতারিখ: ....................\nবরাবর\nভারপ্রাপ্ত কর্মকর্তা\n" + v("lt8") + " থানা\n\nবিষয়: " + t + " অনুষ্ঠানের বিষয়ে অবহিতকরণ।\n\nজনাব,\nআমি " + v("lt1") + ", " + v("lt2") + " (প্রতীক: " + v("lt3") + ")। আপনাকে জানাচ্ছি যে, আমার একটি " + body + "\n\nআইনশৃঙ্খলা রক্ষায় আপনার সহযোগিতা কামনা করছি।\n\nবিনীত\n" + v("lt1") + "\nমোবাইল: " + v("lt10");
+}
+document.querySelectorAll("#letter input").forEach(i => i.addEventListener("input", letters));
+document.querySelectorAll('input[name="mt"]').forEach(r => r.addEventListener("change", letters));
+$("ltc").addEventListener("click", e => copyText($("lto").textContent, e.currentTarget));
+$("ltp").addEventListener("click", () => printText($("lto").textContent));
+letters();
+
+// ===== Size checker =====
+// [name, max long side, max short side, in inches]
+const SZ = [["ব্যানার", 120, 48], ["ফেস্টুন", 24, 18], ["লিফলেট / হ্যান্ডবিল", 11.69, 8.27], ["বিলবোর্ড", 192, 108], ["ভোটার স্লিপ", 5, 3], ["প্রতীকের মডেল", 72, 72]];
+chipsInto("szt", "szt", SZ.map(x => x[0]));
+function sizes() {
+  const z = SZ.find(x => x[0] === pick("szt")), f = pick("szu") === "ft" ? 12 : 1;
+  const a = N($("szw").value) * f, b = N($("szh").value) * f;
+  const show = i => i >= 12 && i % 12 === 0 ? bn(i / 12) + " ফুট" : i >= 24 ? bn(+(i / 12).toFixed(2)) + " ফুট" : bn(+i.toFixed(2)) + " ইঞ্চি";
+  const lim = "সর্বোচ্চ মাপ: " + show(z[1]) + " × " + show(z[2]);
+  if (!a || !b) { $("szr").innerHTML = "<p>" + lim + "</p>"; return; }
+  const L = Math.max(a, b), S = Math.min(a, b), ok = L <= z[1] + 0.01 && S <= z[2] + 0.01;
+  $("szr").innerHTML = '<div class="big" style="color:' + (ok ? "var(--gd)" : "var(--r)") + '">' + (ok ? "✓ নিয়মের মধ্যে" : "✕ মাপ বেশি") + '</div><p>' + lim + '</p>' +
+    (ok ? '' : '<p>আপনার মাপ: ' + show(L) + ' × ' + show(S) + ' — ছোট করুন।</p>') +
+    (z[0] === "প্রতীকের মডেল" ? '' : '<p class="tiny">মনে রাখুন: সাদা-কালো ছাপা, ছাপাখানার নাম-ঠিকানা-তারিখ দিতে হবে, পলিথিন বা প্লাস্টিক নয়, দেয়াল-খুঁটি-গাড়িতে লাগানো যাবে না।</p>');
+}
+document.querySelectorAll('input[name="szt"],input[name="szu"]').forEach(r => r.addEventListener("change", sizes));
+["szw", "szh"].forEach(id => $(id).addEventListener("input", sizes));
+sizes();
+
+// ===== Microphone time (sunset) =====
+const DIST = [["কক্সবাজার",21.443,91.974],["কিশোরগঞ্জ",24.445,90.777],["কুমিল্লা",23.468,91.179],["কুষ্টিয়া",23.901,89.12],["কুড়িগ্রাম",25.805,89.636],["খাগড়াছড়ি",23.119,91.985],["খুলনা",22.816,89.569],["গাইবান্ধা",25.329,89.528],["গাজীপুর",24.002,90.426],["গোপালগঞ্জ",23.005,89.827],["চট্টগ্রাম",22.335,91.834],["চাঁদপুর",23.233,90.671],["চাঁপাইনবাবগঞ্জ",24.597,88.278],["চুয়াডাঙ্গা",23.64,88.842],["জামালপুর",24.938,89.938],["জয়পুরহাট",25.096,89.04],["ঝালকাঠি",22.642,90.2],["ঝিনাইদহ",23.545,89.154],["টাঙ্গাইল",24.264,89.918],["ঠাকুরগাঁও",26.034,88.462],["ঢাকা",23.712,90.411],["দিনাজপুর",25.622,88.635],["নওগাঁ",24.833,88.925],["নড়াইল",23.173,89.513],["নরসিংদী",23.932,90.715],["নাটোর",24.421,89.0],["নারায়ণগঞ্জ",23.634,90.496],["নীলফামারী",25.932,88.856],["নেত্রকোণা",24.871,90.728],["নোয়াখালী",22.87,91.099],["পঞ্চগড়",26.341,88.554],["পটুয়াখালী",22.36,90.33],["পাবনা",23.999,89.234],["পিরোজপুর",22.578,89.998],["ফরিদপুর",23.607,89.843],["ফেনী",23.023,91.384],["বগুড়া",24.847,89.378],["বরগুনা",22.159,90.126],["বরিশাল",22.7,90.373],["বাগেরহাট",22.652,89.786],["বান্দরবান",22.195,92.218],["ব্রাহ্মণবাড়িয়া",23.957,91.112],["ভোলা",22.686,90.648],["মাগুরা",23.487,89.42],["মাদারীপুর",23.164,90.19],["মানিকগঞ্জ",23.86,90.002],["মুন্সিগঞ্জ",23.544,90.535],["মেহেরপুর",23.762,88.632],["মৌলভীবাজার",24.483,91.777],["ময়মনসিংহ",24.747,90.407],["যশোর",23.166,89.208],["রংপুর",25.756,89.244],["রাঙ্গামাটি",22.656,92.175],["রাজবাড়ী",23.757,89.644],["রাজশাহী",24.372,88.563],["লক্ষ্মীপুর",22.942,90.841],["লালমনিরহাট",25.917,89.453],["শরীয়তপুর",23.206,90.348],["শেরপুর",25.02,90.015],["সাতক্ষীরা",22.718,89.069],["সিরাজগঞ্জ",24.453,89.701],["সিলেট",24.89,91.87],["সুনামগঞ্জ",25.066,91.395],["হবিগঞ্জ",24.375,91.416]];
+$("mcd").innerHTML = DIST.map((d, i) => '<option value="' + i + '">' + esc(d[0]) + '</option>').join("");
+$("mcd").value = String(store.get("vp-dist", DIST.findIndex(d => d[0] === "ঢাকা")));
+function sunsetBD(lat, lon, utcDay) {
+  const R = Math.PI / 180, d = new Date(utcDay), start = Date.UTC(d.getUTCFullYear(), 0, 0), N1 = Math.round((utcDay - start) / 864e5);
+  const lh = lon / 15, t = N1 + (18 - lh) / 24, M = 0.9856 * t - 3.289;
+  let L = (M + 1.916 * Math.sin(M * R) + 0.020 * Math.sin(2 * M * R) + 282.634 + 360) % 360;
+  let RA = (Math.atan(0.91764 * Math.tan(L * R)) / R + 360) % 360;
+  RA = (RA + Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90) / 15;
+  const sd = 0.39782 * Math.sin(L * R), cd = Math.cos(Math.asin(sd));
+  const cH = (Math.cos(90.833 * R) - sd * Math.sin(lat * R)) / (cd * Math.cos(lat * R));
+  const H = Math.acos(cH) / R / 15, T = H + RA - 0.06571 * t - 6.622;
+  const local = ((T - lh) % 24 + 24 + 6) % 24;
+  return local;
+}
+function mic() {
+  const d = DIST[+$("mcd").value]; if (!d) return; store.set("vp-dist", +$("mcd").value);
+  const fmtT = h => { const m = Math.floor(h * 60) - 1, hh = Math.floor(m / 60), mm = m % 60; return "সন্ধ্যা " + bn(hh - 12) + ":" + bn(String(mm).padStart(2, "0")); };
+  const t0 = bdToday(), a = sunsetBD(d[1], d[2], t0), b = sunsetBD(d[1], d[2], t0 + 864e5);
+  $("mcr").innerHTML = '<p>আজ ' + esc(d[0]) + ' জেলায় মাইক চালানো যাবে</p><div class="big">দুপুর ১২:০০ — ' + fmtT(a) + '</div><p>আগামীকাল: দুপুর ১২:০০ — ' + fmtT(b) + '</p>';
+}
+$("mcd").addEventListener("change", mic);
+mic();
+
+// ===== Commitment page + QR =====
+const CMK = ["cmn", "cmp", "cmu", "cms", "cmc", "cmsl", "cmf", "cmm"];
+const cmSaved = store.get("vp-commit", {});
+CMK.forEach(k => { if (cmSaved[k]) $(k).value = cmSaved[k]; });
+let cmLink = "";
+async function commit() {
+  const sv = {}; CMK.forEach(k => sv[k] = $(k).value); store.set("vp-commit", sv);
+  const c = $("cmc").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 5);
+  const o = { n: $("cmn").value.trim(), p: $("cmp").value.trim(), u: $("cmu").value.trim(), s: $("cms").value.trim(), c };
+  if ($("cmsl").value.trim()) o.sl = $("cmsl").value.trim();
+  if (/^https?:\/\//i.test($("cmf").value.trim())) o.f = $("cmf").value.trim();
+  if ($("cmm").value.trim()) o.m = $("cmm").value.trim();
+  if (!o.n) { $("cmq").innerHTML = "<p>নাম লিখলে QR তৈরি হবে।</p>"; cmLink = ""; return; }
+  cmLink = location.href.split("#")[0].split("?")[0].replace(/tools\.html$/, "") + "p.html#" + await VPQR.encode(o);
+  store.set("vp-commit-link", cmLink);
+  const q = VPQR.make(cmLink), dn = VPQR.density(q.n, 0.95);
+  $("cmq").innerHTML = '<img alt="QR কোড" src="' + q.url + '"><p>' + (dn === "ok" ? "✓ ভোটার স্লিপে ছোট করে ছাপলেও স্ক্যান হবে।" : dn === "warn" ? "⚠️ লেখা একটু বেশি — স্লিপে বড় মাপ বেছে নিন, অথবা প্রতিশ্রুতি ছোট করুন।" : "⚠️ লেখা অনেক বেশি — স্লিপে স্ক্যান নাও হতে পারে। প্রতিশ্রুতি ছোট করুন।") + '</p>';
+}
+let cmT; CMK.forEach(k => $(k).addEventListener("input", () => { clearTimeout(cmT); cmT = setTimeout(commit, 300); }));
+$("cmo").addEventListener("click", () => { if (cmLink) window.open(cmLink, "_blank"); });
+$("cmcp").addEventListener("click", e => { if (cmLink) copyText(cmLink, e.currentTarget); });
+$("cmd").addEventListener("click", () => { if (cmLink) VPQR.download(cmLink, "protishruti-qr.png"); });
+$("cmw").addEventListener("click", () => { if (cmLink) location.href = waLink(($("cmn").value.trim() ? $("cmn").value.trim() + "-এর প্রতিশ্রুতি:\n" : "") + cmLink); });
+commit();
+
+// ===== Any link QR =====
+function anyqr() {
+  const t = $("qrt").value.trim();
+  $("qro").innerHTML = t ? '<img alt="QR কোড" src="' + VPQR.make(t).url + '">' : "<p>লিংক বা লেখা দিলে QR তৈরি হবে।</p>";
+}
+$("qrt").addEventListener("input", anyqr);
+$("qrwa").addEventListener("click", () => { let d = en($("qrt").value).replace(/[^0-9]/g, ""); if (d.length < 10) { $("qrt").value = ""; $("qrt").placeholder = "আগে এখানে হোয়াটসঅ্যাপ নম্বর লিখুন, যেমন 01712345678"; $("qrt").focus(); return; } if (d.startsWith("01")) d = "88" + d; $("qrt").value = "https://wa.me/" + d; anyqr(); });
+$("qrd").addEventListener("click", () => { const t = $("qrt").value.trim(); if (t) VPQR.download(t, "qr-code.png"); });
+anyqr();
 
 // prefill from links like tools.html?sym=আনারস#post
 const q = new URLSearchParams(location.search);

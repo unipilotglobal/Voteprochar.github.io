@@ -57,7 +57,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   strip.className = "vp-strip"; strip.href = "khujun.html";
   strip.textContent = n > 0 ? ("🗳️ ১ম ধাপের ভোট " + bdate(PH[0].vote) + " — আর " + bn(n) + " দিন" + (s > 0 ? " · প্রতীক বরাদ্দ " + bn(s) + " দিন পর" : "") + " ›") : "🗳️ আপনার ইউনিয়নের ভোট কবে? এখানে খুঁজুন ›";
   document.body.prepend(top, nav, strip);
-  var ai = nav.querySelector('[aria-current="page"]'); if (ai) ai.scrollIntoView({ inline: "center", block: "nearest" });
+  var ai = nav.querySelector('[aria-current="page"]'), ul = nav.querySelector("ul"); if (ai) requestAnimationFrame(function () { ul.scrollLeft = ai.offsetLeft - (ul.clientWidth - ai.offsetWidth) / 2; });
 
   var foot = document.createElement("footer");
   foot.innerHTML = '<div class="brand">' + LOGO.replace('<svg', '<svg width="40" height="40"') + 'ভোট প্রচার</div>' +

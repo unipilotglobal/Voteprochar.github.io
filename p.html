@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>প্রার্থীর প্রতিশ্রুতি | ভোট প্রচার</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<style>
+.cm{max-width:560px;margin:0 auto;padding:0 14px 30px}
+.cm-card{margin-top:-30px;position:relative;background:var(--card);border-radius:24px;box-shadow:0 10px 40px rgba(3,36,26,.18);overflow:hidden}
+.cm-top{padding:22px 18px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.cm-sym{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f2b632,#ffd977);color:#3b2a00;font-weight:700;font-size:20px;padding:8px 18px;border-radius:24px;margin-top:10px}
+.cm-name{font-size:clamp(26px,7vw,34px);line-height:1.2;margin:4px 0 0}
+.cm-post{color:var(--mut);font-size:17px;margin:6px 0 0}
+.cm-list{list-style:none;margin:0;padding:16px 18px;display:grid;gap:10px;counter-reset:c}
+.cm-list li{counter-increment:c;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;font-size:18px;line-height:1.45}
+.cm-list li::before{content:counter(c);width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--g),#0a8a66);color:#fff;font-weight:700;display:grid;place-items:center}
+.cm-slogan{margin:0 18px 16px;padding:12px 14px;border-radius:14px;background:var(--gl);color:var(--gd);font-weight:700;text-align:center;font-size:19px}
+.cm-act{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 18px}
+.cm-act a{flex:1 1 160px}
+.cm-made{text-align:center;color:var(--mut);font-size:15px;margin-top:16px}
+</style>
+</head>
+<body data-page="tools">
+<header class="pagehead"><div class="wrap" style="text-align:center"><span class="eyebrow">প্রার্থীর অঙ্গীকার</span><h1 style="margin-top:8px">আমার <span class="acc">প্রতিশ্রুতি</span></h1></div></header>
+<div class="cm">
+  <div class="cm-card" id="card"><div class="cm-top"><p id="msg">লোড হচ্ছে…</p></div></div>
+  <p class="cm-made">এই পাতা <a href="tools.html#commit">ভোট প্রচারের ফ্রি টুল</a> দিয়ে বানানো। আপনিও বানাতে পারেন — বিনা খরচে।</p>
+</div>
+<div id="vp-end"></div>
+<script src="assets/site.js?v=3"></script>
+<script src="assets/vpqr.js?v=3"></script>
+<script>
+(async () => {
+  const card = $("card");
+  let d;
+  try { d = await VPQR.decode(location.hash); } catch (e) {
+    $("msg").textContent = e.message === "old-browser" ? "পাতাটি খুলতে ব্রাউজার (Chrome) হালনাগাদ করুন।" : "লিংকটি ঠিক নেই।"; return;
+  }
+  if (!d) { $("msg").innerHTML = 'কোনো তথ্য নেই। <a href="tools.html#commit">নিজের প্রতিশ্রুতি পাতা বানান</a>'; return; }
+  const safe = u => /^https?:\/\//i.test(u || "") ? u : "";
+  document.title = (d.n || "প্রার্থী") + " — প্রতিশ্রুতি";
+  card.innerHTML = "";
+  const top = document.createElement("div"); top.className = "cm-top";
+  const h = document.createElement("h2"); h.className = "cm-name"; h.textContent = d.n || "";
+  const p = document.createElement("p"); p.className = "cm-post"; p.textContent = [d.p, d.u].filter(Boolean).join(" · ");
+  top.append(h, p);
+  if (d.s) { const s = document.createElement("div"); s.className = "cm-sym"; s.textContent = "🗳️ " + d.s + " মার্কা"; top.append(s); }
+  card.append(top);
+  if (d.c && d.c.length) { const ul = document.createElement("ul"); ul.className = "cm-list"; d.c.forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.append(li); }); card.append(ul); }
+  if (d.sl) { const sl = document.createElement("div"); sl.className = "cm-slogan"; sl.textContent = "“" + d.sl + "”"; card.append(sl); }
+  const act = document.createElement("div"); act.className = "cm-act";
+  if (safe(d.f)) { const a = document.createElement("a"); a.className = "btn"; a.href = safe(d.f); a.target = "_blank"; a.rel = "noopener"; a.textContent = "ফেসবুকে দেখুন"; act.append(a); }
+  if (d.m) { const a = document.createElement("a"); a.className = "btn light"; a.href = "tel:" + en(d.m).replace(/[^0-9+]/g, ""); a.textContent = "📞 " + bn(d.m); act.append(a); }
+  if (d.s) { const a = document.createElement("div"); a.className = "btn red"; a.style.flexBasis = "100%"; a.textContent = d.s + " মার্কায় ভোট দিন"; act.append(a); }
+  card.append(act);
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <meta name="description" content="ভোটার তালিকা (Excel, CSV বা PDF) দিন — নিয়ম মেনে সাদা-কালো ভোটার স্লিপ তৈরি করে প্রিন্ট করুন। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop.on{background:#c9e8d6}
@@ -30,8 +30,16 @@
 .slip.lg{width:3.75in;height:2.6in;font-size:10.5pt}
 .slip .h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #000;padding-bottom:2px;font-weight:700}
 .slip .h span:last-child{border:1.5px solid #000;border-radius:4px;padding:0 5px}
-.slip .b{padding-top:3px;overflow:hidden}
-.slip .b div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip{grid-template-columns:minmax(0,1fr) auto}
+.slip .h,.slip .p{grid-column:1/-1}
+.slip .b{padding-top:3px;overflow:hidden;min-width:0}
+.slip .b .i{overflow:hidden;min-width:0}
+.slip .q{grid-column:2;grid-row:2/4;align-self:center;text-align:center;font-size:6pt;line-height:1.1;padding-left:6px}
+.slip .q img{display:block;width:.95in;height:.95in}
+.slip.lg .q img{width:1.1in;height:1.1in}
+.slip .c .ph{width:.5in;height:.5in;object-fit:cover;border:1px solid #000;filter:grayscale(1) contrast(1.1)}
+.slip.lg .c .ph{width:.6in;height:.6in}
+.slip .b .i div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slip .b b{font-weight:700}
 .slip .c{display:flex;align-items:center;gap:6px;border-top:1px solid #000;padding-top:3px}
 .slip .c img{width:.42in;height:.42in;object-fit:contain;filter:grayscale(1) contrast(1.3)}
@@ -49,7 +57,8 @@
 </head>
 <body data-page="slip">
 <header class="pagehead"><div class="wrap">
-  <h1>🧾 ভোটার স্লিপ তৈরি — ফ্রি</h1>
+  <span class="eyebrow">ফ্রি · ছবি, মার্কা ও QR সহ · তথ্য আপনার মোবাইলেই</span>
+  <h1>ভোটার স্লিপ <span class="acc">তৈরি</span></h1>
   <p>ভোটার তালিকা দিন, স্লিপ প্রিন্ট করুন। ভোটার কেন্দ্রে গিয়ে ক্রমিক নম্বর দেখিয়ে দ্রুত ভোট দিতে পারবেন।</p>
 </div></header>
 <main class="wrap">
@@ -64,7 +73,8 @@
         <label class="f">ইউনিয়ন<input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
         <label class="f">প্রতীক (মার্কা) <span class="req">*</span><input type="text" id="cs" placeholder="যেমন: টেবিলঘড়ি"></label>
         <label class="f">ভোটের তারিখ<input type="text" id="cd" value="২১ জানুয়ারি ২০২৭"></label>
-        <label class="f">প্রতীকের ছবি <small>(ইচ্ছা হলে — সাদা-কালো ছাপা হবে)</small><input type="file" id="ci" accept="image/*"></label>
+        <label class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে — সাদা-কালো ছাপা হবে)</small><input type="file" id="cph" accept="image/*"></label>
+        <label class="f">প্রতীকের ছবি <small>(ইচ্ছা হলে)</small><input type="file" id="ci" accept="image/*"></label>
       </div>
     </div>
 
@@ -116,7 +126,19 @@
     </div>
 
     <div class="box">
-      <h3><i>৪</i>স্লিপ সাজান ও প্রিন্ট করুন</h3>
+      <h3><i>৪</i>QR কোড <small>(ভোটার স্ক্যান করে আপনার প্রতিশ্রুতি দেখবেন)</small></h3>
+      <fieldset><div class="chips">
+        <label><input type="radio" name="qm" value="commit" checked><span>🤝 আমার প্রতিশ্রুতি পাতা</span></label>
+        <label><input type="radio" name="qm" value="link"><span>🔗 ফেসবুক / ভিডিও লিংক</span></label>
+        <label><input type="radio" name="qm" value="none"><span>QR চাই না</span></label>
+      </div></fieldset>
+      <div id="qcommit"><p class="hint" id="qch" style="margin:0"></p><a class="btn light" href="tools.html#commit" style="margin-top:8px">🤝 প্রতিশ্রুতি পাতা বানান / বদলান</a></div>
+      <label class="f" id="qlinkw" hidden>লিংক<input type="text" id="qlink" placeholder="https://facebook.com/..."></label>
+      <p class="stat" id="qst"></p>
+    </div>
+
+    <div class="box">
+      <h3><i>৫</i>স্লিপ সাজান ও প্রিন্ট করুন</h3>
       <div class="two">
         <label class="f">ওয়ার্ড নং <small>(সব স্লিপে)</small><input type="text" id="ow" placeholder="যেমন: ৯"></label>
         <label class="f">ভোটকেন্দ্র <small>(তালিকায় না থাকলে)</small><input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
@@ -144,13 +166,15 @@
 </main>
 <div id="vp-end"></div>
 <div id="sheet"></div>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
+<script src="assets/qrcode.js"></script>
+<script src="assets/vpqr.js?v=3"></script>
 <script>
 {
 // fields: s serial, n name, f father/husband, v voter no, a address, c centre, w ward
 const F = [["s","ক্রমিক নং"],["n","ভোটারের নাম"],["f","পিতা / স্বামী"],["v","ভোটার নং"],["a","ঠিকানা / গ্রাম"],["c","ভোটকেন্দ্র"],["w","ওয়ার্ড"]];
 const GUESS = { s:/ক্রম|সিরিয়াল|serial|sl\b|^no\.?$|^#$/i, n:/^(ভোটারের )?নাম|name/i, f:/পিতা|স্বামী|father|husband/i, v:/ভোটার ?নং|ভোটার নম্বর|voter.?(no|id|num)/i, a:/ঠিকানা|গ্রাম|address|village/i, c:/কেন্দ্র|centre|center/i, w:/ওয়ার্ড|ward/i };
-let head = [], rows = [], map = {}, symImg = "";
+let head = [], rows = [], map = {}, symImg = "", photo = "", qrImg = "";
 $("pd").value = (() => { const d = new Date(bdToday()); return bn(d.getUTCDate()) + "/" + bn(d.getUTCMonth()+1) + "/" + bn(d.getUTCFullYear()); })();
 const q = new URLSearchParams(location.search);
 if (q.get("sym")) $("cs").value = q.get("sym");
@@ -275,6 +299,24 @@ $("bsample").addEventListener("click", () => {
   const csv = "\ufeffক্রমিক নং,ভোটারের নাম,পিতা/স্বামী,ভোটার নং,ঠিকানা,ভোটকেন্দ্র\n১,মোঃ করিম মিয়া,আব্দুল হক,,চাঁনপুর,চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়\n২,রহিমা বেগম,মোঃ করিম মিয়া,,চাঁনপুর,চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়\n";
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "voter-list-sample.csv"; a.click();
 });
+$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { photo = r.result; drawSample(); }; r.readAsDataURL(f); });
+function qrText() { const m = pick("qm"); if (m === "commit") return (()=>{ try { return JSON.parse(localStorage.getItem("vp-commit-link")) || ""; } catch (e) { return ""; } })(); if (m === "link") return $("qlink").value.trim(); return ""; }
+function updateQR() {
+  const m = pick("qm"); $("qcommit").hidden = m !== "commit"; $("qlinkw").hidden = m !== "link";
+  const t = qrText();
+  if (m === "commit") $("qch").textContent = t ? "✓ আপনার প্রতিশ্রুতি পাতার লিংক পাওয়া গেছে — স্লিপে QR বসবে।" : "এখনো প্রতিশ্রুতি পাতা বানানো হয়নি। নিচের বোতামে চাপ দিয়ে ১ মিনিটে বানিয়ে ফিরে আসুন।";
+  if (!t || m === "none") { qrImg = ""; $("qst").textContent = ""; drawSample(); return; }
+  try {
+    const q = VPQR.make(t), dn = VPQR.density(q.n, pick("sz") === "lg" ? 1.1 : 0.95);
+    qrImg = q.url;
+    $("qst").textContent = dn === "ok" ? "✓ QR তৈরি — ছাপার পর স্ক্যান হবে" : dn === "warn" ? "⚠️ QR একটু ঘন — বড় স্লিপ বেছে নিন বা প্রতিশ্রুতি ছোট করুন" : "⚠️ QR খুব ঘন — স্ক্যান নাও হতে পারে। প্রতিশ্রুতি ছোট করুন বা ছোট লিংক দিন";
+    $("qst").className = "stat " + (dn === "ok" ? "ok" : "bad");
+  } catch (e) { qrImg = ""; $("qst").textContent = "⚠️ লেখা খুব বড় — QR বানানো যায়নি"; $("qst").className = "stat bad"; }
+  drawSample();
+}
+document.querySelectorAll('input[name="qm"]').forEach(r => r.addEventListener("change", updateQR));
+$("qlink").addEventListener("input", updateQR);
+document.querySelectorAll('input[name="sz"]').forEach(r => r.addEventListener("change", updateQR));
 $("ci").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { symImg = r.result; drawSample(); }; r.readAsDataURL(f); });
 
 // ---- slip ----
@@ -284,14 +326,15 @@ function slipHTML(r) {
   const sym = $("cs").value.trim() || "[প্রতীক]";
   return '<div class="slip' + (lg ? ' lg' : '') + '">' +
     '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
-    '<div class="b"><div><b>নাম:</b> ' + esc(n) + '</div>' +
+    '<div class="b"><div class="i"><div><b>নাম:</b> ' + esc(n) + '</div>' +
       (sh.includes("f") && f ? '<div><b>পিতা/স্বামী:</b> ' + esc(f) + '</div>' : '') +
       (sh.includes("v") && v ? '<div><b>ভোটার নং:</b> ' + esc(bn(v)) + '</div>' : '') +
       (sh.includes("a") && a ? '<div><b>ঠিকানা:</b> ' + esc(a) + '</div>' : '') +
       (w ? '<div><b>ওয়ার্ড:</b> ' + esc(bn(w)) + '</div>' : '') +
       (c ? '<div><b>কেন্দ্র:</b> ' + esc(c) + '</div>' : '') +
       '<div><b>ভোটের তারিখ:</b> ' + esc($("cd").value) + '</div></div>' +
-    '<div class="c">' + (symImg ? '<img alt="" src="' + symImg + '">' : '') +
+      '</div>' + (qrImg ? '<div class="q"><img alt="" src="' + qrImg + '">স্ক্যান করুন</div>' : '') +
+    '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + photo + '">' : '') + (symImg ? '<img alt="" src="' + symImg + '">' : '') +
       '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (($("cp").value.trim() || $("cu").value.trim()) ? ', ' + esc([$("cp").value.trim(), $("cu").value.trim()].filter(Boolean).join(", ")) : '') + '</div></div></div>' +
     '<div class="p">মুদ্রণে: ' + esc([$("pn").value.trim(), $("pa").value.trim(), $("pm").value.trim() && bn($("pm").value.trim())].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value) + '</div>' +
   '</div>';
@@ -318,7 +361,8 @@ $("go").addEventListener("click", () => {
   status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা — প্রিন্টের পাতা খুলছে", true);
   setTimeout(() => window.print(), 300);
 });
-drawSample();
+if (new URLSearchParams(location.search).get("qr") === "link") document.querySelector('input[name="qm"][value="link"]').checked = true;
+updateQR();
 }
 </script>
 </body>
