@@ -142,6 +142,72 @@ footer a{color:#fff}
 .dock .d1{background:var(--g)}
 .dock .d2{background:var(--r)}
 
+
+/* quick nav + countdown */
+.qnav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.qnav::-webkit-scrollbar{display:none}
+.qnav a{flex:none;background:var(--card);border:2px solid var(--line);color:var(--gd);font-weight:700;font-size:17px;padding:8px 16px;border-radius:22px;text-decoration:none}
+.qnav a.hot{background:var(--y);border-color:#f0d78a;color:#5c4400}
+.cd{margin-top:16px;background:var(--card);border-radius:20px;box-shadow:0 2px 12px #0002;padding:16px;display:grid;gap:12px}
+.cd h2{margin:0;font-size:22px}
+.cdrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cdbox{border-radius:16px;padding:12px;text-align:center;background:var(--gl);color:var(--gd)}
+.cdbox.red{background:#fde7ea;color:#a1162a}
+.cdbox b{display:block;font-size:clamp(34px,10vw,46px);line-height:1.05}
+.cdbox span{font-size:16px;font-weight:600;line-height:1.3;display:block}
+.cdnote{margin:0;font-size:16px;color:var(--mut)}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pk>div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start;position:relative}
+.pk>div.best{border-color:var(--g);box-shadow:0 0 0 3px var(--gl)}
+.pk .badge{position:absolute;top:-13px;right:14px;background:var(--r);color:#fff;font-size:14px;font-weight:700;padding:2px 12px;border-radius:12px}
+.pk h3{margin:0;font-size:22px}
+.pk .pr{font-size:26px;font-weight:700;color:var(--gd);line-height:1.2}
+.pk .pr small{font-size:16px;color:var(--mut);font-weight:600}
+.pk ul{margin:0;padding-left:22px;font-size:17px}
+.pk button{min-height:52px;border:0;border-radius:26px;background:var(--g);color:#fff;font-weight:700;font-size:19px;margin-top:4px}
+.honest{margin-top:14px;background:var(--gl);border-radius:14px;padding:14px 16px;font-size:17px}
+.honest b{font-size:19px}
+.honest ul{margin:6px 0 0;padding-left:22px}
+/* free tools */
+.tools{display:grid;gap:14px}
+.tool{background:var(--card);border-radius:20px;box-shadow:0 2px 12px #0002;overflow:hidden}
+.tool>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:16px}
+.tool>summary::-webkit-details-marker{display:none}
+.tool>summary b{flex:none;width:52px;height:52px;border-radius:14px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:26px}
+.tool>summary strong{display:block;font-size:20px;line-height:1.3}
+.tool>summary span{display:block;color:var(--mut);font-size:16px}
+.tool>summary::after{content:"খুলুন ▾";flex:none;margin-left:auto;color:var(--r);font-weight:700;font-size:16px}
+.tool[open]>summary::after{content:"বন্ধ ▴"}
+.tbody{padding:0 16px 18px;display:grid;gap:14px}
+.res{background:var(--gl);border-radius:16px;padding:14px;display:grid;gap:8px}
+.res .big{font-size:clamp(30px,9vw,40px);font-weight:700;color:var(--gd);line-height:1.1}
+.res p{margin:0;font-size:17px}
+.out{white-space:pre-wrap;background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:14px;font-size:18px;line-height:1.6}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns button{flex:1 1 140px;min-height:52px;border:0;border-radius:26px;font-weight:700;font-size:18px;color:#fff;background:var(--g)}
+.btns button.w{background:var(--wa)}
+.tiny{font-size:15px;color:var(--mut);margin:0}
+/* schedule + rules */
+.sched{display:grid;gap:10px}
+.sched div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:12px 16px;box-shadow:0 1px 6px #0001;font-size:18px}
+.sched div.mark{border-left:6px solid var(--r)}
+.sched b{color:var(--gd);white-space:nowrap}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.ph div{background:var(--card);border-radius:14px;padding:12px;text-align:center;box-shadow:0 1px 6px #0001}
+.ph b{display:block;font-size:20px;color:var(--gd)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.rules>div{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 8px #0001}
+.rules h3{margin:0 0 8px;font-size:21px}
+.rules ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:17px;line-height:1.45}
+.rules .yes li::before{content:"✓";color:var(--wa);font-weight:700;font-size:20px}
+.rules .no li::before{content:"✕";color:var(--r);font-weight:700;font-size:20px}
+.src{font-size:15px;color:var(--mut);margin:12px 0 0}
+.src a{color:var(--g)}
+.share{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:16px;border:0;border-radius:28px;background:var(--wa);color:#fff;font-size:19px;font-weight:700;width:100%;text-decoration:none}
+@media print{body>*:not(#printarea){display:none!important}#printarea{display:block!important;white-space:pre-wrap;font-size:16pt}}
+#printarea{display:none}
 #pl{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:9}
 #pl.on{display:flex}
 #pl video{flex:1;width:100%;min-height:0;background:#000;-webkit-touch-callout:none;user-select:none}
@@ -164,6 +230,7 @@ footer a{color:#fff}
   <div class="cta">
     <a class="a1" href="#demo"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>নমুনা দেখুন</a>
     <a class="a2" href="#order">অর্ডার করুন</a>
+    <a class="a1" href="#free">🎁 ফ্রি সেবা</a>
   </div>
   <div class="stats" aria-label="আমাদের কাজ">
     <div><b data-n="100">১০০+</b><span>প্রার্থী আমাদের ভিডিও নিয়েছেন</span></div>
@@ -171,6 +238,21 @@ footer a{color:#fff}
     <div><b data-n="15">১৫+</b><span>জেলায় প্রচার চলছে</span></div>
   </div>
 </div></header>
+
+<div class="wrap">
+  <nav class="qnav" aria-label="পাতার অংশ">
+    <a href="#demo">নমুনা ভিডিও</a><a href="#pack">প্যাকেজ</a><a class="hot" href="#free">🎁 ফ্রি সেবা</a><a href="#dates">ভোটের তারিখ</a><a href="#rules">আচরণবিধি</a><a href="#order">অর্ডার</a><a href="#faq">প্রশ্ন</a>
+  </nav>
+  <section class="cd" aria-label="ভোটের বাকি দিন">
+    <h2>আপনার ভোট কোন ধাপে?</h2>
+    <div class="chips" id="phs"></div>
+    <div class="cdrow">
+      <div class="cdbox" id="cdA"><b>—</b><span>প্রতীক বরাদ্দ ও প্রচার শুরু</span></div>
+      <div class="cdbox red" id="cdB"><b>—</b><span>ভোটের দিন</span></div>
+    </div>
+    <p class="cdnote" id="cdN"></p>
+  </section>
+</div>
 
 <main class="wrap" id="demo">
   <div class="how"><b><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></b>যেকোনো ছবিতে চাপ দিন — ভিডিও চলবে। সাউন্ড চালু রাখুন।</div>
@@ -216,11 +298,152 @@ footer a{color:#fff}
   <div class="free">প্রতিটি অর্ডারে যা পাবেন:
     <ul>
       <li>ভিডিও দেখে অনুমোদন — কিছু বদলাতে চাইলে বললেই সংশোধন</li>
-      <li>প্রতীক বরাদ্দের আগেও ভিডিও — প্রতীক পেলে যোগ করা যায়</li>
+      <li>আগেই বানিয়ে রাখুন — প্রতীক পাওয়ার দিন থেকেই প্রতীক বসিয়ে প্রচার শুরু</li>
+      <li>নিয়ম মেনে বানানো — এআই দিয়ে কোনো বানোয়াট বা বিভ্রান্তিকর দৃশ্য নয়</li>
       <li>কোনো প্রতিদ্বন্দ্বীর নাম বা দোষারোপ নেই — সম্মানজনক প্রচার</li>
     </ul>
   </div>
 </div></section>
+
+<section class="wrap" id="pack">
+  <h2>প্যাকেজ</h2>
+  <p class="sub">যত বেশি ভিডিও, প্রতি ভিডিওর খরচ তত কম। পছন্দের প্যাকেজে চাপ দিলে অর্ডার ফর্মে বসে যাবে।</p>
+  <div class="pk" id="pk"></div>
+  <div class="honest"><b>আমাদের কথা পরিষ্কার</b>
+    <ul>
+      <li>"জয় নিশ্চিত" বা "লাখ লাখ ভিউ নিশ্চিত" — এমন মিথ্যা কথা আমরা বলি না</li>
+      <li>আগে নমুনা দেখুন, তারপর সিদ্ধান্ত নিন — কোনো তাড়াহুড়ো নয়</li>
+      <li>আপনার ইউনিয়নে অন্য প্রার্থীও আমাদের ভিডিও নিতে পারেন — প্রত্যেকের ভিডিও আলাদা, কারো তথ্য অন্য কাউকে দিই না</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" id="free">
+  <h2>🎁 প্রার্থীদের জন্য ফ্রি সেবা</h2>
+  <p class="sub">কোনো টাকা লাগবে না, কোনো রেজিস্ট্রেশন লাগবে না। আপনার মোবাইলেই কাজ করে — কোনো তথ্য আমাদের কাছে যায় না।</p>
+  <div class="tools">
+
+    <details class="tool" open>
+      <summary><b>🗳️</b><div><strong>জিততে কত ভোট লাগবে?</strong><span>ভোটার সংখ্যা দিন — হিসাব সাথে সাথে</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">আপনার এলাকার মোট ভোটার<input type="text" inputmode="numeric" id="t1v" placeholder="যেমন: ২০০০০"></label>
+          <label class="f">কতজন প্রার্থী?<input type="text" inputmode="numeric" id="t1c" value="৩"></label>
+        </div>
+        <fieldset>
+          <legend>কত ভাগ ভোট পড়তে পারে? <small>(আনুমানিক)</small></legend>
+          <div class="chips">
+            <label><input type="radio" name="t1t" value="60"><span>৬০%</span></label>
+            <label><input type="radio" name="t1t" value="70" checked><span>৭০%</span></label>
+            <label><input type="radio" name="t1t" value="80"><span>৮০%</span></label>
+          </div>
+        </fieldset>
+        <div class="res" id="t1r"><p>উপরে ভোটার সংখ্যা লিখুন।</p></div>
+      </div>
+    </details>
+
+    <details class="tool">
+      <summary><b>🚶</b><div><strong>প্রতিদিন কয়টি বাড়িতে যেতে হবে?</strong><span>প্রচারের দিন ভাগ করে দৈনিক লক্ষ্য</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">এলাকার মোট বাড়ি / পরিবার<input type="text" inputmode="numeric" id="t2h" placeholder="যেমন: ৪০০০"></label>
+          <label class="f">আপনার দলে কতজন কর্মী?<input type="text" inputmode="numeric" id="t2w" value="১০"></label>
+        </div>
+        <div class="res" id="t2r"><p>উপরে বাড়ির সংখ্যা লিখুন।</p></div>
+        <p class="tiny">বাড়ির সংখ্যা না জানলে: মোট ভোটার ÷ ৩ ধরে নিতে পারেন (আনুমানিক)।</p>
+      </div>
+    </details>
+
+    <details class="tool">
+      <summary><b>✍️</b><div><strong>ফেসবুক পোস্টের লেখা বানান</strong><span>নাম দিন, বাছাই করুন — লেখা তৈরি, কপি করে পোস্ট দিন</span></div></summary>
+      <div class="tbody form">
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="t3n" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
+          <label class="f">পদ<input type="text" id="t3p" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী"></label>
+          <label class="f">ইউনিয়ন / ওয়ার্ড<input type="text" id="t3u" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
+          <label class="f">প্রতীক<input type="text" id="t3s" placeholder="যেমন: আনারস"></label>
+        </div>
+        <fieldset>
+          <legend>কোন পোস্ট?</legend>
+          <div class="chips" id="t3k">
+            <label><input type="radio" name="t3k" value="sym" checked><span>প্রতীক পেয়েছি</span></label>
+            <label><input type="radio" name="t3k" value="doa"><span>দোয়া ও সমর্থন</span></label>
+            <label><input type="radio" name="t3k" value="meet"><span>উঠান বৈঠকের দাওয়াত</span></label>
+            <label><input type="radio" name="t3k" value="day"><span>ভোটের দিন</span></label>
+            <label><input type="radio" name="t3k" value="thx"><span>ধন্যবাদ</span></label>
+          </div>
+        </fieldset>
+        <div class="out" id="t3o"></div>
+        <div class="btns"><button type="button" id="t3c">📋 কপি করুন</button><button type="button" class="w" id="t3w">হোয়াটসঅ্যাপে পাঠান</button></div>
+        <p class="tiny">মনে রাখবেন: প্রতীক বরাদ্দের আগে প্রচারমূলক পোস্ট দেওয়া নিয়মে নিষেধ।</p>
+      </div>
+    </details>
+
+    <details class="tool">
+      <summary><b>📄</b><div><strong>রিটার্নিং অফিসারকে ফেসবুকের তথ্য</strong><span>প্রচারের আগে যে তথ্য দিতে হয় — সহজ তালিকা বানান</span></div></summary>
+      <div class="tbody form">
+        <p class="tiny">নিয়ম অনুযায়ী ফেসবুক বা অন্য মাধ্যমে প্রচারের আগে প্ল্যাটফর্মের নাম, অ্যাকাউন্ট আইডি, ই-মেইল আইডিসহ শনাক্তকরণ তথ্য রিটার্নিং অফিসারকে দিতে হয়। জমা দেওয়ার নিয়ম ও ফরম রিটার্নিং অফিসারের অফিসে জেনে নিন।</p>
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="t4n"></label>
+          <label class="f">পদ ও ইউনিয়ন<input type="text" id="t4p" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী, ৫ নং পাঁচথুবী"></label>
+          <label class="f">ফেসবুক পেজ / প্রোফাইলের নাম<input type="text" id="t4f"></label>
+          <label class="f">ফেসবুক লিংক বা আইডি<input type="text" id="t4l" placeholder="facebook.com/..."></label>
+          <label class="f">অন্য মাধ্যম <small>(ইউটিউব, টিকটক থাকলে)</small><input type="text" id="t4o"></label>
+          <label class="f">ই-মেইল<input type="text" id="t4e" inputmode="email"></label>
+          <label class="f">মোবাইল<input type="text" id="t4m" inputmode="tel"></label>
+        </div>
+        <div class="out" id="t4x"></div>
+        <div class="btns"><button type="button" id="t4c">📋 কপি করুন</button><button type="button" id="t4pr">🖨️ প্রিন্ট করুন</button></div>
+      </div>
+    </details>
+  </div>
+  <a class="share" id="shr" href="#">📤 এই ফ্রি সেবা অন্য প্রার্থীদের হোয়াটসঅ্যাপে পাঠান</a>
+</section>
+
+<section class="wrap" id="dates">
+  <h2>প্রথম ধাপের ভোটের তারিখ</h2>
+  <p class="sub">১,০৩৫টি ইউনিয়ন পরিষদ · ৬৩ জেলা · ১২৭ উপজেলা</p>
+  <div class="sched">
+    <div><span>মনোনয়নপত্র জমার শেষ দিন</span><b>২৪ ডিসেম্বর</b></div>
+    <div><span>মনোনয়নপত্র যাচাই-বাছাই</span><b>২৫–২৭ ডিসেম্বর</b></div>
+    <div><span>আপিল</span><b>২৮–৩০ ডিসেম্বর</b></div>
+    <div><span>প্রার্থিতা প্রত্যাহারের শেষ দিন</span><b>৩ জানুয়ারি</b></div>
+    <div class="mark"><span>প্রতীক বরাদ্দ — প্রচার শুরু</span><b>৪ জানুয়ারি</b></div>
+    <div class="mark"><span>ভোটগ্রহণ</span><b>২১ জানুয়ারি</b></div>
+  </div>
+  <h3 style="margin:22px 0 0;font-size:21px">পরের ধাপগুলোর ভোট</h3>
+  <div class="ph">
+    <div><b>৪ ফেব্রুয়ারি</b>২য় ধাপ</div><div><b>২৯ এপ্রিল</b>৩য় ধাপ</div><div><b>১৩ মে</b>৪র্থ ধাপ</div><div><b>২৭ মে</b>৫ম ধাপ</div>
+  </div>
+  <p class="src">সূত্র: নির্বাচন কমিশনের ১০ ডিসেম্বর ২০২৬-এর তফসিল (সংবাদমাধ্যমে প্রকাশিত)। পরের ধাপগুলোর বিস্তারিত তফসিল পরে ঘোষণা হবে। নিজের ইউনিয়নের তারিখ উপজেলা নির্বাচন অফিসে নিশ্চিত হয়ে নিন।</p>
+</section>
+
+<section class="wrap" id="rules">
+  <h2>আচরণবিধি — সহজ ভাষায়</h2>
+  <p class="sub">ইউনিয়ন পরিষদ (নির্বাচন আচরণ) বিধিমালা, ২০২৬-এর জরুরি কথাগুলো।</p>
+  <div class="rules">
+    <div class="yes"><h3>✓ যা করা যাবে</h3><ul>
+      <li>প্রতীক বরাদ্দের পর থেকে প্রচার</li>
+      <li>ফেসবুক ও অন্য সামাজিক মাধ্যমে প্রচার — আগে রিটার্নিং অফিসারকে অ্যাকাউন্টের তথ্য দিয়ে</li>
+      <li>সাদা-কালো ব্যানার (সর্বোচ্চ ১০×৪ ফুট), লিফলেট (A4), ফেস্টুন (১৮×২৪ ইঞ্চি) — ছাপাখানার নাম ও তারিখসহ</li>
+      <li>প্রতি ওয়ার্ডে ১টি বিলবোর্ড (সর্বোচ্চ ১৬×৯ ফুট)</li>
+      <li>মাইক — দুপুর ১২টা থেকে সূর্যাস্ত পর্যন্ত, একসাথে একটি</li>
+      <li>ঘরে ঘরে গিয়ে ভোট চাওয়া</li>
+    </ul></div>
+    <div class="no"><h3>✕ যা করা যাবে না</h3><ul>
+      <li>প্রতীক বরাদ্দের আগে প্রচার</li>
+      <li>পোস্টার — পুরোপুরি নিষিদ্ধ</li>
+      <li>মিছিল ও শোডাউন; মোটরসাইকেল-ট্রাকের বহর</li>
+      <li>এআই দিয়ে মিথ্যা, বানোয়াট বা বিভ্রান্তিকর ছবি-ভিডিও বানানো বা শেয়ার করা</li>
+      <li>মসজিদ-মন্দিরসহ উপাসনালয়, সরকারি অফিস ও শিক্ষাপ্রতিষ্ঠানে প্রচার</li>
+      <li>ভোটারের জাতীয় পরিচয়পত্র (এনআইডি) নম্বর সংগ্রহ</li>
+      <li>দেয়ালে লেখা, পলিথিনে মোড়ানো প্রচারসামগ্রী</li>
+      <li>ভোটারকে খাবার, উপহার বা টাকা দেওয়া</li>
+    </ul></div>
+  </div>
+  <div class="free" style="margin-top:14px">⚠️ ফেসবুক বুস্টের খরচও নির্বাচনী খরচের হিসাবে ধরতে হয়। নিয়ম ভাঙলে জেল, জরিমানা, এমনকি প্রার্থিতা বাতিল হতে পারে।</div>
+  <p class="src">সূত্র: ৩ সেপ্টেম্বর ২০২৬-এ জারি করা বিধিমালা নিয়ে প্রথম আলো, বাংলা ট্রিবিউন ও বিডিনিউজ২৪-এর প্রতিবেদন থেকে সংক্ষেপ। এটি আইনি পরামর্শ নয় — চূড়ান্ত নিয়মের জন্য <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">নির্বাচন কমিশনের ওয়েবসাইট</a> বা রিটার্নিং অফিসারের অফিস দেখুন।</p>
+</section>
 
 <section class="wrap">
   <h2>অর্ডার করবেন যেভাবে</h2>
@@ -372,16 +595,17 @@ footer a{color:#fff}
   </form>
 </section>
 
-<section class="wrap">
+<section class="wrap" id="faq">
   <h2>সাধারণ প্রশ্ন</h2>
   <div class="faq">
     <details><summary>কী কী পাঠাতে হবে?</summary><p>নিজের কয়েকটি পরিষ্কার ছবি, পুরো নাম, পদ, ইউনিয়ন ও ওয়ার্ড, প্রতীক (পেয়ে থাকলে), পরিবার পরিচয় আর এলাকার জন্য আপনার প্রতিশ্রুতি। পোস্টার থাকলে পোস্টারের ছবি দিলেই অনেক তথ্য পেয়ে যাই। নিজের লেখা স্ক্রিপ্ট থাকলে সেটাও দিতে পারেন।</p></details>
     <details><summary>লিখতে পারি না, তাহলে কী করব?</summary><p>শুধু নাম, ইউনিয়ন আর মোবাইল নম্বর লিখে পাঠান। বাকি কথা হোয়াটসঅ্যাপে ভয়েস মেসেজে মুখে বলে দিন।</p></details>
-    <details><summary>প্রতীক এখনো পাইনি, ভিডিও বানানো যাবে?</summary><p>হ্যাঁ। প্রতীক ছাড়াই পরিচিতি ভিডিও বানানো যায়, যাতে আগে থেকেই মানুষ আপনাকে চেনে। প্রতীক পেলে পরের ভিডিওতে যোগ হবে।</p></details>
+    <details><summary>প্রতীক এখনো পাইনি, ভিডিও বানানো যাবে?</summary><p>হ্যাঁ, এখনই বানিয়ে রাখা যায়। তবে নিয়ম অনুযায়ী প্রতীক বরাদ্দের আগে প্রচার করা যাবে না। তাই ভিডিও তৈরি থাকবে, প্রতীক পাওয়ার দিন প্রতীক বসিয়ে দেব — সেদিন থেকেই ফেসবুকে ছাড়বেন, অন্যদের আগে।</p></details>
     <details><summary>সব ভিডিও কি একই রকম হবে?</summary><p>না। প্রতিটি ভিডিও আপনার তথ্য আর ছবি দিয়ে আলাদা করে বানানো হয় — কোনোটায় থ্রিডি ম্যাপ, কোনোটায় আপনার আসল ভিডিও, কোনোটায় হিসাব বা ছবি এঁকে বোঝানো।</p></details>
     <details><summary>পছন্দ না হলে?</summary><p>ভিডিও দেখে বলুন কী বদলাতে চান — ছবি, লেখা, কণ্ঠ বা দৃশ্য। সংশোধন করে আবার পাঠাব।</p></details>
     <details><summary>ভিডিও কোথায় দেব?</summary><p>ফেসবুক পেজ বা প্রোফাইলে, হোয়াটসঅ্যাপ ও ইমোতে। মোবাইলে পুরো স্ক্রিনে দেখার মাপে বানানো।</p></details>
-    <details><summary>নিয়ম মেনে প্রচার হবে তো?</summary><p>আমরা কোনো প্রতিদ্বন্দ্বীর নাম নিই না, কাউকে দোষারোপ করি না, আর যাচাই না করা কোনো দাবি করি না। সামাজিক মাধ্যমে প্রচারের আগে রিটার্নিং অফিসারকে অ্যাকাউন্টের তথ্য জানানো প্রার্থীর দায়িত্ব।</p></details>
+    <details><summary>নিয়ম মেনে প্রচার হবে তো?</summary><p>হ্যাঁ। আমরা কোনো প্রতিদ্বন্দ্বীর নাম নিই না, এআই দিয়ে বানোয়াট বা বিভ্রান্তিকর কিছু বানাই না, যাচাই না করা দাবি দিই না। ফেসবুকে প্রচারের আগে অ্যাকাউন্টের তথ্য রিটার্নিং অফিসারকে দিতে হয় — এর জন্য উপরের <a href="#free">ফ্রি সেবায়</a> তালিকা বানানোর সুবিধা আছে।</p></details>
+    <details><summary>অগ্রিম টাকা দিতে হবে?</summary><p>অর্ডারের সময় হোয়াটসঅ্যাপে সব শর্ত পরিষ্কার করে জানিয়ে দেব। কোনো লুকানো খরচ নেই।</p></details>
     <details><summary>দাম কত?</summary><p>ভিডিওর সংখ্যা ও কাজের ধরন অনুযায়ী দাম ঠিক হয়। বেশি ভিডিও একসাথে নিলে সুবিধা আছে। হোয়াটসঅ্যাপে অর্ডার পাঠালে আমরা দাম জানিয়ে দেব।</p></details>
   </div>
 </section>
@@ -394,6 +618,7 @@ footer a{color:#fff}
   <p>প্রার্থীদের জন্য ফেসবুক প্রচার ভিডিও</p>
   <p id="fphone"></p>
 </footer>
+<div id="printarea"></div>
 <nav class="dock" aria-label="দ্রুত লিংক"><a class="d1" href="#demo">নমুনা</a><a class="d2" href="#order">অর্ডার করুন</a></nav>
 
 <div id="pl" role="dialog" aria-label="ভিডিও">
@@ -484,6 +709,126 @@ $("od").addEventListener("click", () => { const n = NO[cur];
   close(); (NO[cur] ? $("lk") : $("order")).scrollIntoView({block:"center"}); });
 vid.addEventListener("ended", () => { if (cur < V.length-1) open(cur+1); else close(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && pl.classList.contains("on")) close(); });
+
+
+// ===== Packages: put prices here (leave "" to show "দাম জানতে মেসেজ দিন") =====
+const PACKS = [
+  {name:"শুরু", qty:"১টি", price:"", items:["১টি পরিচিতি ভিডিও","আপনার ছবি ও তথ্য দিয়ে","একবার সংশোধন"]},
+  {name:"প্রচার", qty:"৫টি", price:"", best:true, items:["৫টি আলাদা ধরনের ভিডিও","পরিচিতি + প্রতিশ্রুতি + এলাকার সমস্যা","প্রতীক বসানো","প্রতিটিতে সংশোধন"]},
+  {name:"পূর্ণ প্রচার", qty:"১০টি", price:"", items:["১০টি ভিডিও — প্রচারের প্রতি ২ দিনে নতুন একটি","থ্রিডি ম্যাপ বা আসল ভিডিও এডিট সহ","ভোটের দিনের অনুরোধ ভিডিও","প্রতিটিতে সংশোধন"]}
+];
+PACKS.forEach(p => {
+  const d = document.createElement("div"); if (p.best) d.className = "best";
+  d.innerHTML = (p.best ? '<span class="badge">বেশি নেওয়া হয়</span>' : '') + '<h3></h3><div class="pr"></div><ul></ul><button type="button">এই প্যাকেজ নেব</button>';
+  d.querySelector("h3").textContent = p.name + " — " + p.qty + " ভিডিও";
+  d.querySelector(".pr").innerHTML = p.price ? "৳ " + bn(p.price) : '<small>দাম জানতে হোয়াটসঅ্যাপে মেসেজ দিন</small>';
+  p.items.forEach(t => { const li = document.createElement("li"); li.textContent = t; d.querySelector("ul").append(li); });
+  d.querySelector("button").addEventListener("click", () => {
+    const r = document.querySelector('input[name="qty"][value="'+p.qty+'"]'); if (r) r.checked = true;
+    $("nt").value = ($("nt").value.trim() ? $("nt").value.trim() + "\n" : "") + "প্যাকেজ: " + p.name + " (" + p.qty + ")";
+    $("order").scrollIntoView();
+  });
+  $("pk").append(d);
+});
+
+// ===== Election phases (Bangladesh time) =====
+const PH = [
+  {n:"১ম ধাপ", sym:"2027-01-04", vote:"2027-01-21"},
+  {n:"২য় ধাপ", sym:"", vote:"2027-02-04"},
+  {n:"৩য় ধাপ", sym:"", vote:"2027-04-29"},
+  {n:"৪র্থ ধাপ", sym:"", vote:"2027-05-13"},
+  {n:"৫ম ধাপ", sym:"", vote:"2027-05-27"}
+];
+const bdToday = () => { const d = new Date(Date.now() + 6*3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+const dayOf = s => { const [y,m,d] = s.split("-").map(Number); return Date.UTC(y, m-1, d); };
+const daysTo = s => Math.round((dayOf(s) - bdToday()) / 864e5);
+const BM = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const bdate = s => { const [y,m,d] = s.split("-").map(Number); return bn(d) + " " + BM[m-1]; };
+let phase = 0;
+PH.forEach((p,i) => { const l = document.createElement("label"); l.innerHTML = '<input type="radio" name="phs"'+(i?'':' checked')+'><span></span>'; l.querySelector("span").textContent = p.n; l.querySelector("input").addEventListener("change", () => { phase = i; showCD(); calc2(); }); $("phs").append(l); });
+function cdBox(el, s, label) {
+  const b = el.querySelector("b"), sp = el.querySelector("span");
+  if (!s) { b.textContent = "—"; sp.textContent = label + ": তারিখ পরে জানানো হবে"; return; }
+  const n = daysTo(s);
+  b.textContent = n > 0 ? bn(n) + " দিন" : n === 0 ? "আজ" : "শেষ";
+  sp.textContent = label + " · " + bdate(s);
+}
+function showCD() {
+  const p = PH[phase];
+  cdBox($("cdA"), p.sym, "প্রতীক ও প্রচার শুরু");
+  cdBox($("cdB"), p.vote, "ভোটের দিন");
+  const n = p.sym ? daysTo(p.sym) : null;
+  $("cdN").textContent = n !== null && n > 0 ? "প্রচারের দিন খুব কম। প্রতীক পাওয়ার দিনই প্রথম ভিডিও ছাড়তে চাইলে এখনই বানিয়ে রাখুন।" : "নিজের ইউনিয়নের তারিখ উপজেলা নির্বাচন অফিসে নিশ্চিত হয়ে নিন।";
+}
+showCD();
+
+// ===== Free tool 1: votes to win =====
+const num = id => { const x = parseInt(en($(id).value).replace(/[^0-9]/g,""), 10); return isNaN(x) ? 0 : x; };
+function calc1() {
+  const v = num("t1v"), c = Math.max(2, num("t1c") || 2), t = +pick("t1t");
+  if (!v) { $("t1r").innerHTML = "<p>উপরে ভোটার সংখ্যা লিখুন।</p>"; return; }
+  const cast = Math.round(v * t / 100), half = Math.floor(cast/2) + 1, eq = Math.ceil(cast / c);
+  $("t1r").innerHTML = '<p>ভোট পড়তে পারে প্রায়</p><div class="big">'+bn(cast.toLocaleString("en-IN"))+' ভোট</div>' +
+    '<p>✅ <b>নিশ্চিত জয়ের লক্ষ্য:</b> '+bn(half.toLocaleString("en-IN"))+' ভোট (মোট ভোটের অর্ধেকের বেশি)</p>' +
+    '<p>📊 '+bn(c)+' জন প্রার্থী সমান ভাগ পেলে প্রত্যেকে পেতেন '+bn(eq.toLocaleString("en-IN"))+' — জিততে এর চেয়ে বেশি লাগবে।</p>' +
+    '<p class="tiny">এটি আনুমানিক হিসাব। একটি পরিবারে সাধারণত কয়েকটি ভোট থাকে — তাই প্রতিটি বাড়ি গুরুত্বপূর্ণ।</p>';
+}
+["t1v","t1c"].forEach(id => $(id).addEventListener("input", calc1));
+document.querySelectorAll('input[name="t1t"]').forEach(r => r.addEventListener("change", calc1));
+
+// ===== Free tool 2: houses per day =====
+function calc2() {
+  const h = num("t2h"), w = Math.max(1, num("t2w") || 1), p = PH[phase];
+  const start = p.sym && daysTo(p.sym) > 0 ? p.sym : null;
+  const fromDay = start ? daysTo(start) : 0;
+  const days = Math.max(1, daysTo(p.vote) - fromDay - 1);
+  if (!h) { $("t2r").innerHTML = "<p>উপরে বাড়ির সংখ্যা লিখুন।</p>"; return; }
+  const perDay = Math.ceil(h / days), perW = Math.ceil(perDay / w);
+  $("t2r").innerHTML = '<p>'+PH[phase].n+': প্রচারের জন্য প্রায় <b>'+bn(days)+' দিন</b></p>' +
+    '<div class="big">দিনে '+bn(perDay)+'টি বাড়ি</div>' +
+    '<p>👥 '+bn(w)+' জন কর্মী ভাগ করে নিলে <b>প্রত্যেকে দিনে '+bn(perW)+'টি বাড়ি</b></p>' +
+    '<p class="tiny">প্রতিটি বাড়িতে ভিডিওর লিংক হোয়াটসঅ্যাপে দিয়ে আসুন — পরে পরিবারের সবাই দেখবে।</p>';
+}
+["t2h","t2w"].forEach(id => $(id).addEventListener("input", calc2));
+
+// ===== Free tool 3: Facebook post writer =====
+function post() {
+  const n = $("t3n").value.trim() || "[আপনার নাম]", p = $("t3p").value.trim() || "[পদ]", u = $("t3u").value.trim() || "[ইউনিয়ন]", sy = $("t3s").value.trim() || "[প্রতীক]";
+  const T = {
+    sym: "আজ প্রতীক বরাদ্দ পেয়েছি।\n\n"+u+"-এর "+p+" হিসেবে আমার প্রতীক — "+sy+"।\n\nআপনাদের দোয়া, ভালোবাসা ও সমর্থন নিয়ে একসাথে এগিয়ে যেতে চাই। ভোটের দিন "+sy+" মার্কায় ভোট দিয়ে পাশে থাকবেন।\n\n— "+n,
+    doa: "আসসালামু আলাইকুম / আদাব।\n\nআমি "+n+", "+u+"-এর "+p+"। এলাকার মানুষের পাশে থেকে কাজ করতে চাই।\n\nআপনাদের দোয়া ও সমর্থন চাই। "+sy+" মার্কায় ভোট দিয়ে সেবা করার সুযোগ দিন।",
+    meet: "📢 উঠান বৈঠকের দাওয়াত\n\n"+u+"-এর "+p+" "+n+" আপনাদের সাথে সরাসরি কথা বলতে চান।\n\n📍 স্থান: [এখানে লিখুন]\n🕓 সময়: [এখানে লিখুন]\n\nএলাকার সমস্যা ও আপনার মতামত জানাতে সবাই আসবেন।\n"+sy+" মার্কা",
+    day: "আজ ভোটের দিন।\n\nসকাল সকাল ভোটকেন্দ্রে যান, পরিবারের সবাইকে নিয়ে যান। আপনার একটি ভোট এলাকার ভবিষ্যৎ ঠিক করবে।\n\n"+u+" — "+sy+" মার্কায় ভোট দিন।\n— "+n+", "+p,
+    thx: "কৃতজ্ঞতা।\n\n"+u+"-এর সকল ভোটার, কর্মী ও শুভাকাঙ্ক্ষীকে আন্তরিক ধন্যবাদ। আপনাদের ভালোবাসা কখনো ভুলব না।\n\nফলাফল যা-ই হোক, এলাকার মানুষের পাশে আছি, থাকব।\n— "+n
+  };
+  $("t3o").textContent = T[pick("t3k")];
+}
+["t3n","t3p","t3u","t3s"].forEach(id => $(id).addEventListener("input", post));
+document.querySelectorAll('input[name="t3k"]').forEach(r => r.addEventListener("change", post));
+post();
+function copyText(t, btn) {
+  const done = () => { const o = btn.textContent; btn.textContent = "✓ কপি হয়েছে"; setTimeout(() => btn.textContent = o, 1800); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, () => fallback());
+  else fallback();
+  function fallback(){ const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); try { document.execCommand("copy"); done(); } catch(e){} a.remove(); }
+}
+$("t3c").addEventListener("click", e => copyText($("t3o").textContent, e.currentTarget));
+$("t3w").addEventListener("click", () => { location.href = "https://wa.me/?text=" + encodeURIComponent($("t3o").textContent); });
+
+// ===== Free tool 4: returning officer info sheet =====
+function ro() {
+  const v = id => $(id).value.trim() || "....................";
+  $("t4x").textContent = "সামাজিক যোগাযোগ মাধ্যমে নির্বাচনী প্রচারের তথ্য\n\nবরাবর: রিটার্নিং অফিসার\n\nপ্রার্থীর নাম: "+v("t4n")+"\nপদ ও ইউনিয়ন: "+v("t4p")+"\n\n১. প্ল্যাটফর্ম: ফেসবুক\n   পেজ/প্রোফাইলের নাম: "+v("t4f")+"\n   লিংক/আইডি: "+v("t4l")+"\n২. অন্য মাধ্যম: "+($("t4o").value.trim() || "নেই")+"\n৩. ই-মেইল আইডি: "+v("t4e")+"\n৪. মোবাইল: "+v("t4m")+"\n\nতারিখ: ....................\nস্বাক্ষর: ....................";
+}
+["t4n","t4p","t4f","t4l","t4o","t4e","t4m"].forEach(id => $(id).addEventListener("input", ro));
+ro();
+$("t4c").addEventListener("click", e => copyText($("t4x").textContent, e.currentTarget));
+$("t4pr").addEventListener("click", () => { $("printarea").textContent = $("t4x").textContent; window.print(); });
+
+// share free tools
+$("shr").addEventListener("click", e => { e.preventDefault();
+  const url = location.href.split("#")[0] + "#free";
+  location.href = "https://wa.me/?text=" + encodeURIComponent("ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি সেবা — জিততে কত ভোট লাগবে, দিনে কয়টি বাড়িতে যেতে হবে, ফেসবুক পোস্টের লেখা, ভোটের তারিখ ও আচরণবিধি:\n" + url); });
 
 // count-up numbers
 const io = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches;
