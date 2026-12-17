@@ -3,7 +3,7 @@ window.VP = {
   WHATSAPP: "8801577335800",   // WhatsApp number with country code, no + or spaces
   PHONE: "01577335800",        // number to show and call
   FB_PAGE: ""                  // Facebook page username for Messenger (optional)
-};
+, CLIENTS: ["ভোলা","কুমিল্লা","ঢাকা","বাগেরহাট","মেহেরপুর","চট্টগ্রাম","শরীয়তপুর","কিশোরগঞ্জ","চাঁদপুর","নরসিংদী","ঝালকাঠি","ফেনী","কক্সবাজার","নারায়ণগঞ্জ","হবিগঞ্জ","নোয়াখালী","মৌলভীবাজার","পটুয়াখালী"]};
 var bn = function (n) { return String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }); };
 var en = function (s) { return String(s).replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); }); };
 var $ = function (id) { return document.getElementById(id); };
@@ -16,6 +16,61 @@ function copyText(t, btn) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
 }
 function waLink(text, to) { return "https://wa.me/" + (to ? en(to) : "") + "?text=" + encodeURIComponent(text); }
+
+
+/* ---- line icons (24px, stroke) ---- */
+var ICONS = {
+  film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  receipt: '<path d="M5 3v18l2.5-1.5L10 21l2-1.5 2 1.5 2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/>',
+  vote: '<path d="M4 12h16v8H4z"/><path d="M8 12V5h8v7"/><path d="M10 8.5l1.5 1.5L14 7"/>',
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  wallet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6V4h12v2"/>',
+  notebook: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6.5 6.5 0 0 0-2.5-5.1"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+  megaphone: '<path d="M3 11v2a2 2 0 0 0 2 2h2l9 5V4L7 9H5a2 2 0 0 0-2 2z"/><path d="M19 9a3 3 0 0 1 0 6"/>',
+  file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  ruler: '<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  hand: '<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14.5a1.6 1.6 0 0 1 2.6-1.8L7 14"/>',
+  qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+  print: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2.2z"/>',
+  alert: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  bulb: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14l3-3 3 3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  pin: '<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  mobile: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  check: '<path d="M4 12l5 5L20 6"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  door: '<path d="M14 21V4l-8 2v15M3 21h18M18 21V7h-4"/><path d="M11 12h.01"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  handshake: '<path d="M11 17l2 2a1.4 1.4 0 0 0 2-2"/><path d="M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11"/><path d="M3 11l4-4 5 1 4-2 5 5-3 3-6-6-3 3a1.4 1.4 0 0 1-2-2"/><path d="M3 11l6 6a1.4 1.4 0 0 0 2-2"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  play: '<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>'
+};
+function icon(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.star) + '</svg>'; }
+function hydrateIcons(root) { (root || document).querySelectorAll("i[data-i]").forEach(function (el) { el.outerHTML = icon(el.dataset.i, el.className); }); }
 
 /* Election phases (EC schedule; vote dates of later phases announced, their full schedules not yet) */
 var PH = [
@@ -33,29 +88,29 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
 
 (function () {
   var PAGES = [
-    ["index.html", "home", "🎬", "নমুনা ও অর্ডার"],
-    ["khujun.html", "khujun", "🔍", "ইউনিয়ন খুঁজুন"],
-    ["protik.html", "protik", "🏷️", "প্রতীক"],
-    ["niyom.html", "niyom", "📜", "নিয়ম ও মনোনয়ন"],
-    ["koushol.html", "koushol", "🎯", "জয়ের কৌশল"],
-    ["slip.html", "slip", "🧾", "ভোটার স্লিপ"],
-    ["tools.html", "tools", "🎁", "ফ্রি টুলস"]
+    ["index.html", "home", "film", "নমুনা ও অর্ডার"],
+    ["khujun.html", "khujun", "search", "ইউনিয়ন ও ভোটের তারিখ"],
+    ["protik.html", "protik", "tag", "প্রতীক"],
+    ["niyom.html", "niyom", "book", "নিয়ম ও মনোনয়ন"],
+    ["koushol.html", "koushol", "target", "জয়ের কৌশল"],
+    ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
+    ["tools.html", "tools", "grid", "ফ্রি টুলস"]
   ];
   var cur = document.body.dataset.page || "home";
   var LOGO = '<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f42a41"/><rect x="13" y="22" width="26" height="18" rx="3" fill="#fff"/><rect x="21" y="23" width="10" height="3" fill="#006a4e"/><rect x="20" y="10" width="12" height="15" rx="1.5" fill="#fff" stroke="#006a4e" stroke-width="2" transform="rotate(-8 26 17)"/></svg>';
   var top = document.createElement("div");
   top.className = "vp-bar";
   top.innerHTML = '<div class="wrap"><a class="vp-brand" href="index.html">' + LOGO + 'ভোট প্রচার</a>' +
-    (VP.WHATSAPP ? '<a class="vp-wa" href="https://wa.me/' + VP.WHATSAPP + '">💬 হোয়াটসঅ্যাপ</a>' : '') + '</div>';
+    (VP.WHATSAPP ? '<a class="vp-wa" href="https://wa.me/' + VP.WHATSAPP + '">' + icon('chat') + '<span>হোয়াটসঅ্যাপ</span></a>' : '') + '</div>';
   var nav = document.createElement("nav");
   nav.className = "vp-nav"; nav.setAttribute("aria-label", "পাতাগুলো");
   nav.innerHTML = "<ul>" + PAGES.map(function (p) {
-    return '<li><a href="' + p[0] + '"' + (p[1] === cur ? ' aria-current="page"' : '') + '><b>' + p[2] + '</b>' + p[3] + '</a></li>';
+    return '<li><a href="' + p[0] + '"' + (p[1] === cur ? ' aria-current="page"' : '') + '>' + icon(p[2]) + '<span>' + p[3] + '</span></a></li>';
   }).join("") + "</ul>";
   var n = daysTo(PH[0].vote), s = daysTo(PH[0].sym);
   var strip = document.createElement("a");
   strip.className = "vp-strip"; strip.href = "khujun.html";
-  strip.textContent = n > 0 ? ("🗳️ ১ম ধাপের ভোট " + bdate(PH[0].vote) + " — আর " + bn(n) + " দিন" + (s > 0 ? " · প্রতীক বরাদ্দ " + bn(s) + " দিন পর" : "") + " ›") : "🗳️ আপনার ইউনিয়নের ভোট কবে? এখানে খুঁজুন ›";
+  strip.innerHTML = icon("calendar") + "<span>" + (n > 0 ? ("১ম ধাপের ভোট " + bdate(PH[0].vote) + " — আর <b>" + bn(n) + " দিন</b>" + (s > 0 ? " · প্রতীক বরাদ্দ " + bn(s) + " দিন পর" : "")) : "আপনার ইউনিয়নের ভোট কবে? দেখুন") + "</span>" + icon("arrow");
   document.body.prepend(top, nav, strip);
   var ai = nav.querySelector('[aria-current="page"]'), ul = nav.querySelector("ul"); if (ai) requestAnimationFrame(function () { ul.scrollLeft = ai.offsetLeft - (ul.clientWidth - ai.offsetWidth) / 2; });
 
@@ -70,4 +125,6 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   dock.innerHTML = '<a class="d1" href="' + home + '#demo">নমুনা দেখুন</a><a class="d2" href="' + home + '#order">অর্ডার করুন</a>';
   var anchor = document.getElementById("vp-end");
   if (anchor) anchor.before(foot, dock); else document.body.append(foot, dock);
+  hydrateIcons();
+  document.addEventListener('DOMContentLoaded', function () { hydrateIcons(); });
 })();

@@ -6,8 +6,8 @@
 <title>ইউপি নির্বাচনের ৪২টি প্রতীক (মার্কা) | ভোট প্রচার</title>
 <meta name="description" content="ইউনিয়ন পরিষদ নির্বাচন ২০২৭: চেয়ারম্যান পদের ২০টি, সাধারণ সদস্য পদের ১২টি ও সংরক্ষিত নারী সদস্য পদের ১০টি প্রতীকের তালিকা।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:-18px;position:relative}
 .tabs button{flex:1 1 150px;min-height:58px;border:0;border-radius:16px;background:var(--card);box-shadow:0 2px 10px #0002;font-size:18px;font-weight:700;color:var(--gd);line-height:1.2}
@@ -15,10 +15,15 @@
 .tabs button[aria-pressed=true]{background:var(--g);color:#fff}
 .tabs button[aria-pressed=true] span{color:#e4f2ea}
 .sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}
-.sym button{all:unset;cursor:pointer;background:var(--card);border-radius:18px;box-shadow:0 1px 8px #0001;padding:16px 8px;display:grid;justify-items:center;gap:6px;text-align:center;border:3px solid transparent}
-.sym button:focus-visible,.sym button[aria-pressed=true]{border-color:var(--r)}
-.sym i{font-style:normal;font-size:46px;line-height:1.1;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--gl)}
-.sym strong{font-size:19px;line-height:1.25}
+.sym button{all:unset;cursor:pointer;background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05);padding:18px 10px;display:grid;justify-items:center;gap:8px;text-align:center}
+.sym button .im{width:64px;height:64px;border-radius:12px;background:var(--gl);display:grid;place-items:center;overflow:hidden}
+.sym button .im img{width:100%;height:100%;object-fit:contain;background:#fff}
+.sym button:focus-visible,.sym button[aria-pressed=true]{border:2px solid var(--g);box-shadow:0 0 0 4px var(--gl)}
+.sym em{font-style:normal;font-size:13px;font-weight:700;color:var(--g);background:var(--gl);border-radius:8px;padding:1px 8px}
+.up{display:grid;justify-items:center;gap:10px}
+.upimg{width:150px;height:150px;border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mut);background:#fff;overflow:hidden}
+.upimg img{width:100%;height:100%;object-fit:contain}
+.sym strong{font-size:20px;line-height:1.25}
 .sym small{color:var(--mut);font-size:14px}
 .pick{margin-top:18px;background:var(--card);border-radius:20px;box-shadow:0 2px 12px #0002;padding:18px;display:none;gap:12px;text-align:center}
 .pick.on{display:grid}
@@ -29,7 +34,7 @@
 </head>
 <body data-page="protik">
 <header class="pagehead"><div class="wrap">
-  <span class="eyebrow">নির্বাচন কমিশনের প্রজ্ঞাপন</span>
+  <span class="eyebrow">নির্বাচন কমিশনের গেজেট অনুযায়ী</span>
   <h1>ইউপি নির্বাচনের <span class="acc">৪২টি প্রতীক</span></h1>
   <p>এবার দলীয় প্রতীক নেই। চেয়ারম্যান পদে ২০টি, সাধারণ সদস্য পদে ১২টি এবং সংরক্ষিত নারী সদস্য পদে ১০টি প্রতীক।</p>
 </div></header>
@@ -39,61 +44,87 @@
     <button type="button" data-k="m" aria-pressed="false">সাধারণ সদস্য (মেম্বার)<span>১২টি প্রতীক</span></button>
     <button type="button" data-k="w" aria-pressed="false">সংরক্ষিত নারী সদস্য<span>১০টি প্রতীক</span></button>
   </div>
+  <div class="note" style="margin-top:16px"><i data-i="file"></i> নাম ও বানান হুবহু নির্বাচন কমিশনের গেজেট থেকে (এস.আর.ও. নং ৩৪৩, ১৭ সেপ্টেম্বর ২০২৬, তফসিল ২–৪)। গেজেটে প্রতীকের ছবি দেওয়া নেই — <b>আসল ছবি রিটার্নিং অফিসার প্রতীক বরাদ্দের দিন দেন।</b> সেই ছবি নিচে একবার দিলে ভোটার স্লিপ, পোস্ট ও প্রতিশ্রুতি পাতায় নিজে থেকেই বসে যাবে।</div>
   <div class="sym" id="grid"></div>
-  <p class="tiny" style="margin-top:10px">ছবিগুলো শুধু চেনার সুবিধার জন্য — আসল প্রতীকের ছবি নির্বাচন কমিশনের। প্রতীকে চাপ দিলে ভিডিও ও পোস্টের সুবিধা দেখবেন।</p>
 
   <section class="pick" id="pick" aria-live="polite">
     <div class="ball">আপনার মার্কা<b id="pn"></b></div>
+    <div class="up">
+      <div class="upimg" id="upimg">ছবি নেই</div>
+      <label class="btn light"><i data-i="folder"></i> আসল প্রতীকের ছবি দিন<input type="file" id="upf" accept="image/*" hidden></label>
+      <p class="tiny">রিটার্নিং অফিসারের দেওয়া প্রতীকের কাগজের পরিষ্কার ছবি তুলুন। ছবি শুধু আপনার মোবাইলেই থাকে।</p>
+    </div>
     <div class="btns2">
-      <a class="btn red" id="pv" href="index.html#order">🎬 এই মার্কায় ভিডিও বানান</a>
-      <a class="btn" id="pp" href="tools.html#post">✍️ ফেসবুক পোস্ট লিখুন</a>
-      <a class="btn light" id="ps" href="slip.html">🧾 ভোটার স্লিপ বানান</a>
+      <a class="btn red" id="pv" href="index.html#order"><i data-i="film"></i> এই মার্কায় ভিডিও বানান</a>
+      <a class="btn" id="ps" href="slip.html"><i data-i="receipt"></i> ভোটার স্লিপ বানান</a>
+      <a class="btn light" id="pp" href="tools.html#post"><i data-i="pen"></i> ফেসবুক পোস্ট লিখুন</a>
     </div>
   </section>
 
   <h2>প্রতীক নিয়ে জরুরি কথা</h2>
   <div class="grid2">
-    <div class="card2"><h3>📅 কবে পাবেন?</h3><p>১ম ধাপে প্রতীক বরাদ্দ ৪ জানুয়ারি। রিটার্নিং অফিসার প্রতীক বরাদ্দ করেন। এর আগে কোনো প্রচার চালানো যাবে না।</p></div>
-    <div class="card2"><h3>🚫 যা মানতে হবে</h3><p>প্রচারে প্রতীকের দৈর্ঘ্য, প্রস্থ বা উচ্চতা ৬ ফুটের বেশি হতে পারবে না। জীবন্ত প্রাণী (যেমন ঘোড়া, হাঁস, মোরগ, হরিণ) দিয়ে প্রতীক দেখানো নিষেধ।</p></div>
-    <div class="card2"><h3>💡 প্রথম দিনেই যা করবেন</h3>
-      <ul class="list"><li>প্রতীকসহ পরিচিতি ভিডিও ফেসবুকে ছাড়ুন</li><li>প্রোফাইল ও কভার ছবিতে প্রতীক বসান</li><li>কর্মীদের হোয়াটসঅ্যাপে ভিডিও পাঠান, তারা পরিবারে পাঠাবে</li><li>ভোটার স্লিপে প্রতীকের নাম যোগ করুন</li></ul></div>
+    <div class="card2"><h3><i data-i="calendar"></i> কবে পাবেন?</h3><p>১ম ধাপে প্রতীক বরাদ্দ ৪ জানুয়ারি, রিটার্নিং অফিসার দেন। এর আগে কোনো প্রচার চালানো যাবে না।</p></div>
+    <div class="card2"><h3><i data-i="alert"></i> যা মানতে হবে</h3><p>প্রচারে প্রতীকের দৈর্ঘ্য, প্রস্থ বা উচ্চতা ৬ ফুটের বেশি নয়। জীবন্ত প্রাণী (ঘোড়া, হাঁস, মোরগ, হরিণ) দিয়ে প্রতীক দেখানো নিষেধ। প্রচারসামগ্রীতে শুধু নিজের ছবি ও প্রতীক।</p></div>
+    <div class="card2"><h3><i data-i="bulb"></i> প্রথম দিনেই যা করবেন</h3>
+      <ul class="list"><li>প্রতীকসহ পরিচিতি ভিডিও ফেসবুকে ছাড়ুন</li><li>প্রোফাইল ও কভার ছবিতে প্রতীক বসান</li><li>কর্মীদের হোয়াটসঅ্যাপে ভিডিও পাঠান</li><li>ভোটার স্লিপে প্রতীকের ছবি বসান</li></ul></div>
   </div>
-  <p class="src">সূত্র: নির্বাচন কমিশনের ১৬ সেপ্টেম্বর ২০২৬-এ সই করা প্রজ্ঞাপন (দেশ টিভি, দৈনিক বাংলা পোস্ট ও বিডিনিউজ২৪-এর প্রতিবেদন) এবং ইউনিয়ন পরিষদ (নির্বাচন আচরণ) বিধিমালা, ২০২৬।</p>
+  <p class="src">সূত্র: স্থানীয় সরকার (ইউনিয়ন পরিষদ) নির্বাচন বিধিমালা, ২০১০-এর সংশোধনী গেজেট (এস.আর.ও. নং ৩৪৩-আইন/২০২৬, ১৭ সেপ্টেম্বর ২০২৬) — <a href="https://ecs.gov.bd/category/union-parishad-election" target="_blank" rel="noopener">নির্বাচন কমিশনের ওয়েবসাইট</a>।</p>
 
-  <div class="big-cta"><b>মার্কা পেলেই প্রচার শুরু — ভিডিও তৈরি তো?</b><span>আগেই বানিয়ে রাখুন, প্রতীক পাওয়ার দিন আমরা মার্কা বসিয়ে দেব।</span><a class="btn red" href="index.html#demo">নমুনা ভিডিও দেখুন</a></div>
+  <div class="big-cta"><b>মার্কা পেলেই প্রচার শুরু — ভিডিও তৈরি তো?</b><span>আগেই বানিয়ে রাখুন, প্রতীক পাওয়ার দিন আমরা আসল প্রতীক বসিয়ে দেব।</span><a class="btn red" href="index.html#demo">নমুনা ভিডিও দেখুন</a></div>
 </main>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 <script>
 {
 const S = {
-  c: { post: "চেয়ারম্যান", list: [["কম্পিউটার","💻"],["কলার ছড়ি","🍌"],["ঘণ্টা","🔔"],["ঘোড়া","🐎"],["চিংড়ি","🦐"],["জগ",""],["টেবিল",""],["টেবিলঘড়ি","⏰"],["টেলিফোন","☎️"],["দালান","🏢"],["দোতলা বাস","🚌"],["পাগড়ি","👳"],["বেবিট্যাক্সি","🛺"],["ময়ূর","🦚"],["মোবাইল ফোন","📱"],["মোটর সাইকেল","🏍️"],["মোড়া",""],["রেল ইঞ্জিন","🚂"],["সোফা","🛋️"],["হাঁস","🦆"]] },
-  m: { post: "মেম্বার", list: [["উট","🐫"],["কাপ-পিরিচ","☕"],["ঘুড়ি","🪁"],["জাহাজ","🚢"],["টর্চলাইট","🔦"],["টিউবওয়েল",""],["ট্রাক্টর","🚜"],["তালা","🔒"],["ফুটবল","⚽"],["বৈদ্যুতিক পাখা",""],["বৈদ্যুতিক বাল্ব","💡"],["মোরগ","🐓"]] },
-  w: { post: "সংরক্ষিত নারী সদস্য", list: [["আলমারি","🗄️"],["কলস","🏺"],["ড্রেসিং টেবিল","🪞"],["পালকি",""],["ফলের ঝুড়ি","🧺"],["মাইক","🎤"],["সেলাই মেশিন","🧵"],["সূর্যমুখী ফুল","🌻"],["হরিণ","🦌"],["হেলিকপ্টার","🚁"]] }
+  c: { post: "চেয়ারম্যান", list: ["কম্পিউটার","কলার ছড়ি","ঘণ্টা","ঘোড়া","চিংড়ি","জগ","টেবিল","টেবিল ঘড়ি","টেলিফোন","দালান","দোতলা বাস","পাগড়ি","বেবী টেক্সি","ময়ূর","মোবাইল ফোন","মোটর সাইকেল","মোড়া","রেল ইঞ্জিন","সোফা","হাঁস"] },
+  m: { post: "সাধারণ সদস্য", list: ["উট","কাপ-পিরিচ","ঘুড়ি","জাহাজ","টর্চ লাইট","টিউবওয়েল","ট্রাক্টর","তালা","ফুটবল","বৈদ্যুতিক পাখা","বৈদ্যুতিক বাল্ব","মোরগ"] },
+  w: { post: "সংরক্ষিত নারী সদস্য", list: ["আলমিরা","কলস","ড্রেসিং টেবিল","পালকি","ফলের ঝুড়ি","মাইক","সেলাই মেশিন","সূর্যমুখী ফুল","হরিণ","হেলিকপ্টার"] }
 };
-let K = "c";
+const get = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let K = "c", CUR = "";
 function draw() {
   $("grid").innerHTML = "";
-  S[K].list.forEach(([n, e]) => {
-    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed","false");
-    b.innerHTML = "<i></i><strong></strong><small></small>";
-    b.querySelector("i").textContent = e || n.charAt(0);
+  const mine = get("vp-sym"), img = get("vp-symimg");
+  S[K].list.forEach((n, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<em></em><span class="im"></span><strong></strong>';
+    b.querySelector("em").textContent = bn(i + 1);
+    const im = b.querySelector(".im");
+    if (img && mine === n) { const x = new Image(); x.src = img; x.alt = ""; im.append(x); } else im.innerHTML = icon("tag");
     b.querySelector("strong").textContent = n;
-    b.querySelector("small").textContent = S[K].post;
     b.addEventListener("click", () => choose(n, b));
     $("grid").append(b);
   });
   $("pick").classList.remove("on");
 }
+function showImg() {
+  const img = get("vp-symimg"), mine = get("vp-sym");
+  $("upimg").innerHTML = img && mine === CUR ? '<img alt="প্রতীকের ছবি" src="' + img + '">' : "ছবি নেই";
+}
 function choose(n, b) {
+  CUR = n;
   document.querySelectorAll(".sym button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   $("pn").textContent = n + " মার্কা";
   $("pv").href = "index.html?symbol=" + encodeURIComponent(n) + "&post=" + encodeURIComponent(S[K].post) + "#order";
   $("pp").href = "tools.html?sym=" + encodeURIComponent(n) + "&post=" + encodeURIComponent(S[K].post + " পদপ্রার্থী") + "#post";
   $("ps").href = "slip.html?sym=" + encodeURIComponent(n) + "&post=" + encodeURIComponent(S[K].post + " পদপ্রার্থী");
+  showImg();
   $("pick").classList.add("on");
   $("pick").scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
+$("upf").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f || !CUR) return;
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => {
+    const s = Math.min(1, 400 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    put("vp-symimg", c.toDataURL("image/jpeg", .85)); put("vp-sym", CUR); showImg(); draw(); };
+    im.src = r.result; };
+  r.readAsDataURL(f);
+});
 document.querySelectorAll(".tabs button").forEach(t => t.addEventListener("click", () => {
   K = t.dataset.k;
   document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === t ? "true" : "false"));
