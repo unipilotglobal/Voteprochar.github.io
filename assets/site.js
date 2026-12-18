@@ -94,9 +94,8 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
     ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
     ["tools.html", "tools", "grid", "ফ্রি টুলস"],
     ["khujun.html", "khujun", "search", "ইউনিয়ন ও ভোটের তারিখ"],
-    ["monoyon.html", "monoyon", "pen", "মনোনয়ন ফরম"],
+    ["niyom.html", "niyom", "pen", "মনোনয়ন ও নিয়ম"],
     ["protik.html", "protik", "tag", "প্রতীক"],
-    ["niyom.html", "niyom", "book", "নিয়ম ও মনোনয়ন"],
     ["koushol.html", "koushol", "target", "জয়ের কৌশল"]
   ];
   var cur = document.body.dataset.page || "home";
