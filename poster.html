@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ফ্রি পোস্টার ও লিফলেট মেকার — ভোট প্রচার</title>
 <meta name="description" content="ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি ডিজিটাল পোস্টার, সাদা-কালো লিফলেট, ফেস্টুন, ফেসবুক কভার ও প্রোফাইল ফ্রেম — নিজের ছবি আর প্রতীক দিয়ে এক মিনিটে।">
-<link rel="stylesheet" href="assets/fonts.css?v=5">
+<link rel="stylesheet" href="assets/fonts.css?v=8">
 <link rel="stylesheet" href="assets/site.css?v=7">
 <style>
 .kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:-22px;position:relative}
@@ -37,6 +37,8 @@
 .form select{min-height:54px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:18px;background:var(--bg);color:var(--ink);width:100%;margin-top:6px}
 .rng{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;font-size:15px;color:var(--mut)}
 .rng input{width:100%;accent-color:var(--g)}
+.bgr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--y);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
+.bgr .btn{min-height:40px;padding:0 14px;font-size:15px}
 .chk{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:600}
 .chk input{width:22px;height:22px;accent-color:var(--g)}
 .symnow{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--mut)}
@@ -51,7 +53,7 @@
 </head>
 <body data-page="poster">
 <header class="pagehead"><div class="wrap">
-  <span class="eyebrow">১০টি পোস্টার · ৫টি লিফলেট · কভার · ফ্রেম · ফেস্টুন</span>
+  <span class="eyebrow">১০টি পোস্টার · ৫টি লিফলেট · ফেস্টুন · কভার · ফ্রেম</span>
   <h1>ফ্রি <span class="acc">পোস্টার ও লিফলেট</span> মেকার</h1>
   <p>নিজের ছবি, নাম আর প্রতীক দিন — ডিজাইন সঙ্গে সঙ্গে তৈরি। ছবি ডাউনলোড করে ফেসবুক-হোয়াটসঅ্যাপে দিন, লিফলেট সরাসরি প্রিন্ট করুন। ছবি কোথাও আপলোড হয় না।</p>
 </div></header>
@@ -80,10 +82,10 @@
             <label><input type="radio" name="post" value="সংরক্ষিত নারী সদস্য"><span>সংরক্ষিত নারী সদস্য</span></label>
           </div></div>
         <label class="f">প্রার্থীর নাম<input type="text" id="name" placeholder="যেমন: মোঃ আব্দুল করিম"></label>
-        <label class="f">নামের উপরের ছোট পরিচয় <small>(ইচ্ছা হলে)</small><input type="text" id="title" placeholder="যেমন: জনগণের সেবক, সাবেক চেয়ারম্যান"></label>
+        <label class="f">ছোট পরিচয় <small>(ইচ্ছা হলে)</small><input type="text" id="title" placeholder="যেমন: সৎ, নির্ভীক, তরুণ সমাজসেবক"></label>
         <div class="two">
           <label class="f">ইউনিয়ন<input type="text" id="union" placeholder="যেমন: ৫ নং পাঁচথুবী"></label>
-          <label class="f" id="wardw" hidden>ওয়ার্ড নং<input type="text" id="ward" inputmode="numeric" placeholder="যেমন: ৩"></label>
+          <label class="f" id="wardw" hidden><span id="wardl">ওয়ার্ড নং</span><input type="text" id="ward" placeholder="যেমন: ৩"></label>
           <label class="f">উপজেলা<input type="text" id="upazila" placeholder="যেমন: আদর্শ সদর"></label>
           <label class="f">জেলা<input type="text" id="district" placeholder="যেমন: কুমিল্লা"></label>
         </div>
@@ -100,13 +102,14 @@
       <div class="grp">
         <h3><i data-i="user"></i> প্রার্থীর ছবি</h3>
         <label class="f">ছবি দিন<input type="file" id="photo" accept="image/*"></label>
-        <label class="chk"><input type="checkbox" id="cut"> ছবির ব্যাকগ্রাউন্ড কাটা আছে (PNG)</label>
+        <div class="bgr" id="bgr" hidden><span id="bgrt">ছবির পেছনের অংশ মোছা হচ্ছে…</span><button type="button" class="btn light" id="bgrb" hidden>আবার চেষ্টা করুন</button><button type="button" class="btn light" id="bgru" hidden>আসল ছবি রাখুন</button></div>
+        <label class="chk"><input type="checkbox" id="cut"> ছবির পেছনের অংশ কাটা (পোস্টারের মতো বড় ছবি)</label>
         <div class="rng">
           <span>বড়-ছোট</span><input type="range" id="zoom" min="0.6" max="2" step="0.02" value="1">
           <span>ডানে-বাঁয়ে</span><input type="range" id="px" min="-0.5" max="0.5" step="0.01" value="0">
           <span>উপরে-নিচে</span><input type="range" id="py" min="-0.5" max="0.5" step="0.01" value="0">
         </div>
-        <p class="tiny">ভালো ফল পেতে সামনের দিকে তাকানো, পরিষ্কার, কোমর পর্যন্ত ছবি দিন। ব্যাকগ্রাউন্ড ছাড়া ছবি লাগলে আমাদের হোয়াটসঅ্যাপে পাঠান, কেটে দেব।</p>
+        <p class="tiny">ছবি দিলেই পেছনের অংশ নিজে থেকে মুছে যায় — আপনার মোবাইলেই, কোথাও আপলোড হয় না (প্রথমবার একটু সময় লাগে)। সামনের দিকে তাকানো, পরিষ্কার, কোমর পর্যন্ত ছবি দিন।</p>
       </div>
 
       <div class="grp">
@@ -115,6 +118,7 @@
         <label class="f">প্রতিশ্রুতি <small>(প্রতি লাইনে একটি, সর্বোচ্চ ৬টি)</small><textarea id="commits" rows="5" placeholder="রাস্তাঘাট ও ড্রেনের উন্নয়ন&#10;ঘুষ ও দালালমুক্ত ইউনিয়ন পরিষদ"></textarea></label>
         <label class="f">নিজের পরিচয় <small>(লিফলেটের জন্য, ২-৩ লাইন)</small><textarea id="bio" rows="3" placeholder="এলাকার সন্তান হিসেবে দীর্ঘদিন মানুষের পাশে আছি…"></textarea></label>
         <label class="f">মোবাইল নম্বর <small>(ইচ্ছা হলে)</small><input type="tel" id="phone" placeholder="০১XXXXXXXXX"></label>
+        <label class="f">প্রচারে <small>(ইচ্ছা হলে — না দিলে “… ওয়ার্ডের সর্বস্তরের জনগণ”)</small><input type="text" id="prochare" placeholder="যেমন: ৩ নং ওয়ার্ডের যুবসমাজ"></label>
         <label class="f">ছাপাখানার নাম, ঠিকানা ও তারিখ <small>(লিফলেট-ফেস্টুনে আইন অনুযায়ী বাধ্যতামূলক)</small><input type="text" id="printer" placeholder="যেমন: মা প্রিন্টার্স, বুড়িচং বাজার, ১০/০১/২০২৭"></label>
       </div>
     </form>
@@ -145,7 +149,7 @@
 <div id="vp-end"></div>
 <script src="assets/site.js?v=6"></script>
 <script src="assets/bdpath.js?v=5"></script>
-<script src="assets/posterkit.js?v=5"></script>
+<script src="assets/posterkit.js?v=8"></script>
 <script>
 {
 const SYMS = {
@@ -162,7 +166,7 @@ const INFO = {
 };
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return true; } catch (e) { return false; } };
-const TXT = ["name","title","union","ward","upazila","district","slogan","commits","bio","phone","printer"];
+const TXT = ["name","title","union","ward","upazila","district","slogan","commits","bio","phone","prochare","printer"];
 let KIND = "poster", IDX = 0, data = {};
 const prm = new URLSearchParams(location.search);
 if (prm.get("k") && PK.KINDS[prm.get("k")]) KIND = prm.get("k");
@@ -173,7 +177,8 @@ function fillSym() {
   const post = pick("post"), cur = $("sym").value;
   $("sym").innerHTML = SYMS[post].map(s => '<option>' + s + '</option>').join("");
   if (SYMS[post].includes(cur)) $("sym").value = cur;
-  $("wardw").hidden = post !== "সাধারণ সদস্য";
+  $("wardw").hidden = post === "চেয়ারম্যান";
+  $("wardl").textContent = post === "সংরক্ষিত নারী সদস্য" ? "সংরক্ষিত ওয়ার্ড নং (যেমন: ১,২,৩)" : "ওয়ার্ড নং";
 }
 // restore saved
 let saved = {}; try { saved = JSON.parse(get("vp-poster") || "{}"); } catch (e) {}
@@ -254,14 +259,33 @@ $("f").addEventListener("input", e => update(!["zoom","px","py"].includes(e.targ
 document.querySelectorAll('input[name=post]').forEach(r => r.addEventListener("change", () => { fillSym(); symChanged(); }));
 async function symChanged() { data.symImg = (get("vp-symimg") && get("vp-sym") === $("sym").value) ? await loadImg(get("vp-symimg")) : null; showSym(); update(); }
 $("sym").addEventListener("change", symChanged);
-$("photo").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  const png = /png|webp/.test(f.type), url = await shrink(f, 1400, png);
-  if (png) $("cut").checked = true;
-  data.photo = await loadImg(url);
+let origUrl = null;
+async function setPhoto(url, cut) {
+  data.photo = await loadImg(url); $("cut").checked = cut;
   if (!put("vp-photo", url)) put("vp-photo", null);
   $("zoom").value = 1; $("px").value = 0; $("py").value = 0; update();
+}
+async function autoCut() {
+  $("bgr").hidden = false; $("bgrb").hidden = true; $("bgru").hidden = true; $("bgrt").textContent = "ছবির পেছনের অংশ মোছা হচ্ছে… (প্রথমবার ১০-৩০ সেকেন্ড)";
+  try {
+    const m = await import("./assets/bgremove.js?v=8");
+    const im = await loadImg(origUrl);
+    const out = await m.removeBg(im);
+    await setPhoto(out, true);
+    $("bgrt").textContent = "পেছনের অংশ মোছা হয়েছে।"; $("bgru").hidden = false;
+  } catch (err) {
+    $("bgrt").textContent = "পেছনের অংশ মোছা গেল না (ইন্টারনেট দেখুন)। আসল ছবিই ফ্রেমে বসানো হলো।"; $("bgrb").hidden = false;
+  }
+}
+$("photo").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const png = /png|webp/.test(f.type);
+  origUrl = await shrink(f, 1400, png);
+  await setPhoto(origUrl, png);
+  if (!png) autoCut();
 });
+$("bgrb").addEventListener("click", autoCut);
+$("bgru").addEventListener("click", async () => { if (origUrl) await setPhoto(origUrl, false); $("bgr").hidden = true; });
 $("symf").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
   const url = await shrink(f, 500, true);

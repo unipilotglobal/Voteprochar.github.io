@@ -137,300 +137,388 @@
   function frame4(c, W, H, m, s, col) { corner(c, m, m, s, col, 0); corner(c, W - m, m, s, col, Math.PI / 2); corner(c, W - m, H - m, s, col, Math.PI); corner(c, m, H - m, s, col, -Math.PI / 2); }
 
   /* ---------- derived text ---------- */
+  var BN = function (s) { return window.bn ? bn(s) : s; };
   function D(d) {
     var u = (d.union || "").trim(), un = u ? (/ইউনিয়ন/.test(u) ? u : u + " ইউনিয়ন") : "আপনার ইউনিয়ন";
-    var place = (d.ward ? d.ward + " নং ওয়ার্ড, " : "") + un;
+    var post = d.post || "চেয়ারম্যান", ward = (d.ward || "").trim();
     var ph = window.PH && PH[d.phase || 0], dt = "";
     if (ph) { var p = ph.vote.split("-").map(Number), wd = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"][new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()]; dt = bdate(ph.vote) + " " + bn(p[0]) + ", " + wd; }
-    var post = d.post || "চেয়ারম্যান";
+    var isM = post === "সাধারণ সদস্য", isW = post === "সংরক্ষিত নারী সদস্য";
+    var wardNo = ward ? BN(ward) : (isM ? "০" : isW ? "০" : "");
+    var wardLbl = isW ? "নং সংরক্ষিত ওয়ার্ডের" : "নং ওয়ার্ডের";
+    var postPade = isM ? "মেম্বার পদে" : isW ? "সংরক্ষিত মহিলা সদস্য পদে" : "চেয়ারম্যান পদে";
+    var unr = /ইউনিয়ন$/.test(un) ? un + "ের" : un + "-এর";
+    var where = (isM || isW) && ward ? wardNo + " " + (isW ? "নং সংরক্ষিত ওয়ার্ডের" : "নং ওয়ার্ডের") : unr;
+    var sym = d.sym || "প্রতীক";
     return {
-      name: d.name || "আপনার নাম", post: post, postLine: post + " পদপ্রার্থী", un: un, place: place,
+      name: d.name || "আপনার নাম", post: post, isM: isM, isW: isW, isC: !isM && !isW,
+      postLine: (isM ? "মেম্বার" : isW ? "মহিলা সদস্য" : "চেয়ারম্যান") + " পদপ্রার্থী", postPade: postPade,
+      wardNo: wardNo, wardLbl: wardLbl, hasWard: (isM || isW) && !!ward,
+      un: un, place: ((isM || isW) && ward ? wardNo + " " + wardLbl.replace("ওয়ার্ডের", "ওয়ার্ড") + ", " : "") + un,
+      top1: "আসন্ন " + un.replace(/ইউনিয়ন$/, "ইউনিয়ন") + " পরিষদ নির্বাচনে",
       area: [d.upazila ? d.upazila + " উপজেলা" : "", d.district ? d.district + " জেলা" : ""].filter(Boolean).join(", "),
-      title: d.title || "জনগণের সেবক", sym: d.sym || "প্রতীক", symLine: (d.sym || "প্রতীক") + " মার্কায় ভোট দিন",
+      title: d.title || "সৎ, যোগ্য ও জনদরদি সমাজসেবক",
+      sym: sym, markay: sym + " মার্কায়", symLine: sym + " মার্কায় ভোট দিন",
+      appeal: "আপনার মূল্যবান ভোট দিয়ে " + where + " জনগণের সেবা করার সুযোগ দিন।",
+      jayi: sym + " মার্কায় ভোট দিয়ে জয়যুক্ত করুন",
       slogan: d.slogan || "উন্নয়নের পথে, সবার সাথে", date: dt, dateShort: ph ? "ভোট " + bdate(ph.vote) : "",
-      elec: "ইউনিয়ন পরিষদ নির্বাচন ২০২৭", phone: d.phone ? bn(d.phone) : "",
+      elec: "ইউনিয়ন পরিষদ নির্বাচন ২০২৭", phone: d.phone ? BN(d.phone) : "",
+      prochare: d.prochare || ((isM || isW) && ward ? wardNo + " নং ওয়ার্ডের সর্বস্তরের জনগণ" : unr + " সর্বস্তরের জনগণ"),
       commits: (d.commits && d.commits.length ? d.commits : ["রাস্তাঘাট ও ড্রেনের উন্নয়ন", "ঘুষ ও দালালমুক্ত ইউনিয়ন পরিষদ", "সরকারি ভাতা সঠিক মানুষের হাতে", "যুবকদের কাজের সুযোগ", "নারী ও শিশুর নিরাপত্তা"]).slice(0, 6),
-      bio: d.bio || "এলাকার সন্তান হিসেবে দীর্ঘদিন মানুষের পাশে আছি। আপনাদের দোয়া ও সমর্থন পেলে সৎ ও স্বচ্ছভাবে ইউনিয়নের উন্নয়নে কাজ করব।",
+      bio: d.bio || "এলাকার সন্তান হিসেবে দীর্ঘদিন মানুষের পাশে আছি। আপনাদের দোয়া ও সমর্থন পেলে সৎ ও স্বচ্ছভাবে এলাকার উন্নয়নে কাজ করব।",
       printer: d.printer || "ছাপাখানার নাম, ঠিকানা ও তারিখ এখানে লিখুন"
     };
   }
+  var H1 = '"Noto Serif Bengali","Anek Bangla",serif', H2 = '"Baloo Da 2","Anek Bangla",sans-serif';
+
+  /* big cut-out photo anchored at the bottom of a box (no frame), like printed election posters */
+  function cutout(c, d, x, y, w, h, o) {
+    o = o || {};
+    if (!d.photo || !d.cut) return photo(c, d, o.fallback || "rounded", x + w * 0.06, y + h * 0.04, w * 0.88, h * 0.92, { gray: o.gray, ring: o.ring == null ? 8 : o.ring, ringC: o.ringC || "#fff", ph: o.ph, phFg: o.phFg });
+    var im = d.photo, s = Math.min(w / im.width, h / im.height) * (d.zoom || 1);
+    var iw = im.width * s, ih = im.height * s, ix = x + (w - iw) / 2 + (d.px || 0) * w, iy = y + h - ih + (d.py || 0) * h;
+    c.save();
+    if (o.clip) { c.beginPath(); c.rect(o.clip[0], o.clip[1], o.clip[2], o.clip[3]); c.clip(); }
+    if (o.gray) c.filter = "grayscale(1) contrast(1.1)";
+    if (o.glow) { c.shadowColor = o.glow; c.shadowBlur = w * 0.03; }
+    else { c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = w * 0.04; c.shadowOffsetY = w * 0.01; }
+    c.drawImage(im, ix, iy, iw, ih);
+    c.restore();
+  }
+  /* official-style symbol circle: picture (if uploaded) + "<name> মার্কায়" */
+  function sym2(c, d, x, cx, cy, r, o) {
+    o = o || {};
+    var ink = o.ink || "#111", bg = o.bg || "#fff";
+    c.save();
+    if (o.ring !== false) { c.beginPath(); c.arc(cx, cy, r + (o.rw || r * 0.06), 0, Math.PI * 2); c.fillStyle = o.ring || ink; c.fill(); }
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = bg; c.fill();
+    if (d.symImg) {
+      c.save(); c.beginPath(); c.arc(cx, cy, r * 0.96, 0, Math.PI * 2); c.clip();
+      if (o.gray) c.filter = "grayscale(1)";
+      var im = d.symImg, s = Math.min(r * 1.3 / im.width, r * 0.95 / im.height);
+      c.drawImage(im, cx - im.width * s / 2, cy - r * 0.72, im.width * s, im.height * s); c.restore();
+      T(c, x.sym, cx, cy + r * 0.48, { size: r * 0.3, w: 800, f: H2, c: ink, a: "center", maxW: r * 1.6, min: r * 0.14 });
+      T(c, "মার্কায়", cx, cy + r * 0.74, { size: r * 0.2, w: 700, f: H2, c: ink, a: "center" });
+    } else {
+      T(c, x.sym, cx, cy + r * 0.08, { size: r * 0.5, w: 800, f: H2, c: ink, a: "center", maxW: r * 1.6, min: r * 0.2 });
+      T(c, "মার্কায়", cx, cy + r * 0.5, { size: r * 0.26, w: 700, f: H2, c: o.sub || ink, a: "center" });
+    }
+    c.restore();
+  }
+  /* "০৮ নং ওয়ার্ডের / মেম্বার পদে" block, or "চেয়ারম্যান পদে" */
+  function postBlock(c, x, X, Y, o) {
+    var col = o.c || "#fff", box = o.box || "#fff", boxT = o.boxT || "#111", size = o.size || 70, maxW = o.maxW || 500, a = o.a || "left";
+    if (x.hasWard) {
+      c.font = font(800, size * 1.25, H2); var nw = Math.max(c.measureText(x.wardNo).width + size * 0.4, size * 1.2);
+      var bx = a === "right" ? X - maxW : X;
+      rr(c, bx, Y - size * 1.12, nw, size * 1.36, 6); c.fillStyle = box; c.fill();
+      T(c, x.wardNo, bx + nw / 2, Y + size * 0.04, { size: size * 1.2, w: 800, f: H2, c: boxT, a: "center" });
+      T(c, x.wardLbl, bx + nw + size * 0.25, Y - size * 0.05, { size: size * 0.72, w: 700, f: H1, c: col, maxW: maxW - nw - size * 0.3 });
+      T(c, x.postPade, a === "right" ? X : X, Y + size * 1.15, { size: size * 1.05, w: 900, f: H1, c: col, a: a, maxW: maxW });
+      return Y + size * 1.4;
+    }
+    T(c, x.postPade, X, Y, { size: size * 1.15, w: 900, f: H1, c: col, a: a, maxW: maxW });
+    return Y + size * 0.4;
+  }
+  function brush(c, x0, y0, x1, y1, w, col, seed) { // rough brush stroke
+    c.save(); c.strokeStyle = col; c.lineCap = "round";
+    for (var k = 0; k < 9; k++) {
+      var off = (k - 4) * w / 9, j = Math.sin(seed + k * 1.7) * w * 0.12;
+      c.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(seed + k));
+      c.lineWidth = w / 7 + Math.abs(Math.cos(k + seed)) * w / 9;
+      c.beginPath(); c.moveTo(x0 + j, y0 + off); c.bezierCurveTo(x0 + (x1 - x0) * 0.35, y0 + off - w * 0.3 + j, x0 + (x1 - x0) * 0.7, y1 + off + w * 0.25, x1 - j * 2, y1 + off); c.stroke();
+    }
+    c.restore();
+  }
+  function poly(c, pts, fill) { c.beginPath(); c.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fillStyle = fill; c.fill(); }
+  function footer(c, W, H, x, o) {
+    o = o || {}; var col = o.c || "#333", size = o.size || 24;
+    T(c, "প্রচারে: " + x.prochare, o.left || 40, H - (o.bottom || 28), { size: size, w: 600, f: F.b, c: col, maxW: W * 0.5 - 50 });
+    if (o.printer) T(c, "মুদ্রণে: " + x.printer, W - (o.left || 40), H - (o.bottom || 28), { size: size * 0.85, w: 500, f: F.b, c: col, a: "right", maxW: W * 0.48 });
+  }
 
   /* =========================================================
-     DIGITAL POSTERS 1080 x 1350 (for Facebook / WhatsApp)
+     DIGITAL POSTERS 1080 x 1350 — in the style of Bangladeshi election posters
      ========================================================= */
   var POSTERS = [
-  { n: "সবুজ-লাল ক্লাসিক", f: function (c, W, H, d, x) {
-      bg(c, W, H, lin(c, 0, 0, W, H, ["#0c7a58", "#06402f"]));
-      map(c, -120, 120, 760, "#fff", .06); stripes(c, W, H, "#fff", 46, .03);
-      rings(c, 790, 470, 300, 60, 5, "#fff", .06, 3);
-      c.fillStyle = "#e8243a"; c.fillRect(0, 0, W, 14); c.fillStyle = "#f6c445"; c.fillRect(0, H - 14, W, 14);
-      T(c, x.elec, 60, 100, { size: 40, w: 600, c: "#f6d77a", f: F.b, maxW: 600 });
-      photo(c, d, "arch", 560, 150, 450, 620, { ring: 12, ringC: "#f6c445" });
-      ribbon(c, 0, 640, 700, 96, "#e8243a");
-      T(c, x.postLine, 60, 705, { size: 52, w: 700, c: "#fff", maxW: 590 });
-      T(c, x.name, 60, 860, { size: 104, w: 800, c: "#fff", maxW: 960, shadow: "rgba(0,0,0,.35)" });
-      c.fillStyle = "#e8243a"; c.fillRect(64, 890, 220, 10);
-      T(c, x.place, 60, 960, { size: 46, w: 600, c: "#f6d77a", f: F.b, maxW: 960 });
-      T(c, x.area, 60, 1012, { size: 34, w: 500, c: "rgba(255,255,255,.8)", f: F.b, maxW: 960 });
-      symbol(c, d, 170, 1150, 110, {});
-      T(c, x.sym, 310, 1135, { size: 78, w: 800, c: "#f6c445", maxW: 700 });
-      T(c, "মার্কায় ভোট দিন", 310, 1205, { size: 48, w: 700, c: "#fff", maxW: 700 });
-      if (x.dateShort) { rr(c, 640, 1240, 380, 70, 35); c.fillStyle = "#fff"; c.fill(); T(c, x.dateShort, 830, 1290, { size: 36, w: 700, c: "#0a3d2e", a: "center", maxW: 350 }); }
+  { n: "সাদা-কালো ডায়াগোনাল", f: function (c, W, H, d, x) {
+      bg(c, W, H, "#fff");
+      poly(c, [0, 300, 560, 300, 820, 870, 0, 870], "#3a3a3a");
+      poly(c, [620, 0, 760, 0, 1080, 560, 1080, 820], "#d9d9d9");
+      poly(c, [860, 0, 1080, 0, 1080, 320], "#efefef");
+      poly(c, [0, 1060, 220, 1060, 380, 1350, 0, 1350], "#4a4a4a");
+      poly(c, [0, 1010, 120, 1010, 300, 1350, 160, 1350], "#e6e6e6");
+      rr(c, 440, 70, 560, 50, 4); c.fillStyle = "#e9e9e9"; c.fill();
+      T(c, x.title, 720, 106, { size: 28, w: 700, f: F.b, c: "#111", a: "center", maxW: 520 });
+      T(c, "আসন্ন " + x.un, 60, 190, { size: 40, w: 500, f: F.b, c: "#111", maxW: 520 });
+      T(c, "পরিষদ নির্বাচনে", 60, 250, { size: 54, w: 800, f: H2, c: "#111", maxW: 520 });
+      cutout(c, d, 470, 250, 610, 640, { gray: true, clip: [0, 0, W, 870], fallback: "rect" });
+      postBlock(c, x, 60, 470, { size: 64, maxW: 480, box: "#fff", boxT: "#111" });
+      sym2(c, d, x, 200, 720, 125, { ring: "#111", gray: true });
+      poly(c, [230, 870, 1080, 870, 1080, 1060, 330, 1060], "#111");
+      T(c, x.name, 1030, 960, { size: 80, w: 800, f: H2, c: "#fff", a: "right", maxW: 700 });
+      T(c, "-কে " + x.markay + " ভোট দিন", 1030, 1030, { size: 44, w: 700, f: F.b, c: "#fff", a: "right", maxW: 700 });
+      wrap(c, x.appeal, 1030, 1130, 600, 48, { size: 36, w: 700, c: "#111", a: "right", maxLines: 3 });
+      if (x.dateShort) T(c, x.dateShort, 1030, 1290, { size: 34, w: 800, f: H2, c: "#111", a: "right" });
+      T(c, "প্রচারে: " + x.prochare, 1030, H - 22, { size: 22, w: 600, f: F.b, c: "#444", a: "right", maxW: 600 });
   } },
-  { n: "সাদা পরিচ্ছন্ন", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#fbfaf6"); dots(c, W, H, "#0b6b4f", 36, 2, .08);
-      c.fillStyle = "#0b6b4f"; c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 330); c.quadraticCurveTo(W / 2, 430, 0, 330); c.fill();
-      map(c, 700, -40, 420, "#fff", .08);
-      T(c, x.elec, W / 2, 90, { size: 44, w: 600, c: "#f6d77a", a: "center", f: F.b, maxW: 900 });
-      T(c, x.title, W / 2, 160, { size: 40, w: 500, c: "#fff", a: "center", f: F.b, maxW: 900 });
-      photo(c, d, "circle", W / 2 - 230, 210, 460, 460, { ring: 14, ringC: "#fff" });
-      c.beginPath(); c.arc(W / 2, 440, 252, 0, 7); c.strokeStyle = "#e8243a"; c.lineWidth = 6; c.stroke();
-      T(c, x.name, W / 2, 790, { size: 96, w: 800, c: "#0a3d2e", a: "center", maxW: 980 });
-      rr(c, W / 2 - 250, 818, 500, 70, 35); c.fillStyle = "#e8243a"; c.fill();
-      T(c, x.postLine, W / 2, 866, { size: 40, w: 700, c: "#fff", a: "center", maxW: 460 });
-      T(c, x.place, W / 2, 950, { size: 44, w: 600, c: "#14231c", a: "center", f: F.b, maxW: 980 });
-      T(c, x.area, W / 2, 1000, { size: 32, w: 500, c: "#5b6b63", a: "center", f: F.b, maxW: 980 });
-      rr(c, 80, 1050, W - 160, 230, 30); c.fillStyle = "#0b6b4f"; c.fill();
-      symbol(c, d, 230, 1165, 92, {});
-      T(c, x.sym, 360, 1150, { size: 70, w: 800, c: "#f6c445", maxW: 600 });
-      T(c, "মার্কায় ভোট দিন" + (x.dateShort ? " · " + x.dateShort : ""), 360, 1215, { size: 38, w: 600, c: "#fff", maxW: 600 });
+  { n: "সবুজ-লাল ডায়াগোনাল", f: function (c, W, H, d, x) {
+      bg(c, W, H, "#fff"); dots(c, W, H, "#0b6b4f", 34, 1.6, .08);
+      poly(c, [0, 280, 600, 280, 840, 900, 0, 900], "#0b6b4f");
+      map(c, -60, 300, 520, "#fff", .07);
+      poly(c, [640, 0, 800, 0, 1080, 520, 1080, 800], "#e9f5ef");
+      poly(c, [0, 1080, 240, 1080, 400, 1350, 0, 1350], "#0b6b4f");
+      poly(c, [0, 1030, 130, 1030, 320, 1350, 180, 1350], "#f6c445");
+      T(c, x.top1, 60, 200, { size: 42, w: 700, f: F.b, c: "#0a3d2e", maxW: 560 });
+      T(c, x.elec, 60, 250, { size: 28, w: 600, f: F.b, c: "#5b6b63", maxW: 560 });
+      cutout(c, d, 460, 230, 620, 670, { clip: [0, 0, W, 900], fallback: "arch" });
+      postBlock(c, x, 60, 480, { size: 64, maxW: 480, c: "#fff", box: "#f6c445", boxT: "#0a3d2e" });
+      sym2(c, d, x, 200, 740, 125, { ring: "#f6c445", ink: "#0a3d2e" });
+      poly(c, [250, 900, 1080, 900, 1080, 1090, 350, 1090], "#e8243a");
+      T(c, x.name, 1030, 990, { size: 80, w: 800, f: H2, c: "#fff", a: "right", maxW: 680 });
+      T(c, x.title, 1030, 1056, { size: 36, w: 600, f: F.b, c: "#ffe1e5", a: "right", maxW: 680 });
+      wrap(c, x.appeal, 1030, 1150, 620, 42, { size: 31, w: 700, c: "#0a3d2e", a: "right", maxLines: 3 });
+      if (x.dateShort) { rr(c, 700, 1260, 330, 60, 30); c.fillStyle = "#0b6b4f"; c.fill(); T(c, x.dateShort, 865, 1302, { size: 30, w: 700, f: F.b, c: "#fff", a: "center" }); }
+  } },
+  { n: "হলুদ-কালো পোস্টার", f: function (c, W, H, d, x) {
+      bg(c, W, H, "#fff");
+      c.fillStyle = "#111"; c.fillRect(0, 0, W, 16);
+      T(c, x.top1, W - 50, 90, { size: 36, w: 700, f: F.b, c: "#111", a: "right", maxW: 640 });
+      T(c, x.area || x.elec, W - 50, 140, { size: 28, w: 500, f: F.b, c: "#444", a: "right", maxW: 640 });
+      cutout(c, d, 0, 160, 600, 760, { fallback: "rounded" });
+      var y = 300;
+      if (x.hasWard) { rr(c, 640, y - 100, 160, 130, 8); c.fillStyle = "#111"; c.fill(); T(c, x.wardNo, 720, y + 4, { size: 110, w: 800, f: H2, c: "#ffd400", a: "center", maxW: 150 }); T(c, x.wardLbl.replace("নং ", ""), 820, y - 10, { size: 52, w: 800, f: H1, c: "#111", maxW: 220 }); y += 110; }
+      rr(c, 640, y - 60, 390, 84, 10); c.fillStyle = "#ffd400"; c.fill();
+      T(c, x.postLine, 835, y, { size: 44, w: 800, f: H2, c: "#111", a: "center", maxW: 360 });
+      wrap(c, x.title, 640, y + 80, 400, 46, { size: 34, w: 600, c: "#333", maxLines: 3 });
+      sym2(c, d, x, 860, 720, 150, { ring: "#111" });
+      c.fillStyle = "#111"; c.fillRect(0, 920, W, 230);
+      T(c, x.markay, 540, 990, { size: 50, w: 800, f: H2, c: "#ffd400", a: "center", maxW: 900 });
+      T(c, x.name + " -কে", 540, 1100, { size: 100, w: 900, f: H1, c: "#fff", a: "center", maxW: 1000 });
+      wrap(c, x.appeal, 540, 1215, 960, 48, { size: 36, w: 700, c: "#111", a: "center", maxLines: 2 });
+      c.fillStyle = "#ffd400"; c.fillRect(0, H - 60, W, 60);
+      T(c, x.dateShort ? x.dateShort + " · " + x.elec : x.elec, 540, H - 20, { size: 30, w: 700, f: F.b, c: "#111", a: "center", maxW: 1000 });
+  } },
+  { n: "লাল সূর্য", f: function (c, W, H, d, x) {
+      bg(c, W, H, lin(c, 0, 0, 0, H, ["#0b7a57", "#04432f"]));
+      map(c, 540, 300, 560, "#000", .1); stripes(c, W, H, "#fff", 40, .03);
+      T(c, x.top1, 540, 90, { size: 40, w: 700, f: F.b, c: "#fff", a: "center", maxW: 980 });
+      c.beginPath(); c.arc(540, 520, 330, 0, Math.PI * 2); c.fillStyle = "#e8243a"; c.fill();
+      rings(c, 540, 520, 350, 30, 4, "#fff", .1, 2);
+      cutout(c, d, 190, 160, 700, 760, { clip: [0, 0, W, 900], fallback: "circle" });
+      c.fillStyle = "#fff"; c.fillRect(0, 900, W, 450);
+      poly(c, [0, 900, W, 900, W, 920, 0, 940], "#f6c445");
+      T(c, x.name, 60, 1025, { size: 86, w: 900, f: H1, c: "#0a3d2e", maxW: 680 });
+      T(c, x.postLine + " · " + x.place, 60, 1090, { size: 36, w: 700, f: F.b, c: "#e8243a", maxW: 680 });
+      wrap(c, x.appeal, 60, 1160, 660, 46, { size: 34, w: 600, c: "#14231c", maxLines: 2 });
+      T(c, x.slogan, 60, 1290, { size: 38, w: 400, f: F.g, c: "#0b6b4f", maxW: 660 });
+      sym2(c, d, x, 900, 1110, 135, { ring: "#0b6b4f", ink: "#0a3d2e" });
+      if (x.dateShort) T(c, x.dateShort, 900, 1300, { size: 30, w: 700, f: F.b, c: "#e8243a", a: "center" });
+  } },
+  { n: "ব্রাশ স্ট্রোক", f: function (c, W, H, d, x) {
+      bg(c, W, H, "#fbfaf4");
+      brush(c, -40, 250, 1120, 170, 200, "#0b6b4f", 1);
+      brush(c, -40, 980, 1120, 900, 170, "#e8243a", 3);
+      cutout(c, d, 470, 150, 610, 760, { fallback: "arch" });
+      T(c, x.top1, 50, 80, { size: 34, w: 700, f: F.b, c: "#0a3d2e", maxW: 980 });
+      T(c, x.postLine, 50, 250, { size: 70, w: 400, f: F.g, c: "#fff", maxW: 520 });
+      T(c, x.title, 50, 380, { size: 34, w: 600, f: F.b, c: "#333", maxW: 460 });
+      T(c, x.name, 50, 470, { size: 84, w: 900, f: H1, c: "#0a3d2e", maxW: 460, min: 40 });
+      T(c, x.place, 50, 540, { size: 34, w: 600, f: F.b, c: "#e8243a", maxW: 460 });
+      sym2(c, d, x, 220, 730, 140, { ring: "#0a3d2e", ink: "#0a3d2e" });
+      T(c, x.jayi, 540, 960, { size: 54, w: 800, f: H2, c: "#fff", a: "center", maxW: 980 });
+      wrap(c, x.appeal, 540, 1110, 940, 50, { size: 38, w: 700, c: "#14231c", a: "center", maxLines: 2 });
+      if (x.dateShort) T(c, x.dateShort, 540, 1240, { size: 44, w: 800, f: H2, c: "#0b6b4f", a: "center" });
+      footer(c, W, H, x, { c: "#555", size: 24 });
   } },
   { n: "রাজকীয় নীল-সোনালি", f: function (c, W, H, d, x) {
-      bg(c, W, H, rad(c, W / 2, 500, 900, "#16407a", "#0a1f3f"));
-      map(c, 280, 220, 520, "#f2c14e", .07);
-      c.strokeStyle = "#e3b64a"; c.lineWidth = 4; c.strokeRect(30, 30, W - 60, H - 60); c.lineWidth = 1.5; c.strokeRect(44, 44, W - 88, H - 88);
-      frame4(c, W, H, 56, 70, "#e3b64a");
-      T(c, "সকলের দোয়া ও সমর্থন প্রার্থী", W / 2, 140, { size: 44, w: 600, c: "#f2d27a", a: "center", f: F.s, maxW: 880 });
-      photo(c, d, "arch", W / 2 - 200, 180, 400, 480, { ring: 10, ringC: "#e3b64a" });
-      T(c, x.name, W / 2, 790, { size: 100, w: 700, c: "#fff", a: "center", f: F.s, maxW: 940 });
-      T(c, x.postLine, W / 2, 860, { size: 52, w: 700, c: "#f2c14e", a: "center", maxW: 900 });
-      T(c, x.place, W / 2, 930, { size: 42, w: 500, c: "#fff", a: "center", f: F.b, maxW: 900 });
-      c.fillStyle = "#e3b64a"; c.fillRect(W / 2 - 160, 965, 320, 3);
-      symbol(c, d, W / 2, 1100, 105, { ring: "#e3b64a" });
-      T(c, x.symLine, W / 2, 1265, { size: 54, w: 800, c: "#f2c14e", a: "center", maxW: 900 });
+      bg(c, W, H, rad(c, 540, 500, 900, "#17478a", "#0a1f3f"));
+      map(c, 520, 120, 540, "#f2c14e", .07);
+      c.strokeStyle = "#e3b64a"; c.lineWidth = 4; c.strokeRect(26, 26, W - 52, H - 52); frame4(c, W, H, 44, 60, "#e3b64a");
+      T(c, "সকলের দোয়া ও সমর্থন প্রার্থী", 540, 120, { size: 42, w: 700, f: H1, c: "#f2d27a", a: "center", maxW: 900 });
+      T(c, x.top1, 540, 175, { size: 32, w: 500, f: F.b, c: "#dbe6f5", a: "center", maxW: 900 });
+      c.beginPath(); c.arc(540, 520, 300, 0, Math.PI * 2); c.fillStyle = "rgba(242,193,78,.12)"; c.fill();
+      cutout(c, d, 230, 210, 620, 640, { glow: "rgba(242,193,78,.55)", fallback: "arch", ringC: "#e3b64a" });
+      rr(c, 60, 850, 960, 120, 14); c.fillStyle = lin(c, 0, 850, 0, 970, ["#f6d77a", "#c9962e"]); c.fill();
+      T(c, x.name, 540, 935, { size: 80, w: 900, f: H1, c: "#0a1f3f", a: "center", maxW: 920 });
+      T(c, x.postLine + " · " + x.place, 540, 1030, { size: 38, w: 700, f: F.b, c: "#fff", a: "center", maxW: 960 });
+      sym2(c, d, x, 220, 1170, 105, { ring: "#e3b64a", ink: "#0a1f3f" });
+      wrap(c, x.appeal, 350, 1135, 680, 42, { size: 32, w: 600, c: "#f2d27a", maxLines: 3 });
+      if (x.dateShort) T(c, x.dateShort, 350, 1280, { size: 36, w: 800, f: H2, c: "#fff" });
   } },
-  { n: "পতাকার রঙে", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#006a4e"); map(c, 560, 600, 560, "#000", .08);
-      c.beginPath(); c.arc(W / 2 - 40, 470, 360, 0, 7); c.fillStyle = "#e8243a"; c.fill();
-      rings(c, W / 2 - 40, 470, 380, 34, 4, "#fff", .08, 2);
-      photo(c, d, "circle", W / 2 - 340, 170, 600, 600, { ring: 0 });
-      c.fillStyle = "#fff"; rr(c, 0, 850, W, 500, 0); c.fill();
-      c.fillStyle = "#f6c445"; c.fillRect(0, 850, W, 12);
-      T(c, x.elec, 60, 80, { size: 36, w: 600, c: "#fff", f: F.b, maxW: 700 });
-      T(c, x.name, 60, 960, { size: 92, w: 800, c: "#006a4e", maxW: 690 });
-      T(c, x.postLine, 60, 1030, { size: 46, w: 700, c: "#e8243a", maxW: 690 });
-      T(c, x.place, 60, 1090, { size: 38, w: 600, c: "#14231c", f: F.b, maxW: 690 });
-      T(c, x.area, 60, 1135, { size: 30, w: 500, c: "#5b6b63", f: F.b, maxW: 690 });
-      T(c, x.slogan, 60, 1230, { size: 40, w: 400, c: "#006a4e", f: F.g, maxW: 690 });
-      symbol(c, d, 900, 1060, 120, { ring: "#006a4e" });
-      T(c, "মার্কায় ভোট দিন", 900, 1235, { size: 40, w: 800, c: "#e8243a", a: "center", maxW: 300 });
-      if (x.dateShort) T(c, x.dateShort, 900, 1290, { size: 30, w: 600, c: "#14231c", a: "center", f: F.b, maxW: 300 });
-  } },
-  { n: "মেরুন-হলুদ", f: function (c, W, H, d, x) {
-      bg(c, W, H, lin(c, 0, 0, 0, H, ["#7a0f22", "#4a0714"])); stripes(c, W, H, "#ffd34d", 70, .06);
-      c.fillStyle = "#ffd34d"; c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 150); c.lineTo(0, 230); c.fill();
-      T(c, x.elec, 60, 100, { size: 46, w: 800, c: "#4a0714", maxW: 960 });
-      T(c, x.place, 60, 160, { size: 34, w: 600, c: "#4a0714", f: F.b, maxW: 800 });
-      photo(c, d, "rounded", 60, 280, 500, 620, { ring: 10, ringC: "#ffd34d" });
-      T(c, x.postLine, 600, 340, { size: 42, w: 700, c: "#ffd34d", maxW: 440 });
-      var y = 420; d.name && d.name.split(" ").length > 2 ? 0 : 0;
-      T(c, x.name, 600, y, { size: 74, w: 800, c: "#fff", maxW: 440, min: 34 });
-      wrap(c, x.slogan, 600, 500, 430, 52, { size: 40, w: 400, c: "#ffe7a3", f: F.g, maxLines: 3 });
-      symbol(c, d, 790, 760, 130, { ring: "#ffd34d" });
-      rr(c, 60, 950, W - 120, 150, 24); c.fillStyle = "#ffd34d"; c.fill();
-      T(c, x.symLine, W / 2, 1050, { size: 76, w: 800, c: "#4a0714", a: "center", maxW: W - 180 });
-      T(c, x.date || x.area, W / 2, 1200, { size: 42, w: 600, c: "#fff", a: "center", f: F.b, maxW: 960 });
-      T(c, x.title, W / 2, 1270, { size: 34, w: 500, c: "#ffd34d", a: "center", f: F.b, maxW: 960 });
-  } },
-  { n: "ভোটের দিন মনে রাখুন", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#0a3d2e"); map(c, 200, 120, 700, "#fff", .05);
-      c.fillStyle = "#f6c445"; c.fillRect(0, 0, W, 520);
-      ballot(c, 70, 70, 150, "#0a3d2e");
-      T(c, "ভোটের তারিখ মনে রাখুন", 250, 150, { size: 54, w: 800, c: "#0a3d2e", maxW: 770 });
-      var dd = x.dateShort ? x.dateShort.replace("ভোট ", "") : "ভোটের দিন";
-      T(c, dd, W / 2, 360, { size: 170, w: 800, c: "#0a3d2e", a: "center", maxW: 960 });
-      T(c, x.date ? x.date.split(", ")[1] || "" : "", W / 2, 450, { size: 50, w: 700, c: "#7a5600", a: "center", maxW: 900 });
-      photo(c, d, "circle", 60, 570, 300, 300, { ring: 8, ringC: "#f6c445" });
-      T(c, x.name, 400, 680, { size: 72, w: 800, c: "#fff", maxW: 620 });
-      T(c, x.postLine, 400, 750, { size: 42, w: 700, c: "#f6c445", maxW: 620 });
-      T(c, x.place, 400, 810, { size: 36, w: 500, c: "rgba(255,255,255,.85)", f: F.b, maxW: 620 });
-      symbol(c, d, W / 2, 1050, 125, {});
-      T(c, x.symLine, W / 2, 1250, { size: 66, w: 800, c: "#fff", a: "center", maxW: 960 });
+  { n: "মেরুন-সোনালি", f: function (c, W, H, d, x) {
+      bg(c, W, H, lin(c, 0, 0, W, H, ["#8a1328", "#3d0611"])); stripes(c, W, H, "#ffd34d", 60, .05);
+      poly(c, [0, 0, 1080, 0, 1080, 130, 0, 210], "#ffd34d");
+      T(c, x.top1, 50, 90, { size: 40, w: 800, f: H2, c: "#3d0611", maxW: 980 });
+      T(c, x.area || x.elec, 50, 145, { size: 28, w: 600, f: F.b, c: "#3d0611", maxW: 700 });
+      cutout(c, d, 0, 230, 620, 720, { glow: "rgba(255,211,77,.45)", fallback: "rounded", ringC: "#ffd34d" });
+      postBlock(c, x, 1030, 380, { size: 58, maxW: 440, a: "right", c: "#ffd34d", box: "#ffd34d", boxT: "#3d0611" });
+      T(c, x.title, 1030, 560, { size: 30, w: 600, f: F.b, c: "#ffe7a3", a: "right", maxW: 440 });
+      sym2(c, d, x, 830, 760, 145, { ring: "#ffd34d", ink: "#3d0611" });
+      c.fillStyle = "#ffd34d"; c.fillRect(0, 950, W, 170);
+      T(c, x.name + " -কে", 540, 1065, { size: 92, w: 900, f: H1, c: "#3d0611", a: "center", maxW: 1000 });
+      T(c, x.jayi, 540, 1200, { size: 46, w: 800, f: H2, c: "#fff", a: "center", maxW: 1000 });
+      T(c, x.date || x.slogan, 540, 1280, { size: 32, w: 600, f: F.b, c: "#ffe7a3", a: "center", maxW: 1000 });
   } },
   { n: "প্রতিশ্রুতির তালিকা", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#f4f7f5"); c.fillStyle = "#0b6b4f"; c.fillRect(0, 0, W, 360); map(c, 760, 20, 320, "#fff", .1);
-      photo(c, d, "circle", 60, 60, 250, 250, { ring: 8 });
-      T(c, x.name, 350, 160, { size: 70, w: 800, c: "#fff", maxW: 680 });
-      T(c, x.postLine, 350, 225, { size: 40, w: 700, c: "#f6c445", maxW: 680 });
-      T(c, x.place, 350, 285, { size: 34, w: 500, c: "#e9f5ef", f: F.b, maxW: 680 });
-      T(c, "নির্বাচিত হলে যা করব", 60, 460, { size: 58, w: 800, c: "#0a3d2e", maxW: 960 });
-      c.fillStyle = "#e8243a"; c.fillRect(62, 485, 160, 8);
-      var y = 560;
+      bg(c, W, H, "#f4f7f5");
+      poly(c, [0, 0, 1080, 0, 1080, 380, 0, 470], "#0b6b4f"); map(c, 780, 20, 300, "#fff", .1);
+      cutout(c, d, 650, 60, 430, 420, { clip: [0, 0, W, 470], fallback: "circle" });
+      T(c, x.postLine, 50, 110, { size: 40, w: 700, f: F.b, c: "#f6c445", maxW: 600 });
+      T(c, x.name, 50, 210, { size: 76, w: 900, f: H1, c: "#fff", maxW: 600 });
+      T(c, x.place, 50, 280, { size: 34, w: 600, f: F.b, c: "#e9f5ef", maxW: 600 });
+      T(c, "নির্বাচিত হলে যা করব", 50, 560, { size: 58, w: 800, f: H2, c: "#0a3d2e", maxW: 980 });
+      c.fillStyle = "#e8243a"; c.fillRect(52, 585, 160, 8);
+      var y = 670;
       x.commits.slice(0, 5).forEach(function (t, i) {
-        rr(c, 60, y - 50, W - 120, 92, 18); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = "#e1e8e4"; c.lineWidth = 2; c.stroke();
-        c.beginPath(); c.arc(116, y - 4, 28, 0, 7); c.fillStyle = "#0b6b4f"; c.fill(); check(c, 102, y - 4, 26, "#fff");
-        T(c, t, 166, y + 10, { size: 40, w: 600, c: "#14231c", f: F.b, maxW: W - 260 });
-        y += 110;
+        rr(c, 50, y - 52, W - 100, 90, 16); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = "#dbe5df"; c.lineWidth = 2; c.stroke();
+        rr(c, 50, y - 52, 90, 90, 16); c.fillStyle = "#0b6b4f"; c.fill();
+        T(c, bn(i + 1), 95, y + 14, { size: 46, w: 800, f: H2, c: "#fff", a: "center" });
+        T(c, t, 165, y + 10, { size: 38, w: 600, f: F.b, c: "#14231c", maxW: W - 260 });
+        y += 104;
       });
-      rr(c, 60, 1140, W - 120, 160, 24); c.fillStyle = "#e8243a"; c.fill();
-      symbol(c, d, 170, 1220, 66, {});
-      T(c, x.symLine, 260, 1240, { size: 56, w: 800, c: "#fff", maxW: 740 });
-      if (x.dateShort) T(c, x.dateShort, 260, 1285, { size: 28, w: 600, c: "#ffe1e5", f: F.b, maxW: 740 });
+      poly(c, [0, 1190, 1080, 1150, 1080, 1350, 0, 1350], "#e8243a");
+      sym2(c, d, x, 150, 1255, 80, {});
+      T(c, x.symLine, 260, 1270, { size: 56, w: 800, f: H2, c: "#fff", maxW: 760 });
+      if (x.dateShort) T(c, x.dateShort, 260, 1318, { size: 28, w: 600, f: F.b, c: "#ffe1e5" });
   } },
   { n: "বড় প্রতীক", f: function (c, W, H, d, x) {
-      bg(c, W, H, rad(c, W / 2, 560, 800, "#ffffff", "#e6efe9"));
-      rings(c, W / 2, 560, 250, 48, 7, "#0b6b4f", .07, 3);
-      T(c, x.elec, W / 2, 100, { size: 40, w: 600, c: "#0b6b4f", a: "center", f: F.b, maxW: 960 });
-      T(c, x.place, W / 2, 160, { size: 38, w: 600, c: "#5b6b63", a: "center", f: F.b, maxW: 960 });
-      symbol(c, d, W / 2, 520, 270, { ring: "#0b6b4f" });
-      rr(c, W / 2 - 380, 820, 760, 130, 65); c.fillStyle = "#e8243a"; c.fill();
-      T(c, x.symLine, W / 2, 908, { size: 66, w: 800, c: "#fff", a: "center", maxW: 700 });
-      photo(c, d, "circle", 80, 1010, 260, 260, { ring: 8, ringC: "#0b6b4f" });
-      T(c, x.name, 380, 1120, { size: 70, w: 800, c: "#0a3d2e", maxW: 640 });
-      T(c, x.postLine, 380, 1185, { size: 40, w: 700, c: "#e8243a", maxW: 640 });
-      if (x.dateShort) T(c, x.dateShort, 380, 1240, { size: 34, w: 600, c: "#14231c", f: F.b, maxW: 640 });
+      bg(c, W, H, rad(c, 540, 520, 820, "#ffffff", "#e3ece7"));
+      rings(c, 540, 470, 280, 46, 7, "#0b6b4f", .08, 3);
+      T(c, x.top1, 540, 90, { size: 38, w: 700, f: F.b, c: "#0b6b4f", a: "center", maxW: 980 });
+      T(c, x.postLine, 540, 150, { size: 46, w: 800, f: H2, c: "#e8243a", a: "center", maxW: 980 });
+      sym2(c, d, x, 540, 470, 260, { ring: "#0b6b4f", ink: "#0a3d2e" });
+      poly(c, [0, 780, 1080, 740, 1080, 1350, 0, 1350], "#0a3d2e");
+      cutout(c, d, 600, 780, 480, 570, { clip: [0, 740, W, 610], fallback: "rounded" });
+      T(c, x.jayi, 50, 870, { size: 46, w: 800, f: H2, c: "#f6c445", maxW: 560 });
+      T(c, x.name, 50, 990, { size: 80, w: 900, f: H1, c: "#fff", maxW: 560 });
+      T(c, x.place, 50, 1055, { size: 34, w: 600, f: F.b, c: "#cfe6d8", maxW: 560 });
+      wrap(c, x.appeal, 50, 1130, 540, 44, { size: 32, w: 500, c: "#fff", maxLines: 3 });
+      if (x.dateShort) { rr(c, 50, 1250, 330, 60, 30); c.fillStyle = "#f6c445"; c.fill(); T(c, x.dateShort, 215, 1292, { size: 30, w: 800, f: F.b, c: "#0a3d2e", a: "center" }); }
   } },
-  { n: "দোয়া ও সমর্থন", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#fbf5e6");
-      c.save(); c.strokeStyle = "#0b6b4f"; c.lineWidth = 3;
-      for (var i = 0; i < 2; i++) { var m = 34 + i * 16; rr(c, m, m, W - m * 2, H - m * 2, 30 - i * 8); c.stroke(); }
-      c.restore();
-      dots(c, W, H, "#b8892a", 40, 2.2, .18);
-      frame4(c, W, H, 70, 60, "#b8892a");
-      T(c, x.elec, W / 2, 130, { size: 34, w: 500, c: "#0b6b4f", a: "center", f: F.s, maxW: 800 });
-      T(c, "সকলের দোয়া ও সমর্থন প্রার্থী", W / 2, 205, { size: 56, w: 700, c: "#7a3b00", a: "center", f: F.s, maxW: 900 });
-      photo(c, d, "arch", W / 2 - 190, 250, 380, 470, { ring: 10, ringC: "#0b6b4f" });
-      T(c, x.name, W / 2, 830, { size: 96, w: 700, c: "#0b6b4f", a: "center", f: F.s, maxW: 920 });
-      T(c, x.postLine, W / 2, 900, { size: 48, w: 700, c: "#b3261e", a: "center", maxW: 900 });
-      T(c, x.place, W / 2, 960, { size: 40, w: 600, c: "#3d2a10", a: "center", f: F.b, maxW: 900 });
-      symbol(c, d, W / 2, 1110, 100, { ring: "#0b6b4f" });
-      T(c, x.symLine, W / 2, 1265, { size: 52, w: 800, c: "#0b6b4f", a: "center", maxW: 880 });
-  } },
-  { n: "আধুনিক স্প্লিট", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#101814");
-      var o = Object.assign({}, d, { cut: false });
-      photo(c, o, "rect", 0, 0, W, 860, { forceCrop: true, ph: "#24332c", phFg: "#3d5248" });
-      c.fillStyle = lin(c, 0, 420, 0, 880, ["rgba(16,24,20,0)", "rgba(16,24,20,1)"]); c.fillRect(0, 420, W, 460);
-      rr(c, 60, 60, 420, 64, 32); c.fillStyle = "#e8243a"; c.fill();
-      T(c, x.postLine, 270, 104, { size: 34, w: 700, c: "#fff", a: "center", maxW: 380 });
-      T(c, x.name, 60, 800, { size: 110, w: 800, c: "#fff", maxW: 960 });
-      T(c, x.place, 60, 870, { size: 44, w: 600, c: "#9be3c4", f: F.b, maxW: 960 });
-      c.fillStyle = "#1c2a23"; c.fillRect(0, 920, W, 430);
-      symbol(c, d, 200, 1120, 130, { ring: "#f6c445", bg: "#fff" });
-      T(c, x.sym, 380, 1090, { size: 90, w: 800, c: "#f6c445", maxW: 640 });
-      T(c, "মার্কায় ভোট দিন", 380, 1160, { size: 52, w: 700, c: "#fff", maxW: 640 });
-      if (x.dateShort) T(c, x.dateShort, 380, 1225, { size: 36, w: 500, c: "#9fb3a9", f: F.b, maxW: 640 });
-      c.fillStyle = "#e8243a"; c.fillRect(0, H - 16, W / 2, 16); c.fillStyle = "#0b6b4f"; c.fillRect(W / 2, H - 16, W / 2, 16);
+  { n: "ভোটের দিন মনে রাখুন", f: function (c, W, H, d, x) {
+      bg(c, W, H, "#0a3d2e"); map(c, 300, 380, 600, "#fff", .05);
+      poly(c, [0, 0, 1080, 0, 1080, 440, 0, 520], "#f6c445");
+      ballot(c, 60, 60, 130, "#0a3d2e");
+      T(c, "ভোটের তারিখ মনে রাখুন", 220, 140, { size: 52, w: 800, f: H2, c: "#0a3d2e", maxW: 800 });
+      var dd = x.dateShort ? x.dateShort.replace("ভোট ", "") : "ভোটের দিন";
+      T(c, dd, 540, 345, { size: 160, w: 900, f: H1, c: "#0a3d2e", a: "center", maxW: 980 });
+      T(c, x.date ? (x.date.split(", ")[1] || "") + " · সকাল ৮টা থেকে বিকেল ৪টা" : "", 540, 425, { size: 38, w: 700, f: F.b, c: "#5c4400", a: "center", maxW: 960 });
+      cutout(c, d, 560, 500, 520, 850, { clip: [0, 470, W, 880], fallback: "rounded" });
+      T(c, x.postLine, 50, 640, { size: 42, w: 700, f: F.b, c: "#f6c445", maxW: 520 });
+      T(c, x.name, 50, 740, { size: 78, w: 900, f: H1, c: "#fff", maxW: 520 });
+      T(c, x.place, 50, 805, { size: 32, w: 600, f: F.b, c: "#cfe6d8", maxW: 520 });
+      sym2(c, d, x, 230, 1030, 140, { ring: "#f6c445", ink: "#0a3d2e" });
+      T(c, x.symLine, 230, 1250, { size: 50, w: 800, f: H2, c: "#fff", a: "center", maxW: 440 });
   } }
   ];
 
   /* =========================================================
-     LEAFLETS — A4 black & white, 2480 x 3508 (300 dpi)
+     LEAFLETS — A4 black & white, 2480 x 3508 (300 dpi). Printed: must be B&W with printer line.
+     Same poster language, scaled to A4.
      ========================================================= */
   var K = "#111", G = "#555", L = "#e6e6e6";
+  var GRY = { gray: true, ph: L, phFg: "#bbb", ringC: K };
   function printer(c, W, H, x) {
-    c.fillStyle = K; c.fillRect(150, H - 190, W - 300, 3);
-    T(c, "মুদ্রণে: " + x.printer, W / 2, H - 110, { size: 46, w: 500, c: G, a: "center", f: F.b, maxW: W - 300 });
+    c.fillStyle = K; c.fillRect(150, H - 200, W - 300, 4);
+    T(c, "প্রচারে: " + x.prochare, 150, H - 110, { size: 50, w: 600, c: K, f: F.b, maxW: W * 0.45 });
+    T(c, "মুদ্রণে: " + x.printer, W - 150, H - 110, { size: 44, w: 500, c: G, a: "right", f: F.b, maxW: W * 0.48 });
   }
-  function commitsList(c, x, X, Y, w, size, gap, box) {
+  function commitsList(c, x, X, Y, w, size, gap) {
     x.commits.forEach(function (t, i) {
-      if (box) { rr(c, X, Y - size * 1.05, w, size * 1.7, 18); c.strokeStyle = "#999"; c.lineWidth = 4; c.stroke(); }
-      c.beginPath(); c.arc(X + size * 0.9, Y - size * 0.25, size * 0.55, 0, 7); c.fillStyle = K; c.fill();
-      T(c, bn(i + 1), X + size * 0.9, Y - size * 0.25 + size * 0.22, { size: size * 0.62, w: 700, c: "#fff", a: "center" });
-      T(c, t, X + size * 1.9, Y, { size: size, w: 600, c: K, f: F.b, maxW: w - size * 2.2 });
+      rr(c, X, Y - size * 1.05, size * 1.5, size * 1.5, 12); c.fillStyle = K; c.fill();
+      T(c, bn(i + 1), X + size * 0.75, Y + size * 0.05, { size: size * 0.9, w: 800, f: H2, c: "#fff", a: "center" });
+      T(c, t, X + size * 2.1, Y, { size: size, w: 600, c: K, f: F.b, maxW: w - size * 2.3 });
       Y += gap;
     });
     return Y;
   }
   var LEAFLETS = [
-  { n: "ক্লাসিক আবেদন", f: function (c, W, H, d, x) {
+  { n: "ডায়াগোনাল (ছবির মতো)", f: function (c, W, H, d, x) {
       bg(c, W, H, "#fff");
-      c.fillStyle = K; c.fillRect(0, 0, W, 520);
-      T(c, x.elec, W / 2, 200, { size: 110, w: 800, c: "#fff", a: "center", maxW: W - 300 });
-      T(c, x.place + (x.area ? ", " + x.area : ""), W / 2, 330, { size: 70, w: 500, c: "#ddd", a: "center", f: F.b, maxW: W - 300 });
-      T(c, "সকলের দোয়া ও সমর্থন প্রার্থী", W / 2, 450, { size: 64, w: 600, c: "#fff", a: "center", f: F.s, maxW: W - 300 });
-      photo(c, d, "rounded", 160, 640, 820, 1000, { gray: true, ring: 10, ringC: K, ph: L, phFg: "#bbb" });
-      T(c, x.name, 1060, 790, { size: 150, w: 800, c: K, maxW: 1260 });
-      T(c, x.postLine, 1060, 920, { size: 90, w: 700, c: K, maxW: 1260 });
-      wrap(c, x.slogan, 1060, 1040, 1250, 100, { size: 72, w: 400, c: G, f: F.g, maxLines: 2 });
-      symbol(c, d, 1690, 1390, 230, { ring: K, gray: true, fg: K, fg2: G });
-      T(c, x.symLine, 1690, 1700, { size: 80, w: 800, c: K, a: "center", maxW: 1200 });
-      T(c, "সম্মানিত ভোটারবৃন্দ,", 160, 1880, { size: 70, w: 700, c: K, f: F.b });
-      var y = wrap(c, "আসসালামু আলাইকুম ও আদাব। " + x.bio + " আসন্ন নির্বাচনে " + x.symLine.replace(" দিন", "") + " দিয়ে আমাকে আপনাদের সেবা করার সুযোগ দিন।", 160, 1990, W - 320, 92, { size: 60, w: 500, c: K, maxLines: 6 });
-      T(c, "আমার অঙ্গীকার", 160, y + 70, { size: 76, w: 800, c: K });
-      commitsList(c, x, 160, y + 200, W - 320, 58, 112);
-      if (x.date) { rr(c, 160, H - 400, W - 320, 150, 75); c.fillStyle = K; c.fill(); T(c, "ভোটগ্রহণ: " + x.date, W / 2, H - 300, { size: 64, w: 700, c: "#fff", a: "center", maxW: W - 420 }); }
+      poly(c, [0, 700, 1300, 700, 1900, 2000, 0, 2000], "#3a3a3a");
+      poly(c, [1450, 0, 1780, 0, 2480, 1300, 2480, 1900], "#d6d6d6");
+      poly(c, [2000, 0, 2480, 0, 2480, 760], "#eeeeee");
+      poly(c, [0, 2420, 520, 2420, 900, 3508, 0, 3508], "#4a4a4a");
+      poly(c, [0, 2300, 280, 2300, 700, 3508, 380, 3508], "#e4e4e4");
+      rr(c, 1000, 160, 1300, 120, 8); c.fillStyle = "#e9e9e9"; c.fill();
+      T(c, x.title, 1650, 245, { size: 64, w: 700, f: F.b, c: K, a: "center", maxW: 1220 });
+      T(c, "আসন্ন " + x.un, 140, 460, { size: 96, w: 500, f: F.b, c: K, maxW: 1200 });
+      T(c, "পরিষদ নির্বাচনে", 140, 600, { size: 130, w: 800, f: H2, c: K, maxW: 1200 });
+      cutout(c, d, 1080, 600, 1400, 1400, Object.assign({ clip: [0, 0, W, 2000], fallback: "rect" }, GRY));
+      postBlock(c, x, 140, 1090, { size: 150, maxW: 1100, box: "#fff", boxT: K });
+      sym2(c, d, x, 470, 1650, 290, { ring: K, gray: true });
+      poly(c, [520, 2000, 2480, 2000, 2480, 2420, 760, 2420], K);
+      T(c, x.name, 2360, 2200, { size: 190, w: 800, f: H2, c: "#fff", a: "right", maxW: 1650 });
+      T(c, "-কে " + x.markay + " ভোট দিন", 2360, 2350, { size: 100, w: 700, f: F.b, c: "#fff", a: "right", maxW: 1650 });
+      wrap(c, x.appeal, 2360, 2620, 1500, 110, { size: 82, w: 700, c: K, a: "right", maxLines: 3 });
+      if (x.date) T(c, "ভোটগ্রহণ: " + x.date, 2360, 3020, { size: 80, w: 800, f: H2, c: K, a: "right", maxW: 1450 });
       printer(c, W, H, x);
   } },
-  { n: "দুই কলাম", f: function (c, W, H, d, x) {
+  { n: "ক্লাসিক লিফলেট", f: function (c, W, H, d, x) {
       bg(c, W, H, "#fff");
-      c.strokeStyle = K; c.lineWidth = 10; c.strokeRect(70, 70, W - 140, H - 140); c.lineWidth = 3; c.strokeRect(100, 100, W - 200, H - 200);
-      T(c, x.elec, W / 2, 280, { size: 100, w: 800, c: K, a: "center", maxW: W - 400 });
-      c.fillStyle = K; c.fillRect(W / 2 - 400, 320, 800, 8);
-      photo(c, d, "circle", 230, 430, 820, 820, { gray: true, ring: 14, ringC: K, ph: L, phFg: "#bbb" });
-      T(c, x.name, 640, 1420, { size: 110, w: 800, c: K, a: "center", maxW: 1000 });
-      T(c, x.postLine, 640, 1530, { size: 74, w: 700, c: G, a: "center", maxW: 1000 });
-      T(c, x.place, 640, 1630, { size: 60, w: 500, c: K, a: "center", f: F.b, maxW: 1000 });
-      c.fillStyle = "#ccc"; c.fillRect(1230, 430, 4, 1300);
-      T(c, "আমার পরিচয়", 1320, 520, { size: 80, w: 800, c: K });
-      wrap(c, x.bio, 1320, 640, 920, 86, { size: 56, w: 500, c: K, maxLines: 7 });
-      symbol(c, d, 1780, 1420, 220, { ring: K, gray: true, fg: K, fg2: G });
-      T(c, x.symLine, 1780, 1730, { size: 70, w: 800, c: K, a: "center", maxW: 900 });
-      rr(c, 230, 1850, W - 460, 1150, 30); c.fillStyle = "#f2f2f2"; c.fill();
-      T(c, "নির্বাচিত হলে যা করব", W / 2, 1990, { size: 86, w: 800, c: K, a: "center" });
-      commitsList(c, x, 320, 2150, W - 640, 62, 135);
-      if (x.date) T(c, "ভোটগ্রহণ: " + x.date, W / 2, H - 300, { size: 66, w: 800, c: K, a: "center", maxW: W - 400 });
+      c.strokeStyle = K; c.lineWidth = 12; c.strokeRect(70, 70, W - 140, H - 140);
+      T(c, x.elec, W / 2, 230, { size: 70, w: 700, f: F.b, c: K, a: "center", maxW: W - 300 });
+      wrap(c, x.top1 + " " + x.area + "-এর সকল ভোটারের দোয়া ও সমর্থন প্রার্থী", W / 2, 360, W - 400, 90, { size: 66, w: 500, c: K, a: "center", maxLines: 2 });
+      cutout(c, d, 1100, 560, 1300, 1550, Object.assign({ fallback: "rounded" }, GRY));
+      T(c, x.post === "চেয়ারম্যান" ? "চেয়ারম্যান" : x.isM ? "মেম্বার" : "মহিলা সদস্য", 180, 820, { size: 200, w: 900, f: H1, c: K, maxW: 1050 });
+      T(c, "পদপ্রার্থী", 180, 1040, { size: 200, w: 900, f: H1, c: K, maxW: 1050 });
+      if (x.hasWard) T(c, x.wardNo + " " + x.wardLbl.replace("ওয়ার্ডের", "ওয়ার্ড"), 180, 1180, { size: 90, w: 700, f: F.b, c: G, maxW: 1000 });
+      sym2(c, d, x, 560, 1650, 330, { ring: K, gray: true });
+      c.fillStyle = K; c.fillRect(140, 2110, W - 280, 6);
+      T(c, x.title, W / 2, 2240, { size: 80, w: 600, f: F.b, c: G, a: "center", maxW: W - 400 });
+      T(c, x.name + " -কে", W / 2, 2520, { size: 230, w: 900, f: H1, c: K, a: "center", maxW: W - 360 });
+      T(c, x.jayi, W / 2, 2720, { size: 110, w: 800, f: H2, c: K, a: "center", maxW: W - 360 });
+      if (x.date) T(c, "ভোটগ্রহণ: " + x.date, W / 2, 2930, { size: 76, w: 700, f: F.b, c: K, a: "center", maxW: W - 400 });
       printer(c, W, H, x);
   } },
-  { n: "বড় প্রতীক ও তালিকা", f: function (c, W, H, d, x) {
+  { n: "প্রতিশ্রুতিসহ", f: function (c, W, H, d, x) {
       bg(c, W, H, "#fff");
-      T(c, x.elec, W / 2, 230, { size: 96, w: 700, c: K, a: "center", maxW: W - 300 });
-      T(c, x.place, W / 2, 340, { size: 64, w: 500, c: G, a: "center", f: F.b, maxW: W - 300 });
-      symbol(c, d, W / 2, 900, 460, { ring: K, gray: true, fg: K, fg2: G });
-      rr(c, 300, 1420, W - 600, 220, 110); c.fillStyle = K; c.fill();
-      T(c, x.symLine, W / 2, 1565, { size: 110, w: 800, c: "#fff", a: "center", maxW: W - 700 });
-      photo(c, d, "circle", 200, 1780, 600, 600, { gray: true, ring: 10, ringC: K, ph: L, phFg: "#bbb" });
-      T(c, x.name, 900, 1990, { size: 120, w: 800, c: K, maxW: 1400 });
-      T(c, x.postLine, 900, 2110, { size: 80, w: 700, c: G, maxW: 1400 });
-      wrap(c, x.slogan, 900, 2240, 1400, 90, { size: 66, w: 400, c: K, f: F.g, maxLines: 2 });
-      commitsList(c, x, 200, 2560, W - 400, 56, 116);
+      poly(c, [0, 0, W, 0, W, 1450, 0, 1650], "#2c2c2c");
+      cutout(c, d, 1250, 120, 1230, 1500, Object.assign({ clip: [0, 0, W, 1650], fallback: "rounded", ringC: "#fff" }, { gray: true, ph: "#555", phFg: "#777" }));
+      T(c, x.top1, 140, 260, { size: 70, w: 600, f: F.b, c: "#ddd", maxW: 1150 });
+      postBlock(c, x, 140, 520, { size: 120, maxW: 1080, c: "#fff", box: "#fff", boxT: K });
+      T(c, x.name, 140, 960, { size: 170, w: 900, f: H1, c: "#fff", maxW: 1100 });
+      T(c, x.title, 140, 1090, { size: 70, w: 600, f: F.b, c: "#ccc", maxW: 1100 });
+      sym2(c, d, x, 440, 1350, 190, { ring: "#fff", gray: true, ink: K });
+      T(c, x.markay + " ভোট দিন", 700, 1390, { size: 90, w: 800, f: H2, c: "#fff", maxW: 600 });
+      T(c, "নির্বাচিত হলে আমার অঙ্গীকার", 140, 1900, { size: 110, w: 800, f: H2, c: K });
+      c.fillStyle = K; c.fillRect(142, 1950, 400, 14);
+      commitsList(c, x, 140, 2140, W - 280, 76, 165);
+      if (x.date) { rr(c, 140, H - 480, W - 280, 170, 85); c.fillStyle = K; c.fill(); T(c, "ভোটগ্রহণ: " + x.date, W / 2, H - 370, { size: 76, w: 800, f: H2, c: "#fff", a: "center", maxW: W - 420 }); }
       printer(c, W, H, x);
   } },
-  { n: "আমার পরিচয়", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#fff"); c.fillStyle = "#f0f0f0"; c.fillRect(0, 0, 900, H);
-      photo(c, d, "rect", 120, 160, 660, 820, { gray: true, ph: L, phFg: "#bbb" });
-      symbol(c, d, 450, 1300, 230, { ring: K, gray: true, fg: K, fg2: G });
-      T(c, x.symLine, 450, 1620, { size: 66, w: 800, c: K, a: "center", maxW: 700 });
-      if (x.date) { T(c, "ভোটগ্রহণ", 450, 1820, { size: 56, w: 600, c: G, a: "center", f: F.b }); wrap(c, x.date, 450, 1910, 680, 80, { size: 64, w: 800, c: K, a: "center", f: F.d }); }
-      T(c, x.elec, 1000, 260, { size: 70, w: 600, c: G, maxW: 1350 });
-      T(c, x.name, 1000, 420, { size: 130, w: 800, c: K, maxW: 1350 });
-      T(c, x.postLine, 1000, 540, { size: 80, w: 700, c: K, maxW: 1350 });
-      T(c, x.place, 1000, 640, { size: 60, w: 500, c: G, f: F.b, maxW: 1350 });
-      c.fillStyle = K; c.fillRect(1000, 700, 260, 10);
-      T(c, "পরিচয়", 1000, 850, { size: 78, w: 800, c: K });
-      var y = wrap(c, x.bio, 1000, 960, 1340, 88, { size: 58, w: 500, c: K, maxLines: 8 });
-      T(c, "অঙ্গীকার", 1000, y + 90, { size: 78, w: 800, c: K });
-      y += 210;
-      x.commits.forEach(function (t) { check(c, 1010, y - 22, 46, K); y = wrap(c, t, 1090, y, 1250, 78, { size: 56, w: 600, c: K, maxLines: 2 }) + 34; });
-      if (x.phone) T(c, "যোগাযোগ: " + x.phone, 1000, H - 300, { size: 60, w: 700, c: K, maxW: 1350 });
+  { n: "বিনীত নিবেদন (চিঠি)", f: function (c, W, H, d, x) {
+      bg(c, W, H, "#fff");
+      c.strokeStyle = K; c.lineWidth = 6; rr(c, 110, 110, W - 220, H - 370, 30); c.stroke();
+      frame4(c, W, H - 260, 150, 130, K);
+      T(c, "বিনীত নিবেদন", W / 2, 380, { size: 150, w: 900, f: H1, c: K, a: "center" });
+      T(c, x.top1, W / 2, 500, { size: 70, w: 500, f: F.b, c: G, a: "center", maxW: W - 500 });
+      cutout(c, d, 1500, 560, 800, 900, Object.assign({ fallback: "circle" }, GRY));
+      T(c, "সম্মানিত ভোটারবৃন্দ,", 300, 720, { size: 80, w: 700, f: H1, c: K });
+      T(c, "আসসালামু আলাইকুম ও আদাব।", 300, 840, { size: 64, w: 500, f: F.b, c: K });
+      wrap(c, x.bio, 300, 980, 1150, 95, { size: 62, w: 500, c: K, maxLines: 5 });
+      T(c, "আপনাদের পাশে থেকে যা করতে চাই:", 300, 1600, { size: 80, w: 800, f: H2, c: K });
+      var y = commitsList(c, x, 300, 1780, W - 600, 66, 140);
+      wrap(c, x.appeal, 300, y + 60, W - 600, 96, { size: 66, w: 700, c: K, maxLines: 2 });
+      T(c, "নিবেদক", 300, H - 760, { size: 56, w: 500, f: F.b, c: G });
+      T(c, x.name, 300, H - 650, { size: 120, w: 900, f: H1, c: K, maxW: 1250 });
+      T(c, x.postLine + ", " + x.place, 300, H - 560, { size: 54, w: 600, f: F.b, c: K, maxW: 1250 });
+      sym2(c, d, x, W - 560, H - 700, 220, { ring: K, gray: true });
       printer(c, W, H, x);
   } },
-  { n: "চিঠির মতো আবেদন", f: function (c, W, H, d, x) {
+  { n: "বড় প্রতীক", f: function (c, W, H, d, x) {
       bg(c, W, H, "#fff");
-      c.strokeStyle = K; c.lineWidth = 4; rr(c, 110, 110, W - 220, H - 220, 40); c.stroke();
-      frame4(c, W, H, 150, 120, K);
-      T(c, "বিনীত নিবেদন", W / 2, 360, { size: 120, w: 700, c: K, a: "center", f: F.s });
-      T(c, x.elec, W / 2, 480, { size: 70, w: 500, c: G, a: "center", f: F.b, maxW: W - 500 });
-      photo(c, d, "circle", W / 2 - 330, 580, 660, 660, { gray: true, ring: 10, ringC: K, ph: L, phFg: "#bbb" });
-      T(c, "প্রিয় " + x.un + "বাসী,", 300, 1420, { size: 70, w: 700, c: K, f: F.s, maxW: W - 600 });
-      var y = wrap(c, x.bio + " আপনাদের পাশে থেকে নিচের কাজগুলো করতে চাই:", 300, 1540, W - 600, 96, { size: 60, w: 500, c: K, maxLines: 6 });
-      y = commitsList(c, x, 300, y + 90, W - 600, 56, 108);
-      T(c, "আপনাদের দোয়া ও মূল্যবান ভোট প্রার্থনা করছি।", 300, y + 60, { size: 62, w: 600, c: K, f: F.s, maxW: W - 600 });
-      symbol(c, d, W - 520, H - 680, 170, { ring: K, gray: true, fg: K, fg2: G });
-      T(c, x.symLine, W - 520, H - 450, { size: 58, w: 800, c: K, a: "center", maxW: 700 });
-      T(c, "নিবেদক", 300, H - 640, { size: 56, w: 500, c: G, f: F.b });
-      T(c, x.name, 300, H - 540, { size: 92, w: 800, c: K, maxW: 1100 });
-      T(c, x.postLine + ", " + x.place, 300, H - 450, { size: 50, w: 500, c: K, f: F.b, maxW: 1100 });
+      c.fillStyle = K; c.fillRect(0, 0, W, 420);
+      T(c, x.top1, W / 2, 190, { size: 90, w: 700, f: F.b, c: "#fff", a: "center", maxW: W - 300 });
+      T(c, x.postLine, W / 2, 330, { size: 100, w: 800, f: H2, c: "#fff", a: "center", maxW: W - 300 });
+      sym2(c, d, x, W / 2, 1180, 600, { ring: K, rw: 30, gray: true });
+      poly(c, [0, 1880, W, 1780, W, 3508, 0, 3508], "#ececec");
+      cutout(c, d, 1300, 1830, 1180, 1480, Object.assign({ clip: [0, 1780, W, 1530], fallback: "rounded" }, GRY));
+      T(c, x.name, 140, 2150, { size: 170, w: 900, f: H1, c: K, maxW: 1150 });
+      T(c, x.title, 140, 2290, { size: 70, w: 600, f: F.b, c: G, maxW: 1150 });
+      wrap(c, x.appeal, 140, 2470, 1120, 100, { size: 76, w: 700, c: K, maxLines: 3 });
+      if (x.date) wrap(c, "ভোটগ্রহণ: " + x.date, 140, 2850, 1120, 100, { size: 80, w: 800, f: H2, c: K, maxLines: 2 });
       printer(c, W, H, x);
   } }
   ];
@@ -512,26 +600,33 @@
     c.restore();
   }
   var FESTOONS = [
-  { n: "ফেস্টুন — ক্লাসিক", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#fff"); c.strokeStyle = K; c.lineWidth = 14; c.strokeRect(60, 60, W - 120, H - 120);
-      T(c, x.elec, W / 2, 260, { size: 120, w: 800, c: K, a: "center", maxW: W - 300 });
-      photo(c, d, "arch", W / 2 - 600, 380, 1200, 1400, { gray: true, ring: 14, ringC: K, ph: L, phFg: "#bbb" });
-      T(c, x.name, W / 2, 1990, { size: 200, w: 800, c: K, a: "center", maxW: W - 300 });
-      T(c, x.postLine, W / 2, 2160, { size: 120, w: 700, c: G, a: "center", maxW: W - 300 });
-      T(c, x.place, W / 2, 2300, { size: 96, w: 500, c: K, a: "center", f: F.b, maxW: W - 300 });
-      symbol(c, d, W / 2, 2750, 360, { ring: K, gray: true, fg: K, fg2: G });
-      T(c, x.symLine, W / 2, 3260, { size: 140, w: 800, c: K, a: "center", maxW: W - 300 });
-      T(c, "মুদ্রণে: " + x.printer, W / 2, H - 120, { size: 56, w: 500, c: G, a: "center", f: F.b, maxW: W - 300 });
+  { n: "ফেস্টুন — ডায়াগোনাল", f: function (c, W, H, d, x) {
+      bg(c, W, H, "#fff");
+      poly(c, [0, 760, 1450, 760, 2050, 2250, 0, 2250], "#3a3a3a");
+      poly(c, [1600, 0, 1950, 0, 2700, 1400, 2700, 2050], "#d6d6d6");
+      T(c, "আসন্ন " + x.un, 150, 420, { size: 110, w: 500, f: F.b, c: K, maxW: 1400 });
+      T(c, "পরিষদ নির্বাচনে", 150, 600, { size: 150, w: 800, f: H2, c: K, maxW: 1400 });
+      cutout(c, d, 1150, 600, 1550, 1650, Object.assign({ clip: [0, 0, W, 2250], fallback: "rect" }, GRY));
+      postBlock(c, x, 150, 1180, { size: 170, maxW: 1200, box: "#fff", boxT: K });
+      sym2(c, d, x, 520, 1820, 330, { ring: K, gray: true });
+      poly(c, [500, 2250, 2700, 2250, 2700, 2750, 760, 2750], K);
+      T(c, x.name, 2580, 2490, { size: 220, w: 800, f: H2, c: "#fff", a: "right", maxW: 1850 });
+      T(c, "-কে " + x.markay + " ভোট দিন", 2580, 2660, { size: 110, w: 700, f: F.b, c: "#fff", a: "right", maxW: 1850 });
+      wrap(c, x.appeal, 2580, 3000, 2200, 140, { size: 100, w: 700, c: K, a: "right", maxLines: 2 });
+      T(c, "প্রচারে: " + x.prochare, 150, H - 130, { size: 60, w: 600, f: F.b, c: K, maxW: 1200 });
+      T(c, "মুদ্রণে: " + x.printer, W - 150, H - 130, { size: 54, w: 500, f: F.b, c: G, a: "right", maxW: 1250 });
   } },
   { n: "ফেস্টুন — বড় প্রতীক", f: function (c, W, H, d, x) {
-      bg(c, W, H, "#fff"); c.fillStyle = K; c.fillRect(0, 0, W, 520);
-      T(c, x.symLine, W / 2, 330, { size: 190, w: 800, c: "#fff", a: "center", maxW: W - 260 });
-      symbol(c, d, W / 2, 1320, 700, { ring: K, gray: true, fg: K, fg2: G });
-      photo(c, d, "circle", 200, 2200, 900, 900, { gray: true, ring: 12, ringC: K, ph: L, phFg: "#bbb" });
-      T(c, x.name, 1200, 2560, { size: 150, w: 800, c: K, maxW: 1400 });
-      T(c, x.postLine, 1200, 2720, { size: 100, w: 700, c: G, maxW: 1400 });
-      T(c, x.place, 1200, 2860, { size: 80, w: 500, c: K, f: F.b, maxW: 1400 });
-      T(c, "মুদ্রণে: " + x.printer, W / 2, H - 120, { size: 56, w: 500, c: G, a: "center", f: F.b, maxW: W - 300 });
+      bg(c, W, H, "#fff"); c.fillStyle = K; c.fillRect(0, 0, W, 480);
+      T(c, x.top1, W / 2, 220, { size: 110, w: 700, f: F.b, c: "#fff", a: "center", maxW: W - 260 });
+      T(c, x.postLine, W / 2, 390, { size: 120, w: 800, f: H2, c: "#fff", a: "center", maxW: W - 260 });
+      sym2(c, d, x, W / 2, 1270, 660, { ring: K, rw: 34, gray: true });
+      poly(c, [0, 2080, W, 1980, W, H, 0, H], "#ececec");
+      cutout(c, d, 1450, 2020, 1250, 1580, Object.assign({ clip: [0, 1980, W, 1620], fallback: "rounded" }, GRY));
+      T(c, x.name, 150, 2380, { size: 200, w: 900, f: H1, c: K, maxW: 1300 });
+      wrap(c, x.appeal, 150, 2600, 1250, 120, { size: 90, w: 700, c: K, maxLines: 3 });
+      T(c, "প্রচারে: " + x.prochare, 150, H - 130, { size: 60, w: 600, f: F.b, c: K, maxW: 1200 });
+      T(c, "মুদ্রণে: " + x.printer, W - 150, H - 130, { size: 54, w: 500, f: F.b, c: G, a: "right", maxW: 1250 });
   } }
   ];
 
@@ -548,5 +643,5 @@
     var c = cv.getContext("2d"); c.setTransform(s, 0, 0, s, 0, 0);
     c.clearRect(0, 0, k.W, k.H); t.f(c, k.W, k.H, d, D(d));
   }
-  window.PK = { KINDS: KINDS, draw: draw, fonts: ['800 40px "Anek Bangla"', '600 40px "Anek Bangla"', '700 40px "Tiro Bangla"', '400 40px "Galada"', '500 40px "Noto Sans Bengali"', '700 40px "Noto Sans Bengali"'] };
+  window.PK = { KINDS: KINDS, draw: draw, fonts: ['800 40px "Baloo Da 2"', '600 40px "Baloo Da 2"', '900 40px "Noto Serif Bengali"', '700 40px "Noto Serif Bengali"', '800 40px "Anek Bangla"', '600 40px "Anek Bangla"', '700 40px "Tiro Bangla"', '400 40px "Galada"', '500 40px "Noto Sans Bengali"', '700 40px "Noto Sans Bengali"'] };
 })();
