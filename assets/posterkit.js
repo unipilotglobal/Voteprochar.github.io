@@ -26,6 +26,7 @@
     if (o.shadow) { c.save(); c.shadowColor = o.shadow; c.shadowBlur = o.sb || size * 0.25; c.shadowOffsetY = size * 0.06; }
     if (o.stroke) { c.lineJoin = "round"; c.lineWidth = o.sw || size * 0.14; c.strokeStyle = o.stroke; c.strokeText(t, x, y); }
     c.fillStyle = o.c || "#fff"; c.fillText(t, x, y);
+    if ((o.w || 700) >= 900 && /Kalpurush|SolaimanLipi/.test(o.f || F.d)) { c.lineJoin = "round"; c.lineWidth = size * 0.045; c.strokeStyle = o.c || "#fff"; c.strokeText(t, x, y); }
     if (o.shadow) c.restore();
     return size;
   }
@@ -187,7 +188,8 @@
   }
   var H1 = '"Noto Serif Bengali","Anek Bangla",serif', H2 = '"Baloo Da 2","Anek Bangla",sans-serif';
   var FSTY = {
-    poster: ['"Noto Sans Bengali","Hind Siliguri",sans-serif', '"Hind Siliguri","Noto Sans Bengali",sans-serif'],
+    poster: ['"Kalpurush","Noto Sans Bengali",serif', '"SolaimanLipi","Hind Siliguri",sans-serif', '"SolaimanLipi","Noto Sans Bengali",sans-serif'],
+    heavy: ['"Noto Sans Bengali","Hind Siliguri",sans-serif', '"Hind Siliguri","Noto Sans Bengali",sans-serif'],
     classic: ['"Noto Serif Bengali","Anek Bangla",serif', '"Baloo Da 2","Anek Bangla",sans-serif'],
     round: ['"Baloo Da 2","Anek Bangla",sans-serif', '"Baloo Da 2","Anek Bangla",sans-serif'],
     hand: ['"Galada","Baloo Da 2",cursive', '"Baloo Da 2","Anek Bangla",sans-serif'],
@@ -939,7 +941,8 @@
     tag(c, x.sym, 790, sy - 150, 34, p);
     symRef(c, d, x, 790, sy, 125, p);
     T(c, "মার্কায়", 790, sy + 175, { size: 44, w: 900, f: H1, c: p.ink, a: "center" });
-    T(c, x.title, 60, bandY - 22, { size: 26, w: 700, f: H2, c: p.ink, maxW: 520, stroke: p.paper });
+    c.font = font(700, 26, H2); var ttw = Math.min(520, c.measureText(x.title).width) + 24; c.fillStyle = p.paper; c.fillRect(48, bandY - 52, ttw, 40);
+    T(c, x.title, 60, bandY - 22, { size: 26, w: 700, f: H2, c: p.ink, maxW: 520 });
     nameBand(c, x, bandY, 100, W, p);
     rr(c, 20, bandY + 112, W - 40, 62, 3); c.strokeStyle = p.band; c.lineWidth = 3; c.stroke();
     T(c, x.appeal, W / 2, bandY + 155, { size: 28, w: 800, f: H2, c: p.ink, a: "center", maxW: W - 70 });
@@ -1054,8 +1057,8 @@
     var k = KINDS[kind], t = k.list[i], s = scale || 1;
     cv.width = Math.round(k.W * s); cv.height = Math.round(k.H * s);
     var c = cv.getContext("2d"); c.setTransform(s, 0, 0, s, 0, 0);
-    var fs = FSTY[d.font] || FSTY.poster; H1 = fs[0]; H2 = fs[1];
+    var fs = FSTY[d.font] || FSTY.poster; H1 = fs[0]; H2 = fs[1]; F.b = fs[2] || '"Noto Sans Bengali","Anek Bangla",sans-serif';
     c.clearRect(0, 0, k.W, k.H); t.f(c, k.W, k.H, d, D(d));
   }
-  window.PK = { KINDS: KINDS, draw: draw, fonts: ['900 40px "Noto Sans Bengali"', '700 40px "Hind Siliguri"', '700 40px "Atma"', '800 40px "Baloo Da 2"', '600 40px "Baloo Da 2"', '900 40px "Noto Serif Bengali"', '700 40px "Noto Serif Bengali"', '800 40px "Anek Bangla"', '600 40px "Anek Bangla"', '700 40px "Tiro Bangla"', '400 40px "Galada"', '500 40px "Noto Sans Bengali"', '700 40px "Noto Sans Bengali"'] };
+  window.PK = { KINDS: KINDS, draw: draw, fonts: ['400 40px "Kalpurush"', '700 40px "Kalpurush"', '400 40px "SolaimanLipi"', '700 40px "SolaimanLipi"', '900 40px "Noto Sans Bengali"', '700 40px "Hind Siliguri"', '700 40px "Atma"', '800 40px "Baloo Da 2"', '600 40px "Baloo Da 2"', '900 40px "Noto Serif Bengali"', '700 40px "Noto Serif Bengali"', '800 40px "Anek Bangla"', '600 40px "Anek Bangla"', '700 40px "Tiro Bangla"', '400 40px "Galada"', '500 40px "Noto Sans Bengali"', '700 40px "Noto Sans Bengali"'] };
 })();
