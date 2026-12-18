@@ -72,6 +72,9 @@ section[id],.box[id]{scroll-margin-top:90px}
 .pg .cs.n i{width:8.6mm}
 .pg .sg{margin-left:auto;width:52mm;text-align:center;font-size:11pt;flex:none}
 .pg .sg u{display:block;height:15mm;border:.3mm solid #000;margin-bottom:1mm;text-decoration:none}
+.pg .sn{position:absolute;right:17mm;top:9mm;display:flex;align-items:center;gap:2mm;font-size:11pt}
+.pg .sn u{width:26mm;height:8mm;border:.3mm solid #000}
+.pg .roh{border:.4mm solid #000;text-align:center;font-weight:700;padding:1.5mm;font-size:13pt}
 .pg .ft{margin-top:auto;border-top:.2mm solid #999;padding-top:1.2mm;font-size:8.5pt;color:#444;display:flex;justify-content:space-between}
 .pg hr{border:0;border-top:.4mm solid #000;margin:0;width:100%}
 .pg table{border-collapse:collapse;width:100%;table-layout:fixed}
@@ -206,6 +209,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
     <div class="box" id="fchk">
       <h3><i>৬</i>মিলিয়ে দেখুন ও প্রিন্ট করুন</h3>
       <div id="res" role="status" style="display:grid;gap:8px"></div>
+      <label class="tick"><input type="checkbox" id="rop" checked> রিটার্নিং অফিসারের ৩টি ফাঁকা পাতাও রাখুন <small style="font-weight:400">(শুধু দেখার জন্য — টিক তুলে দিলে ৫ পাতা ছাপা হবে)</small></label>
       <div id="pv"></div>
       <button class="send" type="button" id="go"><i data-i="print"></i> খসড়া প্রিন্ট করুন / PDF সেভ করুন</button>
       <button class="btn light" type="button" id="blank">ফাঁকা ফরম প্রিন্ট করুন</button>
@@ -602,14 +606,14 @@ function sheets(fill) {
       row(sp("ক্রমিক নম্বর") + bx(bn(G("vs")))) + cap("ভোটার তালিকায় " + t + "র ক্রমিক নম্বর") +
       row(sp("ভোটার এলাকার নাম") + bx(G("va")) + sp("ওয়ার্ড নম্বর") + cs(2, two(G("vw"))) + sp("এতদ্দ্বারা")) + cap(t + "র ভোটার এলাকার নাম") +
       (p === "c" ? row(bx(g("uni")) + sp("চেয়ারম্যান নির্বাচনের জন্য প্রার্থীরূপে")) + cap("ইউনিয়ন পরিষদের নাম")
-        : row(bx(g("uni")) + sp("ইউনিয়ন পরিষদের") + cs(2, wd) + sp("নম্বর " + seat + " ওয়ার্ডের সদস্য নির্বাচনের জন্য প্রার্থীরূপে")) ) +
+        : row(bx(g("uni")) + sp("ইউনিয়ন পরিষদের") + cs(2, wd) + sp("নম্বর " + seat + " ওয়ার্ডের সদস্য নির্বাচনের জন্য প্রার্থীরূপে")) + '<p class="cpt" style="text-align:left">(ইউনিয়নের নাম)</p>') +
       row(bx(g("nm"))) + cap("প্রার্থীর নাম") + row(bx(g("ad1"), "t")) + cap("প্রার্থীর ঠিকানা") +
       row(sp("ভোটার নম্বর") + cs(12, g("vn"), "n") + sp(verb[0])) + cap("প্রার্থীর ভোটার নম্বর") + (verb[1] ? "<p>" + verb[1] + "</p>" : "") +
       "<p>(২) আমি এতদ্দ্বারা প্রত্যয়ন করিতেছি যে, আমি " + verb[2] + "রূপে অন্য কোনো মনোনয়নপত্রে স্বাক্ষরদান করি নাই।</p>" + sign(t + "র স্বাক্ষর/টিপসহি");
   };
   const name = { c: "ফরম-ক", m: "ফরম-ক-২", w: "ফরম-ক-১" }[p];
   const title = { c: "চেয়ারম্যান নির্বাচনে প্রার্থীর মনোনয়নপত্র", m: "সাধারণ আসনের সদস্য নির্বাচনে প্রার্থীর মনোনয়নপত্র", w: "সংরক্ষিত আসনের সদস্য নির্বাচনে প্রার্থীর মনোনয়নপত্র" }[p];
-  pages.push('<div class="c b" style="font-size:14pt">' + name + '</div><div class="c" style="margin-top:-2mm">[বিধি ১২ (৩) দ্রষ্টব্য]<br><b>' + title + '</b></div>' +
+  pages.push('<div class="sn">ক্রমিক নম্বর<u></u></div><div class="c b" style="font-size:14pt">' + name + '</div><div class="c" style="margin-top:-2mm">[বিধি ১২ (৩) দ্রষ্টব্য]<br><b>' + title + '</b></div>' +
     (p === "c" ? row(sp("ইউনিয়ন") + bx(g("uni"))) + row(sp("জেলা") + bx(g("dis")) + sp("উপজেলা") + bx(g("upz")))
       : row(bx(g("uni")) + sp("ইউনিয়ন পরিষদ") + sp(seat + " আসনের ওয়ার্ড নম্বর") + cs(2, wd)) + row(bx(g("upz")) + sp("উপজেলা"))) +
     '<hr><div class="c"><b>প্রথম খণ্ড : মনোনয়ন</b><br>প্রথম অংশ (প্রস্তাবকারী কর্তৃক পূরণ করিতে হইবে)</div>' + person("P", "প্রস্তাবকারী", ["এর নাম প্রস্তাব করিতেছি।", "", "প্রস্তাবকারী বা সমর্থনকারী"]));
@@ -617,9 +621,9 @@ function sheets(fill) {
   const role = { c: "চেয়ারম্যান", m: "সাধারণ আসনের সদস্য", w: "সংরক্ষিত আসনের সদস্য" }[p], li = (n, t) => '<div class="li"><span>' + n + '</span><div>' + t + '</div></div>';
   const taxed = fill && (p === "c" || pick("tax") === "y"), tin = taxed ? g("tin") : "";
   pages.push('<div class="c"><b>তৃতীয় অংশ</b><br>(মনোনীত প্রার্থী কর্তৃক ঘোষণা)</div>' + row(sp("আমি,") + bx(g("nm"))) + cap("প্রার্থীর নাম") +
-    row(sp("পিতা/স্বামীর নাম") + bx(g("fa"))) + row(sp("মাতার নাম") + bx(g("mo"))) + row(sp("ঠিকানা") + bx(g("ad1"), "t")) +
-    row(sp("জাতীয় পরিচয়পত্র নম্বর") + cs(17, g("nid"))) + row(sp("ভোটার নম্বর") + cs(12, g("vn"), "n")) + row(sp("ভোটার তালিকায় ক্রমিক নম্বর") + bx(bn(g("vs")))) +
-    row(sp("ভোটার এলাকার নাম") + bx(g("va")) + sp("ওয়ার্ড নম্বর") + cs(2, two(g("vw")))) + (p === "c" ? row(sp("ইউনিয়ন") + bx(g("uni")) + sp("উপজেলা") + bx(g("upz"))) : "") +
+    row(sp("পিতা/স্বামীর নাম") + bx(g("fa"))) + row(sp("মাতার নাম") + bx(g("mo"))) + row(sp("ঠিকানা") + bx(g("ad1"), "t")) + cap("প্রার্থীর ঠিকানা") +
+    row(sp("জাতীয় পরিচয়পত্র নম্বর") + cs(17, g("nid"))) + cap("প্রার্থীর জাতীয় পরিচয়পত্র নম্বর") + row(sp("ভোটার নম্বর") + cs(12, g("vn"), "n")) + cap("প্রার্থীর ভোটার নম্বর") + row(sp("ক্রমিক নম্বর") + bx(bn(g("vs")))) + cap("ভোটার তালিকায় প্রার্থীর ক্রমিক নম্বর") +
+    row(sp("ভোটার এলাকার নাম") + bx(g("va")) + sp("ওয়ার্ড নম্বর") + cs(2, two(g("vw")))) + cap("প্রার্থীর ভোটার এলাকার নাম") + (p === "c" ? row(sp("ইউনিয়ন") + bx(g("uni")) + sp("উপজেলা") + bx(g("upz"))) : "") +
     li("(১)", "এতদ্দ্বারা ঘোষণা করিতেছি যে, আমি-<br>(ক) উপরোক্ত মনোনয়নে সম্মতি প্রদান করিয়াছি এবং স্থানীয় সরকার (ইউনিয়ন পরিষদ) আইন, ২০০৯ এর ধারা ২৬(১) অনুযায়ী " + role + " হিসাবে নির্বাচিত হইবার যোগ্য।<br>(খ) স্থানীয় সরকার (ইউনিয়ন পরিষদ) আইন, ২০০৯ এর ধারা ২৬(২) অনুযায়ী " + role + "রূপে নির্বাচিত হইবার বা থাকিবার জন্য অযোগ্য নহি।<br>(গ) একাধিক পদে নির্বাচনের জন্য মনোনয়নপত্র দাখিল করি নাই।") +
     (p === "c" ? li("(২)", "আমি মনোনয়নপত্রের সহিত নির্ধারিত ফরম এ হলফনামা সংযুক্ত করিলাম (দেশে ও বিদেশে সম্ভাব্য আয়ের উৎসসমূহ এবং দেশে ও বিদেশে নিজের বা নির্ভরশীলদের পরিসম্পদ ও দায়ের বিবরণী সংবলিত সম্পদসহ)।") : "") +
     li(p === "c" ? "(৩)" : "(২)", "আমার নির্বাচনি ব্যয় নির্বাহ করিবার জন্য অর্থ প্রাপ্তির সম্ভাব্য উৎস ও সম্ভাব্য ব্যয়ের বিবরণী এতদ্‌সংগে সংযুক্ত করিলাম।") +
@@ -627,7 +631,7 @@ function sheets(fill) {
     li(p === "c" ? "(৪)" : "", '<div class="r">' + sp("আমার ১২ ডিজিটের টিআইএন নম্বর") + cs(12, tin) + '</div>আমার সম্পদ বিবরণী সংবলিত সর্বশেষ কর বছরের আয়কর রিটার্ন কপি ও আয়কর রিটার্ন দাখিলের প্রমাণ সংক্রান্ত কাগজপত্র এতদ্‌সংগে সংযুক্ত করিলাম।') +
     li(p === "c" ? "(৫)" : "(৪)", '<div class="r">' + sp("আমার পছন্দকৃত প্রতীকের নাম") + bx(g("sym")) + "</div>") +
     (p === "c" ? li("(৬)", '<div class="r">' + sp("নির্বাচনি ব্যয় নির্বাহের জন্য আমার নতুন ব্যাংক একাউন্ট নম্বর") + bx(bn(g("ba"))) + '</div><div class="r" style="margin-top:1.5mm">' + sp("ব্যাংকের নাম") + bx(g("bn1")) + sp("শাখার নাম") + bx(g("bb")) + "</div>") : "") +
-    li(p === "c" ? "(৭)" : "(৫)", "বিধি ১৩(১) অনুসারে জমাকৃত অর্থের ব্যাংক ড্রাফট/ট্রেজারি চালান/পে-অর্ডার এতদ্‌সংগে সংযুক্ত করিলাম।") + sign("মনোনীত প্রার্থীর স্বাক্ষর/টিপসহি"));
+    li(p === "c" ? "(৭)" : "(৫)", "বিধি ১৩(১) অনুসারে জমাকৃত অর্থের ব্যাংক ড্রাফট/ট্রেজারি চালান/পে-অর্ডার এতদ্‌সংগে সংযুক্ত করিলাম।") + (p === "c" ? sign("মনোনীত প্রার্থীর স্বাক্ষর/টিপসহি") : (() => { const [y, m, d] = (g("sub") || "--").split("-"); return row(sp("তারিখ: দিন") + cs(2, d) + sp("মাস") + cs(2, m) + sp("বৎসর") + cs(4, y) + '<div class="sg"><u></u>মনোনীত প্রার্থীর স্বাক্ষর/টিপসহি</div>'); })()));
   const a = fill ? ageOn(V("dob"), V("sub")) : null, A = a || ["", "", ""], single = fill && pick("mar") === "অবিবাহিত", na = "প্রযোজ্য নয়";
   const L = (t, id) => row('<span style="min-width:34mm">' + t + '</span>' + bx(id));
   const gen = fill ? pick("gen") : "", mar = fill ? pick("mar") : "", ad2 = fill ? ($("same").checked ? V("ad1") : V("ad2")) : "";
@@ -644,8 +648,19 @@ function sheets(fill) {
   let tr = ""; for (let i = 0; i < 8; i++) { const k = K[i]; tr += '<tr style="height:12mm">' + (k ? [bn(i + 1), k.n, kd(k.d), k.e || "—", k.o || "—", k.m] : ["", "", "", "", "", ""]).map(x => '<td class="v c">' + esc(x || "") + "</td>").join("") + "</tr>"; }
   pages.push("<p>১৩। বর্তমান কর্মস্থলের নাম ও ঠিকানা :</p>" + L("নাম :", g("wn")) + row('<span style="width:34mm">ঠিকানা :</span>' + bx(g("wa"), "t")) + L("১৪। স্বামী/স্ত্রীর পেশা :", single ? na : g("so")) +
     '<p>১৫। সন্তানাদি সংক্রান্ত তথ্য :</p><p class="c">(সন্তানাদির সংখ্যা ও তাহাদের তথ্যাদি নিম্নোক্ত ছকে পূরণ করিতে হইবে)</p>' +
-    '<table class="c" style="font-size:11pt"><colgroup><col style="width:8%"><col style="width:25%"><col style="width:15%"><col style="width:14%"><col style="width:25%"><col style="width:13%"></colgroup><tr><th>ক্রমিক নম্বর</th><th>সন্তানের নাম</th><th>জন্ম তারিখ</th><th>শিক্ষাগত যোগ্যতা</th><th>পেশা ও কর্মস্থল/ প্রতিষ্ঠানের ঠিকানা</th><th>বৈবাহিক অবস্থা</th></tr>' + tr + "</table>" +
+    '<table class="c" style="font-size:11pt"><colgroup><col style="width:8%"><col style="width:25%"><col style="width:15%"><col style="width:14%"><col style="width:25%"><col style="width:13%"></colgroup><tr><th>ক্রমিক নম্বর</th><th>সন্তানের নাম</th><th>জন্ম তারিখ</th><th>শিক্ষাগত যোগ্যতা</th><th>পেশা ও কর্মস্থল/ প্রতিষ্ঠানের ঠিকানা</th><th>বৈবাহিক অবস্থা</th></tr><tr style="background:#ddd">' + [1,2,3,4,5,6].map(n => "<td>" + bn(n) + "</td>").join("") + "</tr>" + tr + "</table>" +
     '<p>(বিঃ দ্রঃ প্রয়োজনে অতিরিক্ত কাগজ সংযুক্ত করা যাইবে)</p><div style="height:8mm"></div>' + sign("প্রার্থীর স্বাক্ষর/টিপসহি"));
+  if (!fill || $("rop").checked) {
+    const e = ymd(""), ro = (w) => '<div class="sg"' + (w || "") + '><u></u>রিটার্নিং অফিসারের স্বাক্ষর ও সিল</div>', hd = (a, b) => '<div class="roh">এই পাতা রিটার্নিং অফিসার পূরণ করবেন — প্রার্থী কিছু লিখবেন না</div><div class="c"><b>' + a + "</b>" + (b ? "<br>" + b : "") + "</div>", gap = '<div style="height:4mm"></div>', hr = cs(2, "");
+    pages.push(hd("তৃতীয় খণ্ড", "(রিটার্নিং অফিসার কর্তৃক পূরণ করিতে হইবে)") + gap + row(sp("এই মর্মে মনোনয়নপত্রটি প্রার্থী/প্রস্তাবকারী/সমর্থনকারী") + bx("", "t")) + '<p class="cpt" style="text-align:right">প্রার্থী/প্রস্তাবকারী/সমর্থনকারীর নাম</p>' + gap +
+      '<div class="r" style="gap:1.4mm">' + sp("কর্তৃক") + e + sp("তারিখ বেলা") + hr + sp("ঘটিকায়") + "</div><p>আমার অফিসে আমার নিকট দাখিল করা হয়।</p>" + gap + row(sp("তারিখ:") + e + ro()));
+    pages.push(hd("চতুর্থ খণ্ড", "<b>মনোনয়ন গ্রহণ/বাতিল সংক্রান্ত সিদ্ধান্ত</b><br>(বাছাই এর নির্ধারিত দিনে মনোনয়নপত্র গ্রহণ বা বাতিলকরণ সম্পর্কে রিটার্নিং অফিসারের সিদ্ধান্ত)") + gap + "<p>আমি স্থানীয় সরকার (ইউনিয়ন পরিষদ) নির্বাচন বিধিমালা, ২০১০ এর বিধি ১৪ এর বিধান অনুসারে এই মনোনয়নপত্রটি পরীক্ষান্তে গ্রহণ/বাতিল করিলাম।</p>" +
+      '<p class="c">মনোনয়নপত্র গ্রহণ বা বাতিলের ক্ষেত্রে কারণসমূহ</p><div style="border:.3mm dotted #000;padding:2mm 4mm;height:108mm;display:grid;grid-template-rows:repeat(3,1fr)"><span>১।</span><span>২।</span><span>৩।</span></div>' + gap + row(sp("তারিখ:") + e + ro()) + '<p class="c">(প্রয়োজনে অতিরিক্ত কাগজ ব্যবহার করা যাইতে পারে)</p>');
+    pages.push(hd("পঞ্চম খণ্ড", "প্রাপ্তি স্বীকার রসিদ<br>(রিটার্নিং অফিসার কর্তৃক পূরণ করিতে হইবে)") + gap + row(sp("মনোনয়নপত্রের ক্রমিক সংখ্যা") + '<div class="bx t" style="flex:0 0 70mm"></div>') + gap +
+      (p === "c" ? row(sp("জেলা") + bx("") + sp("উপজেলা") + bx("")) + row(bx("") + sp("ইউনিয়ন পরিষদ হইতে চেয়ারম্যান নির্বাচনের জন্য")) : row(bx("") + sp("ইউনিয়ন পরিষদের") + hr + sp("নম্বর " + seat + " ওয়ার্ড হইতে সদস্য নির্বাচনের জন্য"))) + gap +
+      row(sp("প্রার্থী") + bx("", "t") + '<span style="flex:0 1 72mm">এর মনোনয়নপত্রটি প্রার্থী/প্রস্তাবকারী/ সমর্থনকারী কর্তৃক</span>') + '<p class="cpt" style="text-align:left;padding-left:40mm">(প্রার্থীর নাম)</p>' + '<div class="r" style="gap:1.4mm">' + e + sp("তারিখ বেলা") + hr + sp("ঘটিকায় আমার") + "</div><p>অফিসে আমার নিকট দাখিল করা হয়।</p>" + gap +
+      row(sp("দাখিলকৃত সকল মনোনয়নপত্র") + e) + row(sp("তারিখ বেলা") + hr + sp("ঘটিকায়") + bx("") + sp("এ বাছাই করা হইবে।")) + cap("স্থান") + gap + row(sp("তারিখ:") + e + ro()));
+  }
   return pages.map((h, i) => '<div class="pg' + (i === 0 || i === 2 ? " tight" : "") + '">' + h + '<div class="ft"><span>খসড়া — আসল ফরম রিটার্নিং অফিসারের অফিস থেকে নিন · voteprochar.com</span><span>' + name + " · পাতা " + bn(i + 1) + "/" + bn(pages.length) + "</span></div></div>").join("");
 }
 /* shrink long text to its box */
