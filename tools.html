@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ফ্রি টুলস — ভোট প্রচার</title>
 <meta name="description" content="ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি টুলস: জিততে কত ভোট লাগবে, দিনে কয়টি বাড়ি, ফেসবুক পোস্টের লেখা, রিটার্নিং অফিসারের জন্য তথ্য।">
-<link rel="stylesheet" href="assets/fonts.css?v=9">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/fonts.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=10">
 </head>
 <body data-page="tools">
 <header class="pagehead"><div class="wrap">
@@ -18,6 +18,7 @@
 <section class="wrap" id="free">
   <div class="hub hub3">
     <a href="poster.html" class="hot"><b><i data-i="image"></i></b><strong>পোস্টার ও লিফলেট মেকার</strong></a>
+    <a href="#bg" class="hot"><b><i data-i="user"></i></b><strong>ছবির ব্যাকগ্রাউন্ড মুছুন</strong></a>
     <a href="#vote"><b><i data-i="vote"></i></b><strong>জিততে কত ভোট</strong></a>
     <a href="#house"><b><i data-i="home"></i></b><strong>দিনে কয়টি বাড়ি</strong></a>
     <a href="#budget"><b><i data-i="wallet"></i></b><strong>বাজেট ক্যালকুলেটর</strong></a>
@@ -230,6 +231,27 @@
 <h2 class="tg"><i data-i="mobile"></i> ডিজিটাল প্রচার</h2>
 <p class="sub">QR কোড ব্যানার, লিফলেট আর ভোটার স্লিপে দিন।</p>
 <div class="tools">
+    <details class="tool" id="bg" open>
+      <summary><b><i data-i="image"></i></b><div><strong>ছবির ব্যাকগ্রাউন্ড মুছুন</strong><span>নিজের ছবির পেছনের অংশ এক চাপে মুছে স্বচ্ছ PNG — পোস্টার, লিফলেট, ভিডিওর জন্য</span></div></summary>
+      <div class="tbody form">
+        <label class="f">ছবি দিন <small>(সামনের দিকে তাকানো, কোমর পর্যন্ত, পরিষ্কার আলোয় তোলা)</small><input type="file" id="bgf" accept="image/*"></label>
+        <p class="tiny" id="bgs">ছবি আপনার মোবাইলেই প্রসেস হয় — কোথাও আপলোড হয় না। প্রথমবার ১০–৩০ সেকেন্ড লাগতে পারে।</p>
+        <div class="bgcmp" id="bgcmp" hidden>
+          <figure><img id="bga" alt="আসল ছবি"><figcaption>আগে</figcaption></figure>
+          <figure class="chkb"><img id="bgb" alt="ব্যাকগ্রাউন্ড ছাড়া"><figcaption>পরে</figcaption></figure>
+        </div>
+        <div class="bgbg" id="bgbgw" hidden><span>পেছনের রং:</span>
+          <label><input type="radio" name="bgc" value="" checked><i class="sw chkb"></i>স্বচ্ছ</label>
+          <label><input type="radio" name="bgc" value="#ffffff"><i class="sw" style="background:#fff"></i>সাদা</label>
+          <label><input type="radio" name="bgc" value="#0b6b4f"><i class="sw" style="background:#0b6b4f"></i>সবুজ</label>
+          <label><input type="radio" name="bgc" value="#1f4fa0"><i class="sw" style="background:#1f4fa0"></i>নীল</label>
+        </div>
+        <div class="btns" id="bgbtn" hidden>
+          <button type="button" id="bgd"><i data-i="download"></i> ছবি নামান (PNG)</button>
+          <a class="btn light" id="bgp" href="poster.html"><i data-i="image"></i> এই ছবি দিয়ে পোস্টার বানান</a>
+        </div>
+      </div>
+    </details>
     <details class="tool" id="commit">
       <summary><b><i data-i="handshake"></i></b><div><strong>প্রতিশ্রুতি পাতা ও QR কোড</strong><span>আপনার অঙ্গীকারের সুন্দর পাতা — লিংক আর QR, ভোটার স্লিপেও বসবে</span></div></summary>
       <div class="tbody form">
@@ -272,7 +294,7 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/site.js?v=10"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script>
@@ -583,6 +605,34 @@ const q = new URLSearchParams(location.search);
 [["sym","t3s"],["name","t3n"],["post","t3p"],["union","t3u"]].forEach(([k,id]) => { if (q.get(k)) $(id).value = q.get(k); });
 post();
 if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === "DETAILS") d.open = true; }
+}
+
+/* ---------- background remover (synced with poster maker and voter slip) ---------- */
+{
+  let cutUrl = null;
+  const loadI = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  function shrinkF(f, max) { return new Promise(res => { const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .92)); }; im.src = fr.result; }; fr.readAsDataURL(f); }); }
+  $("bgf").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const src = await shrinkF(f, 1400);
+    $("bga").src = src; $("bgb").removeAttribute("src"); $("bgcmp").hidden = false; $("bgbtn").hidden = true; $("bgbgw").hidden = true;
+    $("bgs").textContent = "ছবির পেছনের অংশ মোছা হচ্ছে… (প্রথমবার ১০–৩০ সেকেন্ড)";
+    try {
+      const m = await import("./assets/bgremove.js?v=10");
+      cutUrl = await m.removeBg(await loadI(src));
+      $("bgb").src = cutUrl; $("bgbtn").hidden = false; $("bgbgw").hidden = false;
+      $("bgs").textContent = "✓ হয়ে গেছে। ছবিটি পোস্টার মেকার ও ভোটার স্লিপেও নিজে থেকে বসে যাবে।";
+      try { localStorage.setItem("vp-photo", cutUrl); localStorage.setItem("vp-photo-cut", "1"); } catch (er) {}
+    } catch (err) { $("bgs").textContent = "ব্যাকগ্রাউন্ড মোছা গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা অন্য ছবি দিন।"; }
+  });
+  $("bgd").addEventListener("click", async () => {
+    if (!cutUrl) return;
+    const im = await loadI(cutUrl), bgc = pick("bgc"), c = document.createElement("canvas");
+    c.width = im.width + (bgc ? 80 : 0); c.height = im.height + (bgc ? 40 : 0);
+    const x = c.getContext("2d"); if (bgc) { x.fillStyle = bgc; x.fillRect(0, 0, c.width, c.height); }
+    x.drawImage(im, bgc ? 40 : 0, bgc ? 40 : 0);
+    c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "chobi-background-chara.png"; document.body.append(a); a.click(); }, "image/png");
+  });
 }
 </script>
 </body>

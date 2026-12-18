@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ফ্রি পোস্টার ও লিফলেট মেকার — ভোট প্রচার</title>
 <meta name="description" content="ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি ডিজিটাল পোস্টার, সাদা-কালো লিফলেট, ফেস্টুন, ফেসবুক কভার ও প্রোফাইল ফ্রেম — নিজের ছবি আর প্রতীক দিয়ে এক মিনিটে।">
-<link rel="stylesheet" href="assets/fonts.css?v=9">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/fonts.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
 .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:-22px;position:relative}
 @media(max-width:720px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -58,18 +58,18 @@
 </head>
 <body data-page="poster">
 <header class="pagehead"><div class="wrap">
-  <span class="eyebrow">১৪টি পোস্টার · ৫টি লিফলেট · স্টোরি · ব্যানার · ফেস্টুন · কভার · ফ্রেম — ৩৪টি ডিজাইন</span>
+  <span class="eyebrow">২৩টি পোস্টার · ৯টি লিফলেট · স্টোরি · ব্যানার · ফেস্টুন · কভার · ফ্রেম — ৪৫টি ডিজাইন</span>
   <h1>ফ্রি <span class="acc">পোস্টার ও লিফলেট</span> মেকার</h1>
   <p>নিজের ছবি, নাম আর প্রতীক দিন — ডিজাইন সঙ্গে সঙ্গে তৈরি। ছবি ডাউনলোড করে ফেসবুক-হোয়াটসঅ্যাপে দিন, লিফলেট সরাসরি প্রিন্ট করুন। ছবি কোথাও আপলোড হয় না।</p>
 </div></header>
 
 <main class="wrap">
   <div class="kinds" role="group" aria-label="কী বানাবেন">
-    <button type="button" data-k="poster" aria-pressed="true"><b>ডিজিটাল পোস্টার</b><span>ফেসবুক-হোয়াটসঅ্যাপ · ১৪টি</span></button>
-    <button type="button" data-k="leaflet" aria-pressed="false"><b>লিফলেট</b><span>A4 সাদা-কালো · ৫টি</span></button>
+    <button type="button" data-k="poster" aria-pressed="true"><b>ডিজিটাল পোস্টার</b><span>ফেসবুক-হোয়াটসঅ্যাপ · ২৩টি</span></button>
+    <button type="button" data-k="leaflet" aria-pressed="false"><b>লিফলেট</b><span>A4 সাদা-কালো · ৯টি</span></button>
     <button type="button" data-k="story" aria-pressed="false"><b>স্টোরি / স্ট্যাটাস</b><span>ফেসবুক-হোয়াটসঅ্যাপ · ৩টি</span></button>
     <button type="button" data-k="square" aria-pressed="false"><b>বর্গ পোস্ট</b><span>দোয়া, ধন্যবাদ, কাজ · ৩টি</span></button>
-    <button type="button" data-k="festoon" aria-pressed="false"><b>ফেস্টুন</b><span>১৮×২৪ ইঞ্চি · ২টি</span></button>
+    <button type="button" data-k="festoon" aria-pressed="false"><b>ফেস্টুন</b><span>১৮×২৪ ইঞ্চি · ৪টি</span></button>
     <button type="button" data-k="banner" aria-pressed="false"><b>ব্যানার</b><span>১০×৪ ফুট সাদা-কালো · ২টি</span></button>
     <button type="button" data-k="cover" aria-pressed="false"><b>ফেসবুক কভার</b><span>পেজ/প্রোফাইল · ৩টি</span></button>
     <button type="button" data-k="frame" aria-pressed="false"><b>প্রোফাইল ফ্রেম</b><span>প্রার্থী ও সমর্থক · ২টি</span></button>
@@ -90,6 +90,7 @@
             <label><input type="radio" name="post" value="সংরক্ষিত নারী সদস্য"><span>সংরক্ষিত নারী সদস্য</span></label>
           </div></div>
         <label class="f">প্রার্থীর নাম<input type="text" id="name" placeholder="যেমন: মোঃ আব্দুল করিম"></label>
+        <label class="f">ডাকনাম <small>(ইচ্ছা হলে — যেমন: কাসেম ভাই)</small><input type="text" id="nick" placeholder="যেমন: আলম ভাই"></label>
         <label class="f">ছোট পরিচয় <small>(ইচ্ছা হলে)</small><input type="text" id="title" placeholder="যেমন: সৎ, নির্ভীক, তরুণ সমাজসেবক"></label>
         <div class="two">
           <label class="f">ইউনিয়ন<input type="text" id="union" placeholder="যেমন: ৫ নং পাঁচথুবী"></label>
@@ -103,7 +104,8 @@
       <div class="grp">
         <h3><i data-i="pen"></i> লেখার ধরন</h3>
         <div class="fonts" id="fonts">
-          <label><input type="radio" name="font" value="classic" checked><span><b style="font-family:'Noto Serif Bengali';font-weight:900">ভোট চাই</b><small>ক্লাসিক (সুতন্বী ধাঁচ)</small></span></label>
+          <label><input type="radio" name="font" value="poster" checked><span><b style="font-family:'Noto Sans Bengali';font-weight:900">ভোট চাই</b><small>ছাপার পোস্টার (মোটা)</small></span></label>
+          <label><input type="radio" name="font" value="classic"><span><b style="font-family:'Noto Serif Bengali';font-weight:900">ভোট চাই</b><small>ক্লাসিক (সুতন্বী ধাঁচ)</small></span></label>
           <label><input type="radio" name="font" value="round"><span><b style="font-family:'Baloo Da 2';font-weight:800">ভোট চাই</b><small>মোটা গোল</small></span></label>
           <label><input type="radio" name="font" value="hand"><span><b style="font-family:'Galada'">ভোট চাই</b><small>হাতের লেখা</small></span></label>
           <label><input type="radio" name="font" value="modern"><span><b style="font-family:'Anek Bangla';font-weight:800">ভোট চাই</b><small>আধুনিক</small></span></label>
@@ -128,7 +130,7 @@
           <span>ডানে-বাঁয়ে</span><input type="range" id="px" min="-0.5" max="0.5" step="0.01" value="0">
           <span>উপরে-নিচে</span><input type="range" id="py" min="-0.5" max="0.5" step="0.01" value="0">
         </div>
-        <p class="tiny">ছবি দিলেই পেছনের অংশ নিজে থেকে মুছে যায় — আপনার মোবাইলেই, কোথাও আপলোড হয় না (প্রথমবার একটু সময় লাগে)। সামনের দিকে তাকানো, পরিষ্কার, কোমর পর্যন্ত ছবি দিন।</p>
+        <p class="tiny"><a href="tools.html#bg">ফ্রি টুলসের “ব্যাকগ্রাউন্ড মুছুন”</a>-এ কাটা ছবিও এখানে নিজে থেকে চলে আসে। ছবি দিলেই পেছনের অংশ নিজে থেকে মুছে যায় — আপনার মোবাইলেই, কোথাও আপলোড হয় না (প্রথমবার একটু সময় লাগে)। সামনের দিকে তাকানো, পরিষ্কার, কোমর পর্যন্ত ছবি দিন।</p>
       </div>
 
       <div class="grp">
@@ -137,6 +139,7 @@
         <label class="f">প্রতিশ্রুতি <small>(প্রতি লাইনে একটি, সর্বোচ্চ ৬টি)</small><textarea id="commits" rows="5" placeholder="রাস্তাঘাট ও ড্রেনের উন্নয়ন&#10;ঘুষ ও দালালমুক্ত ইউনিয়ন পরিষদ"></textarea></label>
         <label class="f">নিজের পরিচয় <small>(লিফলেটের জন্য, ২-৩ লাইন)</small><textarea id="bio" rows="3" placeholder="এলাকার সন্তান হিসেবে দীর্ঘদিন মানুষের পাশে আছি…"></textarea></label>
         <label class="f">মোবাইল নম্বর <small>(ইচ্ছা হলে)</small><input type="tel" id="phone" placeholder="০১XXXXXXXXX"></label>
+        <label class="f">একদম উপরের ছোট লেখা <small>(ইচ্ছা হলে — যেমন: বিসমিল্লাহির রাহমানির রাহিম)</small><input type="text" id="toplabel" list="toplist" placeholder="খালি রাখলে কিছু দেখাবে না"><datalist id="toplist"><option value="বিসমিল্লাহির রাহমানির রাহিম"><option value="আল্লাহ সর্বশক্তিমান"><option value="জয় হোক মানুষের"><option value="সবার আগে এলাকা"></datalist></label>
         <label class="f">প্রচারে <small>(ইচ্ছা হলে — না দিলে “… ওয়ার্ডের সর্বস্তরের জনগণ”)</small><input type="text" id="prochare" placeholder="যেমন: ৩ নং ওয়ার্ডের যুবসমাজ"></label>
         <label class="f">ছাপাখানার নাম, ঠিকানা ও তারিখ <small>(লিফলেট-ফেস্টুনে আইন অনুযায়ী বাধ্যতামূলক)</small><input type="text" id="printer" placeholder="যেমন: মা প্রিন্টার্স, বুড়িচং বাজার, ১০/০১/২০২৭"></label>
       </div>
@@ -166,10 +169,10 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/site.js?v=10"></script>
 <script src="assets/bdpath.js?v=5"></script>
 <script src="assets/symbols.js?v=9"></script>
-<script src="assets/posterkit.js?v=9"></script>
+<script src="assets/posterkit.js?v=10"></script>
 <script>
 {
 const SYMS = {
@@ -181,15 +184,15 @@ const INFO = {
   story: ["স্টোরি / স্ট্যাটাস — ৩টি ডিজাইন", "১০৮০×১৯২০ — ফেসবুক স্টোরি ও হোয়াটসঅ্যাপ স্ট্যাটাসে পুরো স্ক্রিন জুড়ে দেখায়।"],
   square: ["বর্গ পোস্ট — ৩টি ডিজাইন", "১০৮০×১০৮০ — দোয়া চাওয়া, ধন্যবাদ জানানো ও এলাকার কাজের পোস্ট।"],
   banner: ["ব্যানার — ২টি ডিজাইন", "১০×৪ ফুট (সর্বোচ্চ মাপ), সাদা-কালো, ছাপাখানার তথ্যসহ। ফাইলটি ছাপাখানায় দিন।"],
-  poster: ["ডিজিটাল পোস্টার — ১৪টি ডিজাইন", "১০৮০×১৩৫০ পিক্সেল — ফেসবুক ও হোয়াটসঅ্যাপে পুরো স্ক্রিন জুড়ে দেখায়। ছাপানোর জন্য নয়।"],
-  leaflet: ["লিফলেট — ৫টি ডিজাইন", "A4 মাপ, ৩০০ ডিপিআই, সাদা-কালো — যেকোনো ছাপাখানায় বা ফটোকপিতে চলবে। নিচে ছাপাখানার নাম বসে যায়।"],
-  festoon: ["ফেস্টুন — ২টি ডিজাইন", "১৮×২৪ ইঞ্চি, সাদা-কালো, ছাপাখানার তথ্যসহ। ফাইলটি ছাপাখানায় দিন।"],
+  poster: ["ডিজিটাল পোস্টার — ২৩টি ডিজাইন", "১০৮০×১৩৫০ পিক্সেল — ফেসবুক ও হোয়াটসঅ্যাপে পুরো স্ক্রিন জুড়ে দেখায়। ছাপানোর জন্য নয়।"],
+  leaflet: ["লিফলেট — ৯টি ডিজাইন", "A4 মাপ, ৩০০ ডিপিআই, সাদা-কালো — যেকোনো ছাপাখানায় বা ফটোকপিতে চলবে। নিচে ছাপাখানার নাম বসে যায়।"],
+  festoon: ["ফেস্টুন — ৪টি ডিজাইন", "১৮×২৪ ইঞ্চি, সাদা-কালো, ছাপাখানার তথ্যসহ। ফাইলটি ছাপাখানায় দিন।"],
   cover: ["ফেসবুক কভার — ৩টি ডিজাইন", "১৬৪০×৬২৪ পিক্সেল। বাঁ দিকের নিচের অংশ প্রোফাইল ছবির জন্য ফাঁকা রাখা হয়েছে।"],
   frame: ["প্রোফাইল ফ্রেম — ২টি ডিজাইন", "১০৮০×১০৮০। “সমর্থক ফ্রেম”-এ কর্মী-সমর্থকরা নিজের ছবি দিয়ে প্রোফাইল ছবি বানাতে পারবেন — লিংকটি তাঁদের পাঠান।"]
 };
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return true; } catch (e) { return false; } };
-const TXT = ["name","title","union","ward","upazila","district","slogan","commits","bio","phone","prochare","printer"];
+const TXT = ["name","nick","toplabel","title","union","ward","upazila","district","slogan","commits","bio","phone","prochare","printer"];
 let KIND = "poster", IDX = 0, data = {};
 const prm = new URLSearchParams(location.search);
 if (prm.get("k") && PK.KINDS[prm.get("k")]) KIND = prm.get("k");
@@ -231,7 +234,7 @@ function shrink(file, max, keepAlpha) {
 }
 function collect() {
   const o = {}; TXT.forEach(k => o[k] = $(k).value.trim());
-  o.post = pick("post"); o.font = pick("font") || "classic"; o.sym = $("sym").value; o.phase = +$("phase").value; o.cut = $("cut").checked;
+  o.post = pick("post"); o.font = pick("font") || "poster"; o.sym = $("sym").value; o.phase = +$("phase").value; o.cut = $("cut").checked;
   o.zoom = +$("zoom").value; o.px = +$("px").value; o.py = +$("py").value;
   o.commits = o.commits ? o.commits.split(/\n+/).map(s => s.trim()).filter(Boolean) : [];
   return o;
@@ -273,6 +276,7 @@ async function boot() {
   try { await Promise.all(PK.fonts.map(f => document.fonts.load(f))); } catch (e) {}
   window.__D = data;
   data.photo = await loadImg(get("vp-photo"));
+  if (data.photo && get("vp-photo-cut") === "1") $("cut").checked = true;
   data.symImg = (get("vp-symimg") && get("vp-sym") === $("sym").value) ? await loadImg(get("vp-symimg")) : null;
   data.symDraw = await VPSYM.img($("sym").value);
   showSym();
@@ -287,7 +291,7 @@ $("sym").addEventListener("change", symChanged);
 let origUrl = null;
 async function setPhoto(url, cut) {
   data.photo = await loadImg(url); $("cut").checked = cut;
-  if (!put("vp-photo", url)) put("vp-photo", null);
+  if (!put("vp-photo", url)) put("vp-photo", null); put("vp-photo-cut", cut ? "1" : "0");
   $("zoom").value = 1; $("px").value = 0; $("py").value = 0; update();
 }
 async function autoCut() {
