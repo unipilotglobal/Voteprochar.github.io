@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ইউপি নির্বাচনের ৪২টি প্রতীক (মার্কা) | ভোট প্রচার</title>
 <meta name="description" content="ইউনিয়ন পরিষদ নির্বাচন ২০২৭: চেয়ারম্যান পদের ২০টি, সাধারণ সদস্য পদের ১২টি ও সংরক্ষিত নারী সদস্য পদের ১০টি প্রতীকের তালিকা।">
-<link rel="stylesheet" href="assets/fonts.css?v=8">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/fonts.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:-18px;position:relative}
 .tabs button{flex:1 1 150px;min-height:58px;border:0;border-radius:16px;background:var(--card);box-shadow:0 2px 10px #0002;font-size:18px;font-weight:700;color:var(--gd);line-height:1.2}
@@ -16,12 +16,13 @@
 .sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}
 .sym button{all:unset;cursor:pointer;background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05);padding:18px 10px;display:grid;justify-items:center;gap:8px;text-align:center}
 .sym button .im{width:64px;height:64px;border-radius:12px;background:var(--gl);display:grid;place-items:center;overflow:hidden}
-.sym button .im img{width:100%;height:100%;object-fit:contain;background:#fff}
+.sym button .im img{width:82%;height:82%;object-fit:contain}
+.sym button .im{width:84px!important;height:84px!important;background:#fff!important;border:1px solid var(--line)}
 .sym button:focus-visible,.sym button[aria-pressed=true]{border:2px solid var(--g);box-shadow:0 0 0 4px var(--gl)}
 .sym em{font-style:normal;font-size:13px;font-weight:700;color:var(--g);background:var(--gl);border-radius:8px;padding:1px 8px}
 .up{display:grid;justify-items:center;gap:10px}
 .upimg{width:150px;height:150px;border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:var(--mut);background:#fff;overflow:hidden}
-.upimg img{width:100%;height:100%;object-fit:contain}
+.upimg img{width:86%;height:86%;object-fit:contain}
 .sym strong{font-size:20px;line-height:1.25}
 .sym small{color:var(--mut);font-size:14px}
 .pick{margin-top:18px;background:var(--card);border-radius:20px;box-shadow:0 2px 12px #0002;padding:18px;display:none;gap:12px;text-align:center}
@@ -43,7 +44,7 @@
     <button type="button" data-k="m" aria-pressed="false">সাধারণ সদস্য (মেম্বার)<span>১২টি প্রতীক</span></button>
     <button type="button" data-k="w" aria-pressed="false">সংরক্ষিত নারী সদস্য<span>১০টি প্রতীক</span></button>
   </div>
-  <div class="note" style="margin-top:16px"><i data-i="file"></i> নাম ও বানান হুবহু নির্বাচন কমিশনের গেজেট থেকে (এস.আর.ও. নং ৩৪৩, ১৭ সেপ্টেম্বর ২০২৬, তফসিল ২–৪)। গেজেটে প্রতীকের ছবি দেওয়া নেই — <b>আসল ছবি রিটার্নিং অফিসার প্রতীক বরাদ্দের দিন দেন।</b> সেই ছবি নিচে একবার দিলে ভোটার স্লিপ, পোস্ট ও প্রতিশ্রুতি পাতায় নিজে থেকেই বসে যাবে।</div>
+  <div class="note" style="margin-top:16px"><i data-i="file"></i> নাম ও বানান হুবহু নির্বাচন কমিশনের গেজেট থেকে (এস.আর.ও. নং ৩৪৩, ১৭ সেপ্টেম্বর ২০২৬, তফসিল ২–৪)। গেজেটে প্রতীকের ছবি নেই, তাই <b>ছবিগুলো আমাদের আঁকা</b> — পোস্টার, লিফলেট ও ভোটার স্লিপে নিজে থেকেই বসে যায়। রিটার্নিং অফিসারের দেওয়া আসল ছবি একবার দিলে সেটিই ব্যবহার হবে।</div>
   <div class="sym" id="grid"></div>
 
   <section class="pick" id="pick" aria-live="polite">
@@ -51,7 +52,8 @@
     <div class="up">
       <div class="upimg" id="upimg">ছবি নেই</div>
       <label class="btn light"><i data-i="folder"></i> আসল প্রতীকের ছবি দিন<input type="file" id="upf" accept="image/*" hidden></label>
-      <p class="tiny">রিটার্নিং অফিসারের দেওয়া প্রতীকের কাগজের পরিষ্কার ছবি তুলুন। ছবি শুধু আপনার মোবাইলেই থাকে।</p>
+      <p class="tiny" id="upnote"></p>
+      <button type="button" class="btn light" id="sdl"><i data-i="download"></i> প্রতীকের ছবি নামান (PNG)</button>
     </div>
     <div class="btns2">
       <a class="btn red" id="pv" href="index.html#order"><i data-i="film"></i> এই মার্কায় ভিডিও বানান</a>
@@ -72,7 +74,8 @@
   <div class="big-cta"><b>মার্কা পেলেই প্রচার শুরু — ভিডিও তৈরি তো?</b><span>আগেই বানিয়ে রাখুন, প্রতীক পাওয়ার দিন আমরা আসল প্রতীক বসিয়ে দেব।</span><a class="btn red" href="index.html#demo">নমুনা ভিডিও দেখুন</a></div>
 </main>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/symbols.js?v=9"></script>
+<script src="assets/site.js?v=9"></script>
 <script>
 {
 const S = {
@@ -91,7 +94,7 @@ function draw() {
     b.innerHTML = '<em></em><span class="im"></span><strong></strong>';
     b.querySelector("em").textContent = bn(i + 1);
     const im = b.querySelector(".im");
-    if (img && mine === n) { const x = new Image(); x.src = img; x.alt = ""; im.append(x); } else im.innerHTML = icon("tag");
+    const x = new Image(); x.alt = ""; x.src = (img && mine === n) ? img : VPSYM.url(n); im.append(x);
     b.querySelector("strong").textContent = n;
     b.addEventListener("click", () => choose(n, b));
     $("grid").append(b);
@@ -100,7 +103,8 @@ function draw() {
 }
 function showImg() {
   const img = get("vp-symimg"), mine = get("vp-sym");
-  $("upimg").innerHTML = img && mine === CUR ? '<img alt="প্রতীকের ছবি" src="' + img + '">' : "ছবি নেই";
+  $("upimg").innerHTML = '<img alt="প্রতীকের ছবি" src="' + (img && mine === CUR ? img : VPSYM.url(CUR)) + '">';
+  $("upnote").textContent = img && mine === CUR ? "আপনার দেওয়া আসল ছবি ব্যবহার হচ্ছে।" : "এটি আমাদের আঁকা প্রতীক। চাইলে রিটার্নিং অফিসারের দেওয়া আসল ছবি দিন।";
 }
 function choose(n, b) {
   CUR = n;
@@ -113,6 +117,12 @@ function choose(n, b) {
   $("pick").classList.add("on");
   $("pick").scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
+$("sdl").addEventListener("click", () => {
+  if (!CUR) return;
+  const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 1000; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 1000, 1000); x.drawImage(im, 100, 60, 800, 800); x.fillStyle = "#111"; x.font = "800 90px 'Noto Sans Bengali'"; x.textAlign = "center"; x.fillText(CUR, 500, 960);
+    c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "protik.png"; document.body.append(a); a.click(); }, "image/png"); };
+  im.src = VPSYM.url(CUR);
+});
 $("upf").addEventListener("change", e => {
   const f = e.target.files[0]; if (!f || !CUR) return;
   const r = new FileReader();

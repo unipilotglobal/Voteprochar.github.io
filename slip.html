@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ভোটার স্লিপ তৈরি — ফ্রি | ভোট প্রচার</title>
 <meta name="description" content="ভোটার তালিকা (Excel, CSV বা PDF) দিন — নিয়ম মেনে সাদা-কালো ভোটার স্লিপ তৈরি করে প্রিন্ট করুন। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
-<link rel="stylesheet" href="assets/fonts.css?v=8">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/fonts.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop.on{background:#c9e8d6}
@@ -70,7 +70,7 @@
         <label class="f">প্রার্থীর নাম <span class="req">*</span><input type="text" id="cn" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
         <label class="f">পদ<input type="text" id="cp" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী"></label>
         <label class="f">ইউনিয়ন<input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
-        <label class="f">প্রতীক (মার্কা) <span class="req">*</span><input type="text" id="cs" placeholder="যেমন: টেবিলঘড়ি"></label>
+        <label class="f">প্রতীক (মার্কা) <span class="req">*</span><input type="text" id="cs" placeholder="যেমন: টেবিল ঘড়ি" list="symlist"><datalist id="symlist"></datalist></label>
         <label class="f">ভোটের তারিখ<input type="text" id="cd" value="২১ জানুয়ারি ২০২৭"></label>
         <label class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে — সাদা-কালো ছাপা হবে)</small><input type="file" id="cph" accept="image/*"></label>
         <label class="f">প্রতীকের আসল ছবি <small>(রিটার্নিং অফিসারের দেওয়া — প্রতীক পাতায় একবার দিলে এখানে নিজে বসে যায়)</small><input type="file" id="ci" accept="image/*"></label>
@@ -93,8 +93,8 @@
       <label class="drop" id="drop">
         <span style="font-size:40px"><i data-i="folder"></i></span>
         <b>এখানে চাপ দিয়ে ফাইল বেছে নিন</b>
-        <span>Excel (.xlsx, .xls), CSV, অথবা ভোটার তালিকার PDF</span>
-        <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf">
+        <span>Excel, CSV, ভোটার তালিকার PDF, <b>অথবা তালিকার ছবি</b> (মোবাইলে তোলা — একসাথে কয়েকটি পাতা দেওয়া যায়)</span>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
       </label>
       <div class="or">
         <button type="button" class="btn light" id="bpaste"><i data-i="copy"></i> লেখা পেস্ট করুন</button>
@@ -165,7 +165,8 @@
 </main>
 <div id="vp-end"></div>
 <div id="sheet"></div>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/symbols.js?v=9"></script>
+<script src="assets/site.js?v=9"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script>
@@ -179,6 +180,8 @@ const q = new URLSearchParams(location.search);
 if (q.get("sym")) $("cs").value = q.get("sym");
 if (q.get("post")) $("cp").value = q.get("post");
 // remember candidate + printer fields on this device only
+if (window.VPSYM) $("symlist").innerHTML = Object.keys(VPSYM.list).map(k => '<option value="' + k + '">').join("");
+$("cs").addEventListener("input", () => { if (typeof drawSample === "function") drawSample(); });
 const KEEP = ["cn","cp","cu","cs","cd","pn","pa","pm","ow","oc"];
 try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"); KEEP.forEach(k => { if (sv[k] && !$(k).value) $(k).value = sv[k]; }); } catch (e) {}
 const save = () => { try { const o = {}; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {} };
@@ -273,17 +276,59 @@ async function readFile(file) {
         const c = await (await pdf.getPage(p)).getTextContent();
         text += " " + c.items.map(i => i.str + (i.hasEOL ? "\n" : " ")).join("");
       }
-      if (!readVoterText(text)) status("এই PDF থেকে নাম পড়া যায়নি (অনেক PDF-এ বাংলা লেখা ছবি হিসেবে থাকে)। তালিকাটি Excel-এ নিয়ে দিন, অথবা হাতে লিখে যোগ করুন।", false);
+      if (!readVoterText(text)) {
+        // scanned PDF: read the pages as pictures
+        const cans = [];
+        for (let p = 1; p <= Math.min(pdf.numPages, 30); p++) {
+          const pg = await pdf.getPage(p), vp = pg.getViewport({ scale: 2.2 }), c = document.createElement("canvas");
+          c.width = vp.width; c.height = vp.height; await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; cans.push(c);
+        }
+        await ocrImages(cans);
+      }
     } else {
       const text = await file.text();
       if (!readDelimited(text) && !readVoterText(text)) status("ফাইলটি পড়া যায়নি। নমুনা Excel ফাইলের মতো করে দিন।", false);
     }
   } catch (e) { status("ফাইল খোলা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", false); }
 }
-$("file").addEventListener("change", e => { if (e.target.files[0]) readFile(e.target.files[0]); });
+$("file").addEventListener("change", e => { handleFiles([...e.target.files]); });
+function handleFiles(fs) {
+  if (!fs.length) return;
+  const imgs = fs.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name));
+  if (imgs.length) ocrImages(imgs); else readFile(fs[0]);
+}
+/* read a photo of the voter list (OCR in the browser, Bengali) */
+function prep(src) {
+  return new Promise(res => {
+    const done = im => { const W = Math.min(2400, Math.max(1600, im.width)), s = W / im.width, c = document.createElement("canvas");
+      c.width = W; c.height = Math.round(im.height * s); const x = c.getContext("2d");
+      x.filter = "grayscale(1) contrast(1.35) brightness(1.05)"; x.drawImage(im, 0, 0, c.width, c.height); res(c); };
+    if (src instanceof HTMLCanvasElement) return done(src);
+    const im = new Image(); im.onload = () => done(im); im.onerror = () => res(null); im.src = URL.createObjectURL(src);
+  });
+}
+let ocrW = null;
+async function ocrImages(list) {
+  let cur = 0;
+  try {
+    status("ছবি থেকে লেখা পড়ার ব্যবস্থা লোড হচ্ছে… (প্রথমবার কিছুটা সময় লাগে)", true);
+    if (!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+    if (!ocrW) ocrW = await Tesseract.createWorker("ben+eng", 1, { logger: m => { if (m.status === "recognizing text") status("ছবি পড়া হচ্ছে… " + bn(Math.round(m.progress * 100)) + "%" + (list.length > 1 ? " (পাতা " + bn(cur + 1) + "/" + bn(list.length) + ")" : ""), true); } });
+    let text = "";
+    for (cur = 0; cur < list.length; cur++) {
+      const c = await prep(list[cur]); if (!c) continue;
+      const r = await ocrW.recognize(c);
+      text += "\n" + r.data.text;
+    }
+    text = text.replace(/[ \t]+/g, " ").trim();
+    $("paste").value = text; $("pastebox").hidden = false; $("manbox").hidden = true;
+    if (readVoterText(text) || readDelimited(text)) status("✓ ছবি থেকে " + bn(rows.length) + " জন ভোটার পড়া হয়েছে। নিচে নাম মিলিয়ে নিন — ভুল থাকলে উপরের লেখার বাক্সে ঠিক করে “তালিকা পড়ুন” চাপুন।", true);
+    else status("ছবির লেখা উপরের বাক্সে দেওয়া হলো, কিন্তু ভোটারের সারি চেনা যায়নি। লেখা ঠিক করে “তালিকা পড়ুন” চাপুন, অথবা আরও পরিষ্কার, সোজা করে তোলা ছবি দিন।", false);
+  } catch (e) { status("ছবি পড়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", false); }
+}
 ["dragover","dragenter"].forEach(t => $("drop").addEventListener(t, e => { e.preventDefault(); $("drop").classList.add("on"); }));
 ["dragleave","drop"].forEach(t => $("drop").addEventListener(t, () => $("drop").classList.remove("on")));
-$("drop").addEventListener("drop", e => { e.preventDefault(); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+$("drop").addEventListener("drop", e => { e.preventDefault(); handleFiles([...e.dataTransfer.files]); });
 $("bpaste").addEventListener("click", () => { $("pastebox").hidden = !$("pastebox").hidden; $("manbox").hidden = true; });
 $("bman").addEventListener("click", () => { $("manbox").hidden = !$("manbox").hidden; $("pastebox").hidden = true; });
 $("bparse").addEventListener("click", () => { const t = $("paste").value; if (!readVoterText(t) && !readDelimited(t)) status("লেখা থেকে ভোটার পাওয়া যায়নি। প্রতিটি সারিতে ট্যাব বা কমা দিয়ে কলাম আলাদা করুন।", false); });
@@ -324,6 +369,8 @@ function slipHTML(r) {
   const sh = picks("sh"), lg = pick("sz") === "lg";
   const s = val(r, "s"), n = val(r, "n"), f = val(r, "f"), v = val(r, "v"), a = val(r, "a"), c = val(r, "c") || $("oc").value.trim(), w = val(r, "w") || $("ow").value.trim();
   const sym = $("cs").value.trim() || "[প্রতীক]";
+  const sk = window.VPSYM && Object.keys(VPSYM.list).find(k => k.replace(/\s|-/g, "") === sym.replace(/\s|-/g, ""));
+  const sImg = symImg || (sk ? VPSYM.url(sk) : "");
   return '<div class="slip' + (lg ? ' lg' : '') + '">' +
     '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
     '<div class="b"><div class="i"><div><b>নাম:</b> ' + esc(n) + '</div>' +
@@ -334,7 +381,7 @@ function slipHTML(r) {
       (c ? '<div><b>কেন্দ্র:</b> ' + esc(c) + '</div>' : '') +
       '<div><b>ভোটের তারিখ:</b> ' + esc($("cd").value) + '</div></div>' +
       '</div>' + (qrImg ? '<div class="q"><img alt="" src="' + qrImg + '">স্ক্যান করুন</div>' : '') +
-    '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + photo + '">' : '') + (symImg ? '<img alt="" src="' + symImg + '">' : '') +
+    '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + photo + '">' : '') + (sImg ? '<img alt="" src="' + sImg + '">' : '') +
       '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (($("cp").value.trim() || $("cu").value.trim()) ? ', ' + esc([$("cp").value.trim(), $("cu").value.trim()].filter(Boolean).join(", ")) : '') + '</div></div></div>' +
     '<div class="p">মুদ্রণে: ' + esc([$("pn").value.trim(), $("pa").value.trim(), $("pm").value.trim() && bn($("pm").value.trim())].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value) + '</div>' +
   '</div>';

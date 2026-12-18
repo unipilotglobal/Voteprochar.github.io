@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ফ্রি পোস্টার ও লিফলেট মেকার — ভোট প্রচার</title>
 <meta name="description" content="ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি ডিজিটাল পোস্টার, সাদা-কালো লিফলেট, ফেস্টুন, ফেসবুক কভার ও প্রোফাইল ফ্রেম — নিজের ছবি আর প্রতীক দিয়ে এক মিনিটে।">
-<link rel="stylesheet" href="assets/fonts.css?v=8">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/fonts.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <style>
-.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:-22px;position:relative}
-@media(max-width:720px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds button:first-child{grid-column:1/-1}}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:-22px;position:relative}
+@media(max-width:720px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fonts label{position:relative}.fonts input{position:absolute;opacity:0}
+.fonts span{display:grid;gap:2px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;cursor:pointer}
+.fonts span b{font-size:24px;line-height:1.3;font-weight:inherit}.fonts span small{font-size:13px;color:var(--mut)}
+.fonts input:checked+span{border-color:var(--g);box-shadow:0 0 0 3px var(--gl)}
 .kinds button{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
 .kinds button b{font-size:18px;color:var(--ink)}
 .kinds button span{font-size:14px;color:var(--mut)}
@@ -53,16 +58,19 @@
 </head>
 <body data-page="poster">
 <header class="pagehead"><div class="wrap">
-  <span class="eyebrow">১০টি পোস্টার · ৫টি লিফলেট · ফেস্টুন · কভার · ফ্রেম</span>
+  <span class="eyebrow">১৪টি পোস্টার · ৫টি লিফলেট · স্টোরি · ব্যানার · ফেস্টুন · কভার · ফ্রেম — ৩৪টি ডিজাইন</span>
   <h1>ফ্রি <span class="acc">পোস্টার ও লিফলেট</span> মেকার</h1>
   <p>নিজের ছবি, নাম আর প্রতীক দিন — ডিজাইন সঙ্গে সঙ্গে তৈরি। ছবি ডাউনলোড করে ফেসবুক-হোয়াটসঅ্যাপে দিন, লিফলেট সরাসরি প্রিন্ট করুন। ছবি কোথাও আপলোড হয় না।</p>
 </div></header>
 
 <main class="wrap">
   <div class="kinds" role="group" aria-label="কী বানাবেন">
-    <button type="button" data-k="poster" aria-pressed="true"><b>ডিজিটাল পোস্টার</b><span>ফেসবুক-হোয়াটসঅ্যাপ · ১০টি ডিজাইন</span></button>
+    <button type="button" data-k="poster" aria-pressed="true"><b>ডিজিটাল পোস্টার</b><span>ফেসবুক-হোয়াটসঅ্যাপ · ১৪টি</span></button>
     <button type="button" data-k="leaflet" aria-pressed="false"><b>লিফলেট</b><span>A4 সাদা-কালো · ৫টি</span></button>
+    <button type="button" data-k="story" aria-pressed="false"><b>স্টোরি / স্ট্যাটাস</b><span>ফেসবুক-হোয়াটসঅ্যাপ · ৩টি</span></button>
+    <button type="button" data-k="square" aria-pressed="false"><b>বর্গ পোস্ট</b><span>দোয়া, ধন্যবাদ, কাজ · ৩টি</span></button>
     <button type="button" data-k="festoon" aria-pressed="false"><b>ফেস্টুন</b><span>১৮×২৪ ইঞ্চি · ২টি</span></button>
+    <button type="button" data-k="banner" aria-pressed="false"><b>ব্যানার</b><span>১০×৪ ফুট সাদা-কালো · ২টি</span></button>
     <button type="button" data-k="cover" aria-pressed="false"><b>ফেসবুক কভার</b><span>পেজ/প্রোফাইল · ৩টি</span></button>
     <button type="button" data-k="frame" aria-pressed="false"><b>প্রোফাইল ফ্রেম</b><span>প্রার্থী ও সমর্থক · ২টি</span></button>
   </div>
@@ -93,9 +101,20 @@
       </div>
 
       <div class="grp">
+        <h3><i data-i="pen"></i> লেখার ধরন</h3>
+        <div class="fonts" id="fonts">
+          <label><input type="radio" name="font" value="classic" checked><span><b style="font-family:'Noto Serif Bengali';font-weight:900">ভোট চাই</b><small>ক্লাসিক (সুতন্বী ধাঁচ)</small></span></label>
+          <label><input type="radio" name="font" value="round"><span><b style="font-family:'Baloo Da 2';font-weight:800">ভোট চাই</b><small>মোটা গোল</small></span></label>
+          <label><input type="radio" name="font" value="hand"><span><b style="font-family:'Galada'">ভোট চাই</b><small>হাতের লেখা</small></span></label>
+          <label><input type="radio" name="font" value="modern"><span><b style="font-family:'Anek Bangla';font-weight:800">ভোট চাই</b><small>আধুনিক</small></span></label>
+          <label><input type="radio" name="font" value="fun"><span><b style="font-family:'Atma';font-weight:700">ভোট চাই</b><small>নরম গোল</small></span></label>
+        </div>
+      </div>
+
+      <div class="grp">
         <h3><i data-i="tag"></i> প্রতীক</h3>
         <label class="f">প্রতীকের নাম<select id="sym"></select></label>
-        <label class="f">প্রতীকের আসল ছবি <small>(রিটার্নিং অফিসারের দেওয়া — না দিলে নাম দিয়ে দেখাবে)</small><input type="file" id="symf" accept="image/*"></label>
+        <label class="f">প্রতীকের আসল ছবি <small>(ইচ্ছা হলে — না দিলে আমাদের আঁকা প্রতীক বসবে)</small><input type="file" id="symf" accept="image/*"></label>
         <div class="symnow" id="symnow" hidden><img alt="প্রতীকের ছবি" id="symimg"><span>এই ছবি ব্যবহার হচ্ছে।</span><button type="button" class="btn light" id="symx" style="min-height:40px;padding:0 14px;font-size:15px">মুছুন</button></div>
       </div>
 
@@ -126,9 +145,9 @@
     <aside class="pv" aria-label="প্রিভিউ">
       <canvas id="cv" role="img" aria-label="ডিজাইনের প্রিভিউ"></canvas>
       <div class="btns">
-        <button type="button" class="btn" id="dl"><i data-i="download"></i> ছবি ডাউনলোড</button>
-        <button type="button" class="btn light" id="pr"><i data-i="print"></i> প্রিন্ট</button>
-        <button type="button" class="btn light full" id="sh"><i data-i="share"></i> হোয়াটসঅ্যাপ/ফেসবুকে শেয়ার</button>
+        <button type="button" class="btn" id="dl" data-ad><i data-i="download"></i> ছবি ডাউনলোড</button>
+        <button type="button" class="btn light" id="pr" data-ad><i data-i="print"></i> প্রিন্ট</button>
+        <button type="button" class="btn light full" id="sh" data-ad><i data-i="share"></i> হোয়াটসঅ্যাপ/ফেসবুকে শেয়ার</button>
       </div>
       <p class="tiny" id="sizeinfo"></p>
     </aside>
@@ -147,9 +166,10 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=9"></script>
 <script src="assets/bdpath.js?v=5"></script>
-<script src="assets/posterkit.js?v=8"></script>
+<script src="assets/symbols.js?v=9"></script>
+<script src="assets/posterkit.js?v=9"></script>
 <script>
 {
 const SYMS = {
@@ -158,7 +178,10 @@ const SYMS = {
   "সংরক্ষিত নারী সদস্য": ["আলমিরা","কলস","ড্রেসিং টেবিল","পালকি","ফলের ঝুড়ি","মাইক","সেলাই মেশিন","সূর্যমুখী ফুল","হরিণ","হেলিকপ্টার"]
 };
 const INFO = {
-  poster: ["ডিজিটাল পোস্টার — ১০টি ডিজাইন", "১০৮০×১৩৫০ পিক্সেল — ফেসবুক ও হোয়াটসঅ্যাপে পুরো স্ক্রিন জুড়ে দেখায়। ছাপানোর জন্য নয়।"],
+  story: ["স্টোরি / স্ট্যাটাস — ৩টি ডিজাইন", "১০৮০×১৯২০ — ফেসবুক স্টোরি ও হোয়াটসঅ্যাপ স্ট্যাটাসে পুরো স্ক্রিন জুড়ে দেখায়।"],
+  square: ["বর্গ পোস্ট — ৩টি ডিজাইন", "১০৮০×১০৮০ — দোয়া চাওয়া, ধন্যবাদ জানানো ও এলাকার কাজের পোস্ট।"],
+  banner: ["ব্যানার — ২টি ডিজাইন", "১০×৪ ফুট (সর্বোচ্চ মাপ), সাদা-কালো, ছাপাখানার তথ্যসহ। ফাইলটি ছাপাখানায় দিন।"],
+  poster: ["ডিজিটাল পোস্টার — ১৪টি ডিজাইন", "১০৮০×১৩৫০ পিক্সেল — ফেসবুক ও হোয়াটসঅ্যাপে পুরো স্ক্রিন জুড়ে দেখায়। ছাপানোর জন্য নয়।"],
   leaflet: ["লিফলেট — ৫টি ডিজাইন", "A4 মাপ, ৩০০ ডিপিআই, সাদা-কালো — যেকোনো ছাপাখানায় বা ফটোকপিতে চলবে। নিচে ছাপাখানার নাম বসে যায়।"],
   festoon: ["ফেস্টুন — ২টি ডিজাইন", "১৮×২৪ ইঞ্চি, সাদা-কালো, ছাপাখানার তথ্যসহ। ফাইলটি ছাপাখানায় দিন।"],
   cover: ["ফেসবুক কভার — ৩টি ডিজাইন", "১৬৪০×৬২৪ পিক্সেল। বাঁ দিকের নিচের অংশ প্রোফাইল ছবির জন্য ফাঁকা রাখা হয়েছে।"],
@@ -183,6 +206,7 @@ function fillSym() {
 // restore saved
 let saved = {}; try { saved = JSON.parse(get("vp-poster") || "{}"); } catch (e) {}
 TXT.forEach(k => { if (saved[k]) $(k).value = saved[k]; });
+if (saved.font) document.querySelectorAll('input[name=font]').forEach(r => r.checked = r.value === saved.font);
 if (saved.post) document.querySelectorAll('input[name=post]').forEach(r => r.checked = r.value === saved.post);
 fillSym();
 const symFromProtik = get("vp-sym");
@@ -207,7 +231,7 @@ function shrink(file, max, keepAlpha) {
 }
 function collect() {
   const o = {}; TXT.forEach(k => o[k] = $(k).value.trim());
-  o.post = pick("post"); o.sym = $("sym").value; o.phase = +$("phase").value; o.cut = $("cut").checked;
+  o.post = pick("post"); o.font = pick("font") || "classic"; o.sym = $("sym").value; o.phase = +$("phase").value; o.cut = $("cut").checked;
   o.zoom = +$("zoom").value; o.px = +$("px").value; o.py = +$("py").value;
   o.commits = o.commits ? o.commits.split(/\n+/).map(s => s.trim()).filter(Boolean) : [];
   return o;
@@ -236,7 +260,7 @@ function thumbs() {
 function render() {
   const k = PK.KINDS[KIND];
   PK.draw($("cv"), KIND, IDX, data, Math.min(1, 1100 / Math.max(k.W, k.H)));
-  const kb = { poster: "১০৮০×১৩৫০ পিক্সেল", leaflet: "A4 (২৪৮০×৩৫০৮, ৩০০ ডিপিআই)", festoon: "১৮×২৪ ইঞ্চি (২৭০০×৩৬০০)", cover: "১৬৪০×৬২৪ পিক্সেল", frame: "১০৮০×১০৮০ পিক্সেল" };
+  const kb = { story: "১০৮০×১৯২০ পিক্সেল", square: "১০৮০×১০৮০ পিক্সেল", banner: "১০×৪ ফুট (৩০০০×১২০০)", poster: "১০৮০×১৩৫০ পিক্সেল", leaflet: "A4 (২৪৮০×৩৫০৮, ৩০০ ডিপিআই)", festoon: "১৮×২৪ ইঞ্চি (২৭০০×৩৬০০)", cover: "১৬৪০×৬২৪ পিক্সেল", frame: "১০৮০×১০৮০ পিক্সেল" };
   $("sizeinfo").textContent = "ডাউনলোড মাপ: " + kb[KIND] + " · ডিজাইন " + bn(IDX + 1) + "/" + bn(k.list.length);
 }
 let tm;
@@ -250,6 +274,7 @@ async function boot() {
   window.__D = data;
   data.photo = await loadImg(get("vp-photo"));
   data.symImg = (get("vp-symimg") && get("vp-sym") === $("sym").value) ? await loadImg(get("vp-symimg")) : null;
+  data.symDraw = await VPSYM.img($("sym").value);
   showSym();
   buildGallery(); await update();
 }
@@ -257,7 +282,7 @@ function showSym() { $("symnow").hidden = !data.symImg; if (data.symImg) $("symi
 
 $("f").addEventListener("input", e => update(!["zoom","px","py"].includes(e.target.id)));
 document.querySelectorAll('input[name=post]').forEach(r => r.addEventListener("change", () => { fillSym(); symChanged(); }));
-async function symChanged() { data.symImg = (get("vp-symimg") && get("vp-sym") === $("sym").value) ? await loadImg(get("vp-symimg")) : null; showSym(); update(); }
+async function symChanged() { data.symImg = (get("vp-symimg") && get("vp-sym") === $("sym").value) ? await loadImg(get("vp-symimg")) : null; data.symDraw = await VPSYM.img($("sym").value); showSym(); update(); }
 $("sym").addEventListener("change", symChanged);
 let origUrl = null;
 async function setPhoto(url, cut) {

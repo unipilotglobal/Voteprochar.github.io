@@ -90,13 +90,13 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
 (function () {
   var PAGES = [
     ["index.html", "home", "film", "নমুনা ও অর্ডার"],
+    ["poster.html", "poster", "image", "পোস্টার ও লিফলেট"],
+    ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
+    ["tools.html", "tools", "grid", "ফ্রি টুলস"],
     ["khujun.html", "khujun", "search", "ইউনিয়ন ও ভোটের তারিখ"],
     ["protik.html", "protik", "tag", "প্রতীক"],
     ["niyom.html", "niyom", "book", "নিয়ম ও মনোনয়ন"],
-    ["koushol.html", "koushol", "target", "জয়ের কৌশল"],
-    ["poster.html", "poster", "image", "পোস্টার ও লিফলেট"],
-    ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
-    ["tools.html", "tools", "grid", "ফ্রি টুলস"]
+    ["koushol.html", "koushol", "target", "জয়ের কৌশল"]
   ];
   var cur = document.body.dataset.page || "home";
   var LOGO = '<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f42a41"/><rect x="13" y="22" width="26" height="18" rx="3" fill="#fff"/><rect x="21" y="23" width="10" height="3" fill="#006a4e"/><rect x="20" y="10" width="12" height="15" rx="1.5" fill="#fff" stroke="#006a4e" stroke-width="2" transform="rotate(-8 26 17)"/></svg>';
@@ -129,4 +129,59 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   if (anchor) anchor.before(foot, dock); else document.body.append(foot, dock);
   hydrateIcons();
   document.addEventListener('DOMContentLoaded', function () { hydrateIcons(); });
+})();
+
+/* ---------- free-download ad: our video service, shown before any download, print or share ---------- */
+(function () {
+  var last = 0, open = false;
+  var VIDS = ["n01", "n03", "n05", "n08", "n11"];
+  function show(go) {
+    if (open) return; open = true;
+    var v = VIDS[Math.floor(Math.random() * VIDS.length)];
+    var m = document.createElement("div"); m.className = "vpad"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "ভোট প্রচার — প্রচার ভিডিও");
+    m.innerHTML = '<div class="vpad-box">' +
+      '<div class="vpad-media"><video src="v/' + v + '.mp4" poster="v/' + v + '.jpg" autoplay muted playsinline loop></video><span class="vpad-tag">আমাদের বানানো নমুনা</span></div>' +
+      '<div class="vpad-txt"><p class="vpad-eye">এই সাইট ফ্রি — চলে আমাদের ভিডিও সেবায়</p>' +
+      '<h3>প্রার্থীদের জন্য <b>প্রচার ভিডিও</b></h3>' +
+      '<div class="vpad-chips"><span>পরিচিতি</span><span>প্রতিশ্রুতি</span><span>এলাকার সমস্যা ও সমাধান</span></div>' +
+      '<p class="vpad-pill">ডেলিভারি একদিনে <i>|</i> টাকা ভিডিও তৈরি হওয়ার পর</p>' +
+      '<div class="vpad-btns"><a class="vpad-wa" href="' + waLink("আসসালামু আলাইকুম, প্রচার ভিডিও বানাতে চাই।", VP.WHATSAPP) + '" target="_blank" rel="noopener">' + icon("chat") + ' হোয়াটসঅ্যাপে অর্ডার</a><a class="vpad-see" href="index.html#demo">নমুনা দেখুন</a></div>' +
+      '<button type="button" class="vpad-go" disabled>৩ সেকেন্ড পর ডাউনলোড…</button></div>' +
+      '<button type="button" class="vpad-x" aria-label="বন্ধ করুন" hidden>' + icon("x") + '</button></div>';
+    document.body.append(m);
+    var b = m.querySelector(".vpad-go"), x = m.querySelector(".vpad-x"), n = 3;
+    var t = setInterval(function () {
+      n--; if (n > 0) { b.textContent = bn(n) + " সেকেন্ড পর ডাউনলোড…"; return; }
+      clearInterval(t); b.disabled = false; b.textContent = "ধন্যবাদ, ডাউনলোড চালিয়ে যান"; x.hidden = false; b.focus();
+    }, 1000);
+    function close() { clearInterval(t); m.remove(); open = false; }
+    b.addEventListener("click", function () { close(); last = Date.now(); go(); });
+    x.addEventListener("click", close);
+    m.addEventListener("click", function (e) { if (e.target === m && !b.disabled) close(); });
+  }
+  VP.adGate = function (go) { if (Date.now() - last < 8000) return go(); show(go); };
+  // 1) buttons marked data-ad: the ad first, then the button's own action
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("[data-ad]");
+    if (!el || el.__vpPass) return;
+    if (Date.now() - last < 8000) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(function () { el.__vpPass = true; try { el.click(); } finally { el.__vpPass = false; } });
+  }, true);
+  // 2) any print
+  var origPrint = window.print.bind(window);
+  window.print = function () { VP.adGate(origPrint); };
+  // 3) any file download made by the page
+  var origClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    var a = this;
+    if (!a.hasAttribute("download") || Date.now() - last < 8000) return origClick.call(a);
+    var href = a.href, keep = href.indexOf("blob:") === 0 ? fetch(href).then(function (r) { return r.blob(); }).catch(function () { return null; }) : Promise.resolve(null);
+    show(function () {
+      keep.then(function (bl) {
+        if (bl) { a.href = URL.createObjectURL(bl); if (!a.isConnected) document.body.append(a); }
+        origClick.call(a);
+      });
+    });
+  };
 })();
