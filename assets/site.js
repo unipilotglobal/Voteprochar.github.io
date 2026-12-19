@@ -3,7 +3,7 @@ window.VP = {
   WHATSAPP: "8801577335800",   // WhatsApp number with country code, no + or spaces
   PHONE: "01577335800",        // number to show and call
   FB_PAGE: ""                  // Facebook page username for Messenger (optional)
-, CLIENTS: ["ভোলা","কুমিল্লা","ঢাকা","বাগেরহাট","মেহেরপুর","চট্টগ্রাম","শরীয়তপুর","কিশোরগঞ্জ","চাঁদপুর","নরসিংদী","ঝালকাঠি","ফেনী","কক্সবাজার","নারায়ণগঞ্জ","হবিগঞ্জ","নোয়াখালী","মৌলভীবাজার","পটুয়াখালী"]};
+, CLIENTS: ["ভোলা","কুমিল্লা","ঢাকা","বাগেরহাট","মেহেরপুর","চট্টগ্রাম","শরীয়তপুর","কিশোরগঞ্জ","চাঁদপুর","নরসিংদী","ঝালকাঠি","ফেনী","কক্সবাজার","নারায়ণগঞ্জ","হবিগঞ্জ","নোয়াখালী","মৌলভীবাজার","পটুয়াখালী","ফরিদপুর","পঞ্চগড়","কুড়িগ্রাম","নওগাঁ","টাঙ্গাইল","নেত্রকোণা","সুনামগঞ্জ","গাজীপুর","নীলফামারী","পাবনা","রাজশাহী"]};
 var bn = function (n) { return String(n).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }); };
 var en = function (s) { return String(s).replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); }); };
 var $ = function (id) { return document.getElementById(id); };
