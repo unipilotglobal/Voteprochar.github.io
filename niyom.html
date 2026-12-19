@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>মনোনয়ন ফরম পূরণ ও নির্বাচনের নিয়ম — ফ্রি | ভোট প্রচার</title>
-<meta name="description" content="ইউপি নির্বাচন ২০২৭: মনোনয়ন ফরম ক, ক-১ ও ক-২ মোবাইলে পূরণ করুন। সঙ্গে প্রার্থীর যোগ্যতা, কাগজপত্রের চেকলিস্ট, জামানত, ব্যয়সীমা ও আচরণবিধি সহজ ভাষায়।">
+<meta name="description" content="ইউপি নির্বাচন ২০২৭: মনোনয়ন ফরম ক, ক-১, ক-২ ও ফরম-ঢ মোবাইলে পূরণ করুন। সঙ্গে প্রার্থীর যোগ্যতা, কাগজপত্রের চেকলিস্ট, জামানত, ব্যয়সীমা ও আচরণবিধি সহজ ভাষায়।">
 <link rel="stylesheet" href="assets/fonts.css?v=13">
 <link rel="stylesheet" href="assets/site.css?v=13">
 <style>
@@ -23,8 +23,9 @@
 .prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0}
 .prog i{display:block;height:100%;background:var(--wa);width:0;transition:width .3s}
 section[id]{scroll-margin-top:90px}
-#form{scroll-margin-top:170px}
-.mtabs{scroll-margin-top:80px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+#form,#dho{scroll-margin-top:240px}
+.mtabs{scroll-margin-top:80px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+@media(max-width:700px){.mtabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .mtabs a{display:grid;place-items:center;align-content:center;gap:2px;min-height:64px;padding:8px 4px;border:1.5px solid #b9c3be;border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:1.25;text-align:center}
 .mtabs a[aria-current=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 
@@ -75,6 +76,24 @@ section[id],.box[id]{scroll-margin-top:90px}
 .pg .sn{position:absolute;right:17mm;top:9mm;display:flex;align-items:center;gap:2mm;font-size:11pt}
 .pg .sn u{width:26mm;height:8mm;border:.3mm solid #000}
 .pg .roh{border:.4mm solid #000;text-align:center;font-weight:700;padding:1.5mm;font-size:13pt}
+.pg.dho{gap:1.5mm;padding:9mm 15mm 7mm;font-size:11.5pt;line-height:1.25}
+.pg.dho .bx{min-height:7.5mm}
+.pg.dho .dt{margin-top:1mm;font-size:11.5pt}
+.pg.dho .dh{font-size:10pt;line-height:1.2}
+.pg.dho .dh td,.pg.dho .dh th{padding:.5mm 1mm}
+.pg.dho .nr td{background:#e8e8e8;font-size:9pt}
+.pg.dho .vr{height:7mm}
+.pg.dho .vr td.v{font-size:11pt}
+.dsec{border:1.5px solid var(--line);border-radius:6px;background:var(--paper,#fff)}
+.dsec summary{cursor:pointer;min-height:54px;padding:12px 14px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dsec summary em{font-style:normal;color:var(--gd);white-space:nowrap}
+.dsec>div{padding:0 14px 14px;display:grid;gap:12px}
+.dsum{display:grid;gap:6px;border-radius:6px;background:var(--gl);color:var(--gd);padding:14px;font-size:19px;font-weight:700}
+.dsum div{display:flex;justify-content:space-between;gap:10px}
+.dsum.bad{background:#fde7ea;color:#7a1020}
+.pvx{background:#dfe4e0;border-radius:6px;padding:10px;display:grid;gap:12px;justify-items:center;overflow:hidden}
+.pvx .sc{overflow:hidden;background:#fff;box-shadow:0 1px 6px #0003}
+.pvx .pg{transform-origin:0 0}
 .pg .ft{margin-top:auto;border-top:.2mm solid #999;padding-top:1.2mm;font-size:8.5pt;color:#444;display:flex;justify-content:space-between}
 .pg hr{border:0;border-top:.4mm solid #000;margin:0;width:100%}
 .pg table{border-collapse:collapse;width:100%;table-layout:fixed}
@@ -101,7 +120,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
 </div></header>
 <main class="wrap">
   <nav class="mtabs" id="mtabs" aria-label="এই পাতায়">
-    <a href="#form">ফরম পূরণ</a><a href="#kagoj">যোগ্যতা ও কাগজপত্র</a><a href="#achoron">আচরণবিধি</a>
+    <a href="#form">মনোনয়ন ফরম</a><a href="#dho">ফরম-ঢ (খরচের বিবরণী)</a><a href="#kagoj">যোগ্যতা ও কাগজপত্র</a><a href="#achoron">আচরণবিধি</a>
   </nav>
   <div data-tab="form" id="form">
   <div class="note" style="margin-top:16px"><i data-i="lock"></i> <b>আপনার তথ্য আমাদের কাছে আসে না।</b> এনআইডি, ব্যাংক হিসাব — সব আপনার মোবাইলের ব্রাউজারেই থাকে, ইন্টারনেটে কোথাও পাঠানো হয় না।</div>
@@ -232,7 +251,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
     <div class="grid2" style="margin-top:14px">
       <div class="card2"><h3>সঙ্গে যা লাগবে</h3><ul class="list">
         <li><b>চেয়ারম্যান:</b> হলফনামা, সর্বোচ্চ শিক্ষাগত যোগ্যতার সনদের সত্যায়িত কপি</li>
-        <li>খরচের টাকার উৎস ও সম্ভাব্য খরচের বিবরণী</li>
+        <li><span>খরচের টাকার উৎস ও সম্ভাব্য খরচের বিবরণী: <a href="#dho">ফরম-ঢ</a></span></li>
         <li>টিআইএন সনদ ও আয়কর রিটার্নের কাগজ (সদস্য পদে আয়করদাতা হলে)</li>
         <li>জামানতের চালান, পে-অর্ডার বা ব্যাংক ড্রাফট: চেয়ারম্যান ৳২৫,০০০, সদস্য ৳৫,০০০</li>
       </ul><p style="margin-top:10px"><a class="btn light" href="#kagoj">পুরো চেকলিস্ট</a></p></div>
@@ -242,6 +261,28 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
     <p class="src">সূত্র: স্থানীয় সরকার (ইউনিয়ন পরিষদ) নির্বাচন বিধিমালা, ২০১০ — ১৯ অক্টোবর ২০২৬ পর্যন্ত হালনাগাদ (এস.আর.ও. ৩৪৩ ও ৩৭৩-আইন/২০২৬), বিধি ১২–১৪ ও তফসিল-১, <a href="https://ecs.gov.bd/page/union-parishad-election-law" target="_blank" rel="noopener">নির্বাচন কমিশন</a>। এটি আইনি পরামর্শ নয়।</p>
   </section>
 
+  </div>
+  <div data-tab="dho" id="dho" hidden>
+  <div class="note" style="margin-top:16px"><i data-i="file"></i> <b>ফরম-ঢ সব প্রার্থীর লাগবে</b> — চেয়ারম্যান, সাধারণ সদস্য, সংরক্ষিত নারী সদস্য। মনোনয়নপত্রের সঙ্গেই জমা দিতে হয়। এতে লিখবেন টাকা কোথা থেকে আসবে আর কোন খাতে কত খরচ হবে।</div>
+  <div class="note" style="margin-top:12px"><i data-i="lock"></i> আপনার লেখা আমাদের কাছে আসে না, আপনার মোবাইলেই থাকে।</div>
+  <div class="btns" style="margin:14px 0 0"><button class="btn" type="button" id="dblank"><i data-i="print"></i> ফাঁকা ফরম-ঢ প্রিন্ট / PDF</button></div>
+  <div class="form" style="margin-top:16px" id="DF">
+    <div class="box"><h3><i>১</i>প্রার্থী</h3>
+      <fieldset><legend>পদ</legend><div class="chips">
+        <label><input type="radio" name="dpost" value="c" checked><span>চেয়ারম্যান</span></label>
+        <label><input type="radio" name="dpost" value="m"><span>সাধারণ সদস্য</span></label>
+        <label><input type="radio" name="dpost" value="w"><span>সংরক্ষিত নারী সদস্য</span></label></div></fieldset>
+      <div class="two"><label class="f">ইউনিয়নের নাম<input type="text" id="duni"></label>
+        <label class="f" id="dwardw" hidden>ওয়ার্ড/সংরক্ষিত আসন নম্বর<input type="text" id="dward" inputmode="numeric"></label>
+        <label class="f">প্রার্থীর নাম<input type="text" id="dnm"></label>
+        <label class="f">জমার তারিখ<input type="date" id="ddate"></label></div>
+      <label class="f">ঠিকানা<input type="text" id="dad"></label></div>
+    <div class="box"><h3><i>২</i>টাকা কোথা থেকে আসবে</h3><p class="hint" style="margin:0">যেটা প্রযোজ্য শুধু সেটা খুলে লিখুন। বিধিতে “আত্মীয়-স্বজন” মানে স্বামী/স্ত্রী, বাবা, মা, ছেলে, মেয়ে, ভাই বা বোন। চাচা, মামা, বন্ধু হলে ঘ বা ঙ-তে লিখুন।</p><div id="dsrc" style="display:grid;gap:10px"></div></div>
+    <div class="box"><h3><i>৩</i>কোন খাতে কত খরচ</h3><p class="hint" style="margin:0">জামানতের টাকা এই হিসাবে আসে না। ফেসবুক ভিডিও ও বুস্টের খরচ ঢ খাতে লিখুন।</p><div id="dexp" style="display:grid;gap:10px"></div></div>
+    <div class="box"><h3><i>৪</i>হিসাব মিলিয়ে প্রিন্ট করুন</h3><div id="dsum" role="status"></div><div id="dpv" class="pvx"></div>
+      <button class="send" type="button" id="dgo"><i data-i="print"></i> ফরম-ঢ প্রিন্ট করুন / PDF সেভ করুন</button>
+      <p class="tiny">পরে অন্য কোনো উৎস থেকে টাকা পেলে রিটার্নিং অফিসারকে সম্পূরক বিবরণী দিতে হয়। সূত্র: নির্বাচন বিধিমালা ২০১০, বিধি ৪৭–৪৯ ও ফরম-ঢ (১৯ অক্টোবর ২০২৬ পর্যন্ত হালনাগাদ), <a href="https://asset.ecs.gov.bd/media/uploaded_files/notices/2026/10/6cd6ccdb-9fcb-4671-8043-7bfe19f91f7a.pdf" target="_blank" rel="noopener">সরকারি PDF</a>, পৃষ্ঠা ১১২–১১৩।</p></div>
+  </div>
   </div>
   <div data-tab="kagoj" hidden>
   <nav class="jump" style="margin-top:16px" aria-label="এই অংশে">
@@ -374,6 +415,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
 <div id="printarea"></div>
 <div id="vp-end"></div>
 <script src="assets/site.js?v=12"></script>
+<script src="assets/dho.js?v=1"></script>
 <script>
 {
 // [text, note, posts]  posts: c chairman, m general member, w reserved women member
@@ -388,7 +430,7 @@ const L = [
   ["নির্ধারিত ফরমে হলফনামা", "শুধু চেয়ারম্যান প্রার্থীর জন্য — সর্বোচ্চ শিক্ষাগত যোগ্যতার সনদের সত্যায়িত কপিসহ", "c"],
   ["১২ ডিজিটের টিআইএন সনদ, সর্বশেষ আয়কর রিটার্ন ও কর পরিশোধের প্রমাণ", "চেয়ারম্যান প্রার্থীর জন্য", "c"],
   ["আয়কর রিটার্ন জমার প্রমাণ", "সদস্য প্রার্থী আয়করদাতা হলে", "mw"],
-  ["সম্ভাব্য নির্বাচনী খরচ ও টাকার উৎসের বিবরণী", "নির্ধারিত ফরমে", "cmw"],
+  ["সম্ভাব্য নির্বাচনী খরচ ও টাকার উৎসের বিবরণী", "ফরম ‘ঢ’ — এই পাতার “ফরম-ঢ” অংশে পূরণ করা যায়", "cmw"],
   ["নির্বাচনী খরচের জন্য আলাদা ব্যাংক হিসাব", "নির্বাচনী এজেন্টের নামে, মনোনয়নের আগেই — তফসিলি ব্যাংকে", "c"],
   ["ছবি ছাড়া ভোটার তালিকার সিডি / ইলেকট্রনিক কপি", "মনোনয়নপত্র নেওয়ার আগে — ৫০০ টাকা চালান বা পে-অর্ডারে", "cmw"],
   ["জাতীয় পরিচয়পত্র ও কয়েক কপি ছবি", "সাথে রাখুন — কোন কপি লাগবে রিটার্নিং অফিসে জেনে নিন", "cmw"],
@@ -719,6 +761,39 @@ upd();
 </script>
 <script>
 {
+const H = VP.dho, val = id => ($(id).value || "").trim();
+const inp = (k, r, c, t, text) => '<label class="f">' + t + '<input type="text" data-d="' + k + "." + r + "." + c + '"' + (text ? "" : ' inputmode="numeric"') + "></label>";
+const sec = (k, t, body) => '<details class="dsec"><summary><span>' + t + '</span><em data-t="' + k + '"></em></summary><div>' + body + "</div></details>";
+$("dsrc").innerHTML = H.SRC.map(s => sec(s[0], s[2], [...Array(s[4])].map((_, r) => '<div class="two">' + s[3].map((c, i) => inp(s[0], r, i, i ? c : "টাকার পরিমাণ" + (r ? " (আরেকটি)" : ""), i)).join("") + "</div>").join(""))).join("");
+$("dexp").innerHTML = H.EXP.map(e => { const n = e[2].length - 1; return sec(e[0], e[1], [...Array(e[5] || 1)].map((_, r) => '<div class="two">' + e[2].map((c, i) => i === n && (e[4] || r) ? "" : inp(e[0], r, i, i === n ? "মোট খরচ (নিজে হিসাব করে লিখুন)" : c, (e[6] || []).includes(i))).join("") + "</div>").join("")); }).join("");
+const data = () => { const d = { post: pick("dpost"), uni: val("duni"), ward: val("dward"), nm: val("dnm"), ad: val("dad"), date: val("ddate") }; document.querySelectorAll("#DF [data-d]").forEach(x => { if (!x.value.trim()) return; const [k, r, c] = x.dataset.d.split("."); ((d[k] = d[k] || [])[r] = d[k][r] || [])[c] = x.value.trim(); }); return d; };
+function show(d) {
+  const pv = $("dpv"); if (!pv.clientWidth) return; pv.innerHTML = H.sheets(d).join("");
+  pv.querySelectorAll(".bx").forEach(b => { let z = 13; while (z > 7 && b.scrollHeight > b.clientHeight + 1 || z > 7 && b.offsetHeight > 34) { z -= .5; b.style.fontSize = z + "pt"; } });
+  [...pv.children].forEach(p => { const w = document.createElement("div"), k = Math.min(1, (pv.clientWidth - 20) / p.offsetWidth); w.className = "sc"; w.style.width = p.offsetWidth * k + "px"; w.style.height = p.offsetHeight * k + "px"; p.style.transform = "scale(" + k + ")"; p.replaceWith(w); w.append(p); });
+}
+function upd() {
+  const d = data(), S = H.sumS(d), E = H.sumE(d), L = H.LIMIT[d.post], tk = v => "৳" + (H.mny(v) || "০");
+  $("dwardw").hidden = d.post === "c";
+  H.SRC.forEach(s => { const t = [0, 1].reduce((a, r) => a + H.num(((d[s[0]] || [])[r] || [])[0]), 0); document.querySelector('[data-t="' + s[0] + '"]').textContent = t ? tk(t) : ""; });
+  H.EXP.forEach(e => { const t = H.total(d, e); document.querySelector('[data-t="' + e[0] + '"]').textContent = t ? tk(t) : ""; });
+  const bad = E > L || S > L || (S && E && S < E), msg = E > L || S > L ? "সীমা পার হয়ে গেছে। এই পদে সর্বোচ্চ খরচ " + tk(L) + "।" : S && E && S < E ? "খরচের চেয়ে টাকার উৎস কম। উৎস বাড়ান বা খরচ কমান।" : S && E ? "✓ হিসাব সীমার মধ্যে আছে।" : "ওপরে টাকার উৎস ও খরচ লিখুন।";
+  $("dsum").innerHTML = '<div class="dsum' + (bad ? " bad" : "") + '"><div><span>মোট টাকার উৎস</span><span>' + tk(S) + "</span></div><div><span>মোট সম্ভাব্য খরচ</span><span>" + tk(E) + "</span></div><div><span>এই পদের সীমা</span><span>" + tk(L) + "</span></div><p style=\"margin:4px 0 0\">" + msg + "</p></div>";
+  show(d);
+}
+VP.dhoOpen = () => {
+  const cp = [["uni", "duni"], ["nm", "dnm"], ["ad1", "dad"], ["sub", "ddate"], ["ward", "dward"]]; cp.forEach(([a, b]) => { if (!val(b) && $(a) && val(a)) $(b).value = val(a); });
+  if (!val("dnm") || val("dnm") === val("nm")) { const r = document.querySelector('input[name="dpost"][value="' + pick("post") + '"]'); if (r) r.checked = true; }
+  upd();
+};
+let tm; ["input", "change"].forEach(e => $("DF").addEventListener(e, () => { clearTimeout(tm); tm = setTimeout(upd, 200); }));
+const out = d => { show(d); $("a4css").media = "print"; $("printarea").innerHTML = [...$("dpv").querySelectorAll(".pg")].map(p => { const c = p.cloneNode(true); c.style.transform = ""; return c.outerHTML; }).join(""); window.print(); };
+$("dgo").addEventListener("click", () => { clearTimeout(tm); out(data()); });
+$("dblank").addEventListener("click", () => { out({}); show(data()); });
+}
+</script>
+<script>
+{
 /* tabs: each #link opens the tab that holds it */
 const T = [...document.querySelectorAll("[data-tab]")], L = [...document.querySelectorAll("#mtabs a")];
 function open(h, jump) {
@@ -726,7 +801,8 @@ function open(h, jump) {
   T.forEach(x => x.hidden = x !== t);
   L.forEach(a => a.setAttribute("aria-current", a.hash === "#" + t.dataset.tab ? "true" : "false"));
   if (t === T[0] && VP.formPreview) VP.formPreview();
-  if (el && jump) (el === T[0] ? $("mtabs") : el).scrollIntoView();
+  if (t.id === "dho" && VP.dhoOpen) VP.dhoOpen();
+  if (el && jump) (el === t ? $("mtabs") : el).scrollIntoView();
 }
 const now = () => decodeURIComponent(location.hash.slice(1));
 addEventListener("hashchange", () => open(now(), true));
