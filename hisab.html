@@ -53,6 +53,34 @@
 .vb select{min-height:42px;border-radius:10px;border:2px solid var(--line);font-size:15px;background:#fff;padding:0 6px}
 .more{margin-top:10px;width:100%}
 .empty{padding:16px;text-align:center;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.fams{display:grid;gap:8px;margin-top:10px}
+.fam{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px}
+.fam .fh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.fam .fh b{font-size:17px}
+.fam .fh span{background:var(--gl);color:var(--gd);border-radius:8px;padding:2px 8px;font-weight:700}
+.fam ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#cfd8d3;margin-right:4px;vertical-align:middle}
+.dot.g{background:#1f9d55}.dot.y{background:#f2b632}.dot.r{background:#e8243a}.dot.a{background:#999}
+.tips{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tips li{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:10px;padding:8px 10px;font-size:16px}
+.tips li.w{border-left-color:#e0a800}
+.vr details{font-size:15px}
+.vr details summary{cursor:pointer;color:var(--gd);font-weight:600}
+.vr .ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:6px}
+.vr .ex input{min-height:42px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;width:100%;box-sizing:border-box}
+.vr .call{color:var(--gd);font-weight:700;text-decoration:none;margin-left:6px}
+.bulk{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.bulk input{flex:1 1 180px;min-height:46px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px}
+.pad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.pad input,.pad select{min-height:52px;border:2px solid var(--line);border-radius:12px;padding:0 10px;font-size:18px;background:#fff}
+.pad #ds{font-size:26px;font-weight:700;border-color:var(--g);letter-spacing:1px}
+.found{margin-top:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.found b{font-size:19px}
+.found .btn{min-height:56px;font-size:19px}
+.hours{display:flex;gap:4px;align-items:flex-end;height:120px;margin-top:10px;padding:0 2px;border-bottom:2px solid var(--line)}
+.hours div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;height:100%}
+.hours i{display:block;width:100%;background:var(--g);border-radius:4px 4px 0 0;min-height:2px}
+.hours span{font-size:11px;color:var(--mut);margin-top:2px}
 #sheet{display:none}
 @media print{
   @page{size:A4;margin:10mm}
@@ -101,6 +129,7 @@
           <label><input type="radio" name="to" value="80"><span>৮০%</span></label>
         </div></fieldset>
       </div>
+      <fieldset style="margin-top:8px"><legend>আপনার ভোট কোন ধাপে?</legend><div class="chips" id="phs"></div></fieldset>
       <div class="goal" id="goal"></div>
       <p class="tiny">“আসল ভোটার” = তালিকার মোট ভোটার থেকে যাঁরা বিদেশে, অন্য জায়গায় থাকেন বা মারা গেছেন, তাঁদের বাদ দিয়ে। কর্মীরা নিচের তালিকায় যত চিহ্ন দেবেন, হিসাব তত সঠিক হবে।</p>
     </div>
@@ -111,9 +140,32 @@
       <div class="legend" style="margin-top:8px"><span>🟢 নিশ্চিত সমর্থক</span><span>🟡 ঠিক করেননি</span><span>🔴 অন্যের সমর্থক</span></div>
     </div>
 
+    <div class="box" id="segbox" hidden>
+      <h3><i>৪</i>কোথায় সমর্থন কম — কাকে কী বলবেন</h3>
+      <p class="hint" style="margin-top:0">বয়স, নারী-পুরুষ আর পেশা ধরে হিসাব। “সবুজ” ভাগ = যাঁদের বাড়িতে যাওয়া হয়েছে, তাঁদের মধ্যে কতজন নিশ্চিত সমর্থক।</p>
+      <ul class="tips" id="tips"></ul>
+      <div class="areas" style="margin-top:10px"><table id="seg"></table></div>
+    </div>
+
+    <div class="box" id="fambox" hidden>
+      <h3><i>৫</i>পরিবার ধরে প্রচার</h3>
+      <p class="hint" style="margin-top:0">পিতা/স্বামী ও মাতার নাম মিলিয়ে একই পরিবারের ভোটারদের একসাথে দেখানো হলো — বড় পরিবার আগে। একবার বাড়িতে গেলে কয়েকটি ভোট। <b>এটি আনুমানিক</b> — একই নামের মানুষ থাকলে ভুল হতে পারে।</p>
+      <div class="tools2">
+        <select id="ffa" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
+        <select id="ffl" aria-label="কোন পরিবার">
+          <option value="left">যেখানে এখনো যাওয়া হয়নি</option>
+          <option value="y">হলুদ সদস্য আছে</option>
+          <option value="all">সব পরিবার</option>
+        </select>
+      </div>
+      <p class="hint" id="fcnt" style="margin:8px 0 0"></p>
+      <div class="fams" id="fams"></div>
+      <button type="button" class="btn light more" id="fmore" hidden>আরও পরিবার দেখুন</button>
+    </div>
+
     <div class="box" id="listbox" hidden>
-      <h3><i>৪</i>ভোটার ধরে চিহ্ন দিন</h3>
-      <p class="hint" style="margin-top:0">বাড়িতে গিয়ে কথা বলার পর চিহ্ন দিন। ভোটের দিন “ভোট দিয়েছেন” চাপুন — কে এখনো আসেননি দেখা যাবে।</p>
+      <h3><i>৬</i>ভোটার ধরে চিহ্ন দিন</h3>
+      <p class="hint" style="margin-top:0">বাড়িতে গিয়ে কথা বলার পর চিহ্ন দিন — কবে যাওয়া হলো নিজে থেকে লেখা থাকে। “আরও” খুলে ভোটারের অনুমতি নিয়ে ফোন নম্বর আর দায়িত্বপ্রাপ্ত কর্মীর নাম রাখতে পারেন।</p>
       <div class="tools2">
         <input type="search" id="q" placeholder="নাম, পিতা/মাতা, ক্রমিক বা ভোটার নং" autocomplete="off" aria-label="ভোটার খুঁজুন">
         <select id="fa" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
@@ -126,18 +178,38 @@
           <option value="away">এলাকায় নেই</option>
           <option value="gnv">🟢 সবুজ — ভোট বাকি</option>
           <option value="vt">ভোট দিয়েছেন</option>
+          <option value="yold">🟡 হলুদ — ৩ দিনের বেশি যাওয়া হয়নি</option>
+          <option value="ph">ফোন নম্বর আছে</option>
         </select>
+        <select id="fw" aria-label="কর্মী"><option value="">সব কর্মী</option></select>
       </div>
+      <div class="bulk"><input type="text" id="bw" list="wlist" placeholder="কর্মীর নাম, যেমন: রফিক" aria-label="কর্মীর নাম"><datalist id="wlist"></datalist>
+        <button type="button" class="btn light" id="bwb">এই বাছাইয়ের সবাইকে এই কর্মীর দায়িত্বে দিন</button></div>
       <p class="hint" id="cnt" style="margin:8px 0 0"></p>
       <div class="vlist" id="vlist"></div>
       <button type="button" class="btn light more" id="more" hidden>আরও দেখুন</button>
     </div>
 
+    <div class="box" id="daybox" hidden>
+      <h3><i>৭</i>ভোটের দিন</h3>
+      <p class="hint" style="margin-top:0">কেন্দ্রের বাইরের ক্যাম্পে বসে ক্রমিক নং লিখুন — কে ভোট দিয়ে এলেন চিহ্ন দিন। সবুজ ভোটারদের মধ্যে কে এখনো আসেননি, সাথে সাথে দেখা যাবে।</p>
+      <div class="pad">
+        <select id="da" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
+        <select id="dg" aria-label="নারী / পুরুষ"><option value="">নারী-পুরুষ সবাই</option><option>পুরুষ</option><option>নারী</option></select>
+        <input type="text" id="ds" inputmode="numeric" placeholder="ক্রমিক নং" aria-label="ক্রমিক নং" autocomplete="off">
+      </div>
+      <div id="found"></div>
+      <div class="kpis" id="dk"></div>
+      <div class="hours" id="hours" role="img" aria-label="ঘণ্টা অনুযায়ী ভোট"></div>
+      <div class="bulk"><button type="button" class="btn" id="dcall"><i data-i="phone"></i> যে সবুজরা এখনো আসেননি — তালিকা দেখুন</button></div>
+    </div>
+
     <div class="box" id="sharebox" hidden>
-      <h3><i>৫</i>কর্মীদের সাথে ভাগ করুন</h3>
+      <h3><i>৮</i>কর্মীদের সাথে ভাগ করুন</h3>
       <p class="hint" style="margin-top:0">প্রতিটি পাড়ার কর্মী নিজের মোবাইলে চিহ্ন দেবেন, তারপর ফাইল পাঠাবেন। আপনি ফাইলগুলো “যোগ করুন” দিলে সবার কাজ এক হিসাবে মিলে যাবে — যার চিহ্ন পরে দেওয়া, সেটি থাকবে।</p>
       <div class="two">
         <label class="f">কোন এলাকার জন্য<select class="sel" id="xa" style="min-height:46px;border:2px solid var(--line);border-radius:10px;font-size:16px"><option value="">সব এলাকা</option></select></label>
+        <label class="f">কোন কর্মীর জন্য<select class="sel" id="xwk" style="min-height:46px;border:2px solid var(--line);border-radius:10px;font-size:16px"><option value="">সব কর্মী</option></select></label>
         <fieldset><legend>ফাইলে যা থাকবে</legend><div class="chips">
           <label><input type="radio" name="xw" value="m" checked><span>শুধু চিহ্ন (ছোট ফাইল)</span></label>
           <label><input type="radio" name="xw" value="l"><span>তালিকাসহ — নতুন কর্মীর জন্য</span></label>
@@ -152,11 +224,12 @@
     </div>
 
     <div class="box" id="endbox" hidden>
-      <h3><i>৬</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
+      <h3><i>৯</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
       <ul style="margin:0;padding-left:20px;font-size:17px;display:grid;gap:6px">
         <li>ভোটার তালিকা বা কারো রং-চিহ্ন ফেসবুক বা কোনো গ্রুপে প্রকাশ করবেন না।</li>
         <li>লাল চিহ্ন মানে শুধু “অন্যের সমর্থক” — সম্মান দেখান, চাপ বা ভয় দেখানো আইনত অপরাধ।</li>
-        <li>ভোটারের এনআইডি নম্বর সংগ্রহ করা নিষেধ।</li>
+        <li>ভোটারের এনআইডি নম্বর সংগ্রহ করা নিষেধ। ফোন নম্বর রাখুন শুধু ভোটারের অনুমতি নিয়ে।</li>
+        <li>ভোটের দিন ভোটার আনা-নেওয়ার গাড়ি নিষেধ (অনুমতি নিয়ে অসুস্থ-প্রতিবন্ধী ছাড়া), আর কেন্দ্রের ৪০০ গজের মধ্যে প্রচার নিষেধ।</li>
         <li>নির্বাচন শেষ হলে নিচের বোতামে সব মুছে ফেলুন, কর্মীদেরও মুছতে বলুন।</li>
       </ul>
       <button type="button" class="btn red" id="wipe" style="margin-top:12px"><i data-i="x"></i> এই মোবাইল থেকে তালিকা ও চিহ্ন মুছে ফেলুন</button>
@@ -188,8 +261,9 @@ async function init() {
   render();
 }
 function render() {
+  famCache = null;
   const has = rows.length > 0;
-  ["sumbox","areabox","listbox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
+  ["sumbox","areabox","segbox","fambox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
   $("whobox").hidden = !has;
   $("dropb").textContent = has ? "নতুন বা আরও তালিকা দিন" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
   if (!has) return;
@@ -198,10 +272,28 @@ function render() {
   $("wd").textContent = [cand.s && "মার্কা: " + cand.s, areas.length ? bn(areas.length) + "টি এলাকা" : ""].filter(Boolean).join(" · ");
   $("wt").textContent = "মোট " + fmt(rows.length) + " জন";
   const opts = '<option value="">সব এলাকা</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join("");
-  ["fa","xa"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
-  summary(); areaTable(); list();
+  ["fa","xa","ffa","da"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
+  workers(); summary(); areaTable(); segments(); fams(); list(); day();
 }
 
+// ---- phase (vote date) ----
+const phase = () => { try { const v = +localStorage.getItem("vp-hisab-ph"); return v >= 0 && v < PH.length ? v : 0; } catch (e) { return 0; } };
+$("phs").innerHTML = PH.map((p, i) => '<label><input type="radio" name="ph" value="' + i + '"' + (i === phase() ? " checked" : "") + '><span>' + p.n + ' — ' + bdate(p.vote) + '</span></label>').join("");
+document.querySelectorAll('input[name="ph"]').forEach(x => x.addEventListener("change", () => { try { localStorage.setItem("vp-hisab-ph", x.value); } catch (e) {} summary(); segments(); }));
+const ago = t => { if (!t) return ""; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "আজ" : d === 1 ? "গতকাল" : bn(d) + " দিন আগে"; };
+// ---- workers ----
+function workers() {
+  const w = [...new Set(Object.values(marks).map(m => m.w).filter(Boolean))].sort();
+  ["fw","xwk"].forEach(id => { const v = $(id).value; $(id).innerHTML = '<option value="">সব কর্মী</option>' + w.map(x => '<option>' + esc(x) + '</option>').join(""); if (w.includes(v)) $(id).value = v; });
+  $("wlist").innerHTML = w.map(x => '<option value="' + esc(x) + '">').join("");
+}
+// ---- age ----
+function age(r) {
+  const m = VL.toEn(r.d || "").match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/); if (!m) return null;
+  const v = new Date(PH[phase()].vote), a = v.getFullYear() - +m[3] - ((v.getMonth() + 1 < +m[2] || (v.getMonth() + 1 === +m[2] && v.getDate() < +m[1])) ? 1 : 0);
+  return a >= 17 && a < 120 ? a : null;
+}
+const AG = [[18, 25, "১৮–২৫ বছর (তরুণ)"], [26, 40, "২৬–৪০ বছর"], [41, 60, "৪১–৬০ বছর"], [61, 200, "৬০ বছরের বেশি"]];
 function count(list) {
   const o = { n: list.length, away: 0, g: 0, y: 0, r: 0, u: 0, vt: 0, gv: 0 };
   list.forEach(r => { const m = mk(r); if (isAway(m)) { o.away++; return; }
@@ -221,11 +313,14 @@ function summary() {
     kp("g", "🟢 সবুজ", fmt(o.g), "") + kp("y", "🟡 হলুদ", fmt(o.y), "") + kp("r", "🔴 লাল", fmt(o.r), "") +
     (o.vt ? kp("", "ভোট দিয়েছেন", fmt(o.vt), o.g ? "সবুজের " + fmt(o.gv) + "/" + fmt(o.g) + " জন" : "") : "");
   const need = Math.max(0, half - o.g), pct = x => o.real ? (x * 100 / o.real).toFixed(1) : 0;
+  const left = daysTo(PH[phase()].vote), fam = famList(rows).filter(f => f.m.every(r => !mk(r).c && !isAway(mk(r)))).length;
+  const daily = left > 0 ? Math.ceil(o.u / left) : 0, dailyF = left > 0 ? Math.ceil(fam / left) : 0;
   $("goal").innerHTML =
     '<p>ভোট পড়তে পারে প্রায়</p><div class="big">' + fmt(cast) + ' ভোট</div>' +
     '<p><b>নিশ্চিত জয়ের লক্ষ্য:</b> ' + fmt(half) + ' ভোট (মোট ভোটের অর্ধেকের বেশি)। ' + bn(c) + ' জন প্রার্থী সমান ভাগ পেলে প্রত্যেকে পেতেন ' + fmt(eq) + ' — জিততে এর চেয়ে বেশি লাগবে।</p>' +
     '<div class="gbar" role="img" aria-label="সবুজ ' + fmt(o.g) + ', হলুদ ' + fmt(o.y) + ', লাল ' + fmt(o.r) + '"><i class="bg" style="width:' + pct(o.g) + '%"></i><i class="by" style="width:' + pct(o.y) + '%"></i><i class="br" style="width:' + pct(o.r) + '%"></i></div>' +
-    '<p>' + (need ? '<b>আরও ' + fmt(need) + ' জন নিশ্চিত সমর্থক দরকার।</b> সবচেয়ে বেশি সময় দিন ' + fmt(o.y) + ' জন হলুদ ভোটারকে' + (o.u ? ', আর ' + fmt(o.u) + ' জনের বাড়িতে এখনো যাওয়া হয়নি।' : '।') : '<b>✓ সবুজ ভোটার লক্ষ্যে পৌঁছেছে।</b> এখন খেয়াল রাখুন, তাঁরা যেন ভোটের দিন কেন্দ্রে আসেন।') + '</p>';
+    (left > 0 ? '<p><b>ভোটের আর ' + bn(left) + ' দিন।</b> ' + (o.u ? 'বাকি ' + fmt(o.u) + ' জনের কাছে পৌঁছাতে প্রতিদিন অন্তত <b>' + fmt(daily) + ' জন</b> ভোটারের সাথে কথা বলতে হবে' + (dailyF ? ' — পরিবার ধরে গেলে দিনে প্রায় ' + fmt(dailyF) + 'টি বাড়ি।' : '।') : 'সবার কাছে একবার যাওয়া হয়েছে — এখন হলুদদের কাছে আবার যান।') + '</p>' : '') +
+    '<p>' + (need ? '<b>আরও ' + fmt(need) + ' জন নিশ্চিত সমর্থক দরকার।</b> ' + [o.y && 'সবচেয়ে বেশি সময় দিন ' + fmt(o.y) + ' জন হলুদ ভোটারকে', o.u && fmt(o.u) + ' জনের বাড়িতে এখনো যাওয়া হয়নি'].filter(Boolean).join(', আর ') + '।' : '<b>✓ সবুজ ভোটার লক্ষ্যে পৌঁছেছে।</b> এখন খেয়াল রাখুন, তাঁরা যেন ভোটের দিন কেন্দ্রে আসেন।') + '</p>';
 }
 function areaTable() {
   const by = {}; rows.forEach(r => (by[r.ar || "—"] = by[r.ar || "—"] || []).push(r));
@@ -241,7 +336,7 @@ function areaTable() {
 // ---- voter list ----
 const norm = s => VL.toEn(String(s || "")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
 function filtered() {
-  const t = norm($("q").value.trim()), fa = $("fa").value, fl = $("fl").value, isNum = /^\d+$/.test(t);
+  const t = norm($("q").value.trim()), fa = $("fa").value, fl = $("fl").value, fw = $("fw").value, isNum = /^\d+$/.test(t);
   return rows.filter(r => {
     if (fa && r.ar !== fa) return false;
     const m = mk(r);
@@ -250,6 +345,9 @@ function filtered() {
     if (fl === "away" && !isAway(m)) return false;
     if (fl === "gnv" && (m.c !== "g" || m.vt || isAway(m))) return false;
     if (fl === "vt" && !m.vt) return false;
+    if (fl === "yold" && !(m.c === "y" && !isAway(m) && (!m.seen || Date.now() - m.seen > 3 * 864e5))) return false;
+    if (fl === "ph" && !m.ph) return false;
+    if (fw && m.w !== fw) return false;
     if (!t) return true;
     return isNum ? (num(r.s) === +t || VL.toEn(r.v || "").includes(t)) : [r.n, r.f, r.m].some(x => norm(x).includes(t));
   });
@@ -258,12 +356,17 @@ function rowHTML(r) {
   const m = mk(r), away = isAway(m), k = esc(K(r));
   const pr = (cls, v, label, on) => '<button type="button" class="' + cls + '" data-a="' + v + '" aria-pressed="' + (on ? "true" : "false") + '">' + label + '</button>';
   return '<div class="vr ' + (away ? "away" : (m.c || "")) + '" data-k="' + k + '">' +
-    '<div><b>' + esc(bn(r.s || "—")) + ' · ' + esc(r.n) + '</b><small>' + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar, r.g].filter(Boolean).join(" · ")) + '</small></div>' +
+    '<div><b>' + esc(bn(r.s || "—")) + ' · ' + esc(r.n) + '</b>' + (m.ph ? '<a class="call" href="tel:' + esc(VL.toEn(m.ph)) + '">📞 ' + esc(bn(m.ph)) + '</a>' : '') +
+      '<small>' + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar, r.g, age(r) && bn(age(r)) + " বছর"].filter(Boolean).join(" · ")) + '</small>' +
+      ((m.seen || m.w) ? '<small>' + esc([m.seen && "শেষ দেখা: " + ago(m.seen) + (m.nv > 1 ? " (" + bn(m.nv) + " বার)" : ""), m.w && "কর্মী: " + m.w].filter(Boolean).join(" · ")) + '</small>' : '') + '</div>' +
     '<div class="vb" role="group" aria-label="' + esc(r.n) + ' — চিহ্ন">' +
       pr("cg", "g", "🟢 সবুজ", m.c === "g") + pr("cy", "y", "🟡 হলুদ", m.c === "y") + pr("cr", "r", "🔴 লাল", m.c === "r") +
       '<select data-a="st" aria-label="এলাকায় আছেন কি না">' + Object.entries(ST).map(([v, l]) => '<option value="' + v + '"' + ((m.st || "") === v ? " selected" : "") + '>' + l + '</option>').join("") + '</select>' +
       pr("cv", "vt", "✓ ভোট দিয়েছেন", !!m.vt) +
-    '</div></div>';
+    '</div><details><summary>আরও — ফোন, কর্মী</summary><div class="ex">' +
+      '<input type="tel" data-a="ph" value="' + esc(m.ph || "") + '" placeholder="ফোন (অনুমতি নিয়ে)" aria-label="ফোন নম্বর">' +
+      '<input type="text" data-a="w" list="wlist" value="' + esc(m.w || "") + '" placeholder="দায়িত্বপ্রাপ্ত কর্মী" aria-label="কর্মীর নাম">' +
+    '</div></details></div>';
 }
 let cur = [];
 function list(keep) {
@@ -275,13 +378,16 @@ function list(keep) {
 }
 const byKey = k => rows.find(r => K(r) === k);
 function setMark(r, patch) {
-  const k = K(r), m = Object.assign({}, marks[k] || {}, patch, { t: Date.now() });
-  if (!m.c) delete m.c; if (!m.st) delete m.st; if (!m.vt) delete m.vt;
+  const k = K(r), old = marks[k] || {}, now = Date.now(), m = Object.assign({}, old, patch, { t: now });
+  if ("c" in patch && patch.c) { m.seen = now; m.nv = (old.nv || 0) + (old.seen && now - old.seen < 36e5 ? 0 : 1); }
+  if ("vt" in patch) { if (patch.vt) m.vtAt = now; else delete m.vtAt; }
+  ["c","st","vt","ph","w"].forEach(x => { if (!m[x]) delete m[x]; });
   marks[k] = m; saveMarks();
   const el = $("vlist").querySelector('[data-k="' + CSS.escape(k) + '"]');
-  if (el) { const tmp = document.createElement("div"); tmp.innerHTML = rowHTML(r); el.replaceWith(tmp.firstChild); }
-  summary(); areaTable();
+  if (el) { const open = el.querySelector("details") && el.querySelector("details").open, tmp = document.createElement("div"); tmp.innerHTML = rowHTML(r); if (open) tmp.firstChild.querySelector("details").open = true; el.replaceWith(tmp.firstChild); }
+  summary(); areaTable(); later();
 }
+let lt; function later() { clearTimeout(lt); lt = setTimeout(() => { segments(); fams(true); day(); }, 400); }
 $("vlist").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const r = byKey(b.closest(".vr").dataset.k); if (!r) return;
@@ -290,9 +396,132 @@ $("vlist").addEventListener("click", e => {
   const again = $("vlist").querySelector('[data-k="' + CSS.escape(K(r)) + '"] button[data-a="' + a + '"]'); if (again) again.focus();
 });
 $("vlist").addEventListener("change", e => {
-  const s = e.target.closest("select[data-a=st]"); if (!s) return;
-  const r = byKey(s.closest(".vr").dataset.k); if (r) setMark(r, { st: s.value });
+  const s = e.target.closest("[data-a=st],[data-a=ph],[data-a=w]"); if (!s) return;
+  const r = byKey(s.closest(".vr").dataset.k); if (!r) return;
+  const a = s.dataset.a, v = s.value.trim();
+  if (a === "ph" && v && !/^[+০-৯0-9 -]{6,16}$/.test(v)) { s.setCustomValidity("নম্বর ঠিক নেই"); s.reportValidity(); return; }
+  s.setCustomValidity && s.setCustomValidity("");
+  setMark(r, { [a]: v }); if (a === "w") workers();
 });
+$("fw").addEventListener("change", () => list());
+$("bwb").addEventListener("click", () => {
+  const w = $("bw").value.trim(); if (!w) { $("bw").focus(); return; }
+  const all = filtered();
+  if (!all.length || !confirm(bn(all.length) + " জন ভোটারকে “" + w + "”-এর দায়িত্বে দেবেন?")) return;
+  const now = Date.now(); all.forEach(r => { const k = K(r); marks[k] = Object.assign({}, marks[k] || {}, { w, t: now }); });
+  saveMarks(); workers(); list(true); $("cnt").textContent += " — ✓ " + w + "-এর দায়িত্বে দেওয়া হয়েছে";
+});
+
+// ---- segments: where support is weak ----
+function segments() {
+  if (!rows.length) return;
+  const seg = {}, add = (grp, name, r) => { const k = grp + "|" + name; (seg[k] = seg[k] || { grp, name, list: [] }).list.push(r); };
+  const occ = {}; rows.forEach(r => { if (r.o) occ[r.o] = (occ[r.o] || 0) + 1; });
+  const topO = Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
+  rows.forEach(r => {
+    const a = age(r); if (a != null) { const g = AG.find(x => a >= x[0] && a <= x[1]); if (g) add("বয়স", g[2], r); }
+    if (r.g) add("নারী-পুরুষ", r.g, r);
+    if (r.o) add("পেশা", topO.includes(r.o) ? r.o : "অন্যান্য", r);
+  });
+  const GO = { "বয়স": 0, "নারী-পুরুষ": 1, "পেশা": 2 }, ord = x => x.grp === "বয়স" ? AG.findIndex(a => a[2] === x.name) : x.name === "অন্যান্য" ? 99 : -x.list.length;
+  const list = Object.values(seg).map(x => Object.assign(x, count(x.list))).sort((a, b) => GO[a.grp] - GO[b.grp] || ord(a) - ord(b));
+  const rate = x => x.seen ? Math.round(x.g * 100 / x.seen) : null;
+  $("seg").innerHTML = '<tr><th>দল</th><th>ভোটার</th><th>যাওয়া হয়েছে</th><th>সবুজ ভাগ</th><th>🟡 হলুদ</th></tr>' + list.map(x => {
+    const rt = rate(x);
+    return '<tr><td><small style="color:var(--mut)">' + x.grp + '</small><br>' + esc(x.name) + '</td><td>' + fmt(x.real) + '</td><td>' + (x.real ? bn(Math.round(x.seen * 100 / x.real)) : "০") + '%</td><td>' + (rt == null ? "—" : bn(rt) + '%<span class="mini"><i style="width:' + rt + '%;background:#1f9d55"></i></span>') + '</td><td>' + fmt(x.y) + '</td></tr>';
+  }).join("");
+  const T = [], find = (g, n) => list.find(x => x.grp === g && x.name === n);
+  const weak = list.filter(x => x.seen >= 10).sort((a, b) => rate(a) - rate(b))[0];
+  if (weak && rate(weak) < 50) T.push(["w", "<b>সমর্থন সবচেয়ে কম: " + esc(weak.name) + "</b> (সবুজ " + bn(rate(weak)) + "%)। এই দলের " + fmt(weak.y) + " জন হলুদ ভোটারের কাছে আবার যান — তাঁদের সমস্যা শুনুন, সেই অনুযায়ী প্রতিশ্রুতির ভিডিও পাঠান।"]);
+  const unseen = list.filter(x => x.real >= 10).sort((a, b) => a.seen / a.real - b.seen / b.real)[0];
+  if (unseen && unseen.seen / unseen.real < 0.5) T.push(["w", "<b>সবচেয়ে কম যাওয়া হয়েছে: " + esc(unseen.name) + "</b> — " + fmt(unseen.real - unseen.seen) + " জনের কাছে এখনো কেউ যাননি।"]);
+  const y = find("বয়স", AG[0][2]); if (y && y.real) T.push(["", "তরুণ ভোটার " + fmt(y.real) + " জন — ফেসবুক ভিডিও, খেলাধুলা আর কাজের সুযোগ নিয়ে কথা বলুন; তাঁদের দিয়ে পরিবারের অন্যদের কাছেও পৌঁছান।"]);
+  const w = find("নারী-পুরুষ", "নারী"); if (w && w.real) T.push(["", "নারী ভোটার " + fmt(w.real) + " জন — নারী কর্মী দিয়ে আলাদা উঠান বৈঠক করুন।" + (w.seen && rate(w) != null ? " এখন পর্যন্ত সবুজ " + bn(rate(w)) + "%।" : "")]);
+  const o = find("বয়স", AG[3][2]); if (o && o.real) T.push(["", "৬০ বছরের বেশি " + fmt(o.real) + " জন — বাড়িতে গিয়ে সালাম দিন; ভোটের দিন পরিবারের কাউকে সাথে নিয়ে আসতে বলুন।"]);
+  if (!list.some(x => x.grp === "বয়স")) T.push(["", "তালিকায় জন্ম তারিখ নেই, তাই বয়সের হিসাব দেখানো যাচ্ছে না। ইসির PDF দিলে বয়স নিজে থেকে আসে।"]);
+  $("tips").innerHTML = T.map(t => '<li class="' + t[0] + '">' + t[1] + '</li>').join("");
+}
+
+// ---- families ----
+const nn = s => String(s || "").replace(/^(মোঃ|মোছাঃ|মোসাম্মৎ|মোসাঃ|মো\.|মোছা\.|মোহাম্মদ|মুহাম্মদ|md\.?)\s*/i, "").replace(/[\s.ঃ:]+/g, "");
+let famCache = null, famAt = -1;
+function famList(list) {
+  if (list === rows && famCache && famAt === rows.length) return famCache;
+  const par = {}, find = x => par[x] === x ? x : (par[x] = find(par[x])), uni = (a, b) => { a = find(a); b = find(b); if (a !== b) par[a] = b; };
+  const by = {}; list.forEach(r => { par[K(r)] = K(r); (by[r.ar || ""] = by[r.ar || ""] || []).push(r); });
+  Object.values(by).forEach(g => {
+    const byName = {}, byPar = {};
+    g.forEach(r => { const n = nn(r.n); if (n) (byName[n] = byName[n] || []).push(r); });
+    g.forEach(r => {
+      const f = nn(r.f), mo = nn(r.m);
+      if (f && byName[f] && byName[f].length === 1 && byName[f][0] !== r) uni(K(r), K(byName[f][0]));   // father or husband is on the list
+      if (f && mo) { const k = f + "|" + mo; if (byPar[k]) uni(K(r), K(byPar[k])); else byPar[k] = r; } // brothers and sisters
+    });
+  });
+  const groups = {}; list.forEach(r => (groups[find(K(r))] = groups[find(K(r))] || []).push(r));
+  const out = Object.values(groups).filter(m => m.length > 1).map(m => {
+    const refs = {}; m.forEach(r => { const f = nn(r.f); if (f) refs[f] = (refs[f] || 0) + 1; });
+    const head = m.slice().sort((a, b) => (refs[nn(b.n)] || 0) - (refs[nn(a.n)] || 0) || (age(b) || 0) - (age(a) || 0))[0];
+    return { m, head, ar: head.ar || "" };
+  }).sort((a, b) => b.m.length - a.m.length);
+  if (list === rows) { famCache = out; famAt = rows.length; }
+  return out;
+}
+let fshown = 20;
+function fams(keep) {
+  if (!keep) fshown = 20;
+  const fa = $("ffa").value, fl = $("ffl").value;
+  const all = famList(rows).filter(f => (!fa || f.ar === fa) && (fl === "all" || (fl === "left" ? f.m.every(r => !mk(r).c && !isAway(mk(r))) : f.m.some(r => mk(r).c === "y" && !isAway(mk(r))))));
+  const votes = all.reduce((s, f) => s + f.m.length, 0);
+  $("fcnt").textContent = bn(all.length) + "টি পরিবার, " + fmt(votes) + " ভোট" + (all.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "");
+  $("fams").innerHTML = all.length ? all.slice(0, fshown).map(f => {
+    const dot = r => { const m = mk(r); return '<span class="dot ' + (isAway(m) ? "a" : (m.c || "")) + '"></span>'; };
+    return '<div class="fam" data-f="' + esc(K(f.head)) + '"><div class="fh"><b>' + esc(f.head.n) + '-এর পরিবার</b><span>' + bn(f.m.length) + ' ভোট</span></div>' +
+      '<small style="color:var(--mut)">' + esc([f.ar, f.head.f && "পিতা/স্বামী: " + f.head.f].filter(Boolean).join(" · ")) + '</small>' +
+      '<ul>' + f.m.map(r => '<li>' + dot(r) + esc(bn(r.s || "")) + ' ' + esc(r.n) + (r.g === "নারী" ? ' <small style="color:var(--mut)">(নারী তালিকা)</small>' : '') + '</li>').join("") + '</ul>' +
+      '<div class="vb" role="group" aria-label="পুরো পরিবারকে চিহ্ন দিন"><button type="button" data-fa="g">🟢 সবাই সবুজ</button><button type="button" data-fa="y">🟡 সবাই হলুদ</button><button type="button" data-fa="r">🔴 সবাই লাল</button></div></div>';
+  }).join("") : '<div class="empty">এই বাছাইয়ে কোনো পরিবার নেই।</div>';
+  $("fmore").hidden = all.length <= fshown;
+}
+$("fams").addEventListener("click", e => {
+  const b = e.target.closest("button[data-fa]"); if (!b) return;
+  const f = famList(rows).find(x => K(x.head) === b.closest(".fam").dataset.f); if (!f) return;
+  const now = Date.now();
+  f.m.forEach(r => { const k = K(r), o = marks[k] || {}; if (isAway(o)) return; marks[k] = Object.assign({}, o, { c: b.dataset.fa, t: now, seen: now, nv: (o.nv || 0) + 1 }); });
+  saveMarks(); summary(); areaTable(); segments(); fams(true); list(true);
+});
+$("ffa").addEventListener("change", () => fams());
+$("ffl").addEventListener("change", () => fams());
+$("fmore").addEventListener("click", () => { fshown += 30; fams(true); });
+
+// ---- election day ----
+function day() {
+  if (!rows.length) return;
+  const da = $("da").value, dg = $("dg").value, t = VL.toEn($("ds").value.trim()).replace(/\D/g, "");
+  const pool = rows.filter(r => (!da || r.ar === da) && (!dg || r.g === dg));
+  const hit = t ? pool.filter(r => num(r.s) === +t) : [];
+  $("found").innerHTML = !t ? "" : hit.length ? hit.map(r => { const m = mk(r);
+    return '<div class="found" data-k="' + esc(K(r)) + '"><div><b>' + esc(bn(r.s)) + ' · ' + esc(r.n) + '</b><small style="display:block;color:var(--mut)">' + esc([r.f && "পিতা/স্বামী: " + r.f, r.ar, r.g, m.c === "g" ? "🟢 সবুজ" : m.c === "y" ? "🟡 হলুদ" : m.c === "r" ? "🔴 লাল" : ""].filter(Boolean).join(" · ")) + '</small></div>' +
+      '<button type="button" class="btn' + (m.vt ? ' light' : '') + '" data-dv="1">' + (m.vt ? "✓ ভোট দিয়েছেন (" + new Date(m.vtAt || m.t).toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" }) + ") — বাতিল করতে চাপুন" : "✓ ভোট দিয়েছেন") + '</button></div>'; }).join("")
+    : '<div class="found">এই ক্রমিক নং পাওয়া যায়নি' + (!da || !dg ? ' — এলাকা ও নারী/পুরুষ বেছে নিন (একেক তালিকায় ক্রমিক নং আবার ১ থেকে শুরু হয়)' : '') + '।</div>';
+  const o = count(pool), g = pool.filter(r => mk(r).c === "g" && !isAway(mk(r)));
+  const gv = g.filter(r => mk(r).vt).length;
+  const kp = (l, v, s2) => '<div class="kpi"><span>' + l + '</span><strong>' + v + '</strong>' + (s2 ? '<small>' + s2 + '</small>' : '') + '</div>';
+  $("dk").innerHTML = kp("ভোট দিয়েছেন", fmt(o.vt), o.real ? bn(Math.round(o.vt * 100 / o.real)) + "% আসল ভোটার" : "") + kp("🟢 সবুজ এসেছেন", fmt(gv) + "/" + fmt(g.length), "") + kp("🟢 সবুজ বাকি", fmt(g.length - gv), g.filter(r => !mk(r).vt && mk(r).ph).length ? fmt(g.filter(r => !mk(r).vt && mk(r).ph).length) + " জনের ফোন আছে" : "");
+  const H = []; for (let h = 7; h <= 17; h++) H.push(0);
+  pool.forEach(r => { const m = mk(r); if (m.vt && m.vtAt) { const h = new Date(m.vtAt).getHours(); if (h >= 7 && h <= 17) H[h - 7]++; } });
+  const mx = Math.max(1, ...H);
+  $("hours").innerHTML = H.map((c, i) => '<div><small>' + (c ? bn(c) : "") + '</small><i style="height:' + (c * 85 / mx) + '%"></i><span>' + bn(((i + 7 - 1) % 12) + 1) + '</span></div>').join("");
+}
+["da","dg"].forEach(id => $(id).addEventListener("change", day));
+$("ds").addEventListener("input", day);
+$("found").addEventListener("click", e => {
+  const b = e.target.closest("button[data-dv]"); if (!b) return;
+  const r = byKey(b.closest(".found").dataset.k); if (!r) return;
+  setMark(r, { vt: mk(r).vt ? 0 : 1 }); day();
+  if (mk(r).vt) { $("ds").value = ""; $("ds").focus(); setTimeout(day, 0); }
+});
+$("dcall").addEventListener("click", () => { $("fl").value = "gnv"; $("fa").value = $("da").value; $("q").value = ""; list(); $("listbox").scrollIntoView({ behavior: "smooth" }); });
 $("q").addEventListener("input", () => list());
 $("fa").addEventListener("change", () => list());
 $("fl").addEventListener("change", () => list());
@@ -321,12 +550,13 @@ $("file").addEventListener("change", async e => {
 // ---- share with workers ----
 const clean = r => { const o = {}; for (const k in r) if (k !== "__k" && r[k]) o[k] = r[k]; return o; };
 $("xp").addEventListener("click", async () => {
-  const xa = $("xa").value, part = xa ? rows.filter(r => r.ar === xa) : rows, keys = new Set(part.map(K)), mm = {};
+  const xa = $("xa").value, xw = $("xwk").value, part = rows.filter(r => (!xa || r.ar === xa) && (!xw || mk(r).w === xw)), keys = new Set(part.map(K)), mm = {};
+  if (!part.length) { status("xst", "এই বাছাইয়ে কোনো ভোটার নেই।", false); return; }
   Object.keys(marks).forEach(k => { if (keys.has(k)) mm[k] = marks[k]; });
   const data = { t: "voteprochar-hisab", v: 1, at: Date.now(), area: xa, marks: mm };
   if (pick("xw") === "l") { data.rows = part.map(clean); data.cand = cand; }
   const d = new Date(), stamp = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getHours() + d.getMinutes();
-  const name = "vote-hisab-" + (xa ? "area" + (rows.map(r => r.ar).filter(Boolean).indexOf(xa) + 1) + "-" : "") + stamp + ".json";
+  const name = "vote-hisab-" + (xa ? "area" + ([...new Set(rows.map(r => r.ar).filter(Boolean))].indexOf(xa) + 1) + "-" : "") + (xw ? "worker-" : "") + stamp + ".json";
   const blob = new Blob([JSON.stringify(data)], { type: "application/json" }), file = new File([blob], name, { type: "application/json" });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার হিসাব" }); status("xst", "✓ ফাইল পাঠানো হয়েছে", true); }
