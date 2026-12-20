@@ -1,0 +1,308 @@
+/* ভোট প্রচার — voter list reader, shared by slip.html and hisab.html.
+   Everything runs in the browser; nothing is uploaded.
+   VL.FIELDS     field keys and Bangla labels
+   VL.bijoy(t)   convert Bijoy / SutonnyMJ (ANSI) Bangla text to Unicode
+   VL.readFile(file, onStatus) -> Promise<{rows, note}>  (Excel, CSV, text, PDF, photos)
+   VL.parseText(text, meta)    -> rows from EC-style text ("০০১. নাম: … ভোটার নং: …")
+   VL.check(rows)              -> problems found (missing serials, duplicates, bad voter numbers)
+   A row is an object: {s,n,f,m,v,d,o,a,ar,w,g,c} (see FIELDS). */
+(function () {
+  "use strict";
+  var FIELDS = [
+    ["s", "ক্রমিক নং"], ["n", "ভোটারের নাম"], ["f", "পিতা / স্বামী"], ["m", "মাতা"],
+    ["v", "ভোটার নং"], ["d", "জন্ম তারিখ"], ["o", "পেশা"], ["a", "ঠিকানা"],
+    ["ar", "ভোটার এলাকা"], ["w", "ওয়ার্ড"], ["g", "নারী / পুরুষ"], ["c", "ভোটকেন্দ্র"]
+  ];
+  var GUESS = {
+    s: /ক্রম|সিরিয়াল|serial|sl\b|^no\.?$|^#$/i, n: /^(ভোটারের )?নাম$|^name|voter.?name/i,
+    f: /পিতা|স্বামী|father|husband/i, m: /মাতা|mother/i, v: /ভোটার ?নং|ভোটার নম্বর|voter.?(no|id|num)/i,
+    d: /জন্ম|birth|dob/i, o: /পেশা|occupation|profession/i, a: /ঠিকানা|address/i,
+    ar: /এলাকা|গ্রাম|area|village/i, w: /ওয়ার্ড|ward/i, g: /লিঙ্গ|নারী|পুরুষ|gender|sex/i, c: /কেন্দ্র|centre|center/i
+  };
+  var BN = "০১২৩৪৫৬৭৮৯";
+  var toEn = function (s) { return String(s).replace(/[০-৯]/g, function (d) { return BN.indexOf(d); }); };
+  var toBn = function (s) { return String(s).replace(/\d/g, function (d) { return BN[d]; }); };
+  var clean = function (s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); };
+
+  /* ---------- Bijoy (SutonnyMJ) to Unicode ---------- */
+  var BJ = [
+    ["i¨","র‌্য"],["ª¨","্র্য"],["°","ক্ক"],["±","ক্ট"],["³","ক্ত"],["K¡","ক্ব"],["¯Œ","স্ক্র"],["µ","ক্র"],["K¬","ক্ল"],["¶","ক্ষ"],["ÿ","ক্ষ"],["·","ক্স"],
+    ["¸","গু"],["»","গ্ধ"],["Mœ","গ্ন"],["M¥","গ্ম"],["Mø","গ্ল"],["¼","ঙ্ক"],["•¶","ঙ্ক্ষ"],["•L","ঙ্খ"],["½","ঙ্গ"],["•N","ঙ্ঘ"],
+    ["”Q¡","চ্ছ্ব"],["”P","চ্চ"],["”Q","চ্ছ"],["”T","চ্ঞ"],["¾¡","জ্জ্ব"],["¾","জ্জ"],["À","জ্ঝ"],["Á","জ্ঞ"],["R¡","জ্ব"],
+    ["Â","ঞ্চ"],["Ã","ঞ্ছ"],["Ä","ঞ্জ"],["Å","ঞ্ঝ"],["Æ","ট্ট"],["U¡","ট্ব"],["U¥","ট্ম"],["Ç","ড্ড"],["È","ণ্ট"],["É","ণ্ঠ"],["Ý","ন্স"],["Ê","ণ্ড"],
+    ["š‘","ন্তু"],["Y^","ণ্ব"],["Ë¡","ত্ত্ব"],["Ë","ত্ত"],["Ì","ত্থ"],["Zœ","ত্ন"],["Z¥","ত্ম"],["Í","ত্ম্য"],["Z¡","ত্ব"],["_¡","থ্ব"],
+    ["˜M","দ্গ"],["˜N","দ্ঘ"],["Ï","দ্দ"],["×","দ্ধ"],["Ø","দ্ব"],["™¢","দ্ভ"],["Ù","দ্ম"],["aŸ","ধ্ব"],["a¥","ধ্ম"],
+    ["›U","ন্ট"],["Ú","ন্ঠ"],["Û","ন্ড"],["šÍ","ন্ত"],["š—","ন্ত"],["¯¿","স্ত্র"],["Î","ত্র"],["š¿","ন্ত্র"],["š’","ন্থ"],["›Ø","ন্দ্ব"],["›`","ন্দ"],
+    ["Ü","ন্ধ"],["bœ","ন্ন"],["š^","ন্ব"],["b¥","ন্ম"],["Þ","প্ট"],["ß","প্ত"],["cœ","প্ন"],["à","প্প"],["c¬","প্ল"],["á","প্স"],["d¬","ফ্ল"],
+    ["â","ব্জ"],["ã","ব্দ"],["ä","ব্ধ"],["eŸ","ব্ব"],["e¬","ব্ল"],["å","ভ্র"],["gœ","ম্ন"],["¤ú","ম্প"],["ç","ম্ফ"],["¤^","ম্ব"],["¤¢ª","ম্ভ্র"],
+    ["¤¢","ম্ভ"],["¤§","ম্ম"],["¤¬","ম্ল"],["é","ল্ক"],["ê","ল্গ"],["ë","ল্ট"],["ì","ল্ড"],["í","ল্প"],["î","ল্ফ"],["j¦","ল্ব"],["j¥","ল্ম"],["jø","ল্ল"],
+    ["ï","শু"],["ð","শ্চ"],["kœ","শ্ন"],["k¦","শ্ব"],["k¥","শ্ম"],["kø","শ্ল"],["®‹","ষ্ক"],["®Œ","ষ্ক্র"],["ó","ষ্ট"],["ô","ষ্ঠ"],["ò","ষ্ণ"],
+    ["®ú","ষ্প"],["õ","ষ্ফ"],["®§","ষ্ম"],["¯‹","স্ক"],["÷","স্ট"],["ö","স্খ"],["¯Í","স্ত"],["¯‘","স্তু"],["¯’","স্থ"],["mœ","স্ন"],["¯ú","স্প"],
+    ["ù","স্ফ"],["¯^","স্ব"],["¯§","স্ম"],["¯ø","স্ল"],["û","হু"],["nè","হ্ণ"],["nŸ","হ্ব"],["ý","হ্ন"],["þ","হ্ম"],["n¬","হ্ল"],["ü","হৃ"],
+    ["Av","আ"],["A","অ"],["B","ই"],["C","ঈ"],["D","উ"],["E","ঊ"],["F","ঋ"],["G","এ"],["H","ঐ"],["I","ও"],["J","ঔ"],
+    ["K","ক"],["L","খ"],["M","গ"],["N","ঘ"],["O","ঙ"],["P","চ"],["Q","ছ"],["R","জ"],["S","ঝ"],["T","ঞ"],["U","ট"],["V","ঠ"],["W","ড"],["X","ঢ"],
+    ["Y","ণ"],["Z","ত"],["_","থ"],["`","দ"],["a","ধ"],["b","ন"],["c","প"],["d","ফ"],["e","ব"],["f","ভ"],["g","ম"],["h","য"],["i","র"],["j","ল"],
+    ["k","শ"],["l","ষ"],["m","স"],["n","হ"],["o","ড়"],["p","ঢ়"],["q","য়"],["r","ৎ"],["s","ং"],["t","ঃ"],["u","ঁ"],
+    ["v","া"],["w","ি"],["x","ী"],["y","ু"],["z","ু"],["æ","ু"],["~","ূ"],["ƒ","ূ"],["„","ৃ"],["…","ৃ"],["‡","ে"],["†","ে"],["ˆ","ৈ"],["‰","ৈ"],["Š","ৗ"],
+    ["|","।"],["&","্"],["^","্ব"],["‘","্তু"],["’","্থ"],["Œ","্ক্র"],["—","্ত"],["¨","্য"],["ª","্র"],["«","্র"],["¬","্ল"],
+    ["®","ষ্"],["¯","স্"],["¤","ম্"],["›","ন্"],["š","ন্"],["˜","দ্"],["™","দ্"],["•","ঙ্"],["”","চ্"],["¢","্ভ"],["£","্ভ্র"],["¥","্ম"],["¦","্ব"],
+    ["§","্ম"],["Ÿ","্ব"],["œ","্ন"],["ø","্ল"],["©","\uE000"],
+    ["0","০"],["1","১"],["2","২"],["3","৩"],["4","৪"],["5","৫"],["6","৬"],["7","৭"],["8","৮"],["9","৯"]
+  ].sort(function (x, y) { return y[0].length - x[0].length; });
+  var BJ1 = {}; BJ.forEach(function (p) { (BJ1[p[0][0]] = BJ1[p[0][0]] || []).push(p); });
+  var CONS = "[ক-হড়ঢ়য়]", CLUSTER = CONS + "(?:্" + CONS + ")*";
+  function bijoy(t) {
+    t = String(t || "");
+    var out = "", i = 0;
+    while (i < t.length) {
+      var list = BJ1[t[i]], hit = null;
+      if (list) for (var k = 0; k < list.length; k++) if (t.substr(i, list[k][0].length) === list[k][0]) { hit = list[k]; break; }
+      if (hit) { out += hit[1]; i += hit[0].length; } else { out += t[i]; i++; }
+    }
+    // kars typed before the letter (ি ে ৈ) go after the whole cluster
+    out = out.replace(new RegExp("([িেৈ])(" + CLUSTER + ")", "g"), "$2$1");
+    out = out.replace(/ে([া])/g, "ো").replace(/ৌ/g, "ৌ");
+    // reph (র্) is typed after the cluster and its kar: move it in front
+    out = out.replace(new RegExp("(" + CLUSTER + "[ািীুূৃেৈোৌ]*)\uE000", "g"), "র্$1").replace(/\uE000/g, "র্");
+    return out;
+  }
+  function looksBijoy(t) {
+    var lat = (t.match(/[A-Za-z]/g) || []).length, bnc = (t.match(/[\u0980-\u09FF]/g) || []).length;
+    return lat > 40 && lat > bnc * 2 && /bvg|wcZv|gvZv|wVKvbv|fvUvi/.test(t);
+  }
+
+  /* ---------- EC voter list text ---------- */
+  var LABELS = { n: "নাম", v: "ভোটার (?:নং|নম্বর|নাম্বার)", f: "(?:পিতা|স্বামী)", m: "মাতা", o: "পেশা", d: "জন্ম ?তারিখ", a: "ঠিকানা" };
+  var NEXT = "নাম|ভোটার (?:নং|নম্বর|নাম্বার)|পিতা|স্বামী|মাতা|পেশা|জন্ম ?তারিখ|ঠিকানা";
+  var START = /(?:^|\s)([০-৯0-9]{1,5})\s*[.।)]?\s*নাম\s*[:ঃ]/g;
+  function field(chunk, name) {
+    var r = new RegExp("(?:^|[\\s,.।])" + name + "\\s*[:ঃ]\\s*(.*?)\\s*(?=[,]?\\s*(?:" + NEXT + ")\\s*[:ঃ]|$)");
+    var x = chunk.match(r); return x ? x[1].replace(/[,;।]+$/, "").trim() : "";
+  }
+  function headerInfo(h) {
+    h = clean(h); var o = {};
+    var ar = h.match(/ভোটার এলাকার নাম\s*[:ঃ]\s*(.+?)(?=\s+(?:ভোটার এলাকার নম্বর|এলাকার নম্বর|পুরুষ|মহিলা|নারী|হিজড়া|ইউনিয়ন|ওয়ার্ড|উপজেলা|জেলা|পোস্ট|ডাকঘর|উপজেলা|সিটি|পৌরসভা|ছবি)|$)/);
+    if (ar) o.ar = ar[1].replace(/[,;]+$/, "").trim();
+    var w = h.match(/ওয়ার্ড\s*(?:নং|নম্বর)?\s*[:ঃ]?\s*([০-৯0-9]{1,2})/); if (w) o.w = toBn(w[1]);
+    if (/মহিলা|নারী/.test(h)) o.g = "নারী"; else if (/পুরুষ/.test(h)) o.g = "পুরুষ"; else if (/হিজড়া|তৃতীয়/.test(h)) o.g = "হিজড়া";
+    return o;
+  }
+  function parseText(text, meta) {
+    var t = clean(String(text || "").replace(/\r/g, " "));
+    if (looksBijoy(t)) t = clean(bijoy(t));
+    var idx = [], m;
+    START.lastIndex = 0;
+    while ((m = START.exec(t))) idx.push({ at: m.index, s: m[1] });
+    if (!idx.length) return [];
+    var head = headerInfo(t.slice(0, idx[0].at));
+    var base = {}; [head, meta || {}].forEach(function (o) { for (var k in o) if (o[k]) base[k] = o[k]; });
+    return idx.map(function (o, i) {
+      var ch = t.slice(o.at, i + 1 < idx.length ? idx[i + 1].at : t.length);
+      var r = { s: toBn(o.s) };
+      for (var k in LABELS) r[k] = field(ch, LABELS[k]);
+      r.v = toBn(r.v.replace(/\s/g, "")); r.d = toBn(r.d);
+      // footer text (page numbers, printing dates) leaks into the last address on a page
+      r.a = r.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ).*$/i, "").trim();
+      for (var b in base) if (!r[b]) r[b] = base[b];
+      return r;
+    }).filter(function (r) { return r.n; });
+  }
+
+  /* ---------- PDF pages: put the 3 columns back in reading order ---------- */
+  // items: [{s, x, y}] with y growing downward
+  function lines(items) {
+    items = items.slice().sort(function (p, q) { return p.y - q.y || p.x - q.x; });
+    var out = [], cur = null;
+    items.forEach(function (it) {
+      if (!cur || Math.abs(it.y - cur.y) > 3) { cur = { y: it.y, a: [] }; out.push(cur); }
+      cur.a.push(it);
+    });
+    return out.map(function (l) { return l.a.sort(function (p, q) { return p.x - q.x; }).map(function (i) { return i.s; }).join(" "); }).join("\n");
+  }
+  function pageText(items) {
+    var anchors = items.filter(function (it) { return /(?:^|[\s.।)০-৯0-9])নাম\s*[:ঃ]?/.test(it.s) && !/এলাকার|পিতার|মাতার|স্বামীর|কেন্দ্রের/.test(it.s); });
+    if (anchors.length < 2) return { head: "", body: lines(items) };
+    var xs = anchors.map(function (a) { return a.x; }).sort(function (p, q) { return p - q; });
+    var cols = [[xs[0]]];
+    for (var i = 1; i < xs.length; i++) { if (xs[i] - cols[cols.length - 1][0] > 60) cols.push([xs[i]]); else cols[cols.length - 1].push(xs[i]); }
+    var starts = cols.map(function (c) { return Math.min.apply(null, c); });
+    var bounds = starts.map(function (s, j) { return j ? s - 0.12 * (s - starts[j - 1]) : -Infinity; });
+    var ys = anchors.map(function (a) { return a.y; }).sort(function (p, q) { return p - q; });
+    var top = ys[0] - 6, gaps = [];
+    for (var g = 1; g < ys.length; g++) if (ys[g] - ys[g - 1] > 8) gaps.push(ys[g] - ys[g - 1]);
+    gaps.sort(function (p, q) { return p - q; });
+    var blockH = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 120, bottom = ys[ys.length - 1] + blockH * 1.02;
+    var head = [], foot = [], parts = starts.map(function () { return []; });
+    items.forEach(function (it) {
+      if (it.y < top) return head.push(it);
+      if (it.y > bottom || /^\s*(?:পৃষ্ঠা|পাতা|Page)\b/i.test(it.s)) return foot.push(it);
+      var c = 0; for (var j = bounds.length - 1; j >= 0; j--) if (it.x >= bounds[j]) { c = j; break; }
+      parts[c].push(it);
+    });
+    return { head: lines(head), body: parts.map(lines).join("\n") };
+  }
+
+  /* ---------- tables (Excel / CSV) ---------- */
+  function splitLine(line, sep) {
+    if (sep === "\t") return line.split("\t");
+    var out = [], cur = "", q = false;
+    for (var i = 0; i < line.length; i++) { var c = line[i];
+      if (q) { if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+      else if (c === '"') q = true; else if (c === sep) { out.push(cur); cur = ""; } else cur += c; }
+    out.push(cur); return out;
+  }
+  function guessMap(head) {
+    var map = {}, used = {};
+    FIELDS.forEach(function (f) {
+      var i = head.findIndex(function (h, j) { return !used[j] && GUESS[f[0]].test(String(h).trim()); });
+      map[f[0]] = i; if (i >= 0) used[i] = 1;
+    });
+    if (map.n < 0 && head.length) map.n = Math.min(1, head.length - 1);
+    return map;
+  }
+  function fromTable(head, body) {
+    var map = guessMap(head);
+    return { head: head, body: body, map: map };
+  }
+  function tableRows(tab) {
+    return tab.body.filter(function (r) { return r.some(function (c) { return clean(c); }); }).map(function (r) {
+      var o = {}; FIELDS.forEach(function (f) { var i = tab.map[f[0]]; o[f[0]] = i >= 0 ? clean(r[i]) : ""; });
+      return o;
+    }).filter(function (o) { return o.n; });
+  }
+  function readDelimited(text) {
+    var ls = text.replace(/\r/g, "").split("\n").filter(function (l) { return l.trim(); });
+    if (!ls.length) return null;
+    var sep = ls[0].indexOf("\t") >= 0 ? "\t" : ls[0].indexOf(",") >= 0 ? "," : ls[0].indexOf(";") >= 0 ? ";" : null;
+    if (!sep) return null;
+    var all = ls.map(function (l) { return splitLine(l, sep); });
+    var hasHead = all[0].some(function (c) { return FIELDS.some(function (f) { return GUESS[f[0]].test(String(c).trim()); }); });
+    if (hasHead) return fromTable(all[0], all.slice(1));
+    var tab = fromTable(all[0].map(function (_, i) { return "কলাম " + toBn(i + 1); }), all);
+    tab.map = { s: 0, n: 1, f: 2, m: -1, v: -1, d: -1, o: -1, a: 3, ar: -1, w: -1, g: -1, c: -1 };
+    return tab;
+  }
+
+  /* ---------- checks ---------- */
+  function check(rows) {
+    var groups = {}, dupV = {}, seenV = {}, badV = [], gaps = [], dups = [];
+    rows.forEach(function (r) {
+      var key = (r.ar || "") + "|" + (r.g || "");
+      (groups[key] = groups[key] || []).push(r);
+      var v = toEn(r.v || "");
+      if (v) { if (!/^\d{10,17}$/.test(v)) badV.push(r.s); if (seenV[v]) dupV[v] = 1; seenV[v] = 1; }
+    });
+    Object.keys(groups).forEach(function (k) {
+      var nums = groups[k].map(function (r) { return parseInt(toEn(r.s), 10); }).filter(function (n) { return !isNaN(n); }).sort(function (a, b) { return a - b; });
+      var seen = {};
+      nums.forEach(function (n) { if (seen[n]) dups.push(toBn(n)); seen[n] = 1; });
+      if (nums.length) for (var n = nums[0]; n <= nums[nums.length - 1] && gaps.length < 400; n++) if (!seen[n]) gaps.push({ area: k.split("|")[0], s: toBn(n) });
+    });
+    return { gaps: gaps, dups: dups, badV: badV, dupV: Object.keys(dupV).map(toBn), noFather: rows.filter(function (r) { return !r.f; }).length };
+  }
+
+  /* ---------- files ---------- */
+  function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
+  var ocrW = null;
+  function prep(src) {
+    return new Promise(function (res) {
+      var done = function (im) { var W = Math.min(2400, Math.max(1600, im.width)), s = W / im.width, c = document.createElement("canvas");
+        c.width = W; c.height = Math.round(im.height * s); var x = c.getContext("2d");
+        x.filter = "grayscale(1) contrast(1.35) brightness(1.05)"; x.drawImage(im, 0, 0, c.width, c.height); res(c); };
+      if (src instanceof HTMLCanvasElement) return done(src);
+      var im = new Image(); im.onload = function () { done(im); }; im.onerror = function () { res(null); }; im.src = URL.createObjectURL(src);
+    });
+  }
+  async function ocr(list, say) {
+    say("ছবি থেকে লেখা পড়ার ব্যবস্থা লোড হচ্ছে… (প্রথমবার কিছুটা সময় লাগে)");
+    if (!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+    var cur = 0;
+    if (!ocrW) ocrW = await Tesseract.createWorker("ben+eng", 1, { logger: function (m) { if (m.status === "recognizing text") say("ছবি পড়া হচ্ছে… " + toBn(Math.round(m.progress * 100)) + "%" + (list.length > 1 ? " (পাতা " + toBn(cur + 1) + "/" + toBn(list.length) + ")" : "")); } });
+    var rows = [], text = "";
+    for (cur = 0; cur < list.length; cur++) {
+      var c = await prep(list[cur]); if (!c) continue;
+      var r = await ocrW.recognize(c), t = r.data.text;
+      text += "\n" + t;
+      rows = rows.concat(parseText(t));
+    }
+    return { rows: rows, text: text.replace(/[ \t]+/g, " ").trim(), ocr: true };
+  }
+  async function readPdf(file, say) {
+    if (!window.pdfjsLib) {
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+    var pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    var rows = [], all = "", bij = null, meta = {};
+    for (var p = 1; p <= pdf.numPages; p++) {
+      say("PDF পড়া হচ্ছে… পাতা " + toBn(p) + "/" + toBn(pdf.numPages));
+      var page = await pdf.getPage(p), c = await page.getTextContent();
+      var items = c.items.filter(function (i) { return i.str && i.str.trim(); }).map(function (i) { return { s: i.str, x: i.transform[4], y: -i.transform[5] }; });
+      if (bij === null) bij = looksBijoy(items.map(function (i) { return i.s; }).join(" "));
+      if (bij) items.forEach(function (i) { i.s = bijoy(i.s); });
+      var pt = pageText(items), h = headerInfo(pt.head);
+      for (var k in h) meta[k] = h[k];               // a page without a header keeps the last page's area
+      rows = rows.concat(parseText(pt.head + "\n" + pt.body, meta));
+      all += "\n" + pt.head + "\n" + pt.body;
+    }
+    if (rows.length) return { rows: rows, text: all, bijoy: bij };
+    // scanned PDF: read the pages as pictures
+    var cans = [];
+    for (var q = 1; q <= Math.min(pdf.numPages, 30); q++) {
+      var pg = await pdf.getPage(q), vp = pg.getViewport({ scale: 2.2 }), cv = document.createElement("canvas");
+      cv.width = vp.width; cv.height = vp.height; await pg.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise; cans.push(cv);
+    }
+    return ocr(cans, say);
+  }
+  async function readFiles(files, say) {
+    say = say || function () {};
+    files = Array.prototype.slice.call(files);
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name); });
+    if (imgs.length) return ocr(imgs, say);
+    var rows = [], tab = null, out = {};
+    for (var i = 0; i < files.length; i++) {
+      var file = files[i], ext = (file.name.split(".").pop() || "").toLowerCase();
+      say("ফাইল পড়া হচ্ছে… " + (files.length > 1 ? toBn(i + 1) + "/" + toBn(files.length) : ""));
+      if (ext === "xlsx" || ext === "xls") {
+        if (!window.XLSX) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+        var wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+        var a = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
+        var hi = Math.max(0, a.findIndex(function (r) { return r.some(function (c) { return FIELDS.some(function (f) { return GUESS[f[0]].test(String(c).trim()); }); }); }));
+        tab = fromTable(a[hi] || [], a.slice(hi + 1));
+      } else if (ext === "pdf") {
+        var r = await readPdf(file, say); rows = rows.concat(r.rows); out.bijoy = out.bijoy || r.bijoy; out.ocr = out.ocr || r.ocr; out.text = (out.text || "") + r.text;
+      } else {
+        var text = await file.text();
+        var pr = parseText(text);
+        if (pr.length) rows = rows.concat(pr); else tab = readDelimited(text);
+      }
+    }
+    if (tab) { out.table = tab; out.rows = rows.concat(tableRows(tab)); } else out.rows = rows;
+    return out;
+  }
+  function readText(text) {
+    var r = parseText(text); if (r.length) return { rows: r };
+    var tab = readDelimited(text); return tab ? { table: tab, rows: tableRows(tab) } : { rows: [] };
+  }
+
+  /* ---------- on-device storage (IndexedDB) so the list moves between pages ---------- */
+  var dbp = null;
+  function db() {
+    if (!dbp) dbp = new Promise(function (ok, no) {
+      var r = indexedDB.open("voteprochar", 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("kv"); };
+      r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); };
+    });
+    return dbp;
+  }
+  var store = {
+    get: function (k) { return db().then(function (d) { return new Promise(function (ok) { var q = d.transaction("kv").objectStore("kv").get(k); q.onsuccess = function () { ok(q.result); }; q.onerror = function () { ok(undefined); }; }); }).catch(function () { return undefined; }); },
+    set: function (k, v) { return db().then(function (d) { return new Promise(function (ok, no) { var t = d.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = ok; t.onerror = function () { no(t.error); }; }); }); },
+    del: function (k) { return db().then(function (d) { return new Promise(function (ok) { var t = d.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); t.oncomplete = ok; t.onerror = ok; }); }); }
+  };
+  // a stable key for a voter across devices: voter number, else area + gender + serial
+  function key(r) { var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
+
+  window.VL = { store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
+    headerInfo: headerInfo, readFiles: readFiles, readText: readText, tableRows: tableRows, check: check, toBn: toBn, toEn: toEn };
+})();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ভোটার স্লিপ তৈরি — ফ্রি | ভোট প্রচার</title>
-<meta name="description" content="ভোটার তালিকা (Excel, CSV বা PDF) দিন — নিয়ম মেনে সাদা-কালো ভোটার স্লিপ তৈরি করে প্রিন্ট করুন। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
+<meta name="description" content="ভোটার তালিকা (Excel, CSV বা ইসির PDF) দিন — নাম বা নম্বর দিয়ে ভোটার খুঁজুন, কয়েক রকম নকশায় সাদা-কালো ভোটার স্লিপ প্রিন্ট বা শেয়ার করুন। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
 <link rel="stylesheet" href="assets/fonts.css?v=13">
 <link rel="stylesheet" href="assets/site.css?v=13">
 <style>
@@ -13,43 +13,90 @@
 .drop b{font-size:20px}
 .drop input{display:none}
 .or{display:flex;gap:10px;flex-wrap:wrap}
-.or button{flex:1 1 150px}
+.or button,.or a{flex:1 1 150px}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .map label{display:grid;gap:4px;font-weight:600;font-size:16px}
-.map select{min-height:46px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font-size:16px;background:var(--bg)}
+.map select,.sel{min-height:46px;border:2px solid var(--line);border-radius:10px;padding:0 8px;font-size:16px;background:var(--bg)}
 .tbl{overflow:auto;border-radius:12px;border:1px solid var(--line);max-height:320px;background:#fff}
 .tbl table{border-collapse:collapse;width:100%;font-size:15px}
 .tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 .tbl th{background:var(--gl);position:sticky;top:0}
 .stat{font-weight:700;font-size:18px;margin:0}
 .ok{color:var(--gd)}.bad{color:var(--r)}
+.vchk{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:16px}
+.vchk li{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:10px;padding:8px 10px}
+.vchk li.w{border-left-color:#e0a800}
+.vchk li.x{border-left-color:var(--r)}
 #pv{display:flex;justify-content:center;padding:14px;background:#e9ece9;border-radius:16px;overflow:auto}
-/* the slip */
-.slip{box-sizing:border-box;width:3.5in;height:2.1in;border:1.5px dashed #000;padding:.08in .1in;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#000;background:#fff;display:grid;grid-template-rows:auto 1fr auto auto;overflow:hidden;line-height:1.25;font-size:9.5pt}
+.find{display:grid;gap:8px}
+.find input{min-height:52px;font-size:18px;border:2px solid var(--g);border-radius:12px;padding:0 14px}
+.hits{display:grid;gap:6px;max-height:300px;overflow:auto}
+.hits button{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.35}
+.hits button:hover,.hits button:focus-visible{border-color:var(--g);outline:2px solid var(--g)}
+.hits small{color:#555;display:block}
+.onebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.onebar .btn{flex:1 1 150px}
+.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.designs label{display:block;cursor:pointer}
+.designs input{position:absolute;opacity:0}
+.designs span{display:grid;gap:2px;border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;font-size:15px;height:100%;box-sizing:border-box}
+.designs span b{font-size:17px}
+.designs input:checked+span{border-color:var(--g);background:var(--gl);outline:2px solid var(--g)}
+.designs input:focus-visible+span{outline:3px solid var(--gd)}
+
+/* ---------- the slip (all designs print black & white, max 5×3 inch) ---------- */
+.slip{box-sizing:border-box;width:3.5in;height:2.1in;border:1.5px dashed #000;padding:.08in .1in;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#000;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;overflow:hidden;line-height:1.25;font-size:9.5pt}
 .slip.lg{width:3.75in;height:2.6in;font-size:10.5pt}
-.slip .h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #000;padding-bottom:2px;font-weight:700}
+.slip.mn{width:3.6in;height:1.5in;font-size:8.3pt;padding:.06in .08in}
+.slip .h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #000;padding-bottom:2px;font-weight:700}
 .slip .h span:last-child{border:1.5px solid #000;border-radius:4px;padding:0 5px}
-.slip{grid-template-columns:minmax(0,1fr) auto}
-.slip .h,.slip .p{grid-column:1/-1}
 .slip .b{padding-top:3px;overflow:hidden;min-width:0}
 .slip .b .i{overflow:hidden;min-width:0}
+.slip .b .i div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip .b b{font-weight:700}
 .slip .q{grid-column:2;grid-row:2/4;align-self:center;text-align:center;font-size:6pt;line-height:1.1;padding-left:6px}
 .slip .q img{display:block;width:.95in;height:.95in}
 .slip.lg .q img{width:1.1in;height:1.1in}
+.slip.mn .q img{width:.7in;height:.7in}
+.slip .c{grid-column:1/-1;display:flex;align-items:center;gap:6px;border-top:1px solid #000;padding-top:3px;min-width:0}
+.slip .q~.c{grid-column:1}
+.slip .c img{width:.42in;height:.42in;object-fit:contain;filter:grayscale(1) contrast(1.3)}
 .slip .c .ph{width:.5in;height:.5in;object-fit:cover;border:1px solid #000;filter:grayscale(1) contrast(1.1)}
 .slip.lg .c .ph{width:.6in;height:.6in}
-.slip .b .i div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slip .b b{font-weight:700}
-.slip .c{display:flex;align-items:center;gap:6px;border-top:1px solid #000;padding-top:3px}
-.slip .c img{width:.42in;height:.42in;object-fit:contain;filter:grayscale(1) contrast(1.3)}
+.slip.mn .c img,.slip.mn .c .ph{width:.3in;height:.3in}
+.slip .c>div{min-width:0}
+.slip .c>div div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slip .c .m{font-weight:700;font-size:1.05em;line-height:1.15}
-.slip .p{font-size:6.5pt;border-top:1px dotted #000;margin-top:2px;padding-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip .p{grid-column:1/-1;font-size:6.5pt;border-top:1px dotted #000;margin-top:2px;padding-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slip.mn .p{font-size:5.8pt}
+/* card: black title band, framed */
+.slip.sc-card{border:2px solid #000;border-radius:6px;padding:0 0 .05in;outline:1px dashed #000;outline-offset:2px}
+.slip.sc-card .h{background:#000;color:#fff;border:0;padding:3px .1in;align-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slip.sc-card .h span:last-child{border:0;background:#fff;color:#000;border-radius:3px;padding:0 6px;font-size:1.15em}
+.slip.sc-card .b,.slip.sc-card .q{padding-left:.1in;padding-right:.1in}
+.slip.sc-card .q{padding-left:0}
+.slip.sc-card .b .i div{border-bottom:1px dotted #999;padding:1px 0}
+.slip.sc-card .c{margin:0 .1in;border-top:1.5px solid #000}
+.slip.sc-card .p{margin:2px .1in 0}
+/* big number: serial number first, easy to show at the booth */
+.slip.sc-big{grid-template-columns:auto minmax(0,1fr) auto}
+.slip.sc-big .h{display:none}
+.slip.sc-big .nb{grid-row:1/3;grid-column:1;border:2px solid #000;border-radius:6px;margin:0 6px 3px 0;padding:2px 6px;text-align:center;display:grid;align-content:center;min-width:.85in}
+.slip.sc-big .nb small{font-size:.75em;font-weight:600}
+.slip.sc-big .nb strong{font-size:2.3em;line-height:1;font-weight:700}
+.slip.sc-big .nb span{font-size:.72em}
+.slip.sc-big .b{grid-column:2;grid-row:1/3;padding-top:0}
+.slip.sc-big .q{grid-column:3;grid-row:1/3}
+.slip.sc-big .c,.slip.sc-big .q~.c{grid-column:1/-1}
+.slip.mn.sc-big .nb{min-width:.7in}
+.slip.mn.sc-big .nb strong{font-size:2em}
 #sheet{display:none}
 @media print{
   @page{size:A4;margin:8mm}
   body>*:not(#sheet){display:none!important}
   #sheet{display:block!important}
   #sheet .pg{display:grid;grid-template-columns:repeat(2,max-content);gap:0;justify-content:center;break-after:page}
+  #sheet .pg.one{grid-template-columns:max-content}
   #sheet .pg:last-child{break-after:auto}
 }
 </style>
@@ -58,7 +105,7 @@
 <header class="pagehead"><div class="wrap">
   <span class="eyebrow">ফ্রি · ছবি, মার্কা ও QR সহ · তথ্য আপনার মোবাইলেই</span>
   <h1>ভোটার স্লিপ <span class="acc">তৈরি</span></h1>
-  <p>ভোটার তালিকা দিন, স্লিপ প্রিন্ট করুন। ভোটার কেন্দ্রে গিয়ে ক্রমিক নম্বর দেখিয়ে দ্রুত ভোট দিতে পারবেন।</p>
+  <p>ভোটার তালিকা দিন, নাম বা নম্বর দিয়ে খুঁজুন, স্লিপ প্রিন্ট বা শেয়ার করুন। ভোটার কেন্দ্রে গিয়ে ক্রমিক নম্বর দেখিয়ে দ্রুত ভোট দিতে পারবেন।</p>
 </div></header>
 <main class="wrap">
   <div class="note" style="margin-top:16px"><i data-i="lock"></i> <b>আপনার তালিকা আমাদের কাছে আসে না।</b> সব কাজ আপনার মোবাইল বা কম্পিউটারের ব্রাউজারেই হয় — ইন্টারনেটে কোথাও পাঠানো হয় না।</div>
@@ -90,10 +137,11 @@
 
     <div class="box">
       <h3><i>৩</i>ভোটার তালিকা দিন</h3>
+      <p class="hint" style="margin-top:0"><b>সবচেয়ে নির্ভুল:</b> নির্বাচন অফিস থেকে পাওয়া <b>ইসির PDF ফাইলটি সরাসরি দিন</b> (একসাথে কয়েকটি এলাকার ফাইল দেওয়া যায়)। পুরোনো বিজয়/সুতন্নী ফন্টের PDF-ও নিজে থেকে ঠিক হয়ে যায়। তালিকার ছবি থেকে পড়লে কিছু নাম ভুল হতে পারে — মিলিয়ে নিন।</p>
       <label class="drop" id="drop">
         <span style="font-size:40px"><i data-i="folder"></i></span>
         <b>এখানে চাপ দিয়ে ফাইল বেছে নিন</b>
-        <span>Excel, CSV, ভোটার তালিকার PDF, <b>অথবা তালিকার ছবি</b> (মোবাইলে তোলা — একসাথে কয়েকটি পাতা দেওয়া যায়)</span>
+        <span>ইসির PDF, Excel, CSV, <b>অথবা তালিকার ছবি</b> (মোবাইলে তোলা — একসাথে কয়েকটি পাতা দেওয়া যায়)</span>
         <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
       </label>
       <div class="or">
@@ -117,10 +165,12 @@
         <button type="button" class="btn" id="badd">+ যোগ করুন</button>
       </div>
       <p class="stat" id="st" role="status"></p>
+      <ul class="vchk" id="chk"></ul>
       <div id="mapw" hidden>
-        <p class="hint" style="margin:0 0 8px">কোন কলামে কী আছে, ঠিক আছে কি না দেখে নিন:</p>
-        <div class="map" id="map"></div>
+        <div id="mapbox"><p class="hint" style="margin:10px 0 8px">কোন কলামে কী আছে, ঠিক আছে কি না দেখে নিন:</p>
+        <div class="map" id="map"></div></div>
         <div class="tbl" style="margin-top:10px"><table id="prev"></table></div>
+        <div class="or" style="margin-top:10px"><button type="button" class="btn" id="totrack"><i data-i="chart"></i> এই তালিকা দিয়ে ভোটার হিসাব খুলুন</button></div>
       </div>
     </div>
 
@@ -137,24 +187,57 @@
     </div>
 
     <div class="box">
-      <h3><i>৫</i>স্লিপ সাজান ও প্রিন্ট করুন</h3>
-      <div class="two">
-        <label class="f">ওয়ার্ড নং <small>(সব স্লিপে)</small><input type="text" id="ow" placeholder="যেমন: ৯"></label>
-        <label class="f">ভোটকেন্দ্র <small>(তালিকায় না থাকলে)</small><input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
-        <label class="f">কোন নম্বর থেকে<input type="text" id="r1" inputmode="numeric" placeholder="প্রথম থেকে"></label>
-        <label class="f">কোন নম্বর পর্যন্ত<input type="text" id="r2" inputmode="numeric" placeholder="শেষ পর্যন্ত"></label>
-      </div>
+      <h3><i>৫</i>নকশা বেছে নিন</h3>
+      <fieldset><legend>স্লিপের নকশা</legend><div class="designs">
+        <label><input type="radio" name="ds" value="classic" checked><span><b>সাধারণ</b>ডট-লাইনের ঘর, কম কালি</span></label>
+        <label><input type="radio" name="ds" value="card"><span><b>কার্ড</b>কালো শিরোনাম, ফ্রেমে বাঁধা</span></label>
+        <label><input type="radio" name="ds" value="big"><span><b>বড় ক্রমিক নং</b>কেন্দ্রে দেখানো সবচেয়ে সহজ</span></label>
+      </div></fieldset>
       <fieldset><legend>স্লিপের মাপ</legend><div class="chips">
         <label><input type="radio" name="sz" value="sm" checked><span>৩.৫×২.১ ইঞ্চি — এক পাতায় ১০টি</span></label>
         <label><input type="radio" name="sz" value="lg"><span>৩.৭৫×২.৬ ইঞ্চি — এক পাতায় ৮টি</span></label>
+        <label><input type="radio" name="sz" value="mn"><span>ছোট ৩.৬×১.৫ ইঞ্চি — এক পাতায় ১৪টি, কম খরচ</span></label>
       </div></fieldset>
       <fieldset><legend>স্লিপে যা থাকবে</legend><div class="chips">
         <label><input type="checkbox" name="sh" value="f" checked><span>পিতা/স্বামী</span></label>
+        <label><input type="checkbox" name="sh" value="m"><span>মাতা</span></label>
         <label><input type="checkbox" name="sh" value="v"><span>ভোটার নং</span></label>
+        <label><input type="checkbox" name="sh" value="d"><span>জন্ম তারিখ</span></label>
+        <label><input type="checkbox" name="sh" value="o"><span>পেশা</span></label>
         <label><input type="checkbox" name="sh" value="a" checked><span>ঠিকানা</span></label>
+        <label><input type="checkbox" name="sh" value="ar" checked><span>ভোটার এলাকা</span></label>
       </div></fieldset>
+      <div class="two">
+        <label class="f">ওয়ার্ড নং <small>(তালিকায় না থাকলে)</small><input type="text" id="ow" placeholder="যেমন: ৯"></label>
+        <label class="f">ভোটকেন্দ্র <small>(তালিকায় না থাকলে)</small><input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
+      </div>
       <p class="hint" style="margin:0">নমুনা:</p>
       <div id="pv"></div>
+    </div>
+
+    <div class="box">
+      <h3><i>৬</i>একজন ভোটার খুঁজুন <small>(নাম, পিতা/মাতার নাম, ক্রমিক বা ভোটার নং)</small></h3>
+      <div class="find">
+        <input type="search" id="q" placeholder="যেমন: করিম, বা ১২৩" autocomplete="off" aria-describedby="qn">
+        <p class="hint" id="qn" style="margin:0">আগে উপরে তালিকা দিন।</p>
+        <div class="hits" id="hits"></div>
+      </div>
+      <div class="onebar" id="onebar" hidden>
+        <button type="button" class="btn" id="oneprint"><i data-i="print"></i> শুধু এই স্লিপ প্রিন্ট</button>
+        <button type="button" class="btn" id="oneshare"><i data-i="share"></i> ছবি হিসেবে শেয়ার / সেভ</button>
+        <button type="button" class="btn light" id="oneclr">খোঁজা বন্ধ করুন</button>
+      </div>
+      <p class="stat" id="onest"></p>
+    </div>
+
+    <div class="box">
+      <h3><i>৭</i>সব স্লিপ প্রিন্ট করুন</h3>
+      <div class="two">
+        <label class="f">ভোটার এলাকা<select class="sel" id="fa"><option value="">সব এলাকা</option></select></label>
+        <label class="f">নারী / পুরুষ<select class="sel" id="fg"><option value="">সবাই</option><option>পুরুষ</option><option>নারী</option></select></label>
+        <label class="f">কোন নম্বর থেকে<input type="text" id="r1" inputmode="numeric" placeholder="প্রথম থেকে"></label>
+        <label class="f">কোন নম্বর পর্যন্ত<input type="text" id="r2" inputmode="numeric" placeholder="শেষ পর্যন্ত"></label>
+      </div>
       <p class="err" id="er" role="alert"></p>
       <button class="send" type="button" id="go"><i data-i="print"></i> স্লিপ প্রিন্ট করুন / PDF সেভ করুন</button>
       <p class="tiny">প্রিন্টের পাতায় “Save as PDF” বেছে নিলে ফাইল হিসেবে সেভ হবে — দোকানে নিয়ে ছাপাতে পারবেন। মোবাইলে প্রিন্টের জন্য Chrome-এ মেনু ⋮ → শেয়ার → প্রিন্ট।</p>
@@ -166,193 +249,127 @@
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/symbols.js?v=9"></script>
-<script src="assets/site.js?v=14"></script>
+<script src="assets/site.js?v=15"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
+<script src="assets/voterlist.js?v=1"></script>
 <script>
 {
-// fields: s serial, n name, f father/husband, v voter no, a address, c centre, w ward
-const F = [["s","ক্রমিক নং"],["n","ভোটারের নাম"],["f","পিতা / স্বামী"],["v","ভোটার নং"],["a","ঠিকানা / গ্রাম"],["c","ভোটকেন্দ্র"],["w","ওয়ার্ড"]];
-const GUESS = { s:/ক্রম|সিরিয়াল|serial|sl\b|^no\.?$|^#$/i, n:/^(ভোটারের )?নাম|name/i, f:/পিতা|স্বামী|father|husband/i, v:/ভোটার ?নং|ভোটার নম্বর|voter.?(no|id|num)/i, a:/ঠিকানা|গ্রাম|address|village/i, c:/কেন্দ্র|centre|center/i, w:/ওয়ার্ড|ward/i };
-let head = [], rows = [], map = {}, symImg = "", photo = "", qrImg = "";
+const F = VL.FIELDS, LBL = Object.fromEntries(F);
+let tab = null, rows = [], symImg = "", photo = "", qrImg = "", one = null;
 try { photo = localStorage.getItem("vp-photo") || ""; } catch (e) {}
 $("pd").value = (() => { const d = new Date(bdToday()); return bn(d.getUTCDate()) + "/" + bn(d.getUTCMonth()+1) + "/" + bn(d.getUTCFullYear()); })();
 const q = new URLSearchParams(location.search);
 if (q.get("sym")) $("cs").value = q.get("sym");
 if (q.get("post")) $("cp").value = q.get("post");
-// remember candidate + printer fields on this device only
 if (window.VPSYM) $("symlist").innerHTML = Object.keys(VPSYM.list).map(k => '<option value="' + k + '">').join("");
-$("cs").addEventListener("input", () => { if (typeof drawSample === "function") drawSample(); });
+$("cs").addEventListener("input", () => drawSample());
+// remember candidate + printer fields on this device only
 const KEEP = ["cn","cp","cu","cs","cd","pn","pa","pm","ow","oc"];
-try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"); KEEP.forEach(k => { if (sv[k] && !$(k).value) $(k).value = sv[k]; }); } catch (e) {}
-const save = () => { try { const o = {}; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {} };
+try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"); KEEP.forEach(k => { if (sv[k] && !$(k).value) $(k).value = sv[k]; });
+  if (sv.ds) { const x = document.querySelector('input[name="ds"][value="' + sv.ds + '"]'); if (x) x.checked = true; } } catch (e) {}
+const save = () => { try { const o = { ds: pick("ds") }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {} };
 
-function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
 function status(t, good) { $("st").textContent = t; $("st").className = "stat " + (good ? "ok" : "bad"); }
+const num = s => parseInt(VL.toEn(s || ""), 10);
+const sortRows = () => rows.sort((a, b) => (a.ar || "").localeCompare(b.ar || "") || (a.g || "").localeCompare(b.g || "") || (num(a.s) || 0) - (num(b.s) || 0));
 
-function setTable(h, r) {
-  head = h.map(x => String(x || "").trim()); rows = r.filter(x => x.some(c => String(c || "").trim()));
-  map = {};
-  F.forEach(([k]) => { const i = head.findIndex(x => GUESS[k].test(x)); map[k] = i; });
-  if (map.n < 0 && head.length) map.n = Math.min(1, head.length - 1);
-  drawMap(); preview();
-  status(rows.length ? "✓ " + bn(rows.length) + " জন ভোটার পাওয়া গেছে" : "কোনো ভোটার পাওয়া যায়নি — ফাইলটি দেখে আবার চেষ্টা করুন", rows.length > 0);
+function setRows(r, t, info) {
+  tab = t || null; rows = r; one = null; sortRows();
+  $("mapw").hidden = !rows.length && !tab;
+  drawMap(); preview(); report(info || {}); fillAreas(); find();
+  const areas = new Set(rows.map(x => x.ar).filter(Boolean)).size;
+  status(rows.length ? "✓ " + bn(rows.length) + " জন ভোটার পাওয়া গেছে" + (areas > 1 ? " — " + bn(areas) + "টি এলাকা" : "") : "কোনো ভোটার পাওয়া যায়নি — ফাইলটি দেখে আবার চেষ্টা করুন", rows.length > 0);
 }
 function drawMap() {
-  $("mapw").hidden = !rows.length;
+  $("mapbox").hidden = !tab;
   $("map").innerHTML = "";
+  if (!tab) return;
   F.forEach(([k, label]) => {
     const l = document.createElement("label"); l.textContent = label;
     const s = document.createElement("select");
-    s.innerHTML = '<option value="-1">— নেই —</option>' + head.map((h, i) => '<option value="' + i + '">' + esc(h || ("কলাম " + bn(i+1))) + '</option>').join("");
-    s.value = map[k]; s.addEventListener("change", () => { map[k] = +s.value; preview(); });
+    s.innerHTML = '<option value="-1">— নেই —</option>' + tab.head.map((h, i) => '<option value="' + i + '">' + esc(h || ("কলাম " + bn(i+1))) + '</option>').join("");
+    s.value = tab.map[k]; s.addEventListener("change", () => { tab.map[k] = +s.value; rows = VL.tableRows(tab); sortRows(); preview(); report({}); fillAreas(); find(); });
     l.append(s); $("map").append(l);
   });
-  const t = $("prev");
-  t.innerHTML = "<tr>" + F.map(f => "<th>" + f[1] + "</th>").join("") + "</tr>";
 }
-const val = (r, k) => map[k] >= 0 ? String(r[map[k]] == null ? "" : r[map[k]]).trim() : "";
 function preview() {
-  const t = $("prev");
-  t.innerHTML = "<tr>" + F.map(f => "<th>" + f[1] + "</th>").join("") + "</tr>" +
-    rows.slice(0, 8).map(r => "<tr>" + F.map(([k]) => "<td>" + esc(val(r, k)) + "</td>").join("") + "</tr>").join("");
+  const used = F.filter(([k]) => rows.some(r => r[k]));
+  $("prev").innerHTML = "<tr>" + used.map(f => "<th>" + f[1] + "</th>").join("") + "</tr>" +
+    rows.slice(0, 8).map(r => "<tr>" + used.map(([k]) => "<td>" + esc(r[k] || "") + "</td>").join("") + "</tr>").join("");
   drawSample();
 }
+function report(info) {
+  const out = [], li = (cls, t) => out.push('<li class="' + cls + '">' + t + '</li>');
+  if (!rows.length) { $("chk").innerHTML = ""; return; }
+  const c = VL.check(rows), few = (a, n) => a.slice(0, n || 12).join(", ") + (a.length > (n || 12) ? " …" : "");
+  if (info.bijoy) li("", "✓ পুরোনো বিজয়/সুতন্নী ফন্টের লেখা ইউনিকোডে বদলানো হয়েছে।");
+  if (info.ocr) li("w", "ছবি থেকে পড়া হয়েছে — নিচের নামগুলো তালিকার সাথে মিলিয়ে নিন। ভুল থাকলে “লেখা পেস্ট করুন” বাক্সে ঠিক করে আবার পড়ুন।");
+  if (c.gaps.length) {
+    const by = {}; c.gaps.forEach(g => (by[g.area || "—"] = by[g.area || "—"] || []).push(g.s));
+    li("x", "<b>" + bn(c.gaps.length) + "টি ক্রমিক নং পাওয়া যায়নি</b> — " + Object.entries(by).map(([a, s]) => (a !== "—" ? esc(a) + ": " : "") + few(s)).join("; ") + "। PDF-এর ওই পাতা দেখে “হাতে লিখে যোগ করুন”।");
+  }
+  if (c.dups.length) li("w", "একই ক্রমিক নং দুইবার: " + few(c.dups) + " — একই ফাইল দুইবার দিলেন কি না দেখুন।");
+  if (c.badV.length) li("w", "ভোটার নং ঠিক মনে হচ্ছে না (সাধারণত ১২ সংখ্যা) — ক্রমিক " + few(c.badV) + "।");
+  if (c.dupV.length) li("w", "একই ভোটার নং দুইবার এসেছে: " + bn(c.dupV.length) + "টি।");
+  if (!c.gaps.length && !c.dups.length && !c.badV.length) li("", "✓ ক্রমিক নং ধারাবাহিক" + (rows.some(r => r.v) ? ", ভোটার নং ঠিক আছে" : "") + "।");
+  const g = { পুরুষ: 0, নারী: 0 }; rows.forEach(r => { if (g[r.g] != null) g[r.g]++; });
+  if (g.পুরুষ || g.নারী) li("", "পুরুষ " + bn(g.পুরুষ) + " · নারী " + bn(g.নারী));
+  $("chk").innerHTML = out.join("");
+}
+function fillAreas() {
+  const cur = $("fa").value, a = [...new Set(rows.map(r => r.ar).filter(Boolean))];
+  $("fa").innerHTML = '<option value="">সব এলাকা</option>' + a.map(x => '<option>' + esc(x) + '</option>').join("");
+  if (a.includes(cur)) $("fa").value = cur;
+}
 
-// ---- readers ----
-function splitLine(line, sep) {
-  if (sep === "\t") return line.split("\t");
-  const out = []; let cur = "", q = false;
-  for (let i = 0; i < line.length; i++) { const c = line[i];
-    if (q) { if (c === '"' && line[i+1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
-    else if (c === '"') q = true; else if (c === sep) { out.push(cur); cur = ""; } else cur += c; }
-  out.push(cur); return out;
-}
-function readDelimited(text) {
-  const lines = text.replace(/\r/g, "").split("\n").filter(l => l.trim());
-  if (!lines.length) return false;
-  const sep = lines[0].includes("\t") ? "\t" : lines[0].includes(",") ? "," : lines[0].includes(";") ? ";" : null;
-  if (!sep) return false;
-  const all = lines.map(l => splitLine(l, sep));
-  const hasHead = all[0].some(c => Object.values(GUESS).some(g => g.test(c)));
-  setTable(hasHead ? all[0] : all[0].map((_, i) => "কলাম " + bn(i+1)), hasHead ? all.slice(1) : all);
-  if (!hasHead) { map = { s:0, n:1, f:2, v:-1, a:3, c:-1, w:-1 }; drawMap(); preview(); }
-  return true;
-}
-// EC voter list text: "001. নাম: X ভোটার নং: 123 পিতা: Y মাতা: Z পেশা: ... ঠিকানা: W"
-function readVoterText(text) {
-  const t = text.replace(/\r/g, " ").replace(/\s+/g, " ");
-  const re = /(?:^|\s)([০-৯0-9]{1,5})\s*[\.।)]\s*নাম\s*[:ঃ]/g, idx = [];
-  let m; while ((m = re.exec(t))) idx.push({ at: m.index, s: m[1] });
-  if (idx.length < 1) return false;
-  const lab = (chunk, name, next) => { const r = new RegExp(name + "\\s*[:ঃ]\\s*(.*?)\\s*(?=(" + next + ")\\s*[:ঃ]|$)"); const x = chunk.match(r); return x ? x[1].trim().replace(/,$/, "") : ""; };
-  const NEXT = "নাম|ভোটার নং|ভোটার নম্বর|পিতা|স্বামী|মাতা|পেশা|জন্ম তারিখ|ঠিকানা|[০-৯0-9]{1,5}\\s*[\\.।)]";
-  const out = idx.map((o, i) => {
-    const ch = t.slice(o.at, i + 1 < idx.length ? idx[i+1].at : t.length);
-    return [o.s, lab(ch, "নাম", NEXT), lab(ch, "(?:পিতা|স্বামী)", NEXT), lab(ch, "ভোটার (?:নং|নম্বর)", NEXT), lab(ch, "ঠিকানা", NEXT), "", ""];
-  }).filter(r => r[1]);
-  if (!out.length) return false;
-  setTable(F.map(f => f[1]), out); map = { s:0, n:1, f:2, v:3, a:4, c:5, w:6 }; drawMap(); preview();
-  return true;
-}
-async function readFile(file) {
-  status("ফাইল পড়া হচ্ছে…", true);
-  const ext = (file.name.split(".").pop() || "").toLowerCase();
+// ---- reading ----
+async function load(files) {
+  if (!files.length) return;
   try {
-    if (ext === "xlsx" || ext === "xls") {
-      if (!window.XLSX) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
-      const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
-      const a = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
-      const hi = Math.max(0, a.findIndex(r => r.some(c => Object.values(GUESS).some(g => g.test(String(c))))));
-      setTable(a[hi] || [], a.slice(hi + 1));
-    } else if (ext === "pdf") {
-      if (!window.pdfjsLib) {
-        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      }
-      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-      let text = "";
-      for (let p = 1; p <= pdf.numPages; p++) {
-        status("PDF পড়া হচ্ছে… পাতা " + bn(p) + "/" + bn(pdf.numPages), true);
-        const c = await (await pdf.getPage(p)).getTextContent();
-        text += " " + c.items.map(i => i.str + (i.hasEOL ? "\n" : " ")).join("");
-      }
-      if (!readVoterText(text)) {
-        // scanned PDF: read the pages as pictures
-        const cans = [];
-        for (let p = 1; p <= Math.min(pdf.numPages, 30); p++) {
-          const pg = await pdf.getPage(p), vp = pg.getViewport({ scale: 2.2 }), c = document.createElement("canvas");
-          c.width = vp.width; c.height = vp.height; await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; cans.push(c);
-        }
-        await ocrImages(cans);
-      }
-    } else {
-      const text = await file.text();
-      if (!readDelimited(text) && !readVoterText(text)) status("ফাইলটি পড়া যায়নি। নমুনা Excel ফাইলের মতো করে দিন।", false);
-    }
+    const r = await VL.readFiles(files, t => status(t, true));
+    if (r.ocr) { $("paste").value = r.text || ""; $("pastebox").hidden = false; $("manbox").hidden = true; }
+    setRows(r.rows, r.table, r);
   } catch (e) { status("ফাইল খোলা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", false); }
 }
-$("file").addEventListener("change", e => { handleFiles([...e.target.files]); });
-function handleFiles(fs) {
-  if (!fs.length) return;
-  const imgs = fs.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name));
-  if (imgs.length) ocrImages(imgs); else readFile(fs[0]);
-}
-/* read a photo of the voter list (OCR in the browser, Bengali) */
-function prep(src) {
-  return new Promise(res => {
-    const done = im => { const W = Math.min(2400, Math.max(1600, im.width)), s = W / im.width, c = document.createElement("canvas");
-      c.width = W; c.height = Math.round(im.height * s); const x = c.getContext("2d");
-      x.filter = "grayscale(1) contrast(1.35) brightness(1.05)"; x.drawImage(im, 0, 0, c.width, c.height); res(c); };
-    if (src instanceof HTMLCanvasElement) return done(src);
-    const im = new Image(); im.onload = () => done(im); im.onerror = () => res(null); im.src = URL.createObjectURL(src);
-  });
-}
-let ocrW = null;
-async function ocrImages(list) {
-  let cur = 0;
-  try {
-    status("ছবি থেকে লেখা পড়ার ব্যবস্থা লোড হচ্ছে… (প্রথমবার কিছুটা সময় লাগে)", true);
-    if (!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
-    if (!ocrW) ocrW = await Tesseract.createWorker("ben+eng", 1, { logger: m => { if (m.status === "recognizing text") status("ছবি পড়া হচ্ছে… " + bn(Math.round(m.progress * 100)) + "%" + (list.length > 1 ? " (পাতা " + bn(cur + 1) + "/" + bn(list.length) + ")" : ""), true); } });
-    let text = "";
-    for (cur = 0; cur < list.length; cur++) {
-      const c = await prep(list[cur]); if (!c) continue;
-      const r = await ocrW.recognize(c);
-      text += "\n" + r.data.text;
-    }
-    text = text.replace(/[ \t]+/g, " ").trim();
-    $("paste").value = text; $("pastebox").hidden = false; $("manbox").hidden = true;
-    if (readVoterText(text) || readDelimited(text)) status("✓ ছবি থেকে " + bn(rows.length) + " জন ভোটার পড়া হয়েছে। নিচে নাম মিলিয়ে নিন — ভুল থাকলে উপরের লেখার বাক্সে ঠিক করে “তালিকা পড়ুন” চাপুন।", true);
-    else status("ছবির লেখা উপরের বাক্সে দেওয়া হলো, কিন্তু ভোটারের সারি চেনা যায়নি। লেখা ঠিক করে “তালিকা পড়ুন” চাপুন, অথবা আরও পরিষ্কার, সোজা করে তোলা ছবি দিন।", false);
-  } catch (e) { status("ছবি পড়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", false); }
-}
+$("file").addEventListener("change", e => load([...e.target.files]));
 ["dragover","dragenter"].forEach(t => $("drop").addEventListener(t, e => { e.preventDefault(); $("drop").classList.add("on"); }));
 ["dragleave","drop"].forEach(t => $("drop").addEventListener(t, () => $("drop").classList.remove("on")));
-$("drop").addEventListener("drop", e => { e.preventDefault(); handleFiles([...e.dataTransfer.files]); });
+$("drop").addEventListener("drop", e => { e.preventDefault(); load([...e.dataTransfer.files]); });
 $("bpaste").addEventListener("click", () => { $("pastebox").hidden = !$("pastebox").hidden; $("manbox").hidden = true; });
 $("bman").addEventListener("click", () => { $("manbox").hidden = !$("manbox").hidden; $("pastebox").hidden = true; });
-$("bparse").addEventListener("click", () => { const t = $("paste").value; if (!readVoterText(t) && !readDelimited(t)) status("লেখা থেকে ভোটার পাওয়া যায়নি। প্রতিটি সারিতে ট্যাব বা কমা দিয়ে কলাম আলাদা করুন।", false); });
+$("bparse").addEventListener("click", () => { const r = VL.readText($("paste").value); if (r.rows.length) setRows(r.rows, r.table); else status("লেখা থেকে ভোটার পাওয়া যায়নি। প্রতিটি সারিতে ট্যাব বা কমা দিয়ে কলাম আলাদা করুন।", false); });
 $("badd").addEventListener("click", () => {
   if (!$("m2").value.trim()) { $("m2").focus(); return; }
-  if (!rows.length || head.join() !== F.map(f => f[1]).join()) { head = F.map(f => f[1]); rows = []; map = { s:0, n:1, f:2, v:3, a:4, c:5, w:6 }; }
-  rows.push([$("m1").value, $("m2").value, $("m3").value, $("m4").value, $("m5").value, $("m6").value, ""]);
-  ["m1","m2","m3","m4","m5"].forEach(id => $(id).value = ""); $("m1").value = bn(rows.length + 1); $("m2").focus();
-  drawMap(); preview(); status("✓ " + bn(rows.length) + " জন ভোটার যোগ হয়েছে", true);
+  const add = { s: $("m1").value.trim(), n: $("m2").value.trim(), f: $("m3").value.trim(), v: $("m4").value.trim(), a: $("m5").value.trim(), c: $("m6").value.trim() };
+  rows.push(add); tab = null; sortRows();
+  ["m1","m2","m3","m4","m5"].forEach(id => $(id).value = ""); $("m1").value = bn((num(add.s) || rows.length) + 1); $("m2").focus();
+  $("mapw").hidden = false; drawMap(); preview(); report({}); fillAreas(); status("✓ " + bn(rows.length) + " জন ভোটার", true);
 });
 $("bsample").addEventListener("click", () => {
-  const csv = "\ufeffক্রমিক নং,ভোটারের নাম,পিতা/স্বামী,ভোটার নং,ঠিকানা,ভোটকেন্দ্র\n১,মোঃ করিম মিয়া,আব্দুল হক,,চাঁনপুর,চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়\n২,রহিমা বেগম,মোঃ করিম মিয়া,,চাঁনপুর,চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়\n";
+  const csv = "\ufeffক্রমিক নং,ভোটারের নাম,পিতা/স্বামী,মাতা,ভোটার নং,জন্ম তারিখ,পেশা,ঠিকানা,ভোটার এলাকা,ভোটকেন্দ্র\n১,মোঃ করিম মিয়া,আব্দুল হক,জমিলা খাতুন,,১৫/০৪/১৯৭০,কৃষক,চাঁনপুর,চাঁনপুর,চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়\n২,রহিমা বেগম,মোঃ করিম মিয়া,আমেনা বেগম,,০২/০১/১৯৭৮,গৃহিণী,চাঁনপুর,চাঁনপুর,চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়\n";
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "voter-list-sample.csv"; a.click();
 });
+$("totrack").addEventListener("click", async () => {
+  if (!rows.length) return;
+  try {
+    await VL.store.set("list", { rows, at: Date.now(), cand: { n: $("cn").value.trim(), p: $("cp").value.trim(), s: $("cs").value.trim(), u: $("cu").value.trim() } });
+    location.href = "hisab.html";
+  } catch (e) { status("এই ব্রাউজারে তালিকা রাখা গেল না। Chrome দিয়ে চেষ্টা করুন।", false); }
+});
+// a list saved from the tracker page comes back here too
+if (!rows.length) VL.store.get("list").then(s => { if (s && s.rows && s.rows.length && !rows.length) { setRows(s.rows); status("✓ আগে দেওয়া তালিকা: " + bn(s.rows.length) + " জন ভোটার (নতুন ফাইল দিলে বদলে যাবে)", true); } });
+
+// ---- photo, symbol, QR ----
 $("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { photo = r.result; drawSample(); }; r.readAsDataURL(f); });
-function qrText() { const m = pick("qm"); if (m === "commit") return (()=>{ try { return JSON.parse(localStorage.getItem("vp-commit-link")) || ""; } catch (e) { return ""; } })(); if (m === "link") return $("qlink").value.trim(); return ""; }
+function qrText() { const m = pick("qm"); if (m === "commit") { try { return JSON.parse(localStorage.getItem("vp-commit-link")) || ""; } catch (e) { return ""; } } if (m === "link") return $("qlink").value.trim(); return ""; }
 function updateQR() {
   const m = pick("qm"); $("qcommit").hidden = m !== "commit"; $("qlinkw").hidden = m !== "link";
   const t = qrText();
   if (m === "commit") $("qch").textContent = t ? "✓ আপনার প্রতিশ্রুতি পাতার লিংক পাওয়া গেছে — স্লিপে QR বসবে।" : "এখনো প্রতিশ্রুতি পাতা বানানো হয়নি। নিচের বোতামে চাপ দিয়ে ১ মিনিটে বানিয়ে ফিরে আসুন।";
   if (!t || m === "none") { qrImg = ""; $("qst").textContent = ""; drawSample(); return; }
   try {
-    const q = VPQR.make(t), dn = VPQR.density(q.n, pick("sz") === "lg" ? 1.1 : 0.95);
+    const sz = pick("sz"), q = VPQR.make(t), dn = VPQR.density(q.n, sz === "lg" ? 1.1 : sz === "mn" ? 0.7 : 0.95);
     qrImg = q.url;
     $("qst").textContent = dn === "ok" ? "✓ QR তৈরি — ছাপার পর স্ক্যান হবে" : dn === "warn" ? "QR একটু ঘন — বড় স্লিপ বেছে নিন বা প্রতিশ্রুতি ছোট করুন" : "QR খুব ঘন — স্ক্যান নাও হতে পারে। প্রতিশ্রুতি ছোট করুন বা ছোট লিংক দিন";
     $("qst").className = "stat " + (dn === "ok" ? "ok" : "bad");
@@ -366,51 +383,95 @@ try { const si = localStorage.getItem("vp-symimg"), sn = localStorage.getItem("v
 $("ci").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { symImg = r.result; drawSample(); }; r.readAsDataURL(f); });
 
 // ---- slip ----
+const SHORT = { f: "পিতা/স্বামী", m: "মাতা", v: "ভোটার নং", d: "জন্ম তারিখ", o: "পেশা", a: "ঠিকানা", ar: "এলাকা" };
 function slipHTML(r) {
-  const sh = picks("sh"), lg = pick("sz") === "lg";
-  const s = val(r, "s"), n = val(r, "n"), f = val(r, "f"), v = val(r, "v"), a = val(r, "a"), c = val(r, "c") || $("oc").value.trim(), w = val(r, "w") || $("ow").value.trim();
+  const sh = picks("sh").split(", "), sz = pick("sz"), ds = pick("ds"), mini = sz === "mn";
+  const s = r.s || "", c = r.c || $("oc").value.trim(), w = r.w || $("ow").value.trim();
   const sym = $("cs").value.trim() || "[প্রতীক]";
   const sk = window.VPSYM && Object.keys(VPSYM.list).find(k => k.replace(/\s|-/g, "") === sym.replace(/\s|-/g, ""));
   const sImg = symImg || (sk ? VPSYM.url(sk) : "");
-  return '<div class="slip' + (lg ? ' lg' : '') + '">' +
+  let info = [["নাম", r.n]];
+  ["f","m","v","d","o","a","ar"].forEach(k => { if (sh.includes(k) && r[k] && !(k === "ar" && sh.includes("a") && r.a && r.a.indexOf(r.ar) === 0)) info.push([SHORT[k], k === "v" || k === "d" ? bn(r[k]) : r[k]]); });
+  if (w) info.push(["ওয়ার্ড", bn(w)]);
+  if (c) info.push(["কেন্দ্র", c]);
+  info.push(["ভোটের তারিখ", $("cd").value]);
+  // small slips: keep what fits — name, one family name, centre, date
+  if (mini) info = info.filter(x => ["নাম","পিতা/স্বামী","কেন্দ্র","ভোটের তারিখ","এলাকা"].includes(x[0])).slice(0, ds === "big" ? 4 : 3);
+  const cls = "slip " + (sz === "lg" ? "lg " : mini ? "mn " : "") + (ds === "card" ? "sc-card" : ds === "big" ? "sc-big" : "");
+  const who = esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (($("cp").value.trim() || $("cu").value.trim()) && !mini ? ', ' + esc([$("cp").value.trim(), $("cu").value.trim()].filter(Boolean).join(", ")) : '');
+  const qr = qrImg ? '<div class="q"><img alt="" src="' + qrImg + '">স্ক্যান করুন</div>' : '';
+  return '<div class="' + cls + '">' +
     '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
-    '<div class="b"><div class="i"><div><b>নাম:</b> ' + esc(n) + '</div>' +
-      (sh.includes("f") && f ? '<div><b>পিতা/স্বামী:</b> ' + esc(f) + '</div>' : '') +
-      (sh.includes("v") && v ? '<div><b>ভোটার নং:</b> ' + esc(bn(v)) + '</div>' : '') +
-      (sh.includes("a") && a ? '<div><b>ঠিকানা:</b> ' + esc(a) + '</div>' : '') +
-      (w ? '<div><b>ওয়ার্ড:</b> ' + esc(bn(w)) + '</div>' : '') +
-      (c ? '<div><b>কেন্দ্র:</b> ' + esc(c) + '</div>' : '') +
-      '<div><b>ভোটের তারিখ:</b> ' + esc($("cd").value) + '</div></div>' +
-      '</div>' + (qrImg ? '<div class="q"><img alt="" src="' + qrImg + '">স্ক্যান করুন</div>' : '') +
+    (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span></div>' : '') +
+    '<div class="b"><div class="i">' + info.map(x => '<div><b>' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join("") + '</div></div>' + qr +
     '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + photo + '">' : '') + (sImg ? '<img alt="" src="' + sImg + '">' : '') +
-      '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (($("cp").value.trim() || $("cu").value.trim()) ? ', ' + esc([$("cp").value.trim(), $("cu").value.trim()].filter(Boolean).join(", ")) : '') + '</div></div></div>' +
+      '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div></div>' +
     '<div class="p">মুদ্রণে: ' + esc([$("pn").value.trim(), $("pa").value.trim(), $("pm").value.trim() && bn($("pm").value.trim())].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value) + '</div>' +
   '</div>';
 }
-function drawSample() {
-  const r = rows[0] || ["১","মোঃ করিম মিয়া","আব্দুল হক","","চাঁনপুর","",""];
-  const keep = map; if (!rows[0]) map = { s:0, n:1, f:2, v:3, a:4, c:5, w:6 };
-  $("pv").innerHTML = slipHTML(r); map = keep;
-}
+const SAMPLE = { s: "১", n: "মোঃ করিম মিয়া", f: "আব্দুল হক", m: "জমিলা খাতুন", v: "১২৩৪৫৬৭৮৯০১২", d: "১৫/০৪/১৯৭০", o: "কৃষক", a: "চাঁনপুর", ar: "চাঁনপুর" };
+function drawSample() { $("pv").innerHTML = slipHTML(one || rows[0] || SAMPLE); }
 document.querySelectorAll(".form input").forEach(i => i.addEventListener("input", () => { drawSample(); save(); }));
-document.querySelectorAll('input[name="sz"],input[name="sh"]').forEach(i => i.addEventListener("change", drawSample));
+document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"]').forEach(i => i.addEventListener("change", () => { drawSample(); save(); }));
 
+// ---- find one voter ----
+const norm = s => VL.toEn(String(s || "")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
+function find() {
+  const t = norm($("q").value.trim());
+  if (!rows.length) { $("qn").textContent = "আগে উপরে তালিকা দিন।"; $("hits").innerHTML = ""; return; }
+  if (!t) { $("qn").textContent = bn(rows.length) + " জনের মধ্যে খুঁজুন।"; $("hits").innerHTML = ""; return; }
+  const isNum = /^\d+$/.test(t);
+  const hit = rows.filter(r => isNum ? (num(r.s) === +t || VL.toEn(r.v || "").includes(t)) : [r.n, r.f, r.m, r.ar].some(x => norm(x).includes(t)));
+  $("qn").textContent = hit.length ? bn(hit.length) + " জন পাওয়া গেছে" + (hit.length > 30 ? " — প্রথম ৩০ জন দেখানো হচ্ছে" : "") : "কাউকে পাওয়া যায়নি — বানান একটু বদলে দেখুন।";
+  $("hits").innerHTML = "";
+  hit.slice(0, 30).forEach(r => {
+    const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = "<b>" + esc(bn(r.s || "—")) + " · " + esc(r.n) + "</b><small>" + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar].filter(Boolean).join(" · ")) + "</small>";
+    b.addEventListener("click", () => { one = r; drawSample(); $("onebar").hidden = false; $("onest").textContent = ""; $("pv").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    $("hits").append(b);
+  });
+}
+$("q").addEventListener("input", find);
+$("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); drawSample(); });
+function needInfo() {
+  const miss = [!$("cn").value.trim() && "প্রার্থীর নাম", !$("cs").value.trim() && "প্রতীক", !$("pn").value.trim() && "ছাপাখানার নাম", !$("pa").value.trim() && "ছাপাখানার ঠিকানা", !$("pm").value.trim() && "ছাপাখানার নম্বর"].filter(Boolean);
+  return miss.length ? miss.join(", ") + " দিন।" : "";
+}
+$("oneprint").addEventListener("click", () => {
+  const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; return; }
+  $("sheet").innerHTML = '<div class="pg one">' + slipHTML(one) + '</div>';
+  setTimeout(() => window.print(), 200);
+});
+$("oneshare").addEventListener("click", async () => {
+  const st = $("onest"); st.className = "stat ok"; st.textContent = "ছবি তৈরি হচ্ছে…";
+  try {
+    if (!window.html2canvas) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
+    const el = $("pv").querySelector(".slip");
+    const cv = await html2canvas(el, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    const name = "voter-slip-" + VL.toEn(one && one.s || "1") + ".png", file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার স্লিপ" }); st.textContent = "✓ শেয়ার করা হয়েছে"; }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); st.textContent = "✓ ছবি সেভ হয়েছে"; }
+  } catch (e) { if (e && e.name === "AbortError") { st.textContent = ""; return; } st.className = "stat bad"; st.textContent = "ছবি বানানো গেল না — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"; }
+});
+
+// ---- print all ----
 $("go").addEventListener("click", () => {
-  const miss = [!$("cn").value.trim() && "প্রার্থীর নাম", !$("cs").value.trim() && "প্রতীক", !$("pn").value.trim() && "ছাপাখানার নাম", !$("pa").value.trim() && "ছাপাখানার ঠিকানা", !$("pm").value.trim() && "ছাপাখানার নম্বর", !rows.length && "ভোটার তালিকা"].filter(Boolean);
-  if (miss.length) { $("er").textContent = miss.join(", ") + " দিন।"; return; }
-  const a = parseInt(en($("r1").value), 10), b = parseInt(en($("r2").value), 10);
-  const list = rows.filter(r => { const s = parseInt(en(val(r, "s")), 10); return (isNaN(a) || isNaN(s) || s >= a) && (isNaN(b) || isNaN(s) || s <= b); });
-  if (!list.length) { $("er").textContent = "এই নম্বরের মধ্যে কোনো ভোটার নেই।"; return; }
+  const m = needInfo() || (!rows.length ? "ভোটার তালিকা দিন।" : "");
+  if (m) { $("er").textContent = m; return; }
+  const a = parseInt(en($("r1").value), 10), b = parseInt(en($("r2").value), 10), fa = $("fa").value, fg = $("fg").value;
+  const list = rows.filter(r => { const s = num(r.s); return (!fa || r.ar === fa) && (!fg || r.g === fg) && (isNaN(a) || isNaN(s) || s >= a) && (isNaN(b) || isNaN(s) || s <= b); });
+  if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
   $("er").textContent = "";
-  const per = pick("sz") === "lg" ? 8 : 10;
+  const per = { sm: 10, lg: 8, mn: 14 }[pick("sz")];
   let h = "";
   for (let i = 0; i < list.length; i += per) h += '<div class="pg">' + list.slice(i, i + per).map(slipHTML).join("") + "</div>";
   $("sheet").innerHTML = h;
   status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা — প্রিন্টের পাতা খুলছে", true);
   setTimeout(() => window.print(), 300);
 });
-if (new URLSearchParams(location.search).get("qr") === "link") document.querySelector('input[name="qm"][value="link"]').checked = true;
-updateQR();
+if (q.get("qr") === "link") document.querySelector('input[name="qm"][value="link"]').checked = true;
+updateQR(); find();
 }
 </script>
 </body>

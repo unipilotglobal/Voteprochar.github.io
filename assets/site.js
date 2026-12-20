@@ -92,6 +92,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
     ["index.html", "home", "film", "নমুনা ও অর্ডার"],
     ["poster.html", "poster", "image", "পোস্টার ও লিফলেট"],
     ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
+    ["hisab.html", "hisab", "users", "ভোটার হিসাব"],
     ["tools.html", "tools", "grid", "ফ্রি টুলস"],
     ["khujun.html", "khujun", "search", "ইউনিয়ন ও ভোটের তারিখ"],
     ["niyom.html", "niyom", "pen", "মনোনয়ন ও নিয়ম"],

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভোটার হিসাব — আসল ভোটার, জয়ের লক্ষ্য ও ঘরে ঘরে প্রচারের খাতা | ভোট প্রচার</title>
+<meta name="description" content="ইসির ভোটার তালিকা দিন — কে এলাকায় আছেন, কে বিদেশে, কোন পাড়ায় কতজনের বাড়িতে যাওয়া হলো, জিততে আর কত ভোট লাগবে — সব হিসাব এক জায়গায়। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
+<link rel="stylesheet" href="assets/fonts.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=13">
+<style>
+.drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
+.drop b{font-size:20px}
+.drop input{display:none}
+.stat{font-weight:700;font-size:18px;margin:0}
+.ok{color:var(--gd)}.bad{color:var(--r)}
+.who{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.who b{font-size:20px}
+.wpill{background:var(--gd);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:2px}
+.kpi span{font-size:15px;color:var(--mut)}
+.kpi strong{font-size:clamp(24px,7vw,32px);line-height:1.1;color:var(--gd)}
+.kpi small{font-size:14px;color:var(--mut)}
+.kpi.g strong{color:#0a7a3e}.kpi.y strong{color:#a87400}.kpi.r strong{color:#c4142b}
+.goal{background:var(--gl);border-radius:16px;padding:14px;margin-top:12px;display:grid;gap:8px}
+.goal p{margin:0;font-size:17px}
+.goal .big{font-size:clamp(26px,8vw,36px);font-weight:700;color:var(--gd);line-height:1.1}
+.gbar{height:18px;border-radius:9px;background:#fff;border:1px solid var(--line);overflow:hidden;display:flex}
+.gbar i{display:block;height:100%}
+.gbar .bg{background:#1f9d55}.gbar .by{background:#f2b632}.gbar .br{background:#e8243a}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--mut)}
+.areas{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.areas table{border-collapse:collapse;width:100%;font-size:16px}
+.areas th,.areas td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.areas th:first-child,.areas td:first-child{text-align:left}
+.areas th{background:var(--gl);position:sticky;top:0}
+.areas .mini{display:flex;width:100%;max-width:120px;margin:4px 0 0!important;height:8px;border-radius:4px;overflow:hidden;background:#eee;vertical-align:middle;margin-left:6px}
+.areas .mini i{display:block;height:100%}
+.tools2{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.tools2 input[type=search]{flex:2 1 220px;min-height:52px;font-size:18px;border:2px solid var(--g);border-radius:12px;padding:0 14px}
+.tools2 select{flex:1 1 160px;min-height:52px;border:2px solid var(--line);border-radius:12px;padding:0 8px;font-size:16px;background:#fff}
+.vlist{display:grid;gap:8px;margin-top:10px}
+.vr{background:#fff;border:1px solid var(--line);border-left:6px solid #cfd8d3;border-radius:12px;padding:10px;display:grid;gap:8px}
+.vr.g{border-left-color:#1f9d55}.vr.y{border-left-color:#f2b632}.vr.r{border-left-color:#e8243a}.vr.away{opacity:.65}
+.vr b{font-size:17px}
+.vr small{display:block;color:var(--mut);font-size:14.5px}
+.vb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.vb button{min-height:42px;min-width:62px;border-radius:10px;border:2px solid var(--line);background:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:0 10px}
+.vb button[aria-pressed=true].cg{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.vb button[aria-pressed=true].cy{background:#f2b632;border-color:#f2b632;color:#000}
+.vb button[aria-pressed=true].cr{background:#e8243a;border-color:#e8243a;color:#fff}
+.vb button[aria-pressed=true].cv{background:var(--gd);border-color:var(--gd);color:#fff}
+.vb select{min-height:42px;border-radius:10px;border:2px solid var(--line);font-size:15px;background:#fff;padding:0 6px}
+.more{margin-top:10px;width:100%}
+.empty{padding:16px;text-align:center;background:#fff;border-radius:12px;border:1px solid var(--line)}
+#sheet{display:none}
+@media print{
+  @page{size:A4;margin:10mm}
+  body>*:not(#sheet){display:none!important}
+  #sheet{display:block!important;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#000}
+  #sheet h2{font-size:15pt;margin:0 0 4px}
+  #sheet h3{font-size:12pt;margin:10px 0 4px}
+  #sheet table{border-collapse:collapse;width:100%;font-size:10pt}
+  #sheet td,#sheet th{border:1px solid #000;padding:3px 5px;text-align:left}
+  #sheet tr{break-inside:avoid}
+}
+</style>
+</head>
+<body data-page="hisab">
+<header class="pagehead"><div class="wrap">
+  <span class="eyebrow">ফ্রি · তথ্য আপনার মোবাইলেই · কর্মীদের সাথে ভাগ করা যায়</span>
+  <h1>ভোটার <span class="acc">হিসাব</span></h1>
+  <p>তালিকার কতজন আসলে এলাকায় আছেন, কোন পাড়ায় কতজনের বাড়িতে যাওয়া হলো, জিততে আর কত ভোট লাগবে — প্রতিদিনের হিসাব এক জায়গায়।</p>
+</div></header>
+<main class="wrap">
+  <div class="note" style="margin-top:16px"><i data-i="lock"></i> <b>তালিকা আর চিহ্ন শুধু এই মোবাইলে থাকে</b> — আমাদের কাছে বা ইন্টারনেটে কোথাও যায় না। কর্মীকে দিতে চাইলে নিচের “ভাগ করুন” দিয়ে ফাইল পাঠান।</div>
+
+  <div class="form" style="margin-top:16px">
+    <div class="box" id="loadbox">
+      <h3><i>১</i>ভোটার তালিকা</h3>
+      <div id="whobox" hidden>
+        <div class="who"><div><b id="wn"></b><div class="hint" id="wd" style="margin:0"></div></div><span class="wpill" id="wt"></span></div>
+      </div>
+      <label class="drop" id="drop" style="margin-top:10px">
+        <span style="font-size:36px"><i data-i="folder"></i></span>
+        <b id="dropb">ইসির ভোটার তালিকার PDF বা Excel দিন</b>
+        <span>একসাথে সব এলাকার ফাইল দেওয়া যায়। আগে <a href="slip.html">ভোটার স্লিপ</a> পাতায় তালিকা দিলে এখানে নিজে চলে আসে।</span>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
+      </label>
+      <p class="stat" id="st" role="status"></p>
+    </div>
+
+    <div class="box" id="sumbox" hidden>
+      <h3><i>২</i>আসল ভোটার ও জয়ের লক্ষ্য</h3>
+      <div class="kpis" id="kpis"></div>
+      <div class="two" style="margin-top:12px">
+        <label class="f">কতজন প্রার্থী? <small>(আপনার পদে)</small><input type="text" inputmode="numeric" id="nc" value="৩"></label>
+        <fieldset><legend>কত ভাগ ভোট পড়তে পারে? <small>(আনুমানিক)</small></legend><div class="chips">
+          <label><input type="radio" name="to" value="60"><span>৬০%</span></label>
+          <label><input type="radio" name="to" value="70" checked><span>৭০%</span></label>
+          <label><input type="radio" name="to" value="80"><span>৮০%</span></label>
+        </div></fieldset>
+      </div>
+      <div class="goal" id="goal"></div>
+      <p class="tiny">“আসল ভোটার” = তালিকার মোট ভোটার থেকে যাঁরা বিদেশে, অন্য জায়গায় থাকেন বা মারা গেছেন, তাঁদের বাদ দিয়ে। কর্মীরা নিচের তালিকায় যত চিহ্ন দেবেন, হিসাব তত সঠিক হবে।</p>
+    </div>
+
+    <div class="box" id="areabox" hidden>
+      <h3><i>৩</i>এলাকাভিত্তিক অগ্রগতি</h3>
+      <div class="areas"><table id="areas"></table></div>
+      <div class="legend" style="margin-top:8px"><span>🟢 নিশ্চিত সমর্থক</span><span>🟡 ঠিক করেননি</span><span>🔴 অন্যের সমর্থক</span></div>
+    </div>
+
+    <div class="box" id="listbox" hidden>
+      <h3><i>৪</i>ভোটার ধরে চিহ্ন দিন</h3>
+      <p class="hint" style="margin-top:0">বাড়িতে গিয়ে কথা বলার পর চিহ্ন দিন। ভোটের দিন “ভোট দিয়েছেন” চাপুন — কে এখনো আসেননি দেখা যাবে।</p>
+      <div class="tools2">
+        <input type="search" id="q" placeholder="নাম, পিতা/মাতা, ক্রমিক বা ভোটার নং" autocomplete="off" aria-label="ভোটার খুঁজুন">
+        <select id="fa" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
+        <select id="fl" aria-label="কারা দেখাবে">
+          <option value="all">সবাই</option>
+          <option value="left">এখনো যাওয়া হয়নি</option>
+          <option value="g">🟢 সবুজ</option>
+          <option value="y">🟡 হলুদ</option>
+          <option value="r">🔴 লাল</option>
+          <option value="away">এলাকায় নেই</option>
+          <option value="gnv">🟢 সবুজ — ভোট বাকি</option>
+          <option value="vt">ভোট দিয়েছেন</option>
+        </select>
+      </div>
+      <p class="hint" id="cnt" style="margin:8px 0 0"></p>
+      <div class="vlist" id="vlist"></div>
+      <button type="button" class="btn light more" id="more" hidden>আরও দেখুন</button>
+    </div>
+
+    <div class="box" id="sharebox" hidden>
+      <h3><i>৫</i>কর্মীদের সাথে ভাগ করুন</h3>
+      <p class="hint" style="margin-top:0">প্রতিটি পাড়ার কর্মী নিজের মোবাইলে চিহ্ন দেবেন, তারপর ফাইল পাঠাবেন। আপনি ফাইলগুলো “যোগ করুন” দিলে সবার কাজ এক হিসাবে মিলে যাবে — যার চিহ্ন পরে দেওয়া, সেটি থাকবে।</p>
+      <div class="two">
+        <label class="f">কোন এলাকার জন্য<select class="sel" id="xa" style="min-height:46px;border:2px solid var(--line);border-radius:10px;font-size:16px"><option value="">সব এলাকা</option></select></label>
+        <fieldset><legend>ফাইলে যা থাকবে</legend><div class="chips">
+          <label><input type="radio" name="xw" value="m" checked><span>শুধু চিহ্ন (ছোট ফাইল)</span></label>
+          <label><input type="radio" name="xw" value="l"><span>তালিকাসহ — নতুন কর্মীর জন্য</span></label>
+        </div></fieldset>
+      </div>
+      <div class="btns" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="xp"><i data-i="share"></i> ফাইল পাঠান / সেভ করুন</button>
+        <label class="btn light" style="cursor:pointer"><i data-i="download"></i> কর্মীর ফাইল যোগ করুন<input type="file" id="xi" accept=".json,application/json" multiple hidden></label>
+        <button type="button" class="btn light" id="pr"><i data-i="print"></i> ভোটের দিনের সবুজ তালিকা প্রিন্ট</button>
+      </div>
+      <p class="stat" id="xst"></p>
+    </div>
+
+    <div class="box" id="endbox" hidden>
+      <h3><i>৬</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
+      <ul style="margin:0;padding-left:20px;font-size:17px;display:grid;gap:6px">
+        <li>ভোটার তালিকা বা কারো রং-চিহ্ন ফেসবুক বা কোনো গ্রুপে প্রকাশ করবেন না।</li>
+        <li>লাল চিহ্ন মানে শুধু “অন্যের সমর্থক” — সম্মান দেখান, চাপ বা ভয় দেখানো আইনত অপরাধ।</li>
+        <li>ভোটারের এনআইডি নম্বর সংগ্রহ করা নিষেধ।</li>
+        <li>নির্বাচন শেষ হলে নিচের বোতামে সব মুছে ফেলুন, কর্মীদেরও মুছতে বলুন।</li>
+      </ul>
+      <button type="button" class="btn red" id="wipe" style="margin-top:12px"><i data-i="x"></i> এই মোবাইল থেকে তালিকা ও চিহ্ন মুছে ফেলুন</button>
+    </div>
+  </div>
+</main>
+<div id="vp-end"></div>
+<div id="sheet"></div>
+<script src="assets/site.js?v=15"></script>
+<script src="assets/voterlist.js?v=1"></script>
+<script>
+{
+let rows = [], marks = {}, cand = {}, shown = 40;
+const K = r => r.__k || (r.__k = VL.key(r));
+const num = s => parseInt(VL.toEn(s || ""), 10);
+const fmt = n => bn(Math.round(n).toLocaleString("en-IN"));
+const ST = { "": "এলাকায় আছেন", abroad: "বিদেশে", moved: "অন্য জায়গায় থাকেন", dead: "মারা গেছেন" };
+const mk = r => marks[K(r)] || {};
+const isAway = m => !!m.st;
+
+function status(id, t, good) { $(id).textContent = t; $(id).className = "stat " + (good ? "ok" : "bad"); }
+let saveT;
+function saveMarks() { clearTimeout(saveT); saveT = setTimeout(() => VL.store.set("marks", marks).catch(() => status("st", "চিহ্ন সেভ করা গেল না — ব্রাউজারের জায়গা দেখুন।", false)), 250); }
+
+async function init() {
+  const [s, m] = await Promise.all([VL.store.get("list"), VL.store.get("marks")]);
+  marks = m || {};
+  if (s && s.rows && s.rows.length) { rows = s.rows; cand = s.cand || {}; }
+  render();
+}
+function render() {
+  const has = rows.length > 0;
+  ["sumbox","areabox","listbox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
+  $("whobox").hidden = !has;
+  $("dropb").textContent = has ? "নতুন বা আরও তালিকা দিন" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
+  if (!has) return;
+  $("wn").textContent = cand.n ? cand.n + (cand.p ? " — " + cand.p : "") : "আপনার ভোটার তালিকা";
+  const areas = [...new Set(rows.map(r => r.ar).filter(Boolean))];
+  $("wd").textContent = [cand.s && "মার্কা: " + cand.s, areas.length ? bn(areas.length) + "টি এলাকা" : ""].filter(Boolean).join(" · ");
+  $("wt").textContent = "মোট " + fmt(rows.length) + " জন";
+  const opts = '<option value="">সব এলাকা</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join("");
+  ["fa","xa"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
+  summary(); areaTable(); list();
+}
+
+function count(list) {
+  const o = { n: list.length, away: 0, g: 0, y: 0, r: 0, u: 0, vt: 0, gv: 0 };
+  list.forEach(r => { const m = mk(r); if (isAway(m)) { o.away++; return; }
+    if (m.c === "g") o.g++; else if (m.c === "y") o.y++; else if (m.c === "r") o.r++; else o.u++;
+    if (m.vt) { o.vt++; if (m.c === "g") o.gv++; } });
+  o.real = o.n - o.away; o.seen = o.g + o.y + o.r;
+  return o;
+}
+function summary() {
+  const o = count(rows), c = Math.max(2, parseInt(VL.toEn($("nc").value), 10) || 2), t = +pick("to");
+  const cast = Math.round(o.real * t / 100), half = Math.floor(cast / 2) + 1, eq = Math.ceil(cast / c);
+  const kp = (cls, label, val, sub) => '<div class="kpi ' + cls + '"><span>' + label + '</span><strong>' + val + '</strong>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+  $("kpis").innerHTML =
+    kp("", "তালিকায় মোট", fmt(o.n), "") +
+    kp("", "আসল ভোটার", fmt(o.real), o.away ? fmt(o.away) + " জন এলাকায় নেই" : "এখনো কাউকে বাদ দেওয়া হয়নি") +
+    kp("", "বাড়িতে যাওয়া হয়েছে", fmt(o.seen), o.real ? bn(Math.round(o.seen * 100 / o.real)) + "% ভোটার" : "") +
+    kp("g", "🟢 সবুজ", fmt(o.g), "") + kp("y", "🟡 হলুদ", fmt(o.y), "") + kp("r", "🔴 লাল", fmt(o.r), "") +
+    (o.vt ? kp("", "ভোট দিয়েছেন", fmt(o.vt), o.g ? "সবুজের " + fmt(o.gv) + "/" + fmt(o.g) + " জন" : "") : "");
+  const need = Math.max(0, half - o.g), pct = x => o.real ? (x * 100 / o.real).toFixed(1) : 0;
+  $("goal").innerHTML =
+    '<p>ভোট পড়তে পারে প্রায়</p><div class="big">' + fmt(cast) + ' ভোট</div>' +
+    '<p><b>নিশ্চিত জয়ের লক্ষ্য:</b> ' + fmt(half) + ' ভোট (মোট ভোটের অর্ধেকের বেশি)। ' + bn(c) + ' জন প্রার্থী সমান ভাগ পেলে প্রত্যেকে পেতেন ' + fmt(eq) + ' — জিততে এর চেয়ে বেশি লাগবে।</p>' +
+    '<div class="gbar" role="img" aria-label="সবুজ ' + fmt(o.g) + ', হলুদ ' + fmt(o.y) + ', লাল ' + fmt(o.r) + '"><i class="bg" style="width:' + pct(o.g) + '%"></i><i class="by" style="width:' + pct(o.y) + '%"></i><i class="br" style="width:' + pct(o.r) + '%"></i></div>' +
+    '<p>' + (need ? '<b>আরও ' + fmt(need) + ' জন নিশ্চিত সমর্থক দরকার।</b> সবচেয়ে বেশি সময় দিন ' + fmt(o.y) + ' জন হলুদ ভোটারকে' + (o.u ? ', আর ' + fmt(o.u) + ' জনের বাড়িতে এখনো যাওয়া হয়নি।' : '।') : '<b>✓ সবুজ ভোটার লক্ষ্যে পৌঁছেছে।</b> এখন খেয়াল রাখুন, তাঁরা যেন ভোটের দিন কেন্দ্রে আসেন।') + '</p>';
+}
+function areaTable() {
+  const by = {}; rows.forEach(r => (by[r.ar || "—"] = by[r.ar || "—"] || []).push(r));
+  const keys = Object.keys(by);
+  const tr = (name, o) => {
+    const w = x => o.real ? (x * 100 / o.real) : 0;
+    return '<tr><td>' + esc(name) + '<span class="mini"><i style="width:' + w(o.g) + '%;background:#1f9d55"></i><i style="width:' + w(o.y) + '%;background:#f2b632"></i><i style="width:' + w(o.r) + '%;background:#e8243a"></i></span></td><td>' + fmt(o.n) + '</td><td>' + fmt(o.real) + '</td><td>' + (o.real ? bn(Math.round(o.seen * 100 / o.real)) : "০") + '%</td><td>' + fmt(o.g) + '</td><td>' + fmt(o.y) + '</td><td>' + fmt(o.r) + '</td><td>' + fmt(o.vt) + '</td></tr>';
+  };
+  $("areas").innerHTML = '<tr><th>এলাকা</th><th>মোট</th><th>আসল</th><th>যাওয়া হয়েছে</th><th>🟢</th><th>🟡</th><th>🔴</th><th>ভোট দিয়েছেন</th></tr>' +
+    keys.map(k => tr(k, count(by[k]))).join("") + (keys.length > 1 ? tr("সব মিলিয়ে", count(rows)).replace("<tr>", '<tr style="font-weight:700">') : "");
+}
+
+// ---- voter list ----
+const norm = s => VL.toEn(String(s || "")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
+function filtered() {
+  const t = norm($("q").value.trim()), fa = $("fa").value, fl = $("fl").value, isNum = /^\d+$/.test(t);
+  return rows.filter(r => {
+    if (fa && r.ar !== fa) return false;
+    const m = mk(r);
+    if (fl === "left" && (m.c || isAway(m))) return false;
+    if ((fl === "g" || fl === "y" || fl === "r") && (m.c !== fl || isAway(m))) return false;
+    if (fl === "away" && !isAway(m)) return false;
+    if (fl === "gnv" && (m.c !== "g" || m.vt || isAway(m))) return false;
+    if (fl === "vt" && !m.vt) return false;
+    if (!t) return true;
+    return isNum ? (num(r.s) === +t || VL.toEn(r.v || "").includes(t)) : [r.n, r.f, r.m].some(x => norm(x).includes(t));
+  });
+}
+function rowHTML(r) {
+  const m = mk(r), away = isAway(m), k = esc(K(r));
+  const pr = (cls, v, label, on) => '<button type="button" class="' + cls + '" data-a="' + v + '" aria-pressed="' + (on ? "true" : "false") + '">' + label + '</button>';
+  return '<div class="vr ' + (away ? "away" : (m.c || "")) + '" data-k="' + k + '">' +
+    '<div><b>' + esc(bn(r.s || "—")) + ' · ' + esc(r.n) + '</b><small>' + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar, r.g].filter(Boolean).join(" · ")) + '</small></div>' +
+    '<div class="vb" role="group" aria-label="' + esc(r.n) + ' — চিহ্ন">' +
+      pr("cg", "g", "🟢 সবুজ", m.c === "g") + pr("cy", "y", "🟡 হলুদ", m.c === "y") + pr("cr", "r", "🔴 লাল", m.c === "r") +
+      '<select data-a="st" aria-label="এলাকায় আছেন কি না">' + Object.entries(ST).map(([v, l]) => '<option value="' + v + '"' + ((m.st || "") === v ? " selected" : "") + '>' + l + '</option>').join("") + '</select>' +
+      pr("cv", "vt", "✓ ভোট দিয়েছেন", !!m.vt) +
+    '</div></div>';
+}
+let cur = [];
+function list(keep) {
+  if (!keep) shown = 40;
+  cur = filtered();
+  $("cnt").textContent = bn(cur.length) + " জন" + (cur.length > shown ? " — প্রথম " + bn(shown) + " জন দেখানো হচ্ছে" : "");
+  $("vlist").innerHTML = cur.length ? cur.slice(0, shown).map(rowHTML).join("") : '<div class="empty">এই বাছাইয়ে কেউ নেই।</div>';
+  $("more").hidden = cur.length <= shown;
+}
+const byKey = k => rows.find(r => K(r) === k);
+function setMark(r, patch) {
+  const k = K(r), m = Object.assign({}, marks[k] || {}, patch, { t: Date.now() });
+  if (!m.c) delete m.c; if (!m.st) delete m.st; if (!m.vt) delete m.vt;
+  marks[k] = m; saveMarks();
+  const el = $("vlist").querySelector('[data-k="' + CSS.escape(k) + '"]');
+  if (el) { const tmp = document.createElement("div"); tmp.innerHTML = rowHTML(r); el.replaceWith(tmp.firstChild); }
+  summary(); areaTable();
+}
+$("vlist").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const r = byKey(b.closest(".vr").dataset.k); if (!r) return;
+  const m = mk(r), a = b.dataset.a;
+  if (a === "vt") setMark(r, { vt: m.vt ? 0 : 1 }); else setMark(r, { c: m.c === a ? "" : a });
+  const again = $("vlist").querySelector('[data-k="' + CSS.escape(K(r)) + '"] button[data-a="' + a + '"]'); if (again) again.focus();
+});
+$("vlist").addEventListener("change", e => {
+  const s = e.target.closest("select[data-a=st]"); if (!s) return;
+  const r = byKey(s.closest(".vr").dataset.k); if (r) setMark(r, { st: s.value });
+});
+$("q").addEventListener("input", () => list());
+$("fa").addEventListener("change", () => list());
+$("fl").addEventListener("change", () => list());
+$("more").addEventListener("click", () => { shown += 60; list(true); });
+$("nc").addEventListener("input", summary);
+document.querySelectorAll('input[name="to"]').forEach(x => x.addEventListener("change", summary));
+
+// ---- load a list here ----
+$("file").addEventListener("change", async e => {
+  const fs = [...e.target.files]; if (!fs.length) return;
+  try {
+    const r = await VL.readFiles(fs, t => status("st", t, true));
+    if (!r.rows.length) { status("st", "ফাইল থেকে ভোটার পাওয়া যায়নি। Excel হলে ভোটার স্লিপ পাতায় কলাম মিলিয়ে দিন।", false); return; }
+    let add = r.rows, msg;
+    if (rows.length && confirm("আগের তালিকার সাথে যোগ করবেন? (“Cancel” চাপলে আগের তালিকা বদলে নতুনটি থাকবে — চিহ্নগুলো থেকে যাবে)")) {
+      const have = new Set(rows.map(K)); add = rows.concat(r.rows.filter(x => !have.has(K(x))));
+      msg = "✓ " + bn(add.length - rows.length) + " জন নতুন ভোটার যোগ হয়েছে";
+    } else msg = "✓ " + bn(add.length) + " জন ভোটারের তালিকা নেওয়া হয়েছে";
+    rows = add.map(x => { const o = Object.assign({}, x); delete o.__k; return o; });
+    await VL.store.set("list", { rows, at: Date.now(), cand });
+    status("st", msg, true); render();
+  } catch (err) { status("st", "ফাইল খোলা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", false); }
+  e.target.value = "";
+});
+
+// ---- share with workers ----
+const clean = r => { const o = {}; for (const k in r) if (k !== "__k" && r[k]) o[k] = r[k]; return o; };
+$("xp").addEventListener("click", async () => {
+  const xa = $("xa").value, part = xa ? rows.filter(r => r.ar === xa) : rows, keys = new Set(part.map(K)), mm = {};
+  Object.keys(marks).forEach(k => { if (keys.has(k)) mm[k] = marks[k]; });
+  const data = { t: "voteprochar-hisab", v: 1, at: Date.now(), area: xa, marks: mm };
+  if (pick("xw") === "l") { data.rows = part.map(clean); data.cand = cand; }
+  const d = new Date(), stamp = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getHours() + d.getMinutes();
+  const name = "vote-hisab-" + (xa ? "area" + (rows.map(r => r.ar).filter(Boolean).indexOf(xa) + 1) + "-" : "") + stamp + ".json";
+  const blob = new Blob([JSON.stringify(data)], { type: "application/json" }), file = new File([blob], name, { type: "application/json" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার হিসাব" }); status("xst", "✓ ফাইল পাঠানো হয়েছে", true); }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); status("xst", "✓ ফাইল সেভ হয়েছে — হোয়াটসঅ্যাপে পাঠাতে পারেন", true); }
+  } catch (e) { if (!(e && e.name === "AbortError")) status("xst", "ফাইল পাঠানো গেল না।", false); }
+});
+$("xi").addEventListener("change", async e => {
+  let added = 0, upd = 0, newRows = 0;
+  for (const f of e.target.files) {
+    try {
+      const d = JSON.parse(await f.text());
+      if (d.t !== "voteprochar-hisab") continue;
+      if (d.rows && d.rows.length) {
+        const have = new Set(rows.map(K));
+        d.rows.forEach(r => { if (!have.has(VL.key(r))) { rows.push(r); newRows++; } });
+        if (!cand.n && d.cand) cand = d.cand;
+      }
+      Object.entries(d.marks || {}).forEach(([k, m]) => { const o = marks[k]; if (!o) { marks[k] = m; added++; } else if ((m.t || 0) > (o.t || 0)) { marks[k] = m; upd++; } });
+    } catch (err) {}
+  }
+  e.target.value = "";
+  if (!added && !upd && !newRows) { status("xst", "ফাইলে নতুন কিছু পাওয়া যায়নি।", false); return; }
+  await VL.store.set("marks", marks);
+  if (newRows) await VL.store.set("list", { rows: rows.map(clean), at: Date.now(), cand });
+  status("xst", "✓ যোগ হয়েছে: " + [newRows && bn(newRows) + " জন ভোটার", added && bn(added) + "টি নতুন চিহ্ন", upd && bn(upd) + "টি চিহ্ন হালনাগাদ"].filter(Boolean).join(", "), true);
+  render();
+});
+$("pr").addEventListener("click", () => {
+  const xa = $("xa").value, by = {};
+  rows.filter(r => (!xa || r.ar === xa) && mk(r).c === "g" && !isAway(mk(r))).forEach(r => (by[r.ar || "—"] = by[r.ar || "—"] || []).push(r));
+  const ks = Object.keys(by);
+  if (!ks.length) { status("xst", "এখনো কোনো সবুজ ভোটার নেই।", false); return; }
+  $("sheet").innerHTML = '<h2>ভোটের দিনের তালিকা — নিশ্চিত সমর্থক' + (cand.n ? " · " + esc(cand.n) : "") + '</h2>' +
+    ks.map(k => '<h3>' + esc(k) + ' (' + bn(by[k].length) + ' জন)</h3><table><tr><th>ক্রমিক</th><th>নাম</th><th>পিতা/স্বামী</th><th>নারী/পুরুষ</th><th>এসেছেন</th></tr>' +
+      by[k].map(r => '<tr><td>' + esc(bn(r.s || "")) + '</td><td>' + esc(r.n) + '</td><td>' + esc(r.f || "") + '</td><td>' + esc(r.g || "") + '</td><td>' + (mk(r).vt ? "✓" : "☐") + '</td></tr>').join("") + '</table>').join("") +
+    '<p style="font-size:9pt;margin-top:8px">এই তালিকা দলের ভেতরের কাজের জন্য — প্রকাশ করবেন না। ভোটকেন্দ্রের ৪০০ গজের মধ্যে প্রচার নিষেধ।</p>';
+  setTimeout(() => window.print(), 200);
+});
+$("wipe").addEventListener("click", async () => {
+  if (!confirm("এই মোবাইল থেকে ভোটার তালিকা আর সব চিহ্ন মুছে যাবে, আর ফেরত আনা যাবে না। মুছবেন?")) return;
+  await Promise.all([VL.store.del("list"), VL.store.del("marks")]);
+  rows = []; marks = {}; cand = {}; render(); status("st", "✓ সব মুছে ফেলা হয়েছে", true);
+});
+init();
+}
+</script>
+</body>
+</html>
