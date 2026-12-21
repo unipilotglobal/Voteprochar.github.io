@@ -122,6 +122,17 @@
 .box.fold.closed>h3::after{content:"＋"}
 .box.fold.closed>*:not(h3){display:none!important}
 .box.fold.closed>h3{font-size:19px}
+.hsug{border:2px solid var(--gold);background:#fff8e6;border-radius:14px;padding:12px;display:grid;gap:10px}
+.hsug>small{color:var(--mut)}
+.hsug .sg{display:grid;gap:8px;border-top:1px dashed #e6cf8f;padding-top:10px}
+.hsug .sg small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.hsug .sgb{display:flex;gap:8px;flex-wrap:wrap}
+.hsug .sgb .btn{min-height:44px}
+.hvar{font-size:13.5px;color:var(--mut);margin-top:6px}
+.hvar b{color:#333}
+.lnk{border:0;background:none;color:var(--g);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
+.hvar .jl{display:grid;gap:6px;margin-top:6px}
+.hvar .jl .btn{justify-content:flex-start;text-align:left}
 </style>
 </head>
 <body data-page="hisab">
@@ -198,7 +209,7 @@
 
     <div class="box" id="fambox" hidden>
       <h3><i>৬</i>বাড়ি, পরিবার ও প্রভাবশালী ভোটার</h3>
-      <p class="hint" style="margin-top:0">গ্রামে ভোট ঠিক হয় বাড়ি আর পরিবার ধরে — বাড়ির মুরুব্বি আর পরিবারের প্রধানের কথা অনেকে মানেন। ঠিকানার প্রথম অংশ থেকে <b>বাড়ির নাম</b>, আর পিতা/স্বামী ও মাতার নাম মিলিয়ে <b>কে কার বাবা-মা, স্বামী-স্ত্রী, ভাই-বোন</b> বের করা হয়েছে। <b>এটি আনুমানিক</b> — একই নামের মানুষ থাকলে ভুল হতে পারে।</p>
+      <p class="hint" style="margin-top:0">ঠিকানার প্রথম অংশ থেকে <b>বাড়ির নাম</b>, আর পিতা/স্বামী ও মাতার নাম মিলিয়ে <b>কে কার বাবা-মা, স্বামী-স্ত্রী, ভাই-বোন</b> বের করা হয়। বানান আলাদা হলেও (বাড়ী/বাড়ি, মাষ্টার/মাস্টার, আঃ/আব্দুল) একই বাড়ি ও একই মানুষ ধরা হয়। একই বাড়ি দুই নামে লেখা মনে হলে আপনাকে জিজ্ঞেস করা হয় — আপনি “হ্যাঁ” বা “না” বলুন। কোনো ভুল দেখলে বাড়ির নিচের লেখায় চাপ দিয়ে ঠিক করুন।</p>
       <div class="tools2">
         <select id="fv" aria-label="কীভাবে দেখাবে">
           <option value="house">🏠 বাড়ি ধরে</option>
@@ -215,6 +226,7 @@
         </select>
         <input type="search" id="ffq" placeholder="বাড়ি বা নাম খুঁজুন" aria-label="বাড়ি বা নাম খুঁজুন" autocomplete="off">
       </div>
+      <div id="hsug" class="hsug" hidden></div>
       <p class="hint" id="fcnt" style="margin:8px 0 0"></p>
       <div class="fams" id="fams"></div>
       <button type="button" class="btn light more" id="fmore" hidden>আরও দেখুন</button>
@@ -300,7 +312,7 @@
 <div id="sheet"></div>
 <script src="assets/site.js?v=15"></script>
 <script src="assets/voterlist.js?v=6"></script>
-<script src="assets/voterrel.js?v=3"></script>
+<script src="assets/voterrel.js?v=4"></script>
 <script>
 {
 let rows = [], marks = {}, cand = {}, shown = 15;
@@ -520,10 +532,19 @@ function segments() {
 
 // ---- links: houses, families, influence (assets/voterrel.js) ----
 let G = null, Gat = -1;
-function graph() { if (!G || Gat !== rows.length) { rows.forEach((r, i) => r.__i = i); G = VR.build(rows, age, K); Gat = rows.length; } return G; }
+const hx = () => marks.hx || (marks.hx = { merge: [], apart: [] });
+function graph() { if (!G || Gat !== rows.length) { rows.forEach((r, i) => r.__i = i); G = VR.build(rows, age, K, hx()); Gat = rows.length; } return G; }
+// house decisions by the user: join two houses, or keep them apart
+function houseJoin(a, b) { const x = hx(); x.t = Date.now(); x.merge.push([a, b]); x.apart = x.apart.filter(p => !(p.includes(a) && p.includes(b)));
+  const ma = marks["h|" + a], mb = marks["h|" + b]; if (mb && !ma) marks["h|" + a] = mb; G = null; saveMarks(); renderAll(); }
+function houseApart(a, b) { const x = hx(); x.t = Date.now(); const gr = graph(), ra = gr.houseMap[a].raw, rb = b ? gr.houseMap[b].raw : null;
+  if (rb) ra.forEach(p => rb.forEach(q => x.apart.push([p, q])));
+  else { ra.forEach((p, i) => ra.forEach((q, j) => { if (i < j) x.apart.push([p, q]); })); x.merge = x.merge.filter(m => !(ra.includes(m[0]) && ra.includes(m[1]))); }
+  G = null; saveMarks(); renderAll(); }
+function renderAll() { summary(); areaTable(); segments(); strategy(); fams(true); list(true); day(); }
 const stc = r => { const m = mk(r); return isAway(m) ? "a" : (m.c || ""); };
 const dot = r => '<span class="dot ' + stc(r) + '"></span>';
-const hm = key => marks["h|" + key] || {};
+const hm = key => { if (marks["h|" + key]) return marks["h|" + key]; const h = G && G.houseMap[key]; if (h) for (const k of h.raw) if (marks["h|" + k]) return marks["h|" + k]; return {}; };
 function setH(key, patch) { const k = "h|" + key; marks[k] = Object.assign({}, marks[k] || {}, patch, { t: Date.now() }); if (!marks[k].w) delete marks[k].w; saveMarks(); }
 function hstat(list) {
   const o = { n: list.length, men: 0, women: 0, young: 0, old: 0, away: 0, g: 0, y: 0, r: 0, u: 0, vt: 0 };
@@ -587,12 +608,22 @@ function fams(keep) {
         '<div class="who2">' + (h.headMan ? 'বাড়ির প্রধান: ' + jb(head) + (elder !== head ? ' · মুরুব্বি: ' + jb(elder) : '') : 'বাড়ির প্রধান: <b>' + esc(h.headName) + '</b> <small style="color:var(--mut)">(পুরুষদের তালিকা দিলে আরও ঠিক হবে)</small>') + '</div>' +
         '<div class="hl">' + famLines(m, gr) + '</div>' + markBtns("ha", h.key) +
         '<button type="button" class="cm" data-hm="' + esc(h.key) + '" aria-pressed="' + (hmk.met ? "true" : "false") + '">' + (hmk.met ? "✓ বৈঠক হয়েছে" : "বৈঠক হয়েছে?") + '</button>' +
-        '<input type="text" list="wlist" data-hw="' + esc(h.key) + '" value="' + esc(hmk.w || "") + '" placeholder="কর্মী" aria-label="এই বাড়ির দায়িত্বে কর্মী"></div></div>';
+        '<input type="text" list="wlist" data-hw="' + esc(h.key) + '" value="' + esc(hmk.w || "") + '" placeholder="কর্মী" aria-label="এই বাড়ির দায়িত্বে কর্মী"></div>' +
+        (h.other.length ? '<div class="hvar">একই বাড়ি ধরা হয়েছে (বানান আলাদা): <b>' + h.other.map(esc).join("</b>, <b>") + '</b> <button type="button" class="lnk" data-hsplit="' + esc(h.key) + '">ভুল? আলাদা করুন</button></div>' : '') +
+        '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">এই বাড়ি অন্য নামেও লেখা আছে? এক করুন</button></div></div>';
     });
     $("fmore").hidden = list.length <= fshown;
+    const sg = gr.suggest.filter(o => !fa || gr.houseMap[o.a].ar === fa).slice(0, 3);
+    $("hsug").hidden = !sg.length;
+    $("hsug").innerHTML = sg.length ? '<b>এই বাড়িগুলো কি একই বাড়ি?</b> <small>নামের মিল দেখে মনে হচ্ছে — আপনি নিশ্চিত করুন</small>' + sg.map(o => {
+      const A = gr.houseMap[o.a], B = gr.houseMap[o.b];
+      return '<div class="sg"><div>🏠 <b>' + esc(A.name) + '</b> (' + bn(A.list.length) + ' জন) আর 🏠 <b>' + esc(B.name) + '</b> (' + bn(B.list.length) + ' জন)<small>কারণ: ' + o.why.map(esc).join("; ") + ' — দুই নামে লেখা</small></div>' +
+        '<div class="sgb"><button type="button" class="btn" data-sgy="' + esc(o.a) + '" data-b="' + esc(o.b) + '">হ্যাঁ, একই বাড়ি</button><button type="button" class="btn light" data-sgn="' + esc(o.a) + '" data-b="' + esc(o.b) + '">না, আলাদা</button></div></div>';
+    }).join("") + (gr.suggest.length > 3 ? '<small>আরও ' + bn(gr.suggest.length - 3) + 'টি — এগুলো ঠিক করলে পরেরগুলো দেখাবে</small>' : '') : "";
     const noHouse = rows.filter(r => gr.houseOf[r.__i] == null).length;
     $("fcnt").textContent = bn(list.length) + "টি বাড়ি, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "") + (noHouse ? " · " + fmt(noHouse) + " জনের ঠিকানায় বাড়ির নাম নেই" : "");
   } else if (fv === "fam") {
+    $("hsug").hidden = true;
     const list = gr.fams.map(ix => ix.map(i => rows[i])).filter(m => (!fa || m.some(r => r.ar === fa)))
       .map(m => ({ m, o: hstat(m) })).filter(x => passes(x.o) && (!q || x.m.some(r => VR.nn(r.n).includes(q)))).sort((a, b) => b.m.length - a.m.length);
     votes = list.reduce((a, x) => a + x.o.real, 0);
@@ -605,6 +636,7 @@ function fams(keep) {
     $("fmore").hidden = list.length <= fshown;
     $("fcnt").textContent = bn(list.length) + "টি পরিবার, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "");
   } else {
+    $("hsug").hidden = true;
     const list = rows.map(r => ({ r, s: gr.score[r.__i] })).filter(x => (x.s.house >= 2 || x.s.fam >= 3) && (!fa || x.r.ar === fa) && !isAway(mk(x.r)) && (!q || VR.nn(x.r.n).includes(q)))
       .filter(x => { const c = mk(x.r).c; const fl = $("ffl").value; return fl === "all" || (fl === "left" && !c) || (fl === "y" && c === "y") || (fl === "swing" && c !== "g"); })
       .sort((a, b) => b.s.v - a.s.v);
@@ -627,7 +659,24 @@ $("fams").addEventListener("click", e => {
   else if (b.dataset.fa) { const r = byKey(b.dataset.id), f = r && gr.famOf[r.__i]; if (f != null) markMany(gr.fams[f].map(i => rows[i]), b.dataset.fa); }
   else if (b.dataset.ia) { const r = byKey(b.dataset.id); if (r) { setMark(r, { c: mk(r).c === b.dataset.ia ? "" : b.dataset.ia }); fams(true); } }
   else if (b.dataset.hm) { setH(b.dataset.hm, { met: hm(b.dataset.hm).met ? 0 : Date.now() }); fams(true); strategy(); }
+  else if (b.dataset.hsplit) { if (confirm("এই নামগুলোকে আলাদা আলাদা বাড়ি ধরা হবে। ঠিক আছে?")) houseApart(b.dataset.hsplit); }
+  else if (b.dataset.hjoin) pickJoin(b.dataset.hjoin, b);
+  else if (b.dataset.hjoinTo) houseJoin(b.dataset.hjoinTo, b.dataset.with);
 });
+$("hsug").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.sgy) houseJoin(b.dataset.sgy, b.dataset.b);
+  else if (b.dataset.sgn) houseApart(b.dataset.sgn, b.dataset.b);
+});
+// list the other houses of the same area, closest names first, to join with one tap
+function pickJoin(key, btn) {
+  const gr = graph(), h = gr.houseMap[key], me = VR.hkey(h.name).k;
+  const near = (a, b) => { let n = 0; for (let i = 0; i < Math.min(a.length, b.length) && a[i] === b[i]; i++) n++; return n; };
+  const others = gr.houses.filter(o => o.key !== key && o.ar === h.ar).map(o => ({ o, s: near(VR.hkey(o.name).k, me) + (o.para && o.para === h.para ? 2 : 0) }))
+    .sort((a, b) => b.s - a.s || b.o.list.length - a.o.list.length).slice(0, 12);
+  const box = btn.closest(".hvar"); box.innerHTML = others.length ? '<b>“' + esc(h.name) + '” কোন বাড়ির সাথে এক?</b><div class="jl">' + others.map(({ o }) =>
+    '<button type="button" class="btn light" data-hjoin-to="' + esc(key) + '" data-with="' + esc(o.key) + '">🏠 ' + esc(o.name) + ' <small>(' + bn(o.list.length) + ' জন' + (o.para ? ', ' + esc(o.para) : '') + ')</small></button>').join("") + '</div>' : 'এই এলাকায় আর কোনো বাড়ি নেই।';
+}
 $("fams").addEventListener("change", e => { const i = e.target.closest("[data-hw]"); if (i) { setH(i.dataset.hw, { w: i.value.trim() }); workers(); } });
 ["fv","ffa","ffl"].forEach(id => $(id).addEventListener("change", () => fams()));
 $("ffq").addEventListener("input", () => fams());
@@ -760,6 +809,7 @@ $("xp").addEventListener("click", async () => {
   if (!part.length) { status("xst", "এই বাছাইয়ে কোনো ভোটার নেই।", false); return; }
   const gr = graph(); part.forEach(r => { const h = gr.houseOf[r.__i]; if (h) keys.add("h|" + h); });
   Object.keys(marks).forEach(k => { if (keys.has(k)) mm[k] = marks[k]; });
+  if (marks.hx) mm.hx = marks.hx;   // the same house joins for the worker
   const data = { t: "voteprochar-hisab", v: 1, at: Date.now(), area: xa, marks: mm };
   if (pick("xw") === "l") { data.rows = part.map(clean); data.cand = cand; }
   const d = new Date(), stamp = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getHours() + d.getMinutes();
