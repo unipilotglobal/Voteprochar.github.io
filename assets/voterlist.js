@@ -242,6 +242,7 @@
   function tableRows(tab) {
     return tab.body.filter(function (r) { return r.some(function (c) { return clean(c); }); }).map(function (r) {
       var o = {}; FIELDS.forEach(function (f) { var i = tab.map[f[0]]; o[f[0]] = i >= 0 ? clean(r[i]) : ""; });
+      if (tab.src) o.src = tab.src;
       return o;
     }).filter(function (o) { return o.n; });
   }
@@ -261,9 +262,9 @@
   /* ---------- checks ---------- */
   function check(rows, migrated) {
     var groups = {}, dupV = {}, seenV = {}, badV = [], gaps = [], dups = [], migKey = {};
-    (migrated || []).forEach(function (r) { migKey[(r.ar || "") + "|" + (r.g || "") + "|" + parseInt(toEn(r.s), 10)] = 1; });
+    (migrated || []).forEach(function (r) { migKey[(r.ar || "") + "|" + (r.g || "") + (r.g ? "" : "|" + (r.src || "")) + "|" + parseInt(toEn(r.s), 10)] = 1; });
     rows.forEach(function (r) {
-      var key = (r.ar || "") + "|" + (r.g || "");
+      var key = (r.ar || "") + "|" + (r.g || "") + (r.g ? "" : "|" + (r.src || ""));
       (groups[key] = groups[key] || []).push(r);
       var v = toEn(r.v || "");
       if (v) { if (!/^\d{10,17}$/.test(v)) badV.push(r.s); if (seenV[v]) dupV[v] = 1; seenV[v] = 1; }
@@ -335,7 +336,8 @@
     say = say || function () {};
     files = Array.prototype.slice.call(files);
     var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name); });
-    if (imgs.length) return ocr(imgs, say);
+    if (imgs.length) { var oc = await ocr(imgs, say), nm = imgs.length > 1 ? "ছবি: " + imgs[0].name + " +" + toBn(imgs.length - 1) : imgs[0].name;
+      oc.rows.forEach(function (r) { r.src = nm; }); return oc; }
     var rows = [], tab = null, out = {};
     for (var i = 0; i < files.length; i++) {
       var file = files[i], ext = (file.name.split(".").pop() || "").toLowerCase();
@@ -345,13 +347,14 @@
         var wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
         var a = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
         var hi = Math.max(0, a.findIndex(function (r) { return r.some(function (c) { return FIELDS.some(function (f) { return GUESS[f[0]].test(String(c).trim()); }); }); }));
-        tab = fromTable(a[hi] || [], a.slice(hi + 1));
+        tab = fromTable(a[hi] || [], a.slice(hi + 1)); tab.src = file.name;
       } else if (ext === "pdf") {
-        var r = await readPdf(file, say); rows = rows.concat(r.rows); out.bijoy = out.bijoy || r.bijoy; out.ocr = out.ocr || r.ocr; out.text = (out.text || "") + r.text;
+        var r = await readPdf(file, say); r.rows.forEach(function (x) { x.src = file.name; }); rows = rows.concat(r.rows); out.bijoy = out.bijoy || r.bijoy; out.ocr = out.ocr || r.ocr; out.text = (out.text || "") + r.text;
       } else {
         var text = await file.text();
         var pr = parseText(text);
-        if (pr.length) rows = rows.concat(pr); else tab = readDelimited(text);
+        pr.forEach(function (x) { x.src = file.name; });
+        if (pr.length) rows = rows.concat(pr); else { tab = readDelimited(text); if (tab) tab.src = file.name; }
       }
     }
     out.migrated = rows.filter(function (r) { return r.mig; });
@@ -380,8 +383,45 @@
     del: function (k) { return db().then(function (d) { return new Promise(function (ok) { var t = d.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); t.oncomplete = ok; t.onerror = ok; }); }); }
   };
   // a stable key for a voter across devices: voter number, else area + gender + serial
+  /* ---------- several files ---------- */
+  // Join newly read rows to the list already loaded. A file loaded again (same name) replaces its old rows;
+  // a voter already in the list (same voter number) is not added twice.
+  function merge(old, add) {
+    var names = {}; add.forEach(function (r) { if (r.src) names[r.src] = 1; });
+    var keep = (old || []).filter(function (r) { return !(r.src && names[r.src]); }), replaced = (old || []).length - keep.length;
+    var seen = {}; keep.forEach(function (r) { var v = toEn(r.v || ""); if (v) seen[v] = 1; });
+    var dup = 0, out = keep.slice();
+    add.forEach(function (r) { var v = toEn(r.v || ""); if (v && seen[v]) { dup++; return; } if (v) seen[v] = 1; out.push(r); });
+    return { rows: out, added: out.length - keep.length, dup: dup, replaced: replaced };
+  }
+  function files(rows) {
+    var m = {}, order = [];
+    rows.forEach(function (r) { var k = r.src || ""; if (!m[k]) { m[k] = { src: k, n: 0, g: {}, ar: {} }; order.push(k); } var f = m[k]; f.n++; if (r.g) f.g[r.g] = (f.g[r.g] || 0) + 1; if (r.ar) f.ar[r.ar] = 1; });
+    return order.map(function (k) { var f = m[k]; f.ar = Object.keys(f.ar); return f; });
+  }
+  // The list of loaded files, each with a remove button. onRemove(src) is called with the file's name.
+  function fileBox(el, rows, onRemove, onClear) {
+    var fs = files(rows);
+    if (!fs.length || (fs.length === 1 && !fs[0].src)) { el.hidden = !fs.length; el.innerHTML = fs.length ? '<div class="vf-h">লোড করা তালিকা: <b>' + toBn(rows.length) + ' জন ভোটার</b> <button type="button" class="vf-clear">সব মুছুন</button></div>' : ""; }
+    else {
+      el.hidden = false;
+      el.innerHTML = '<div class="vf-h">লোড করা ফাইল: <b>' + toBn(fs.length) + 'টি</b> · মোট <b>' + toBn(rows.length) + ' জন ভোটার</b> <button type="button" class="vf-clear">সব মুছুন</button></div>' +
+        fs.map(function (f, i) {
+          var g = Object.keys(f.g).map(function (k) { return k + " " + toBn(f.g[k]); }).join(" · ");
+          return '<div class="vf"><span class="vf-n">' + toBn(i + 1) + '</span><span class="vf-t"><b></b><small>' + toBn(f.n) + ' জন' + (g ? ' · ' + g : '') + (f.ar.length ? ' · ' : '') + '<i></i></small></span><button type="button" class="vf-x" data-i="' + i + '" title="এই ফাইল বাদ দিন" aria-label="এই ফাইল বাদ দিন">✕</button></div>';
+        }).join("") + '<p class="vf-tip">আরও ফাইল (যেমন পুরুষ / মহিলা, অন্য এলাকা) যোগ করতে ওপরের বাক্সে আবার চাপ দিন — আগেরগুলো থেকে যাবে।</p>';
+      var items = el.querySelectorAll(".vf");
+      fs.forEach(function (f, i) { items[i].querySelector("b").textContent = f.src || "হাতে লেখা / পেস্ট করা"; items[i].querySelector("i").textContent = f.ar.slice(0, 2).join(", ") + (f.ar.length > 2 ? " …" : ""); });
+      el.querySelectorAll(".vf-x").forEach(function (b) { b.onclick = function () { var f = fs[+b.dataset.i]; if (confirm("“" + (f.src || "হাতে লেখা") + "” ফাইলের " + toBn(f.n) + " জন ভোটার তালিকা থেকে বাদ দেবেন?")) onRemove(f.src); }; });
+    }
+    var c = el.querySelector(".vf-clear"); if (c) c.onclick = function () { if (confirm("পুরো তালিকা মুছে নতুন করে শুরু করবেন?")) onClear(); };
+  }
+  if (!document.getElementById("vf-css")) { var st = document.createElement("style"); st.id = "vf-css";
+    st.textContent = ".vfiles{margin:12px 0 4px;border:1px solid #e3e6ea;border-radius:12px;padding:10px 12px;background:#fafbfc}.vf-h{font-size:14px;margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vf-clear{margin-left:auto;border:1px solid #d9534f;color:#c0392b;background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer;font:inherit;font-size:13px}.vf{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed #e3e6ea}.vf-n{width:24px;height:24px;border-radius:50%;background:#0a7a3d;color:#fff;font-size:13px;display:grid;place-items:center;flex:none}.vf-t{flex:1;min-width:0;display:flex;flex-direction:column}.vf-t b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vf-t small{color:#5b6570;font-size:12.5px}.vf-t small i{font-style:normal}.vf-x{border:0;background:#fdecea;color:#c0392b;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:15px;flex:none}.vf-tip{font-size:12.5px;color:#5b6570;margin:6px 0 0}";
+    document.head.append(st); }
+
   function key(r) { var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
 
   window.VL = { repair: repair, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
-    headerInfo: headerInfo, readFiles: readFiles, readText: readText, tableRows: tableRows, check: check, toBn: toBn, toEn: toEn };
+    headerInfo: headerInfo, readFiles: readFiles, merge: merge, files: files, fileBox: fileBox, readText: readText, tableRows: tableRows, check: check, toBn: toBn, toEn: toEn };
 })();

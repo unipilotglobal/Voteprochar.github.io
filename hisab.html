@@ -130,9 +130,10 @@
       <label class="drop" id="drop" style="margin-top:10px">
         <span style="font-size:36px"><i data-i="folder"></i></span>
         <b id="dropb">ইসির ভোটার তালিকার PDF বা Excel দিন</b>
-        <span>একসাথে সব এলাকার ফাইল দেওয়া যায়। আগে <a href="slip.html">ভোটার স্লিপ</a> পাতায় তালিকা দিলে এখানে নিজে চলে আসে।</span>
+        <span><b>একসাথে কয়েকটি ফাইল</b> দেওয়া যায় — পুরুষ, মহিলা, সব এলাকা; পরে আরও যোগ করলে আগেরগুলো থেকে যায়। আগে <a href="slip.html">ভোটার স্লিপ</a> পাতায় তালিকা দিলে এখানে নিজে চলে আসে।</span>
         <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
       </label>
+      <div class="vfiles" id="vfiles" hidden></div>
       <p class="stat" id="st" role="status"></p>
     </div>
 
@@ -274,7 +275,7 @@
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/site.js?v=15"></script>
-<script src="assets/voterlist.js?v=4"></script>
+<script src="assets/voterlist.js?v=5"></script>
 <script src="assets/voterrel.js?v=1"></script>
 <script>
 {
@@ -311,7 +312,10 @@ function render() {
   const has = rows.length > 0;
   ["sumbox","areabox","segbox","stratbox","fambox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
   $("whobox").hidden = !has;
-  $("dropb").textContent = has ? "নতুন বা আরও তালিকা দিন" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
+  $("dropb").textContent = has ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
+  VL.fileBox($("vfiles"), rows,
+    async src => { rows = rows.filter(x => (x.src || "") !== src); await VL.store.set("list", { rows: rows.map(clean), at: Date.now(), cand }).catch(() => {}); status("st", "✓ ফাইলটি বাদ দেওয়া হয়েছে — মোট " + fmt(rows.length) + " জন", true); render(); },
+    async () => { rows = []; await VL.store.del("list").catch(() => {}); status("st", "তালিকা মুছে ফেলা হয়েছে — নতুন ফাইল দিন। (বাড়িতে যাওয়ার চিহ্নগুলো থেকে গেছে)", true); render(); });
   if (!has) return;
   $("wn").textContent = cand.n ? cand.n + (cand.p ? " — " + cand.p : "") : "আপনার ভোটার তালিকা";
   const areas = [...new Set(rows.map(r => r.ar).filter(Boolean))];
@@ -715,11 +719,9 @@ $("file").addEventListener("change", async e => {
   try {
     const r = await VL.readFiles(fs, t => status("st", t, true));
     if (!r.rows.length) { status("st", "ফাইল থেকে ভোটার পাওয়া যায়নি। Excel হলে ভোটার স্লিপ পাতায় কলাম মিলিয়ে দিন।", false); return; }
-    let add = r.rows, msg;
-    if (rows.length && confirm("আগের তালিকার সাথে যোগ করবেন? (“Cancel” চাপলে আগের তালিকা বদলে নতুনটি থাকবে — চিহ্নগুলো থেকে যাবে)")) {
-      const have = new Set(rows.map(K)); add = rows.concat(r.rows.filter(x => !have.has(K(x))));
-      msg = "✓ " + bn(add.length - rows.length) + " জন নতুন ভোটার যোগ হয়েছে";
-    } else msg = "✓ " + bn(add.length) + " জন ভোটারের তালিকা নেওয়া হয়েছে";
+    const had = rows.length, m = VL.merge(rows, r.rows), add = m.rows;
+    const msg = had ? "✓ " + bn(m.added) + " জন ভোটার যোগ হয়েছে — মোট " + fmt(add.length) + " জন" + (m.replaced ? " (একই নামের পুরোনো ফাইলটি বদলে নতুনটি নেওয়া হয়েছে)" : "") + (m.dup ? " · " + bn(m.dup) + " জন আগেই ছিলেন" : "")
+      : "✓ " + fmt(add.length) + " জন ভোটারের তালিকা নেওয়া হয়েছে" + (r.rows.some(x => x.src) && new Set(r.rows.map(x => x.src)).size > 1 ? " — " + bn(new Set(r.rows.map(x => x.src)).size) + "টি ফাইল থেকে" : "");
     rows = add.map(x => { const o = Object.assign({}, x); delete o.__k; return o; });
     await VL.store.set("list", { rows, at: Date.now(), cand });
     status("st", msg, true); render();
