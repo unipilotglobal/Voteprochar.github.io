@@ -115,6 +115,103 @@
     return { houses: out, map: map };
   }
 
+  /* ---------- গোষ্ঠী: houses of one extended family ----------
+     A village বাড়ি is often named after one man (নোয়াব আলী মিয়ার বাড়ি); his brothers' and sons' homesteads carry
+     their own names (আলী আহমদ মিয়ার বাড়ি) but belong to the same গোষ্ঠী and often vote together. Evidence, as a local person would read it:
+       • the man a house is named after is the father (or is himself a voter) of men living in the other house   — strong
+       • fathers and sons, or brothers, living in two different houses                                         — strong
+       • the same family title (মিয়া, সওদাগর, মুন্সি, ভূঁইয়া, পাটওয়ারী, পাল, দাস …) in the same পাড়া           — weak
+       • the same title and a shared part of the man's name (… আলী মিয়া / আলী আহমদ মিয়া)                         — weak
+     Strong evidence joins houses into a গোষ্ঠী by itself; weak evidence is only suggested, and the user decides. */
+  var TITLES = ["মিয়া","মিঞা","সওদাগর","মুন্সি","হাজি","চৌধুরি","ভুঁইয়া","ভূঁইয়া","ভুইয়া","পাটওয়ারি","পাটওয়ারী","পাটোয়ারী","মোল্লা","সরকার","খান","শেখ","সৈয়দ","মজুমদার","তালুকদার","হাওলাদার","মৃধা","মাতব্বর","মাদবর","প্রধান","বেপারি","বেপারী","ব্যাপারী","সিকদার","শিকদার","দেওয়ান","জমাদার","দফাদার","কাজি","কাজী","গাজি","গাজী","সর্দার","সরদার","মোড়ল","মন্ডল","মণ্ডল","বিশ্বাস","খন্দকার","আকন্দ","ফকির","মাঝি","পন্ডিত","পণ্ডিত","মাস্টার","মৌলভি","ডাক্তার","কবিরাজ","মিস্ত্রি","পাল","দাস","ঘোষ","সাহা","রায়","দে","বর্মন","চক্রবর্তী","ভট্টাচার্য","মল্লিক","শাহ","পীর","হাওলাদার","আকঞ্জি","ঢালী","বাড়ৈ","বৈদ্য","শীল","নাথ","দত্ত","সেন","বসু","গোস্বামী"];
+  var TSET = {}; TITLES.forEach(function (t) { TSET[phon(t)] = t; });
+  var GENERIC = /^(বারি|বাসা|পার|পারা|ঘাট|পুকুর|খাল|নদির|নতুন|পুরান|উতর|দখিন|পুরব|পসচিম|বর|ছোট|মেজ|সেজ|মধ|মাঝের|উপর|নিচ)$/;
+  function words(name) {
+    return String(name || "").normalize("NFC").replace(/(বাড়ি|বাড়ী|বাড়|বাডি|বাসা|ভবন|মঞ্জিল|কুটির|হাউস|দরজা)/g, " ")
+      .replace(/(^|\s)সওঃ/g, "$1সওদাগর").replace(/(^|\s)হাঃ/g, "$1হাজি").replace(/(^|\s)মাঃ/g, "$1মাস্টার").replace(/(^|\s)মুঃ/g, "$1মুন্সি")
+      .split(/[\s,()\-]+/).filter(Boolean).map(function (w) { var o; do { o = w; w = w.replace(/(?:দের|গো|এর|ের)$/, ""); } while (w !== o && w.length > 1); return phon(w).replace(/(.{3,})র$/, "$1"); })
+      .filter(function (w) { return w.length >= 2 && !GENERIC.test(w); });
+  }
+  function houseParts(name) {
+    var t = [], n = [];
+    words(name).forEach(function (w) { var hit = TSET[w] || TSET[w + "র"]; if (hit) t.push(phon(hit)); else n.push(w); });
+    return { titles: t, given: n, founder: n.join("") };
+  }
+  function clans(houses, hOf, rows, rel, A, opts) {
+    var keys = Object.keys(houses), info = {};
+    keys.forEach(function (k) { info[k] = houseParts(houses[k].name); });
+    // which house each man (by name and by father's name) lives in
+    var menIn = {}, sonsOf = {};
+    rows.forEach(function (r, i) { if (!hOf[i] || isWoman(r)) return; var a = (r.ar || "") + "|";
+      var nm = houseParts(r.n).founder; if (nm.length >= 4) (menIn[a + nm] = menIn[a + nm] || {})[hOf[i]] = r.n;
+      var fa = houseParts(r.f).founder; if (fa.length >= 4) (sonsOf[a + fa] = sonsOf[a + fa] || {})[hOf[i]] = r.n; });
+    var pair = {}, add = function (a, b, w, why) {
+      if (!a || !b || a === b) return; var x = a < b ? a : b, y = a < b ? b : a, k = x + "\n" + y;
+      var o = pair[k] = pair[k] || { a: x, b: y, strong: 0, weak: 0, why: [] };
+      if (w >= 2) o.strong += w; else o.weak += w;
+      if (o.why.indexOf(why) < 0 && o.why.length < 3) o.why.push(why);
+    };
+    // 1. the man a house is named after: his sons live in the other house, or he lives there himself
+    keys.forEach(function (k) {
+      var h = houses[k], f = info[k].founder; if (f.length < 4) return;
+      var a = h.ar + "|", sons = sonsOf[a + f] || {}, self = menIn[a + f] || {};
+      Object.keys(sons).forEach(function (o) { if (o !== k) add(k, o, 3, "যাঁর নামে “" + h.name + "”, তাঁর ছেলে " + sons[o] + " থাকেন “" + houses[o].name + "”-এ"); });
+      Object.keys(self).forEach(function (o) { if (o !== k) add(k, o, 3, "“" + h.name + "”-এর " + self[o] + " নিজে থাকেন “" + houses[o].name + "”-এ"); });
+    });
+    // 2. fathers and sons, or brothers, in different houses (married daughters do not count: they move to their husband's house)
+    rows.forEach(function (r, i) {
+      if (!hOf[i] || isWoman(r)) return;
+      rel[i].par.forEach(function (j) { if (!isWoman(rows[j]) && hOf[j] && hOf[j] !== hOf[i] && houses[hOf[j]].ar === houses[hOf[i]].ar) add(hOf[i], hOf[j], 2, rows[j].n + " ও ছেলে " + r.n + " দুই বাড়িতে"); });
+      rel[i].sib.forEach(function (j) { if (j > i && !isWoman(rows[j]) && hOf[j] && hOf[j] !== hOf[i] && houses[hOf[j]].ar === houses[hOf[i]].ar) add(hOf[i], hOf[j], 2, "ভাই " + r.n + " ও " + rows[j].n + " দুই বাড়িতে"); });
+    });
+    // 3. same family title in the same পাড়া (weak), plus a shared part of the man's name (weak)
+    var byPara = {};
+    keys.forEach(function (k) { var h = houses[k]; if (!info[k].titles.length) return; (byPara[h.ar + "|" + phon(h.para || "")] = byPara[h.ar + "|" + phon(h.para || "")] || []).push(k); });
+    Object.keys(byPara).forEach(function (pk) {
+      var l = byPara[pk]; if (l.length > 40) return;
+      for (var x = 0; x < l.length; x++) for (var y = x + 1; y < l.length; y++) {
+        var A1 = info[l[x]], B1 = info[l[y]], t = A1.titles.filter(function (z) { return B1.titles.indexOf(z) >= 0; });
+        if (!t.length) continue;
+        var g = A1.given.filter(function (z) { return z.length >= 3 && B1.given.indexOf(z) >= 0; });
+        add(l[x], l[y], 1, "একই পাড়ায় একই বংশ-উপাধি “" + TSET[t[0]] + "”");
+        if (g.length) add(l[x], l[y], 0.5, "নামের একই অংশ");
+      }
+    });
+    // user decisions
+    var join = {}, apart = {}, res = function (k) { if (houses[k]) return k; for (var q in houses) if (houses[q].raw.indexOf(k) >= 0) return q; return null; };
+    ((opts && opts.clanJoin) || []).forEach(function (p) { var a = res(p[0]), b = res(p[1]); if (a && b) join[a < b ? a + "\n" + b : b + "\n" + a] = 1; });
+    ((opts && opts.clanApart) || []).forEach(function (p) { var a = res(p[0]), b = res(p[1]); if (a && b) apart[a < b ? a + "\n" + b : b + "\n" + a] = 1; });
+    var P = {}; keys.forEach(function (k) { P[k] = k; });
+    var f = function (x) { while (P[x] !== x) { P[x] = P[P[x]]; x = P[x]; } return x; };
+    var links = {}, sug = [];
+    Object.keys(pair).forEach(function (k) {
+      var o = pair[k]; if (apart[k]) return;
+      var sure = o.strong >= 2 || join[k];
+      if (sure) { P[f(o.a)] = f(o.b); }
+      else if (o.weak >= 1.5) sug.push(o);
+      if (sure) { (links[o.a] = links[o.a] || []).push({ h: o.b, why: o.why, user: !!join[k] && o.strong < 2 }); (links[o.b] = links[o.b] || []).push({ h: o.a, why: o.why, user: !!join[k] && o.strong < 2 }); }
+    });
+    Object.keys(join).forEach(function (k) { if (pair[k]) return; var ab = k.split("\n"); P[f(ab[0])] = f(ab[1]); (links[ab[0]] = links[ab[0]] || []).push({ h: ab[1], why: ["আপনি যোগ করেছেন"], user: true }); (links[ab[1]] = links[ab[1]] || []).push({ h: ab[0], why: ["আপনি যোগ করেছেন"], user: true }); });
+    var g = {}; keys.forEach(function (k) { (g[f(k)] = g[f(k)] || []).push(k); });
+    var out = [], clanOf = {};
+    Object.keys(g).forEach(function (r) {
+      var hs = g[r]; if (hs.length < 2) return;
+      hs.sort(function (a, b) { return houses[b].list.length - houses[a].list.length; });
+      var list = []; hs.forEach(function (k) { list = list.concat(houses[k].list); });
+      var tc = {}; hs.forEach(function (k) { info[k].titles.forEach(function (t) { tc[t] = (tc[t] || 0) + houses[k].list.length; }); });
+      var tt = Object.keys(tc).sort(function (a, b) { return tc[b] - tc[a]; })[0];
+      var men = list.filter(function (i) { return !isWoman(rows[i]); }).sort(function (a, b) { return (A[b] || 0) - (A[a] || 0); });
+      var c = { key: hs[0], houses: hs, list: list, title: tt ? TSET[tt] : "", elder: men.length ? men[0] : null, ar: houses[hs[0]].ar };
+      c.name = (c.title ? c.title + " গোষ্ঠী" : houses[hs[0]].name.replace(/\s*(বাড়ি|বাড়ী|বাড়)\s*$/, "") + "-দের গোষ্ঠী");
+      hs.forEach(function (k) { clanOf[k] = out.length; }); out.push(c);
+    });
+    out.forEach(function (c, i) { c.i = i; });
+    sug = sug.filter(function (o) { return clanOf[o.a] == null || clanOf[o.a] !== clanOf[o.b]; }).sort(function (a, b) { return b.weak - a.weak; });
+    out.sort(function (a, b) { return b.list.length - a.list.length; });
+    var co = {}; out.forEach(function (c, i) { c.houses.forEach(function (k) { co[k] = i; }); });
+    return { clans: out, clanOf: co, links: links, sug: sug };
+  }
+
   function build(rows, age, K, opts) {
     var n = rows.length, A = rows.map(function (r) { return age(r); });
     var rel = rows.map(function () { return { par: [], kids: [], sp: [], sib: [] }; });
@@ -218,7 +315,9 @@
       o1.n += 2; o1.why.unshift("দুই নামেই একই পদবি/উপাধি আছে");
     }
     var suggest = Object.keys(sug).map(function (k) { return sug[k]; }).filter(function (o) { return o.n >= 2 && !isApart(o.a, o.b); }).sort(function (x, y) { return y.n - x.n; });
-    return { houses: hl, houseMap: houses, houseOf: hOf, rel: rel, fams: fams, famOf: famOf, famHead: famHead, score: score, age: A, suggest: suggest };
+    var cl = clans(houses, hOf, rows, rel, A, opts);
+    return { houses: hl, houseMap: houses, houseOf: hOf, rel: rel, fams: fams, famOf: famOf, famHead: famHead, score: score, age: A, suggest: suggest,
+      clans: cl.clans, clanOf: cl.clanOf, clanLinks: cl.links, clanSug: cl.sug };
   }
-  window.VR = { nn: nn, phon: phon, hkey: hkey, houseOf: houseOf, build: build, head: head, isWoman: isWoman };
+  window.VR = { nn: nn, phon: phon, hkey: hkey, houseParts: houseParts, houseOf: houseOf, build: build, head: head, isWoman: isWoman };
 })();

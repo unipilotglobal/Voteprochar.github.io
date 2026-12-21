@@ -161,6 +161,8 @@
 .ib small{color:var(--mut)}
 .call.sms{background:#2b6cb0;color:#fff!important}
 .law{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin:2px 0 4px}
+.clanl{background:#eef6ff;border:1px solid #c7ddf5;border-radius:10px;padding:8px 10px;font-size:14.5px;margin-top:6px}
+.clanl small{display:block;color:var(--mut);margin-top:2px}
 </style>
 </head>
 <body data-page="hisab">
@@ -243,6 +245,7 @@
       <div class="tools2">
         <select id="fv" aria-label="কীভাবে দেখাবে">
           <option value="house">🏠 বাড়ি ধরে</option>
+          <option value="clan">🏘️ গোষ্ঠী ধরে (একই বংশের বাড়িগুলো)</option>
           <option value="fam">👪 পরিবার ধরে</option>
           <option value="inf">⭐ প্রভাবশালী ভোটার</option>
         </select>
@@ -369,7 +372,7 @@
 <div id="sheet"></div>
 <script src="assets/site.js?v=17"></script>
 <script src="assets/voterlist.js?v=6"></script>
-<script src="assets/voterrel.js?v=5"></script>
+<script src="assets/voterrel.js?v=6"></script>
 <script>
 {
 let rows = [], marks = {}, cand = {}, shown = 15;
@@ -600,7 +603,9 @@ function segments() {
 
 // ---- links: houses, families, influence (assets/voterrel.js) ----
 let G = null, Gat = -1;
-const hx = () => marks.hx || (marks.hx = { merge: [], apart: [] });
+const hx = () => { const x = marks.hx || (marks.hx = { merge: [], apart: [] }); x.clanJoin = x.clanJoin || []; x.clanApart = x.clanApart || []; return x; };
+function clanJoin(a, b) { const x = hx(); x.t = Date.now(); x.clanJoin.push([a, b]); x.clanApart = x.clanApart.filter(p => !(p.includes(a) && p.includes(b))); G = null; saveMarks(); renderAll(); }
+function clanApart(a, b) { const x = hx(); x.t = Date.now(); x.clanApart.push([a, b]); x.clanJoin = x.clanJoin.filter(p => !(p.includes(a) && p.includes(b))); G = null; saveMarks(); renderAll(); }
 function graph() { if (!G || Gat !== rows.length) { rows.forEach((r, i) => r.__i = i); G = VR.build(rows, age, K, hx()); Gat = rows.length; } return G; }
 // house decisions by the user: join two houses, or keep them apart
 function houseJoin(a, b) { const x = hx(); x.t = Date.now(); x.merge.push([a, b]); x.apart = x.apart.filter(p => !(p.includes(a) && p.includes(b)));
@@ -678,7 +683,7 @@ function fams(keep) {
         '<button type="button" class="cm" data-hm="' + esc(h.key) + '" aria-pressed="' + (hmk.met ? "true" : "false") + '">' + (hmk.met ? "✓ বৈঠক হয়েছে" : "বৈঠক হয়েছে?") + '</button>' +
         '<input type="text" list="wlist" data-hw="' + esc(h.key) + '" value="' + esc(hmk.w || "") + '" placeholder="কর্মী" aria-label="এই বাড়ির দায়িত্বে কর্মী"></div>' +
         (h.other.length ? '<div class="hvar">একই বাড়ি ধরা হয়েছে (বানান আলাদা): <b>' + h.other.map(esc).join("</b>, <b>") + '</b> <button type="button" class="lnk" data-hsplit="' + esc(h.key) + '">ভুল? আলাদা করুন</button></div>' : '') +
-        issChips("hi", h.key, hmk.iss) +
+        clanLine(h, gr) + issChips("hi", h.key, hmk.iss) +
         '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">এই বাড়ি অন্য নামেও লেখা আছে? এক করুন</button></div></div>';
     });
     $("fmore").hidden = list.length <= fshown;
@@ -689,8 +694,33 @@ function fams(keep) {
       return '<div class="sg"><div>🏠 <b>' + esc(A.name) + '</b> (' + bn(A.list.length) + ' জন) আর 🏠 <b>' + esc(B.name) + '</b> (' + bn(B.list.length) + ' জন)<small>কারণ: ' + o.why.map(esc).join("; ") + ' — দুই নামে লেখা</small></div>' +
         '<div class="sgb"><button type="button" class="btn" data-sgy="' + esc(o.a) + '" data-b="' + esc(o.b) + '">হ্যাঁ, একই বাড়ি</button><button type="button" class="btn light" data-sgn="' + esc(o.a) + '" data-b="' + esc(o.b) + '">না, আলাদা</button></div></div>';
     }).join("") + (gr.suggest.length > 3 ? '<small>আরও ' + bn(gr.suggest.length - 3) + 'টি — এগুলো ঠিক করলে পরেরগুলো দেখাবে</small>' : '') : "";
+    const cs = gr.clanSug.filter(o => !fa || gr.houseMap[o.a].ar === fa).slice(0, 3);
+    if (cs.length) { $("hsug").hidden = false; $("hsug").innerHTML += '<b>এই বাড়িগুলো কি একই গোষ্ঠীর (একই বংশের)?</b> <small>আলাদা বাড়ি, কিন্তু আত্মীয় — গোষ্ঠী ধরলে ভোটের হিসাব সহজ হয়</small>' + cs.map(o => {
+      const A = gr.houseMap[o.a], B = gr.houseMap[o.b];
+      return '<div class="sg"><div>🏠 <b>' + esc(A.name) + '</b> আর 🏠 <b>' + esc(B.name) + '</b><small>কারণ: ' + o.why.map(esc).join("; ") + '</small></div>' +
+        '<div class="sgb"><button type="button" class="btn" data-cly="' + esc(o.a) + '" data-b="' + esc(o.b) + '">হ্যাঁ, একই গোষ্ঠী</button><button type="button" class="btn light" data-cln="' + esc(o.a) + '" data-b="' + esc(o.b) + '">না</button></div></div>';
+    }).join(""); }
     const noHouse = rows.filter(r => gr.houseOf[r.__i] == null).length;
     $("fcnt").textContent = bn(list.length) + "টি বাড়ি, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "") + (noHouse ? " · " + fmt(noHouse) + " জনের ঠিকানায় বাড়ির নাম নেই" : "");
+  } else if (fv === "clan") {
+    $("hsug").hidden = true;
+    const list = gr.clans.filter(c => !fa || c.ar === fa).map(c => ({ c, m: c.list.map(i => rows[i]) }))
+      .filter(x => { x.o = hstat(x.m); return passes(x.o) && (!q || x.c.houses.some(k => VR.nn(gr.houseMap[k].name).includes(q)) || x.m.some(r => VR.nn(r.n).includes(q))); });
+    votes = list.reduce((a, x) => a + x.o.real, 0);
+    cards = list.slice(0, fshown).map(({ c, m, o }) => {
+      const cm = marks["c|" + c.key] || {}, el = c.elder != null ? rows[c.elder] : null;
+      const why = [...new Set(c.houses.flatMap(k => (gr.clanLinks[k] || []).flatMap(l => l.why)))].slice(0, 2);
+      return '<div class="fam"><div class="fh"><b>🏘️ ' + esc(c.name) + '</b><span>' + bn(o.real) + ' ভোট</span></div>' +
+        '<div class="meta">' + [bn(c.houses.length) + 'টি বাড়ি', c.ar, o.men && "পুরুষ " + bn(o.men), o.women && "নারী " + bn(o.women), o.young && "<b>নতুন ভোটার " + bn(o.young) + "</b>", cm.met && "<b>✓ গোষ্ঠী বৈঠক হয়েছে " + ago(cm.met) + "</b>"].filter(Boolean).map(x => '<span>' + x + '</span>').join("") + '</div>' + bar(o) +
+        (el ? '<div class="who2">গোষ্ঠীর মুরুব্বি: ' + dot(el) + jb(el) + '</div>' : '') +
+        '<div class="hl">' + c.houses.map(k => { const h = gr.houseMap[k], hs = hstat(h.list.map(i => rows[i])); return '<div><em>🏠</em><span><b>' + esc(h.name) + '</b> <small style="color:var(--mut)">' + bn(h.list.length) + ' জন · 🟢' + bn(hs.g) + ' 🟡' + bn(hs.y) + ' 🔴' + bn(hs.r) + '</small> <button type="button" class="lnk" data-clout="' + esc(k) + '" data-c="' + c.i + '">এই গোষ্ঠীর নয়?</button></span></div>'; }).join("") + '</div>' +
+        (why.length ? '<div class="hvar">কেন এক গোষ্ঠী: ' + why.map(esc).join("; ") + '</div>' : '') +
+        '<div class="vb"><button type="button" data-cm="' + esc(c.key) + '" aria-pressed="' + (cm.met ? "true" : "false") + '">' + (cm.met ? "✓ গোষ্ঠী বৈঠক হয়েছে" : "গোষ্ঠী বৈঠক হয়েছে?") + '</button></div>' +
+        '<div class="hvar"><button type="button" class="lnk" data-cladd="' + esc(c.key) + '">আরও একটি বাড়ি এই গোষ্ঠীতে যোগ করুন</button></div></div>';
+    });
+    $("fmore").hidden = list.length <= fshown;
+    $("fcnt").textContent = list.length ? bn(list.length) + "টি গোষ্ঠী, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "") :
+      "এখনো কোনো গোষ্ঠী পাওয়া যায়নি। “বাড়ি ধরে” দেখার সময় হলুদ বাক্সে “একই গোষ্ঠী” প্রশ্নের উত্তর দিন, বা বাড়ির কার্ডে “অন্য বাড়ি এই গোষ্ঠীতে যোগ করুন” চাপুন।";
   } else if (fv === "fam") {
     $("hsug").hidden = true;
     const list = gr.fams.map(ix => ix.map(i => rows[i])).filter(m => (!fa || m.some(r => r.ar === fa)))
@@ -730,26 +760,31 @@ $("fams").addEventListener("click", e => {
   else if (b.dataset.hm) { setH(b.dataset.hm, { met: hm(b.dataset.hm).met ? 0 : Date.now() }); fams(true); strategy(); }
   else if (b.dataset.hsplit) { if (confirm("এই নামগুলোকে আলাদা আলাদা বাড়ি ধরা হবে। ঠিক আছে?")) houseApart(b.dataset.hsplit); }
   else if (b.dataset.hjoin) pickJoin(b.dataset.hjoin, b);
-  else if (b.dataset.hjoinTo) houseJoin(b.dataset.hjoinTo, b.dataset.with);
+  else if (b.dataset.hjoinTo) { if (b.dataset.mode === "clan") clanJoin(b.dataset.hjoinTo, b.dataset.with); else houseJoin(b.dataset.hjoinTo, b.dataset.with); }
+  else if (b.dataset.cladd) pickJoin(b.dataset.cladd, b, "clan");
+  else if (b.dataset.clout) { const c = gr.clans[+b.dataset.c]; if (c && confirm("“" + gr.houseMap[b.dataset.clout].name + "” এই গোষ্ঠী থেকে আলাদা করবেন?")) { const x = hx(); x.t = Date.now(); c.houses.forEach(k => { if (k !== b.dataset.clout) x.clanApart.push([b.dataset.clout, k]); }); x.clanJoin = x.clanJoin.filter(p => !p.includes(b.dataset.clout)); G = null; saveMarks(); renderAll(); } }
+  else if (b.dataset.cm) { const k = "c|" + b.dataset.cm; marks[k] = Object.assign({}, marks[k] || {}, { met: (marks[k] || {}).met ? 0 : Date.now(), t: Date.now() }); saveMarks(); fams(true); }
 });
 $("hsug").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.sgy) houseJoin(b.dataset.sgy, b.dataset.b);
+  if (b.dataset.cly) clanJoin(b.dataset.cly, b.dataset.b);
+  else if (b.dataset.cln) clanApart(b.dataset.cln, b.dataset.b);
+  else if (b.dataset.sgy) houseJoin(b.dataset.sgy, b.dataset.b);
   else if (b.dataset.sgn) houseApart(b.dataset.sgn, b.dataset.b);
 });
 // list the other houses of the same area, closest names first, to join with one tap
-function pickJoin(key, btn) {
+function pickJoin(key, btn, mode) {
   const gr = graph(), h = gr.houseMap[key], me = VR.hkey(h.name);
   const near = (a, b) => { let n = 0; for (let i = 0; i < Math.min(a.length, b.length) && a[i] === b[i]; i++) n++; return n; };
   // closest first: shared words (সওদাগর, হাজী …), same area and para, then similar spelling
   const score = o => { const w = VR.hkey(o.name); return w.w.filter(x => me.w.includes(x)).length * 10 + (o.ar === h.ar ? 4 : 0) + (o.para && o.para === h.para ? 3 : 0) + near(w.k, me.k); };
   const all = gr.houses.filter(o => o.key !== key).map(o => ({ o, s: score(o) })).sort((a, b) => b.s - a.s || b.o.list.length - a.o.list.length);
-  const box = btn.closest(".hvar");
-  box.innerHTML = '<b>“' + esc(h.name) + '” কোন বাড়ির সাথে এক?</b><input type="search" class="jq" placeholder="অন্য বাড়ির নামের যেকোনো অংশ লিখুন (যেমন: সওদাগর, অদু)" aria-label="বাড়ি খুঁজুন"><div class="jl"></div>';
+  const box = btn.closest(".hvar") || btn.parentNode;
+  box.innerHTML = '<b>' + (mode === "clan" ? 'কোন বাড়ি এই গোষ্ঠীর?' : '“' + esc(h.name) + '” কোন বাড়ির সাথে এক?') + '</b><input type="search" class="jq" placeholder="অন্য বাড়ির নামের যেকোনো অংশ লিখুন (যেমন: সওদাগর, অদু)" aria-label="বাড়ি খুঁজুন"><div class="jl"></div>';
   const draw = () => {
     const q = VR.phon(box.querySelector(".jq").value);
     const list = (q ? all.filter(x => VR.phon(x.o.name).includes(q) || x.o.other.some(n => VR.phon(n).includes(q))) : all).slice(0, 15);
-    box.querySelector(".jl").innerHTML = list.length ? list.map(({ o }) => '<button type="button" class="btn light" data-hjoin-to="' + esc(key) + '" data-with="' + esc(o.key) + '">🏠 ' + esc(o.name) + ' <small>(' + bn(o.list.length) + ' জন' + (o.para ? ', ' + esc(o.para) : '') + (o.ar !== h.ar ? ', ' + esc(o.ar) : '') + ')</small></button>').join("") : '<span>এই নামে কোনো বাড়ি পাওয়া যায়নি।</span>';
+    box.querySelector(".jl").innerHTML = list.length ? list.map(({ o }) => '<button type="button" class="btn light" data-hjoin-to="' + esc(key) + '" data-mode="' + (mode || "") + '" data-with="' + esc(o.key) + '">🏠 ' + esc(o.name) + ' <small>(' + bn(o.list.length) + ' জন' + (o.para ? ', ' + esc(o.para) : '') + (o.ar !== h.ar ? ', ' + esc(o.ar) : '') + ')</small></button>').join("") : '<span>এই নামে কোনো বাড়ি পাওয়া যায়নি।</span>';
   };
   box.querySelector(".jq").addEventListener("input", draw); draw(); box.querySelector(".jq").focus();
 }
@@ -795,6 +830,8 @@ function strategy() {
   const sw = hs.filter(x => isSwing(x.o));
   if (sw.length) add("w", "<b>" + bn(sw.length) + "টি বাড়ি দোদুল্যমান</b> — কেউ সবুজ, কেউ হলুদ বা লাল। বাড়ির মুরুব্বিকে নিয়ে উঠান বৈঠক করুন।", "fv:house|ffl:swing");
   const inf = rows.filter(r => !isAway(mk(r)) && gr.score[r.__i].house >= 4 && mk(r).c !== "g").sort((a, b) => gr.score[b.__i].v - gr.score[a.__i].v);
+  { const grc = graph(), big = grc.clans.filter(c => c.houses.length >= 2 && c.list.length >= 8 && c.elder != null && mk(rows[c.elder]).c !== "g").slice(0, 3);
+    if (big.length) add("w", "<b>" + bn(big.length) + "টি বড় গোষ্ঠীর মুরুব্বি এখনো সবুজ নন</b> — " + big.map(c => esc(c.name) + " (" + bn(c.list.length) + " ভোট, মুরুব্বি " + esc(rows[c.elder].n) + ")").join(", ") + "। গোষ্ঠীর মুরুব্বির সাথে একসাথে বৈঠক করুন — পুরো বংশের ভোট আসতে পারে।", "fv:clan|ffl:all"); }
   if (inf.length) add("w", "<b>" + bn(inf.length) + " জন বাড়ির মুরুব্বি বা প্রধান এখনো সবুজ নন</b> — যেমন " + inf.slice(0, 3).map(r => esc(r.n)).join(", ") + "। প্রার্থী নিজে গিয়ে দেখা করুন।", "fv:inf|ffl:swing");
   const abroadH = hs.filter(x => x.h.list.some(i => mk(rows[i]).st === "abroad"));
   if (abroadH.length) add("", "<b>" + bn(abroadH.length) + "টি বাড়ির কেউ বিদেশে।</b> প্রবাসীরা সাধারণত ভোট দিতে পারেন না, কিন্তু পরিবারে তাঁদের কথার দাম আছে — ফোনে আপনার জন্য পরিবারকে বলতে অনুরোধ করুন।");
@@ -944,6 +981,16 @@ document.querySelectorAll("#menubox [data-go]").forEach(b => b.addEventListener(
   const box = $(b.dataset.go); box.classList.remove("closed"); box.scrollIntoView({ behavior: "smooth", block: "start" });
 }));
 
+
+// ================= গোষ্ঠী on a house card =================
+function clanLine(h, gr) {
+  const ci = gr.clanOf[h.key], ls = gr.clanLinks[h.key] || [];
+  if (ci == null) return '<div class="hvar"><button type="button" class="lnk" data-cladd="' + esc(h.key) + '">🏘️ এই বাড়ির আত্মীয়-বাড়ি (একই গোষ্ঠী) আছে? যোগ করুন</button></div>';
+  const c = gr.clans[ci], o = hstat(c.list.map(i => rows[i]));
+  return '<div class="clanl">🏘️ <b>' + esc(c.name) + 'র</b> অংশ — ' + bn(c.houses.length) + 'টি বাড়ি, ' + bn(o.real) + ' ভোট: ' +
+    c.houses.filter(k => k !== h.key).map(k => esc(gr.houseMap[k].name)).join(", ") +
+    (ls.length ? '<small>কারণ: ' + esc(ls[0].why[0]) + '</small>' : '') + '</div>';
+}
 // ================= পাতা প্রধান: the list split into pages of ~30, whole houses kept together =================
 let pgShown = 8;
 function makePages() {
