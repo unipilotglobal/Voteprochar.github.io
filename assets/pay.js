@@ -92,10 +92,16 @@
     on: function () { return !!CFG.bkash; },
     cfg: CFG, make: make, check: check, left: left, bn: bn,
     // run go() if a download is allowed (and count it); otherwise show the payment box
-    gate: function (go) {
+    // job: what is being downloaded. The same job again within 30 minutes (a second tap, a cancelled
+    // print dialog, a retry) is not counted again.
+    gate: function (go, job) {
       if (!CFG.bkash) return go();
-      if (spend()) return go();
-      popup(function () { if (spend()) go(); });
+      var last = null; try { last = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); } catch (e) {}
+      if (job && last && last.k === job && Date.now() - last.t < 30 * 60000) return go();
+      function ok() { try { localStorage.setItem("vp-pay-last", JSON.stringify({ k: job || "", t: Date.now() })); } catch (e) {} go(); }
+      if (spend()) return ok();
+      if (document.querySelector(".vppay")) return;   // payment box already open
+      popup(function () { if (spend()) ok(); });
     }
   };
 })();

@@ -406,7 +406,7 @@ details.more[open]{padding-bottom:10px}
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=7"></script>
-<script src="assets/pay.js?v=3"></script>
+<script src="assets/pay.js?v=4"></script>
 <script>
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
@@ -857,8 +857,18 @@ $("go").addEventListener("click", () => {
   const list = rows.filter(r => { const s = num(r.s); return (!fa || r.ar === fa) && (!fg || r.g === fg) && (isNaN(a) || isNaN(s) || s >= a) && (isNaN(b) || isNaN(s) || s <= b); });
   if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
   $("er").textContent = "";
-  VPPAY.gate(() => { showLeft(); runPrint(list, false); });
+  if (busy) return;                        // a second tap while the slips are being made
+  const job = [list.length, list[0].s, list[list.length - 1].s, list[0].ar || "", pick("ds"), pick("sz")].join("|");
+  VPPAY.gate(() => { showLeft(); setBusy(true); runPrint(list, false); }, job);
 });
+let busy = false, busyT;
+function setBusy(on) {
+  busy = on; clearTimeout(busyT); const b = $("go");
+  if (!b.dataset.t) b.dataset.t = b.innerHTML;
+  b.disabled = on; b.innerHTML = on ? "⏳ স্লিপ তৈরি হচ্ছে… একটু অপেক্ষা করুন" : b.dataset.t;
+  if (on) busyT = setTimeout(() => setBusy(false), 20000);
+}
+window.addEventListener("afterprint", () => setTimeout(() => setBusy(false), 500));
 function showLeft() {
   const el = $("payleft"); if (!VPPAY.on()) { el.hidden = true; return; }
   const n = VPPAY.left(); el.hidden = false;
@@ -878,6 +888,7 @@ function runPrint(list, all) {
       if (b.dataset.pall) { runPrint(list, true); return; }
       b.classList.add("done"); printList(list.slice(+b.dataset.pa, +b.dataset.pb), per); };
     $("parts").scrollIntoView({ behavior: "smooth", block: "center" });
+    setBusy(false);
     return;
   }
   printList(list, per);
