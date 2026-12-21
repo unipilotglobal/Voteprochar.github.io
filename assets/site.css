@@ -630,3 +630,12 @@ footer a{color:#fff}
 
 .wrap{max-width:1080px}
 @media(max-width:820px){.hero-p{width:min(240px,66vw)}.seal{left:-18px;top:-26px;width:116px;height:116px}}
+.vp-inst{display:inline-flex;align-items:center;gap:6px;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-left:auto;margin-right:8px}
+@media(max-width:420px){.vp-inst span{display:none}.vp-inst{padding:6px 10px;font-size:18px}}
+#vp-off{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:50;background:#333;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;text-align:center;box-shadow:0 4px 16px #0005}
+@media print{#vp-off,.vp-inst{display:none!important}}
+.vp-micw{display:flex;gap:6px;align-items:stretch;width:100%}
+.vp-micw>input{flex:1;min-width:0}
+.vp-mic{flex:none;width:50px;border:2px solid var(--g);background:#fff;border-radius:10px;font-size:22px;cursor:pointer}
+.vp-mic.on{background:#e8243a;border-color:#e8243a;color:#fff;animation:vpmic 1s infinite}
+@keyframes vpmic{50%{opacity:.6}}

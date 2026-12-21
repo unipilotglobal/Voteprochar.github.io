@@ -1,0 +1,19 @@
+{
+  "name": "ভোট প্রচার — ভোটার স্লিপ ও ভোটার হিসাব",
+  "short_name": "ভোট প্রচার",
+  "description": "ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি ভোটার স্লিপ, ভোটার হিসাব ও প্রচারের টুল — ইন্টারনেট ছাড়াও চলে",
+  "lang": "bn",
+  "start_url": "index.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#006a4e",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "ভোটার হিসাব", "url": "hisab.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ভোটার স্লিপ", "url": "slip.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

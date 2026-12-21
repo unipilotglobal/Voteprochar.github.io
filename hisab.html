@@ -6,7 +6,7 @@
 <title>ভোটার হিসাব — আসল ভোটার, জয়ের লক্ষ্য ও ঘরে ঘরে প্রচারের খাতা | ভোট প্রচার</title>
 <meta name="description" content="ইসির ভোটার তালিকা দিন — কে এলাকায় আছেন, কে বিদেশে, কোন পাড়ায় কতজনের বাড়িতে যাওয়া হলো, জিততে আর কত ভোট লাগবে — সব হিসাব এক জায়গায়। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
 <link rel="stylesheet" href="assets/fonts.css?v=13">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop b{font-size:20px}
@@ -151,6 +151,15 @@
 .pgb,.rl .vb{display:flex;gap:8px;flex-wrap:wrap}
 .rl.done{opacity:.6}
 .call.wa{background:#25d366;color:#fff!important}
+.iss{margin-top:6px}.iss>summary{cursor:pointer;color:var(--gd);font-size:14.5px;padding:6px 0}
+.ichips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ichips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.ichips button[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
+.ibars{display:grid;gap:12px}.ibh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.ibh span{color:var(--mut);font-size:14px}
+.ibb{height:12px;background:#e5e9e6;border-radius:6px;margin:4px 0}.ibb i{display:block;height:100%;background:#f2b632;border-radius:6px}
+.ib small{color:var(--mut)}
+.call.sms{background:#2b6cb0;color:#fff!important}
+.law{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin:2px 0 4px}
 </style>
 </head>
 <body data-page="hisab">
@@ -188,6 +197,7 @@
         <button type="button" data-go="daybox"><span>🗳️</span><b>ভোটের দিন</b><small>কে ভোট দিলেন</small></button>
         <button type="button" data-go="pagebox"><span>👥</span><b>পাতা প্রধান</b><small>প্রতি ৩০ জনে একজন কর্মী</small></button>
         <button type="button" data-go="relbox"><span>🤝</span><b>আত্মীয় দিয়ে বলান</b><small>সমর্থকের মাধ্যমে পরিবার</small></button>
+        <button type="button" data-go="issbox"><span>📢</span><b>এলাকার দাবি</b><small>মানুষ কী চায়</small></button>
       </div>
     </div>
 
@@ -272,8 +282,15 @@
       <button type="button" class="btn light more" id="rlmore" hidden>আরও দেখুন</button>
     </div>
 
+    <div class="box" id="issbox" hidden>
+      <h3><i>৯</i>এলাকার দাবি — মানুষ কী চায়</h3>
+      <p class="hint" style="margin-top:0">বাড়িতে গিয়ে শুধু ভোট চাইবেন না — জিজ্ঞেস করুন “এলাকার সবচেয়ে বড় সমস্যা কী?” বাড়ির কার্ডে বা ভোটারের “আরও”-তে দাবি চিহ্ন দিন। এখানে দেখাবে কোন পাড়ায় কোন দাবি সবচেয়ে বেশি — সেটাই হবে আপনার প্রতিশ্রুতি আর বক্তব্যের মূল কথা।</p>
+      <div class="tools2"><select id="isa" aria-label="এলাকা"><option value="">সব এলাকা</option></select></div>
+      <div id="iss"></div>
+    </div>
+
     <div class="box" id="listbox" hidden>
-      <h3><i>৯</i>ভোটার ধরে চিহ্ন দিন</h3>
+      <h3><i>১০</i>ভোটার ধরে চিহ্ন দিন</h3>
       <p class="hint" style="margin-top:0">বাড়িতে গিয়ে কথা বলার পর চিহ্ন দিন — কবে যাওয়া হলো নিজে থেকে লেখা থাকে। “আরও” খুলে ভোটারের অনুমতি নিয়ে ফোন নম্বর আর দায়িত্বপ্রাপ্ত কর্মীর নাম রাখতে পারেন।</p>
       <div class="tools2">
         <input type="search" id="q" placeholder="নাম, পিতা/মাতা, ক্রমিক বা ভোটার নং" autocomplete="off" aria-label="ভোটার খুঁজুন">
@@ -302,7 +319,7 @@
     </div>
 
     <div class="box fold closed" id="daybox" hidden>
-      <h3><i>১০</i>ভোটের দিন</h3>
+      <h3><i>১১</i>ভোটের দিন</h3>
       <p class="hint" style="margin-top:0">কেন্দ্রের বাইরের ক্যাম্পে বসে ক্রমিক নং লিখুন — কে ভোট দিয়ে এলেন চিহ্ন দিন। সবুজ ভোটারদের মধ্যে কে এখনো আসেননি, সাথে সাথে দেখা যাবে।</p>
       <div class="pad">
         <select id="da" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
@@ -316,7 +333,7 @@
     </div>
 
     <div class="box fold closed" id="sharebox" hidden>
-      <h3><i>১১</i>কর্মীদের সাথে ভাগ করুন</h3>
+      <h3><i>১২</i>কর্মীদের সাথে ভাগ করুন</h3>
       <p class="hint" style="margin-top:0">প্রতিটি পাড়ার কর্মী নিজের মোবাইলে চিহ্ন দেবেন, তারপর ফাইল পাঠাবেন। আপনি ফাইলগুলো “যোগ করুন” দিলে সবার কাজ এক হিসাবে মিলে যাবে — যার চিহ্ন পরে দেওয়া, সেটি থাকবে।</p>
       <div class="two">
         <label class="f">কোন এলাকার জন্য<select class="sel" id="xa" style="min-height:46px;border:2px solid var(--line);border-radius:10px;font-size:16px"><option value="">সব এলাকা</option></select></label>
@@ -335,7 +352,7 @@
     </div>
 
     <div class="box fold closed" id="endbox" hidden>
-      <h3><i>১২</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
+      <h3><i>১৩</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
       <ul style="margin:0;padding-left:20px;font-size:17px;display:grid;gap:6px">
         <li>ভোটার তালিকা বা কারো রং-চিহ্ন ফেসবুক বা কোনো গ্রুপে প্রকাশ করবেন না।</li>
         <li>লাল চিহ্ন মানে শুধু “অন্যের সমর্থক” — সম্মান দেখান, চাপ বা ভয় দেখানো আইনত অপরাধ।</li>
@@ -349,7 +366,7 @@
 </main>
 <div id="vp-end"></div>
 <div id="sheet"></div>
-<script src="assets/site.js?v=15"></script>
+<script src="assets/site.js?v=16"></script>
 <script src="assets/voterlist.js?v=6"></script>
 <script src="assets/voterrel.js?v=4"></script>
 <script>
@@ -385,7 +402,7 @@ async function init() {
 function render() {
   G = null;
   const has = rows.length > 0;
-  ["menubox","sumbox","areabox","segbox","stratbox","fambox","pagebox","relbox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
+  ["menubox","sumbox","areabox","segbox","stratbox","fambox","pagebox","relbox","issbox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
   $("whobox").hidden = !has;
   $("dropb").textContent = has ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
   VL.fileBox($("vfiles"), rows,
@@ -397,8 +414,8 @@ function render() {
   $("wd").textContent = [cand.s && "মার্কা: " + cand.s, areas.length ? bn(areas.length) + "টি এলাকা" : ""].filter(Boolean).join(" · ");
   $("wt").textContent = "মোট " + fmt(rows.length) + " জন";
   const opts = '<option value="">সব এলাকা</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join("");
-  ["fa","xa","ffa","da","pga"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
-  workers(); summary(); areaTable(); segments(); strategy(); fams(); pages(); rels(); list(); day();
+  ["fa","xa","ffa","da","pga","isa"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
+  workers(); summary(); areaTable(); segments(); strategy(); fams(); pages(); rels(); issues(); list(); day();
 }
 
 // ---- phase (vote date) ----
@@ -493,15 +510,16 @@ function rowHTML(r) {
   const m = mk(r), away = isAway(m), k = esc(K(r));
   const pr = (cls, v, label, on) => '<button type="button" class="' + cls + '" data-a="' + v + '" aria-pressed="' + (on ? "true" : "false") + '">' + label + '</button>';
   return '<div class="vr ' + (away ? "away" : (m.c || "")) + '" data-k="' + k + '">' +
-    '<div><b>' + esc(bn(r.s || "—")) + ' · ' + esc(r.n) + '</b>' + (m.ph ? '<a class="call" href="tel:' + esc(VL.toEn(m.ph)) + '">📞 ' + esc(bn(m.ph)) + '</a><a class="call wa" target="_blank" rel="noopener" href="' + esc(waLink(m.ph, voterMsg(r))) + '">💬 বার্তা</a>' : '') +
+    '<div><b>' + esc(bn(r.s || "—")) + ' · ' + esc(r.n) + '</b>' + (m.ph ? '<a class="call" href="tel:' + esc(VL.toEn(m.ph)) + '">📞 ' + esc(bn(m.ph)) + '</a><a class="call wa" target="_blank" rel="noopener" href="' + esc(waLink(m.ph, voterMsg(r))) + '">💬 হোয়াটসঅ্যাপ</a><a class="call sms" href="' + esc(smsLink(m.ph, voterMsg(r))) + '">✉️ SMS</a>' : '') +
       '<small>' + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar, r.g, age(r) && bn(age(r)) + " বছর"].filter(Boolean).join(" · ")) + '</small>' +
       ((m.seen || m.w) ? '<small>' + esc([m.seen && "শেষ দেখা: " + ago(m.seen) + (m.nv > 1 ? " (" + bn(m.nv) + " বার)" : ""), m.w && "কর্মী: " + m.w].filter(Boolean).join(" · ")) + '</small>' : '') + '</div>' +
     '<div class="vb" role="group" aria-label="' + esc(r.n) + ' — চিহ্ন">' +
       pr("cg", "g", "🟢 সবুজ", m.c === "g") + pr("cy", "y", "🟡 হলুদ", m.c === "y") + pr("cr", "r", "🔴 লাল", m.c === "r") +
       '<select data-a="st" aria-label="এলাকায় আছেন কি না">' + Object.entries(ST).map(([v, l]) => '<option value="' + v + '"' + ((m.st || "") === v ? " selected" : "") + '>' + l + '</option>').join("") + '</select>' +
       pr("cv", "vt", "✓ ভোট দিয়েছেন", !!m.vt) +
-    '</div><details><summary>আরও — বাড়ি, পরিবার, ফোন, কর্মী</summary>' + relHTML(r) + '<div class="ex">' +
+    '</div><details><summary>আরও — বাড়ি, পরিবার, ফোন, কর্মী, দাবি</summary>' + relHTML(r) + issChips("vi", K(r), m.iss) + '<div class="ex">' +
       '<input type="tel" data-a="ph" value="' + esc(m.ph || "") + '" placeholder="ফোন (অনুমতি নিয়ে)" aria-label="ফোন নম্বর">' +
+      '<small class="law">ফোন শুধু যোগাযোগের জন্য। আচরণবিধিতে মোবাইল ব্যাংকিং লেনদেনের জন্য নম্বর নেওয়া, বা প্রভাবিত করতে কারও NID নম্বর নেওয়া নিষেধ।</small>' +
       '<input type="text" data-a="w" list="wlist" value="' + esc(m.w || "") + '" placeholder="দায়িত্বপ্রাপ্ত কর্মী" aria-label="কর্মীর নাম">' +
     '</div></details></div>';
 }
@@ -590,7 +608,7 @@ function houseApart(a, b) { const x = hx(); x.t = Date.now(); const gr = graph()
   if (rb) ra.forEach(p => rb.forEach(q => x.apart.push([p, q])));
   else { ra.forEach((p, i) => ra.forEach((q, j) => { if (i < j) x.apart.push([p, q]); })); x.merge = x.merge.filter(m => !(ra.includes(m[0]) && ra.includes(m[1]))); }
   G = null; saveMarks(); renderAll(); }
-function renderAll() { summary(); areaTable(); segments(); strategy(); fams(true); pages(true); rels(true); list(true); day(); }
+function renderAll() { summary(); areaTable(); segments(); strategy(); fams(true); pages(true); rels(true); issues(); list(true); day(); }
 const stc = r => { const m = mk(r); return isAway(m) ? "a" : (m.c || ""); };
 const dot = r => '<span class="dot ' + stc(r) + '"></span>';
 const hm = key => { if (marks["h|" + key]) return marks["h|" + key]; const h = G && G.houseMap[key]; if (h) for (const k of h.raw) if (marks["h|" + k]) return marks["h|" + k]; return {}; };
@@ -659,6 +677,7 @@ function fams(keep) {
         '<button type="button" class="cm" data-hm="' + esc(h.key) + '" aria-pressed="' + (hmk.met ? "true" : "false") + '">' + (hmk.met ? "✓ বৈঠক হয়েছে" : "বৈঠক হয়েছে?") + '</button>' +
         '<input type="text" list="wlist" data-hw="' + esc(h.key) + '" value="' + esc(hmk.w || "") + '" placeholder="কর্মী" aria-label="এই বাড়ির দায়িত্বে কর্মী"></div>' +
         (h.other.length ? '<div class="hvar">একই বাড়ি ধরা হয়েছে (বানান আলাদা): <b>' + h.other.map(esc).join("</b>, <b>") + '</b> <button type="button" class="lnk" data-hsplit="' + esc(h.key) + '">ভুল? আলাদা করুন</button></div>' : '') +
+        issChips("hi", h.key, hmk.iss) +
         '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">এই বাড়ি অন্য নামেও লেখা আছে? এক করুন</button></div></div>';
     });
     $("fmore").hidden = list.length <= fshown;
@@ -1017,7 +1036,7 @@ function rels(keep) {
     return '<div class="fam rl' + (done ? ' done' : '') + '"><div class="fh"><b>🟢 ' + jb(r) + '</b><span>' + bn(todo.length) + ' জন আত্মীয়</span></div>' +
       '<div class="hl"><div><em>বলবেন:</em>' + todo.map(t => '<span>' + dot(t.x) + jb(t.x) + ' <small style="color:var(--mut)">' + relWord(t.t, t.x) + (t.c === "y" ? " · হলুদ" : t.c === "r" ? " · লাল" : " · এখনো যাওয়া হয়নি") + '</small></span>').join("") + '</div></div>' +
       '<div class="vb">' + (m.ph ? '<a class="btn light" href="tel:' + esc(VL.toEn(m.ph)) + '">📞 ফোন</a>' : '') +
-        (wa ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(wa) + '">💬 হোয়াটসঅ্যাপে অনুরোধ</a>' : '<button type="button" class="btn light" data-rqc="' + esc(K(r)) + '">💬 বার্তা কপি</button>') +
+        (wa ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(wa) + '">💬 হোয়াটসঅ্যাপে অনুরোধ</a><a class="btn light" href="' + esc(smsLink(m.ph, msg)) + '">✉️ SMS</a>' : '<button type="button" class="btn light" data-rqc="' + esc(K(r)) + '">💬 বার্তা কপি</button>') +
         '<button type="button" class="btn light" data-rq="' + esc(K(r)) + '" aria-pressed="' + (done ? "true" : "false") + '">' + (done ? "✓ বলা হয়েছে " + ago(done) : "বলা হয়েছে?") + '</button></div></div>';
   }).join("");
   $("rlmore").hidden = cs.length <= rlShown;
@@ -1051,6 +1070,48 @@ function waLink(ph, msg) {
   if (/^01\d{9}$/.test(d)) d = "88" + d; else if (/^1\d{9}$/.test(d)) d = "880" + d;
   return "https://wa.me/" + d + "?text=" + encodeURIComponent(msg);
 }
+
+// ================= এলাকার দাবি: what each house asks for, counted by area =================
+const ISS = ["রাস্তা", "ড্রেন / জলাবদ্ধতা", "খাবার পানি / টিউবওয়েল", "বয়স্ক ভাতা", "বিধবা ভাতা", "প্রতিবন্ধী ভাতা", "স্কুল / শিক্ষা", "স্বাস্থ্য / ক্লিনিক", "বিদ্যুৎ", "কৃষি / সেচ", "কাজ / কর্মসংস্থান", "নদীভাঙন", "মাদক", "নিরাপত্তা / সালিশ", "খেলার মাঠ / যুবক"];
+function issChips(kind, id, on) {
+  on = on || [];
+  return '<details class="iss"><summary>📢 দাবি' + (on.length ? ': <b>' + on.map(esc).join(", ") + '</b>' : ' — এই ' + (kind === "hi" ? "বাড়ির" : "ভোটারের") + ' সমস্যা কী?') + '</summary><div class="ichips">' +
+    ISS.map(t => '<button type="button" data-' + kind + '="' + esc(id) + '" data-t="' + esc(t) + '" aria-pressed="' + on.includes(t) + '">' + esc(t) + '</button>').join("") + '</div></details>';
+}
+function toggleIss(list, t) { list = (list || []).slice(); const i = list.indexOf(t); if (i >= 0) list.splice(i, 1); else list.push(t); return list; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-hi],[data-vi]"); if (!b || !b.dataset.t) return;
+  const open = b.closest("details.iss");
+  if (b.dataset.hi) { setH(b.dataset.hi, { iss: toggleIss(hm(b.dataset.hi).iss, b.dataset.t) }); }
+  else { const r = byKey(b.dataset.vi); if (r) setMark(r, { iss: toggleIss(mk(r).iss, b.dataset.t) }); }
+  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+  const on = [...open.querySelectorAll('[aria-pressed="true"]')].map(x => x.dataset.t);
+  open.querySelector("summary").innerHTML = "📢 দাবি" + (on.length ? ": <b>" + on.map(esc).join(", ") + "</b>" : "");
+  saveMarks(); clearTimeout(window.__issT); window.__issT = setTimeout(issues, 600);
+});
+function issues() {
+  if (!rows.length) return;
+  const gr = graph(), fa = $("isa").value, cnt = {}, byPara = {};
+  const addT = (t, para, homes, votes) => { const o = cnt[t] = cnt[t] || { t, homes: 0, votes: 0, para: {} }; o.homes += homes; o.votes += votes; o.para[para] = (o.para[para] || 0) + votes; };
+  const inHouse = new Set();
+  gr.houses.forEach(h => { if (fa && h.ar !== fa) return; const m = hm(h.key); if (!(m.iss && m.iss.length)) return; h.list.forEach(i => inHouse.add(i)); m.iss.forEach(t => addT(t, h.para || h.ar || "—", 1, h.list.length)); });
+  rows.forEach(r => { if (fa && r.ar !== fa) return; const m = mk(r); if (!(m.iss && m.iss.length) || inHouse.has(r.__i)) return; const h = gr.houseOf[r.__i]; m.iss.forEach(t => addT(t, (h && gr.houseMap[h].para) || r.ar || "—", 1, 1)); });
+  const list = Object.values(cnt).sort((a, b) => b.votes - a.votes);
+  if (!list.length) { $("iss").innerHTML = '<div class="empty">এখনো কোনো দাবি লেখা হয়নি। বাড়ির কার্ডে “📢 দাবি”-তে চাপ দিয়ে সমস্যা চিহ্ন দিন।</div>'; return; }
+  const max = list[0].votes;
+  $("iss").innerHTML = '<div class="ibars">' + list.map(o => {
+    const top = Object.entries(o.para).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([p, v]) => esc(p) + " (" + bn(v) + ")").join(", ");
+    return '<div class="ib"><div class="ibh"><b>' + esc(o.t) + '</b><span>' + bn(o.homes) + 'টি বাড়ি/জন · ' + fmt(o.votes) + ' ভোটার</span></div><div class="ibb"><i style="width:' + (o.votes * 100 / max) + '%"></i></div><small>সবচেয়ে বেশি: ' + top + '</small></div>';
+  }).join("") + '</div><div class="bulk"><button type="button" class="btn" id="isscopy">📋 প্রতিশ্রুতির খসড়া কপি করুন</button> <a class="btn light" href="tools.html#commit">প্রতিশ্রুতি পাতা খুলুন</a></div><p class="stat" id="issst"></p>';
+  $("isscopy").onclick = async () => {
+    const txt = (cand.n ? cand.n + "-এর প্রতিশ্রুতি — এলাকার মানুষের দাবি থেকে:\n" : "এলাকার মানুষের দাবি থেকে আমার প্রতিশ্রুতি:\n") +
+      list.slice(0, 5).map((o, i) => bn(i + 1) + ". " + o.t + " — " + Object.keys(o.para).sort((a, b) => o.para[b] - o.para[a]).slice(0, 2).join(" ও ") + " এলাকায় আগে কাজ (" + bn(o.homes) + "টি বাড়ির দাবি)").join("\n");
+    try { await navigator.clipboard.writeText(txt); status("issst", "✓ কপি হয়েছে — প্রতিশ্রুতি পাতায় বা ফেসবুক পোস্টে পেস্ট করুন", true); } catch (e) { prompt("কপি করুন:", txt); }
+  };
+}
+$("isa").addEventListener("change", issues);
+function smsLink(ph, msg) { const d = VL.toEn(ph || "").replace(/[^\d+]/g, ""); return d ? "sms:" + d + "?body=" + encodeURIComponent(msg) : ""; }
+VP.voice($("q")); VP.voice($("ffq"));
 init();
 }
 </script>

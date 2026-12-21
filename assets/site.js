@@ -186,3 +186,49 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
     });
   };
 })();
+
+/* ---------- works without internet: install as an app, offline notice ---------- */
+(function () {
+  var h = document.head, add = function (tag, attrs) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); h.append(e); };
+  if (!document.querySelector('link[rel="manifest"]')) add("link", { rel: "manifest", href: "manifest.webmanifest" });
+  if (!document.querySelector('meta[name="theme-color"]')) add("meta", { name: "theme-color", content: "#006a4e" });
+  add("link", { rel: "apple-touch-icon", href: "assets/icons/apple-180.png" });
+  add("link", { rel: "icon", type: "image/png", href: "assets/icons/icon-192.png" });
+  if ("serviceWorker" in navigator && location.protocol !== "file:") window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  var deferred = null, btn = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferred = e;
+    var bar = document.querySelector(".vp-bar .wrap"); if (!bar || btn) return;
+    btn = document.createElement("button"); btn.type = "button"; btn.className = "vp-inst"; btn.innerHTML = "📲 <span>অ্যাপ হিসেবে রাখুন</span>";
+    btn.title = "মোবাইলের হোম স্ক্রিনে রাখুন — ইন্টারনেট ছাড়াও চলবে";
+    btn.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; btn.remove(); }); };
+    var wa = bar.querySelector(".vp-wa"); if (wa) wa.before(btn); else bar.append(btn);
+  });
+  window.addEventListener("appinstalled", function () { if (btn) btn.remove(); });
+  var note = function () {
+    var n = document.getElementById("vp-off");
+    if (navigator.onLine) { if (n) n.remove(); return; }
+    if (n) return; n = document.createElement("div"); n.id = "vp-off"; n.setAttribute("role", "status");
+    n.textContent = "ইন্টারনেট নেই — চিন্তা নেই, আপনার তালিকা আর চিহ্ন মোবাইলেই থাকে, কাজ চালিয়ে যান।";
+    document.body.append(n);
+  };
+  window.addEventListener("online", note); window.addEventListener("offline", note); window.addEventListener("load", note);
+})();
+
+/* ---------- speak to search: a 🎤 button beside a search box (Chrome on Android understands Bangla) ---------- */
+VP.voice = function (input) {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR || !input || input.dataset.voice) return;
+  input.dataset.voice = 1;
+  var b = document.createElement("button"); b.type = "button"; b.className = "vp-mic"; b.innerHTML = "🎤"; b.title = "বলে খুঁজুন"; b.setAttribute("aria-label", "নাম বলে খুঁজুন");
+  var w = document.createElement("span"); w.className = "vp-micw"; input.parentNode.insertBefore(w, input); w.append(input, b);
+  var rec = null;
+  b.onclick = function () {
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = "bn-BD"; rec.interimResults = false; rec.maxAlternatives = 1;
+    b.classList.add("on"); b.innerHTML = "⏺"; var old = input.placeholder; input.placeholder = "বলুন… (যেমন: করিম মিয়া)";
+    rec.onresult = function (e) { var t = e.results[0][0].transcript.replace(/[।.]+$/, "").trim(); input.value = t; input.dispatchEvent(new Event("input", { bubbles: true })); };
+    rec.onend = rec.onerror = function () { b.classList.remove("on"); b.innerHTML = "🎤"; input.placeholder = old; rec = null; };
+    try { rec.start(); } catch (e) { rec.onend(); }
+  };
+};
