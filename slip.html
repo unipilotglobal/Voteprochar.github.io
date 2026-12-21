@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ভোটার স্লিপ তৈরি | ভোট প্রচার</title>
 <meta name="description" content="ভোটার তালিকা (Excel, CSV বা ইসির PDF) দিন — নাম বা নম্বর দিয়ে ভোটার খুঁজুন, কয়েক রকম নকশায় সাদা-কালো ভোটার স্লিপ প্রিন্ট বা শেয়ার করুন। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
-<link rel="stylesheet" href="assets/fonts.css?v=13">
+<link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=14">
 <link rel="stylesheet" href="assets/site.css?v=17">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
@@ -235,6 +236,7 @@ details.more[open]{padding-bottom:10px}
 .slip .b .i>div{min-width:0}
 #cph{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
 label:has(>#cph){min-width:0;overflow:hidden}
+.sork{border:2px solid var(--g);border-radius:14px;padding:14px;margin-top:16px;background:#fff}.sork h2{font-size:20px;margin:0 0 4px;border:0;padding:0}.sork p{margin:0 0 10px;font-size:16px}.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.sb .btn{padding:0 8px;font-size:16px;min-height:52px;text-align:center}.sork details{margin-top:10px}.sork summary{cursor:pointer;font-weight:600;color:var(--gd);min-height:36px}.sork ol{margin:6px 0 10px;padding-left:22px;font-size:16px}.sk2{text-align:center;font-weight:600;margin:16px 0 0}
 </style>
 </head>
 <body data-page="slip">
@@ -246,7 +248,25 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <main class="wrap">
   <div class="note" style="margin-top:16px"><i data-i="lock"></i> <b>আপনার তালিকা আমাদের কাছে আসে না।</b> সব কাজ আপনার মোবাইল বা কম্পিউটারের ব্রাউজারেই হয় — ইন্টারনেটে কোথাও পাঠানো হয় না।</div>
 
-  <div class="form" style="margin-top:16px">
+  <div class="sork" id="sorkari">
+    <h2>🏛️ শুধু নিজের ভোটার তথ্য চাই? সরকারি লিংক</h2>
+    <p>ভোটার নম্বর, ক্রমিক নম্বর ও ভোটকেন্দ্র সরাসরি নির্বাচন কমিশন থেকে দেখুন — ফ্রি।</p>
+    <div class="sb">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.electioncommissionsecretariat.sembd" target="_blank" rel="noopener">📲 ইসির অ্যাপ নামান</a>
+      <a class="btn light" href="tel:105">📞 ১০৫-এ কল</a>
+      <a class="btn light" href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">🌐 ইসির ওয়েবসাইট</a>
+      <a class="btn light" id="soshare" target="_blank" rel="noopener">💬 ভোটারদের পাঠান</a>
+    </div>
+    <details><summary>কীভাবে দেখবেন</summary>
+      <ol><li>“Smart Election Management BD” অ্যাপ নামান। প্রকাশক <b>Bangladesh Election Commission Secretariat</b> কি না মিলিয়ে নিন।</li>
+      <li>আপনার নির্বাচন বেছে নিয়ে “ভোট কেন্দ্র খুঁজুন” চাপুন, এনআইডি নম্বর ও জন্মতারিখ দিন।</li>
+      <li>তথ্য এলে স্ক্রিনশট রাখুন — সেটাই ভোটের দিন কাজে লাগবে।</li></ol>
+      <p><b>জেনে রাখুন:</b> আলাদা “ভোটার স্লিপ ডাউনলোড” বোতাম ইসির সাইটে আমরা পাইনি (২১ ডিসেম্বর ২০২৬ দেখা)। আগের সংসদ নির্বাচনে এই অ্যাপে তথ্য ছিল; আপনার ইউপি ভোটের তথ্য উঠেছে কি না ১০৫ নম্বরে জেনে নিন (রবি–বৃহস্পতি, সকাল ৯টা–বিকাল ৪টা)।</p>
+      <p>⚠️ এনআইডি নম্বর শুধু সরকারি অ্যাপে দিন। ভোট প্রচার কখনো এনআইডি নম্বর চায় না।</p></details>
+  </div>
+  <p class="sk2">⬇️ প্রার্থী? পুরো এলাকার স্লিপ বানান নিচে</p>
+
+  <div class="form" style="margin-top:12px">
     <div class="box">
       <h3><i>১</i>ভোটার তালিকা দিন</h3>
       <p class="hint" style="margin-top:0">নির্বাচন অফিস থেকে পাওয়া <b>ইসির PDF ফাইলটি</b> দিন — সবচেয়ে নির্ভুল।</p>
@@ -908,5 +928,6 @@ updateQR(); find();
 if (document.fonts) Promise.all([document.fonts.load('400 12px Kalpurush'), document.fonts.load('700 12px Kalpurush')]).then(() => drawSample()).catch(() => {});
 }
 </script>
+<script>document.getElementById("soshare").href = "https://wa.me/?text=" + encodeURIComponent("আপনার ভোটার নম্বর, ক্রমিক ও ভোটকেন্দ্র জেনে নিন (নির্বাচন কমিশনের অ্যাপ):\nhttps://play.google.com/store/apps/details?id=com.electioncommissionsecretariat.sembd\n\nঅ্যাপ না থাকলে ১০৫ নম্বরে কল করুন (রবি–বৃহস্পতি, সকাল ৯টা–বিকাল ৪টা)।\nএনআইডি নম্বর অন্য কাউকে দেবেন না।");</script>
 </body>
 </html>

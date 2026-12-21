@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ভোটার হিসাব — আসল ভোটার, জয়ের লক্ষ্য ও ঘরে ঘরে প্রচারের খাতা | ভোট প্রচার</title>
 <meta name="description" content="ইসির ভোটার তালিকা দিন — কে এলাকায় আছেন, কে বিদেশে, কোন পাড়ায় কতজনের বাড়িতে যাওয়া হলো, জিততে আর কত ভোট লাগবে — সব হিসাব এক জায়গায়। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
-<link rel="stylesheet" href="assets/fonts.css?v=13">
+<link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=14">
 <link rel="stylesheet" href="assets/site.css?v=17">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
@@ -201,6 +202,8 @@
 .wm>div:last-child{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .wm button{min-height:50px;font-size:15px;padding:0 2px;line-height:1.15}
 .wm button[aria-pressed=true][data-c=g]{background:#1f9d55;border-color:#1f9d55;color:#fff}.wm button[aria-pressed=true][data-c=y]{background:#f2b632;border-color:#f2b632}.wm button[aria-pressed=true][data-c=r]{background:#e8243a;border-color:#e8243a;color:#fff}.wm button[aria-pressed=true][data-c=st]{background:#555;border-color:#555;color:#fff}
+.wsay{background:#fff;border:1px solid var(--line);border-radius:12px;padding:2px 12px;margin-bottom:12px;font-size:16px}.wsay summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--gd)}.wsay ol{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}
+.wpl{background:#eaf6ef;border:2px solid #bfe0cd;border-radius:14px;padding:10px 12px;margin-bottom:14px}.wpl b{display:block;margin-bottom:8px;font-size:17px}.wpl div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wpl button{min-height:50px;border:2px solid var(--line);background:#fff;color:#111;border-radius:12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}.wpl button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .wf{display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
 .wf .btn{flex:2;min-height:60px;font-size:20px}.wf .btn.light{flex:1;font-size:17px;padding:0 8px}
 .hlst{display:grid;gap:6px;margin-top:12px}.hlst div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
@@ -392,6 +395,7 @@
           <option value="r">🔴 লাল</option>
           <option value="away">এলাকায় নেই</option>
           <option value="gnv">🟢 সবুজ — ভোট বাকি</option>
+          <option value="late">⏰ এতক্ষণে আসার কথা, আসেননি</option>
           <option value="vt">ভোট দিয়েছেন</option>
           <option value="yold">🟡 হলুদ — ৩ দিনের বেশি যাওয়া হয়নি</option>
           <option value="ph">ফোন নম্বর আছে</option>
@@ -418,7 +422,7 @@
       <div id="found"></div>
       <div class="kpis" id="dk"></div>
       <div class="hours" id="hours" role="img" aria-label="ঘণ্টা অনুযায়ী ভোট"></div>
-      <div class="bulk"><button type="button" class="btn" id="dcall"><i data-i="phone"></i> যে সবুজরা এখনো আসেননি — তালিকা দেখুন</button></div>
+      <div class="bulk"><button type="button" class="btn light" id="dlate" hidden></button><button type="button" class="btn" id="dcall"><i data-i="phone"></i> যে সবুজরা এখনো আসেননি — তালিকা দেখুন</button></div>
     </div>
 
     <div class="box fold closed" id="sharebox" hidden>
@@ -540,6 +544,9 @@ function age(r) {
   return a >= 17 && a < 120 ? a : null;
 }
 const AG = [[18, 25, "১৮–২৫ বছর (তরুণ)"], [26, 40, "২৬–৪০ বছর"], [41, 60, "৪১–৬০ বছর"], [61, 200, "৬০ বছরের বেশি"]];
+// when a supporter said they would vote (asked in the walking mode)
+const PL = { s: ["🌅 সকাল", "সকালে", 12], d: ["☀️ দুপুর", "দুপুরে", 14], b: ["🌤️ বিকাল", "বিকালে", 16] };   // third: by this hour they should have come
+const isLate = m => !!(m.pl && m.c === "g" && !m.vt && !isAway(m) && new Date().getHours() >= PL[m.pl][2]);
 function count(list) {
   const o = { n: list.length, away: 0, g: 0, y: 0, r: 0, u: 0, vt: 0, gv: 0 };
   list.forEach(r => { const m = mk(r); if (isAway(m)) { o.away++; return; }
@@ -600,6 +607,7 @@ function filtered() {
     if ((fl === "g" || fl === "y" || fl === "r") && (m.c !== fl || isAway(m))) return false;
     if (fl === "away" && !isAway(m)) return false;
     if (fl === "gnv" && (m.c !== "g" || m.vt || isAway(m))) return false;
+    if (fl === "late" && !isLate(m)) return false;
     if (fl === "vt" && !m.vt) return false;
     if (fl === "yold" && !(m.c === "y" && !isAway(m) && (!m.seen || Date.now() - m.seen > 3 * 864e5))) return false;
     if (fl === "ph" && !m.ph) return false;
@@ -616,7 +624,7 @@ function rowHTML(r) {
   return '<div class="vr ' + (away ? "away" : (m.c || "")) + '" data-k="' + k + '">' +
     '<div><b>' + esc(bn(r.s || "—")) + ' · ' + esc(r.n) + '</b>' + (m.ph ? '<a class="call" href="tel:' + esc(VL.toEn(m.ph)) + '">📞 ' + esc(bn(m.ph)) + '</a><a class="call wa" target="_blank" rel="noopener" href="' + esc(waLink(m.ph, voterMsg(r))) + '">💬 হোয়াটসঅ্যাপ</a><a class="call sms" href="' + esc(smsLink(m.ph, voterMsg(r))) + '">✉️ SMS</a>' : '') +
       '<small>' + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar, r.g, age(r) && bn(age(r)) + " বছর"].filter(Boolean).join(" · ")) + '</small>' +
-      ((m.seen || m.w) ? '<small>' + esc([m.seen && "শেষ দেখা: " + ago(m.seen) + (m.nv > 1 ? " (" + bn(m.nv) + " বার)" : ""), m.w && "কর্মী: " + m.w].filter(Boolean).join(" · ")) + '</small>' : '') + '</div>' +
+      ((m.seen || m.w) ? '<small>' + esc([m.seen && "শেষ দেখা: " + ago(m.seen) + (m.nv > 1 ? " (" + bn(m.nv) + " বার)" : ""), m.w && "কর্মী: " + m.w].filter(Boolean).join(" · ")) + '</small>' : '') + (m.pl ? '<small>🗳️ ভোট দেবেন: <b>' + PL[m.pl][1] + '</b></small>' : '') + '</div>' +
     '<div class="vb" role="group" aria-label="' + esc(r.n) + ' — চিহ্ন">' +
       pr("cg", "g", "🟢 সবুজ", m.c === "g") + pr("cy", "y", "🟡 হলুদ", m.c === "y") + pr("cr", "r", "🔴 লাল", m.c === "r") +
       '<select data-a="st" aria-label="এলাকায় আছেন কি না">' + Object.entries(ST).map(([v, l]) => '<option value="' + v + '"' + ((m.st || "") === v ? " selected" : "") + '>' + l + '</option>').join("") + '</select>' +
@@ -986,6 +994,7 @@ function day() {
   const gv = g.filter(r => mk(r).vt).length;
   const kp = (l, v, s2) => '<div class="kpi"><span>' + l + '</span><strong>' + v + '</strong>' + (s2 ? '<small>' + s2 + '</small>' : '') + '</div>';
   $("dk").innerHTML = kp("ভোট দিয়েছেন", fmt(o.vt), o.real ? bn(Math.round(o.vt * 100 / o.real)) + "% আসল ভোটার" : "") + kp("🟢 সবুজ এসেছেন", fmt(gv) + "/" + fmt(g.length), "") + kp("🟢 সবুজ বাকি", fmt(g.length - gv), g.filter(r => !mk(r).vt && mk(r).ph).length ? fmt(g.filter(r => !mk(r).vt && mk(r).ph).length) + " জনের ফোন আছে" : "");
+  { const pn = g.filter(r => mk(r).pl), late = pn.filter(r => isLate(mk(r))).length; $("dlate").hidden = !pn.length; $("dlate").innerHTML = "⏰ এতক্ষণে আসার কথা ছিল, আসেননি: <b>" + fmt(late) + " জন</b>"; $("dlate").disabled = !late; }
   const H = []; for (let h = 7; h <= 17; h++) H.push(0);
   pool.forEach(r => { const m = mk(r); if (m.vt && m.vtAt) { const h = new Date(m.vtAt).getHours(); if (h >= 7 && h <= 17) H[h - 7]++; } });
   const mx = Math.max(1, ...H);
@@ -999,6 +1008,7 @@ $("found").addEventListener("click", e => {
   setMark(r, mk(r).vt ? { vt: 0 } : { vt: 1, st: "" }); day();   // someone who came to vote is not away
   if (mk(r).vt) { $("ds").value = ""; $("ds").focus(); setTimeout(day, 0); }
 });
+$("dlate").addEventListener("click", () => { $("fl").value = "late"; $("fa").value = $("da").value; $("q").value = ""; list(); $("listbox").scrollIntoView({ behavior: "smooth" }); });
 $("dcall").addEventListener("click", () => { $("fl").value = "gnv"; $("fa").value = $("da").value; $("q").value = ""; list(); $("listbox").scrollIntoView({ behavior: "smooth" }); });
 $("q").addEventListener("input", () => list());
 $("fa").addEventListener("change", () => list());
@@ -1228,7 +1238,7 @@ function askMsg(r, todo) {
 function voterMsg(r) {
   const m = mk(r), d = PH[phase()].vote, ds = d ? new Date(d).toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "";
   if (m.vt) return "প্রিয় " + callName(r) + ",\nভোট দেওয়ার জন্য অনেক ধন্যবাদ। আপনার আস্থার মর্যাদা রাখব।\n— " + candLine();
-  if (m.c === "g") return "প্রিয় " + callName(r) + ",\nআপনার সমর্থনের জন্য কৃতজ্ঞ। " + (ds ? ds + " " : "") + "ভোটের দিন পরিবারের সবাইকে নিয়ে কেন্দ্রে আসবেন" + (cand.s ? " — " + cand.s + " মার্কা" : "") + "।\n— " + candLine();
+  if (m.c === "g") return "প্রিয় " + callName(r) + ",\nআপনার সমর্থনের জন্য কৃতজ্ঞ। " + (ds ? ds + " " : "") + "ভোটের দিন " + (m.pl ? PL[m.pl][1] + " " : "") + "পরিবারের সবাইকে নিয়ে কেন্দ্রে আসবেন" + (cand.s ? " — " + cand.s + " মার্কা" : "") + "।\n— " + candLine();
   return "প্রিয় " + callName(r) + ",\nআমি " + candLine() + "। এলাকার উন্নয়নে আপনার মতামত শুনতে চাই। " + (ds ? ds + " " : "") + "ভোটের দিন " + (cand.s ? cand.s + " মার্কায় " : "") + "আপনার মূল্যবান ভোট ও দোয়া চাই।";
 }
 function waLink(ph, msg) {
@@ -1336,7 +1346,7 @@ function report() {
 $("bkb").addEventListener("click", async () => { if (await sendFile("", "", true, "bks")) { try { localStorage.setItem("vp-hisab-bk", String(Date.now())); } catch (e) {} report(); } });
 
 // ================= বাড়ি বাড়ি যাওয়া: one house at a time, big buttons =================
-let WL = [], wi = 0, wOpen = false, wDirty = false;
+let sayOpen = true, WL = [], wi = 0, wOpen = false, wDirty = false;
 function walkList(sel) {
   const gr = graph(), byP = {}, L = [];
   gr.houses.forEach(h => { const m = h.list.map(i => rows[i]); L.push({ name: h.name, para: h.para || h.ar || "", ar: h.ar || "", head: h.headMan ? rows[h.head] : null, m }); });
@@ -1355,7 +1365,9 @@ function walkShow() {
   if (!x) { $("wbo").innerHTML = '<div style="text-align:center;padding:40px 10px"><div style="font-size:64px">' + (n && n === done ? "🎉" : "🏁") + '</div><h2>' + (n ? "এই তালিকার শেষে চলে এসেছেন" : "এখানে কোনো বাড়ি বাকি নেই") + '</h2><p style="font-size:18px">' + (n - done > 0 ? bn(n - done) + 'টি বাড়ি এখনো বাকি — পরে আবার খুললে সেগুলোই আগে আসবে।' : 'ওপর থেকে অন্য পাড়া বেছে নিন, অথবা হলুদ ভোটারদের কাছে আবার যান।') + '</p></div>'; return; }
   const btn = (r, c, l, on) => '<button type="button" data-c="' + c + '" aria-pressed="' + !!on + '" aria-label="' + esc(r.n) + ' ' + l + '">' + l + '</button>';
   $("wbo").innerHTML = '<h2>' + (x.lone ? "📍 " : "🏠 ") + esc(x.name) + '</h2><p class="sub2">' + esc([x.para !== x.name && x.para, bn(x.m.length) + " জন ভোটার", x.head && "প্রধান: " + x.head.n].filter(Boolean).join(" · ")) + '</p>' +
+    '<details class="wsay"' + (sayOpen ? " open" : "") + '><summary>💬 কী বলবেন? (৪ ধাপ)</summary><ol><li><b>আগে শুনুন:</b> “এলাকার সবচেয়ে বড় সমস্যা কোনটা?”</li><li><b>একটি কাজের কথা বলুন:</b> যেটা সত্যিই করতে পারবেন।</li><li><b>প্রশ্ন করতে দিন</b> — উত্তর জানা না থাকলে “জেনে জানাব” বলুন।</li><li><b>সমর্থক হলে জিজ্ঞেস করুন:</b> “ভোটের দিন কখন যাবেন, কার সাথে?”</li></ol><p style="margin:0 0 10px">টাকা, উপহার, ভয় বা অন্য প্রার্থীর বদনাম — কখনো নয়। <a href="koushol.html#gobeshona">কেন? গবেষণা দেখুন</a></p></details>' +
     (x.lone || x.m.length < 2 ? "" : '<div class="wall" role="group" aria-label="বাড়ির সবাইকে একসাথে"><button type="button" data-all="g">🟢<br>সবাই আমার</button><button type="button" data-all="y">🟡<br>সবাই ভাবছে</button><button type="button" data-all="r">🔴<br>সবাই কঠিন</button></div>') +
+    (() => { const gs = x.m.filter(r => mk(r).c === "g" && !isAway(mk(r))); if (!gs.length) return ""; const p = mk(gs[0]).pl, same = gs.every(r => mk(r).pl === p); return '<div class="wpl"><b>ভোটের দিন কখন যাবেন? জিজ্ঞেস করুন</b><div role="group" aria-label="কখন ভোট দেবেন">' + Object.keys(PL).map(k => '<button type="button" data-pl="' + k + '" aria-pressed="' + (same && p === k) + '">' + PL[k][0] + '</button>').join("") + '</div></div>'; })() +
     x.m.map((r, i) => { const m = mk(r), a = isAway(m); return '<div class="wm ' + (a ? "st" : m.c || "") + '" data-i="' + i + '"><div><b>' + esc(r.n) + '</b><small>' + esc([r.s && bn(r.s) + " নং", age(r) != null && bn(age(r)) + " বছর", r.f && (r.g === "নারী" ? "পিতা/স্বামী: " : "পিতা: ") + r.f].filter(Boolean).join(" · ")) + '</small></div><div role="group">' + btn(r, "g", "🟢 আমার", !a && m.c === "g") + btn(r, "y", "🟡 ভাবছে", !a && m.c === "y") + btn(r, "r", "🔴 কঠিন", !a && m.c === "r") + btn(r, "st", "এলাকায় নেই", a) + '</div></div>'; }).join("");
 }
 function walkMark(r, c) {
@@ -1381,10 +1393,12 @@ $("wx").addEventListener("click", () => history.back());
 window.addEventListener("popstate", walkClose);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && wOpen) history.back(); });
 $("wp").addEventListener("click", () => { if (wi > 0) { wi--; walkShow(); $("wbd").scrollTop = 0; } });
-$("wn2").addEventListener("click", () => { if (wi >= WL.length) { history.back(); return; } wi++; walkShow(); $("wbd").scrollTop = 0; });
+$("wn2").addEventListener("click", () => { sayOpen = false; if (wi >= WL.length) { history.back(); return; } wi++; walkShow(); $("wbd").scrollTop = 0; });
+$("wbo").addEventListener("toggle", e => { if (e.target.className === "wsay") sayOpen = e.target.open; }, true);
 $("wbo").addEventListener("click", e => {
   const b = e.target.closest("button"), x = WL[wi]; if (!b || !x) return;
-  if (b.dataset.all) x.m.forEach(r => { const m = mk(r); if (!isAway(m) && m.c !== b.dataset.all) walkMark(r, b.dataset.all); });
+  if (b.dataset.pl) { const gs = x.m.filter(r => mk(r).c === "g" && !isAway(mk(r))), off = b.getAttribute("aria-pressed") === "true"; gs.forEach(r => { const k = K(r), m = Object.assign({}, marks[k], { t: Date.now() }); if (off) delete m.pl; else m.pl = b.dataset.pl; marks[k] = m; }); wDirty = true; }
+  else if (b.dataset.all) x.m.forEach(r => { const m = mk(r); if (!isAway(m) && m.c !== b.dataset.all) walkMark(r, b.dataset.all); });
   else walkMark(x.m[+b.closest(".wm").dataset.i], b.dataset.c);
   saveMarks(); walkShow();
 });
