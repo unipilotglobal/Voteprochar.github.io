@@ -41,13 +41,20 @@
   var QUAL = /(উত্তর|দক্ষিণ|দক্ষিন|পূর্ব|পুর্ব|পশ্চিম|বড়|বড|ছোট|মেজ|সেজ|নতুন|নুতন|পুরান|পুরাতন|পুরানো|উপর|নিচ|[০-৯0-9]+)/g;
   function hkey(name) {
     var t = String(name || "").normalize("NFC").replace(/(বাড়ি|বাড়ী|বাড়|বাডি|বাসা|ভবন|মঞ্জিল|কুটির|হাউস|দরজা|ঘর)/g, " ")
+      // short forms written in the lists: সওঃ = সওদাগর, হাঃ = হাজী, মাঃ = মাস্টার, চৌঃ = চৌধুরী …
+      .replace(/(^|\s)সওঃ/g, "$1সওদাগর").replace(/(^|\s)সঃ(?=\s|$)/g, "$1সওদাগর").replace(/(^|\s)হাঃ/g, "$1হাজি").replace(/(^|\s)মাঃ/g, "$1মাস্টার").replace(/(^|\s)চৌঃ/g, "$1চৌধুরি")
+      .replace(/(^|\s)মুঃ/g, "$1মুন্সি").replace(/(^|\s)মৌঃ/g, "$1মৌলভি").replace(/(^|\s)মিঃ/g, "$1মিয়া").replace(/(^|\s)ডাঃ/g, "$1ডাক্তার").replace(/(^|\s)মোঃ/g, "$1")
+      .replace(/(সওদাগার|সওদাগর|সওদাগড়|সদাগর|সওদাগরের|সওদাগারের)/g, "সওদাগর").replace(/(মৌলভী|মৌলবী|মৌলভি)/g, "মৌলভি")
       .replace(/(মাষ্টার|মাস্টার|মাস্তার)/g, "মাস্টার").replace(/(হাজী|হাজি|আলহাজ্ব|আলহাজ)/g, "হাজি").replace(/(মুন্সী|মুন্সি|মুনসী|মুনসি)/g, "মুন্সি")
       .replace(/(মিয়া|মিঞা|মিয়াঁ|মিঁয়া|মিয়)/g, "মিয়া").replace(/(চৌধুরী|চৌধুরি)/g, "চৌধুরি").replace(/(মোল্লা|মোল্যা|মোল্লাহ)/g, "মোল্লা")
       .replace(/(সরকার|ছরকার)/g, "সরকার").replace(/(ডাক্তার|ডাঃ)/g, "ডাক্তার");
     // possessive endings: জাবেরের / জাবের / জাবেরদের
     t = t.split(/\s+/).filter(Boolean).map(function (w) { var o; do { o = w; w = w.replace(/(?:দের|গো|এর|ের)$/, ""); } while (w !== o && w.length > 1); return w.replace(/(.{3,})র$/, "$1"); }).filter(Boolean).join(" ");
-    return { k: phon(t), q: (t.match(QUAL) || []).map(phon).sort().join(",") };
+    var w = t.split(/\s+/).map(phon).filter(function (x) { return x.length >= 3 && !NAMEPART.test(x); });
+    return { k: phon(t), q: (t.match(QUAL) || []).map(phon).sort().join(","), w: w };
   }
+  // parts of personal names: two houses sharing only these are not evidence of anything
+  var NAMEPART = /^(আবদুল|আবদুর|আবদুস|আলি|উদিন|উলাহ|উলা|রহমান|হোসেন|হোসাইন|ইসলাম|আহমেদ|আহমদ|আহমাদ|মিয়া|মিযা|খাতুন|বেগম|আকতার|চনদ|কুমার|রানি|উতর|দখিন|পুরব|পসচিম|পাড়া|পারা|নতুন|পুরান|বর|ছোট)$/;
   function lev(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
     var p = [], c, i, j; for (j = 0; j <= b.length; j++) p[j] = j;
@@ -195,6 +202,21 @@
       // a grown son still listed with his parents; a married daughter living elsewhere is normal, so she does not count
       if (!isWoman(r) && (A[i] == null || A[i] < 40)) rel[i].par.forEach(function (j) { note(i, j, 1, rows[j].n + " ও ছেলে " + r.n); });
     });
+    // the same family title in two house names (দুই নামেই “সওদাগর”), when few houses in the area carry it
+    var wcount = {};
+    Object.keys(houses).forEach(function (k) { var h = houses[k], ws = {}; hkey(h.name).w.forEach(function (x) { ws[x] = 1; }); h._w = Object.keys(ws); h._w.forEach(function (x) { var c = h.ar + "|" + x; wcount[c] = (wcount[c] || 0) + 1; }); });
+    var hk = Object.keys(houses);
+    for (var x1 = 0; x1 < hk.length; x1++) for (var y1 = x1 + 1; y1 < hk.length; y1++) {
+      var A1 = houses[hk[x1]], B1 = houses[hk[y1]]; if (A1.ar !== B1.ar) continue;
+      if (A1.para && B1.para && phon(A1.para) !== phon(B1.para)) continue;
+      if (hkey(A1.name).q !== hkey(B1.name).q) continue;             // উত্তর / দক্ষিণ, পূর্ব / পশ্চিম … stay apart
+      if (A1._w.length < 2 || B1._w.length < 2) continue;            // "মাস্টার বাড়ি" alone says too little
+      var share = A1._w.filter(function (x) { return B1._w.indexOf(x) >= 0 && wcount[A1.ar + "|" + x] <= 3; });
+      if (!share.length) continue;
+      var a1 = hk[x1] < hk[y1] ? hk[x1] : hk[y1], b1 = a1 === hk[x1] ? hk[y1] : hk[x1], kk = a1 + "\n" + b1;
+      var o1 = sug[kk] = sug[kk] || { a: a1, b: b1, n: 0, why: [] };
+      o1.n += 2; o1.why.unshift("দুই নামেই একই পদবি/উপাধি আছে");
+    }
     var suggest = Object.keys(sug).map(function (k) { return sug[k]; }).filter(function (o) { return o.n >= 2 && !isApart(o.a, o.b); }).sort(function (x, y) { return y.n - x.n; });
     return { houses: hl, houseMap: houses, houseOf: hOf, rel: rel, fams: fams, famOf: famOf, famHead: famHead, score: score, age: A, suggest: suggest };
   }

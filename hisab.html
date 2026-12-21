@@ -132,6 +132,7 @@
 .hvar b{color:#333}
 .lnk{border:0;background:none;color:var(--g);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
 .hvar .jl{display:grid;gap:6px;margin-top:6px}
+.hvar .jq{width:100%;min-height:46px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;margin-top:6px;box-sizing:border-box}
 .hvar .jl .btn{justify-content:flex-start;text-align:left}
 .fc{border-radius:14px;padding:12px 14px;background:#fff;border:2px solid var(--line);margin-bottom:12px;display:grid;gap:6px}
 .fc.g{border-color:#1f9d55;background:#ecf8f0}.fc.y{border-color:#f2b632;background:#fff8e6}.fc.r{border-color:#e8243a;background:#fdeef0}
@@ -368,7 +369,7 @@
 <div id="sheet"></div>
 <script src="assets/site.js?v=16"></script>
 <script src="assets/voterlist.js?v=6"></script>
-<script src="assets/voterrel.js?v=4"></script>
+<script src="assets/voterrel.js?v=5"></script>
 <script>
 {
 let rows = [], marks = {}, cand = {}, shown = 15;
@@ -738,12 +739,19 @@ $("hsug").addEventListener("click", e => {
 });
 // list the other houses of the same area, closest names first, to join with one tap
 function pickJoin(key, btn) {
-  const gr = graph(), h = gr.houseMap[key], me = VR.hkey(h.name).k;
+  const gr = graph(), h = gr.houseMap[key], me = VR.hkey(h.name);
   const near = (a, b) => { let n = 0; for (let i = 0; i < Math.min(a.length, b.length) && a[i] === b[i]; i++) n++; return n; };
-  const others = gr.houses.filter(o => o.key !== key && o.ar === h.ar).map(o => ({ o, s: near(VR.hkey(o.name).k, me) + (o.para && o.para === h.para ? 2 : 0) }))
-    .sort((a, b) => b.s - a.s || b.o.list.length - a.o.list.length).slice(0, 12);
-  const box = btn.closest(".hvar"); box.innerHTML = others.length ? '<b>“' + esc(h.name) + '” কোন বাড়ির সাথে এক?</b><div class="jl">' + others.map(({ o }) =>
-    '<button type="button" class="btn light" data-hjoin-to="' + esc(key) + '" data-with="' + esc(o.key) + '">🏠 ' + esc(o.name) + ' <small>(' + bn(o.list.length) + ' জন' + (o.para ? ', ' + esc(o.para) : '') + ')</small></button>').join("") + '</div>' : 'এই এলাকায় আর কোনো বাড়ি নেই।';
+  // closest first: shared words (সওদাগর, হাজী …), same area and para, then similar spelling
+  const score = o => { const w = VR.hkey(o.name); return w.w.filter(x => me.w.includes(x)).length * 10 + (o.ar === h.ar ? 4 : 0) + (o.para && o.para === h.para ? 3 : 0) + near(w.k, me.k); };
+  const all = gr.houses.filter(o => o.key !== key).map(o => ({ o, s: score(o) })).sort((a, b) => b.s - a.s || b.o.list.length - a.o.list.length);
+  const box = btn.closest(".hvar");
+  box.innerHTML = '<b>“' + esc(h.name) + '” কোন বাড়ির সাথে এক?</b><input type="search" class="jq" placeholder="অন্য বাড়ির নামের যেকোনো অংশ লিখুন (যেমন: সওদাগর, অদু)" aria-label="বাড়ি খুঁজুন"><div class="jl"></div>';
+  const draw = () => {
+    const q = VR.phon(box.querySelector(".jq").value);
+    const list = (q ? all.filter(x => VR.phon(x.o.name).includes(q) || x.o.other.some(n => VR.phon(n).includes(q))) : all).slice(0, 15);
+    box.querySelector(".jl").innerHTML = list.length ? list.map(({ o }) => '<button type="button" class="btn light" data-hjoin-to="' + esc(key) + '" data-with="' + esc(o.key) + '">🏠 ' + esc(o.name) + ' <small>(' + bn(o.list.length) + ' জন' + (o.para ? ', ' + esc(o.para) : '') + (o.ar !== h.ar ? ', ' + esc(o.ar) : '') + ')</small></button>').join("") : '<span>এই নামে কোনো বাড়ি পাওয়া যায়নি।</span>';
+  };
+  box.querySelector(".jq").addEventListener("input", draw); draw(); box.querySelector(".jq").focus();
 }
 $("fams").addEventListener("change", e => { const i = e.target.closest("[data-hw]"); if (i) { setH(i.dataset.hw, { w: i.value.trim() }); workers(); } });
 ["fv","ffa","ffl"].forEach(id => $(id).addEventListener("change", () => fams()));
