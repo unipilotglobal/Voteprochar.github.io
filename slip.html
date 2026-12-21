@@ -252,7 +252,7 @@
 <script src="assets/site.js?v=15"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
-<script src="assets/voterlist.js?v=1"></script>
+<script src="assets/voterlist.js?v=2"></script>
 <script>
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
@@ -309,6 +309,7 @@ function report(info) {
     const by = {}; c.gaps.forEach(g => (by[g.area || "—"] = by[g.area || "—"] || []).push(g.s));
     li("x", "<b>" + bn(c.gaps.length) + "টি ক্রমিক নং পাওয়া যায়নি</b> — " + Object.entries(by).map(([a, s]) => (a !== "—" ? esc(a) + ": " : "") + few(s)).join("; ") + "। PDF-এর ওই পাতা দেখে “হাতে লিখে যোগ করুন”।");
   }
+  if (c.odd.length) li("w", "<b>" + bn(c.odd.length) + " জনের নামে কিছু যুক্তাক্ষর ঠিকভাবে পড়া যায়নি</b> (যেমন: ক্রমিক " + few(c.odd.map(r => bn(r.s)), 6) + ")। নিচের তালিকায় মিলিয়ে নিন।");
   if (c.dups.length) li("w", "একই ক্রমিক নং দুইবার: " + few(c.dups) + " — একই ফাইল দুইবার দিলেন কি না দেখুন।");
   if (c.badV.length) li("w", "ভোটার নং ঠিক মনে হচ্ছে না (সাধারণত ১২ সংখ্যা) — ক্রমিক " + few(c.badV) + "।");
   if (c.dupV.length) li("w", "একই ভোটার নং দুইবার এসেছে: " + bn(c.dupV.length) + "টি।");
@@ -358,7 +359,13 @@ $("totrack").addEventListener("click", async () => {
   } catch (e) { status("এই ব্রাউজারে তালিকা রাখা গেল না। Chrome দিয়ে চেষ্টা করুন।", false); }
 });
 // a list saved from the tracker page comes back here too
-if (!rows.length) VL.store.get("list").then(s => { if (s && s.rows && s.rows.length && !rows.length) { setRows(s.rows); status("✓ আগে দেওয়া তালিকা: " + bn(s.rows.length) + " জন ভোটার (নতুন ফাইল দিলে বদলে যাবে)", true); } });
+if (!rows.length) VL.store.get("list").then(s => {
+  if (!(s && s.rows && s.rows.length) || rows.length) return;
+  const fx = VL.repair(s.rows);
+  if (fx.changed) VL.store.set("list", Object.assign({}, s, { rows: fx.rows, at: Date.now() })).catch(() => {});
+  setRows(fx.rows);
+  status("✓ আগে দেওয়া তালিকা: " + bn(fx.rows.length) + " জন ভোটার" + (fx.changed ? " — লেখা ঠিক করা হয়েছে; এলাকার নামসহ পুরো ঠিক পেতে PDF আবার দিন" : " (নতুন ফাইল দিলে বদলে যাবে)"), true);
+});
 
 // ---- photo, symbol, QR ----
 $("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { photo = r.result; drawSample(); }; r.readAsDataURL(f); });

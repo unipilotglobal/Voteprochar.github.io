@@ -239,7 +239,7 @@
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/site.js?v=15"></script>
-<script src="assets/voterlist.js?v=1"></script>
+<script src="assets/voterlist.js?v=2"></script>
 <script>
 {
 let rows = [], marks = {}, cand = {}, shown = 40;
@@ -257,7 +257,17 @@ function saveMarks() { clearTimeout(saveT); saveT = setTimeout(() => VL.store.se
 async function init() {
   const [s, m] = await Promise.all([VL.store.get("list"), VL.store.get("marks")]);
   marks = m || {};
-  if (s && s.rows && s.rows.length) { rows = s.rows; cand = s.cand || {}; }
+  if (s && s.rows && s.rows.length) {
+    rows = s.rows; cand = s.cand || {};
+    const fx = VL.repair(rows);
+    if (fx.changed) {   // list saved before the text fix: repair it and keep the marks already given
+      fx.rows.forEach((r, i) => { const o = VL.key(rows[i]), n = VL.key(r); if (o !== n && marks[o] && !marks[n]) { marks[n] = marks[o]; delete marks[o]; } });
+      rows = fx.rows;
+      await VL.store.set("list", { rows, at: Date.now(), cand }).catch(() => {});
+      await VL.store.set("marks", marks).catch(() => {});
+      status("st", "✓ আগে দেওয়া তালিকার লেখা ঠিক করা হয়েছে (" + bn(fx.changed) + " জন)। এলাকার নামসহ পুরো ঠিক পেতে ইসির PDF আবার দিন — চিহ্নগুলো থেকে যাবে।", true);
+    }
+  }
   render();
 }
 function render() {

@@ -71,16 +71,37 @@
     return lat > 40 && lat > bnc * 2 && /bvg|wcZv|gvZv|wVKvbv|fvUvi/.test(t);
   }
 
+  /* ---------- EC PDFs in "visual order" ----------
+     Many EC PDFs store ি ে ৈ before the letter (as they are drawn), so the text reads "িপতা", "েভাটার".
+     Some joined letters have no Unicode in the font and come out as other symbols. */
+  var GLYPH = [["Ň", "ম্ম"], ["Ş", "স্ট"], ["B", "রু"], ["b", "ছু"]];
+  function looksVisual(t) {
+    var m = String(t).match(/(?:^|[\s:,.।()ঃ\u0985-\u0994\u09BE-\u09CC])[িেৈ]\s?[\u0995-\u09B9\u09DC-\u09DFA-Za-z\u00C0-\u024F]/g);
+    return !!m && m.length >= 3;
+  }
+  function fixVisual(t) {
+    t = String(t);
+    GLYPH.forEach(function (g) {   // only inside Bangla words
+      t = t.replace(new RegExp("([\u0980-\u09FF])" + g[0] + "|" + g[0] + "(?=[\u0980-\u09FF])", "g"), function (x, pre) { return (pre || "") + g[1]; });
+    });
+    var C = "(?:[ক-হড়ঢ়য়]|[\u00C0-\u024F])(?:্[ক-হড়ঢ়য়])*";
+    t = t.replace(new RegExp("([িেৈ])\\s?(" + C + ")", "g"), "$2$1");
+    return t.replace(/ে([া])/g, "ো").replace(/ৌ/g, "ৌ");
+  }
+  // Bangla words that still hold stray symbols: joined letters the font did not map
+  var ODD = /[\u0980-\u09FF][^\s\u0980-\u09FF\d.,:;।()\/'"-]|[^\s\u0980-\u09FF\d.,:;।()\/'"-][\u0980-\u09FF]/;
+  function normText(t) { t = String(t || ""); if (looksBijoy(t)) t = bijoy(t); if (looksVisual(t)) t = fixVisual(t); return t; }
+
   /* ---------- EC voter list text ---------- */
-  var LABELS = { n: "নাম", v: "ভোটার (?:নং|নম্বর|নাম্বার)", f: "(?:পিতা|স্বামী)", m: "মাতা", o: "পেশা", d: "জন্ম ?তারিখ", a: "ঠিকানা" };
-  var NEXT = "নাম|ভোটার (?:নং|নম্বর|নাম্বার)|পিতা|স্বামী|মাতা|পেশা|জন্ম ?তারিখ|ঠিকানা";
+  var LABELS = { n: "নাম", v: "ভোটার (?:নং|নম্বর|নাম্বার)", f: "(?:পিতা|স্বামী)", m: "মাতা", o: "পেশা", d: "জ\\S{0,4} ?তারিখ", a: "ঠিকানা" };
+  var NEXT = "নাম|ভোটার (?:নং|নম্বর|নাম্বার)|পিতা|স্বামী|মাতা|পেশা|জ\\S{0,4} ?তারিখ|ঠিকানা";
   var START = /(?:^|\s)([০-৯0-9]{1,5})\s*[.।)]?\s*নাম\s*[:ঃ]/g;
   function field(chunk, name) {
     var r = new RegExp("(?:^|[\\s,.।])" + name + "\\s*[:ঃ]\\s*(.*?)\\s*(?=[,]?\\s*(?:" + NEXT + ")\\s*[:ঃ]|$)");
     var x = chunk.match(r); return x ? x[1].replace(/[,;।]+$/, "").trim() : "";
   }
   function headerInfo(h) {
-    h = clean(h); var o = {};
+    h = clean(normText(h)); var o = {};
     var ar = h.match(/ভোটার এলাকার নাম\s*[:ঃ]\s*(.+?)(?=\s+(?:ভোটার এলাকার নম্বর|এলাকার নম্বর|পুরুষ|মহিলা|নারী|হিজড়া|ইউনিয়ন|ওয়ার্ড|উপজেলা|জেলা|পোস্ট|ডাকঘর|উপজেলা|সিটি|পৌরসভা|ছবি)|$)/);
     if (ar) o.ar = ar[1].replace(/[,;]+$/, "").trim();
     var w = h.match(/ওয়ার্ড\s*(?:নং|নম্বর)?\s*[:ঃ]?\s*([০-৯0-9]{1,2})/); if (w) o.w = toBn(w[1]);
@@ -88,8 +109,7 @@
     return o;
   }
   function parseText(text, meta) {
-    var t = clean(String(text || "").replace(/\r/g, " "));
-    if (looksBijoy(t)) t = clean(bijoy(t));
+    var t = clean(normText(String(text || "").replace(/\r/g, " ")));
     var idx = [], m;
     START.lastIndex = 0;
     while ((m = START.exec(t))) idx.push({ at: m.index, s: m[1] });
@@ -106,6 +126,26 @@
       for (var b in base) if (!r[b]) r[b] = base[b];
       return r;
     }).filter(function (r) { return r.n; });
+  }
+
+  /* ---------- repair a list read before the visual-order fix ---------- */
+  var LTXT = { n: "নাম", v: "ভোটার নং", f: "পিতা", m: "মাতা", o: "পেশা", d: "জন্ম তারিখ", a: "ঠিকানা" };
+  function repair(rows) {
+    var joined = rows.slice(0, 50).map(function (r) { return [r.n, r.f, r.m, r.a].join(" "); }).join(" ");
+    if (!looksVisual(joined) && !rows.some(function (r) { return /ভোটার নং|পিতা\s*[:ঃ]|ঠিকানা\s*[:ঃ]/.test(r.n || ""); })) return { rows: rows, changed: 0 };
+    var changed = 0;
+    var out = rows.map(function (r) {
+      var chunk = clean(normText(["n", "v", "f", "m", "o", "d", "a"].filter(function (k) { return r[k]; }).map(function (k) { return LTXT[k] + ": " + r[k]; }).join(" ")));
+      var x = { s: r.s };
+      for (var k in LABELS) x[k] = field(chunk, LABELS[k]);
+      if (!x.n) return r;
+      x.v = toBn(x.v.replace(/\s/g, "")); x.d = toBn(x.d);
+      x.a = x.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ).*$/i, "").trim();
+      ["ar", "w", "g", "c"].forEach(function (k) { if (r[k]) x[k] = clean(normText(r[k])); });
+      if (JSON.stringify(x) !== JSON.stringify(r)) changed++;
+      return x;
+    });
+    return { rows: out, changed: changed };
   }
 
   /* ---------- PDF pages: put the 3 columns back in reading order ---------- */
@@ -198,7 +238,8 @@
       nums.forEach(function (n) { if (seen[n]) dups.push(toBn(n)); seen[n] = 1; });
       if (nums.length) for (var n = nums[0]; n <= nums[nums.length - 1] && gaps.length < 400; n++) if (!seen[n]) gaps.push({ area: k.split("|")[0], s: toBn(n) });
     });
-    return { gaps: gaps, dups: dups, badV: badV, dupV: Object.keys(dupV).map(toBn), noFather: rows.filter(function (r) { return !r.f; }).length };
+    return { gaps: gaps, dups: dups, badV: badV, dupV: Object.keys(dupV).map(toBn), noFather: rows.filter(function (r) { return !r.f; }).length,
+      odd: rows.filter(function (r) { return ODD.test([r.n, r.f, r.m].join(" ")); }) };
   }
 
   /* ---------- files ---------- */
@@ -303,6 +344,6 @@
   // a stable key for a voter across devices: voter number, else area + gender + serial
   function key(r) { var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
 
-  window.VL = { store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
+  window.VL = { repair: repair, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
     headerInfo: headerInfo, readFiles: readFiles, readText: readText, tableRows: tableRows, check: check, toBn: toBn, toEn: toEn };
 })();
