@@ -4,9 +4,9 @@
 (function () {
   "use strict";
   var CFG = {
-    bkash: "",       // bKash number that customers pay to, e.g. "01XXXXXXXXX" — empty = payment off
+    bkash: "01632982960",     // bKash number that customers pay to, e.g. "01XXXXXXXXX" — empty = payment off
     wa: "",          // WhatsApp number for sending the TrxID (8801XXXXXXXXX); empty = use VP.WHATSAPP
-    price: 0,        // taka
+    price: 100,      // taka
     uses: 10         // downloads per code
   };
   var SECRET = "vp·slip·2026·k7q";
