@@ -286,3 +286,19 @@ VP.cand = {
   get: function () { try { return JSON.parse(localStorage.getItem("vp-cand") || "{}"); } catch (e) { return {}; } },
   set: function (patch) { try { var o = VP.cand.get(); for (var k in patch) if (patch[k] != null) o[k] = patch[k]; o.t = Date.now(); localStorage.setItem("vp-cand", JSON.stringify(o)); } catch (e) {} }
 };
+
+/* Links tapped inside Facebook / Messenger / Instagram open in that app's own small browser: a list saved there is not
+   found again in Chrome, and the site can't be kept on the home screen. Offer to open the page in Chrome. */
+(function () {
+  var ua = navigator.userAgent || ""; if (!/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) return;
+  var and = /Android/i.test(ua);
+  try { if (sessionStorage.getItem("vp-iab")) return; } catch (e) {}
+  var url = location.host + location.pathname + location.search + location.hash, d = document.createElement("div");
+  d.id = "vp-iab"; d.setAttribute("role", "note");
+  d.style.cssText = "background:#10201a;color:#fff;padding:12px 14px;font-size:16px;line-height:1.45;display:grid;gap:8px";
+  d.innerHTML = "<span><b>আপনি এখন ফেসবুকের ভেতরে আছেন।</b> তালিকা সেভ রাখতে " + (and ? "Chrome-এ খুলুন।" : "Safari-তে খুলুন।") + " <small style='display:block;opacity:.85'>" + (and ? "বোতাম কাজ না করলে ওপরের ⋮ চেপে “Open in external browser” দিন।" : "নিচের বা ওপরের ••• চেপে “Open in browser” দিন।") + "</small></span><span style='display:flex;gap:8px'>" +
+    (and ? "<a style='flex:1;text-align:center;background:#f2b632;color:#111;font-weight:700;border-radius:12px;padding:12px;text-decoration:none'>Chrome-এ খুলুন</a>" : "") + "<button type='button' style='border:1px solid #fff8;background:none;color:#fff;border-radius:12px;padding:10px 14px;font:inherit'>থাক</button></span>";
+  if (and) d.querySelector("a").href = "intent://" + url + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + url) + ";end";
+  d.querySelector("button").onclick = function () { d.remove(); try { sessionStorage.setItem("vp-iab", "1"); } catch (e) {} };
+  var put = function () { document.body.prepend(d); }; if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
+})();

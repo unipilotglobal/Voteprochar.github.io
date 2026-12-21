@@ -213,7 +213,7 @@
       var chunk = clean(normText(["n", "v", "f", "m", "o", "d", "a"].filter(function (k) { return r[k]; }).map(function (k) { return LTXT[k] + ": " + r[k]; }).join(" "), mode));
       var x = { s: r.s };
       for (var k in LABELS) x[k] = field(chunk, LABELS[k]);
-      if (!x.n) return r;
+      if (!x.n || r.hid) return r;
       x.v = toBn(x.v.replace(/\s/g, "")); x.d = toBn(x.d);
       x.a = x.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ|চূড়ান্ত ভোটার তালিকা|[০-৯0-9]{1,5}\s*[.।]\s*মাইগ্র).*$/i, "").trim();
       ["ar", "w", "g", "c"].forEach(function (k) { if (r[k]) x[k] = clean(fixVisual(r[k], mode)); });
@@ -481,7 +481,7 @@
     st.textContent = ".vfiles{margin:12px 0 4px;border:1px solid #e3e6ea;border-radius:12px;padding:10px 12px;background:#fafbfc}.vf-h{font-size:14px;margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vf-clear{margin-left:auto;border:1px solid #d9534f;color:#c0392b;background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer;font:inherit;font-size:13px}.vf{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed #e3e6ea}.vf-n{width:24px;height:24px;border-radius:50%;background:#0a7a3d;color:#fff;font-size:13px;display:grid;place-items:center;flex:none}.vf-t{flex:1;min-width:0;display:flex;flex-direction:column}.vf-t b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vf-t small{color:#5b6570;font-size:12.5px}.vf-t small i{font-style:normal}.vf-x{border:0;background:#fdecea;color:#c0392b;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:15px;flex:none}.vf-tip{font-size:12.5px;color:#5b6570;margin:6px 0 0}";
     document.head.append(st); }
 
-  function key(r) { var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
+  function key(r) { if (r.hid) return "h" + r.hid; var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
 
   window.VL = { repair: repair, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
     headerInfo: headerInfo, readFiles: readFiles, merge: merge, files: files, fileBox: fileBox, readText: readText, tableRows: tableRows, check: check, tidy: tidy, toBn: toBn, toEn: toEn };

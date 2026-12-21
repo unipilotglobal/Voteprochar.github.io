@@ -12,12 +12,14 @@
 <link rel="stylesheet" href="assets/fonts.css?v=13">
 <link rel="stylesheet" href="assets/site.css?v=17">
 <style>.due{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:14px}.due[hidden]{display:none}.due div{display:grid;gap:2px}.due small{color:var(--mut);font-size:15px}.due b{font-size:20px;line-height:1.3}.due span{color:var(--mut);font-size:16px}.due strong{font-size:38px;line-height:1;color:var(--r);text-align:center}.due strong em{display:block;font-style:normal;font-size:14px;margin-top:4px}.due .btn{grid-column:1/-1}</style>
+<style>.vhook{display:flex;gap:12px;align-items:center;background:#fff3c4;border:2px solid #f2b632;border-radius:14px;padding:10px 14px;margin:0 0 18px;color:#2a2200;text-decoration:none;max-width:52ch}.vhook span{font-size:30px;line-height:1}.vhook i{font-style:normal;font-size:16px;line-height:1.4}.vhook b{display:block;font-size:18px}</style>
 </head>
 <body data-page="home">
 
 <header class="hero">
   <div class="wrap hero-g">
     <div class="hero-t">
+      <a class="vhook" href="hisab.html?demo=1"><span>🏠</span><i><b>৭ ভোটে হার, আর ৭টাই এক বাড়িতে?</b>ভোটার হিসাব ফ্রি — এক চাপে নমুনা দেখুন →</i></a>
       <p class="kick">ইউনিয়ন পরিষদ নির্বাচন ২০২৭ — চেয়ারম্যান, মেম্বার ও সংরক্ষিত নারী সদস্য প্রার্থীদের জন্য</p>
       <h1>এবার পোস্টার নেই।<br>প্রচার হবে ভিডিওতে।</h1>
       <p class="lead">আপনার ছবি, এলাকার সমস্যা আর প্রতিশ্রুতি দিয়ে বানানো ফেসবুক ও হোয়াটসঅ্যাপের প্রচার ভিডিও। এক দিনে ডেলিভারি।</p>
@@ -45,7 +47,7 @@
   <div class="due" id="due" hidden></div>
   <div class="hub">
     <a href="slip.html"><b><i data-i="receipt"></i></b><strong>ভোটার স্লিপ তৈরি</strong><span>ভোটার তালিকা দিন — স্লিপ প্রিন্ট করুন</span></a>
-    <a href="hisab.html"><b><i data-i="users"></i></b><strong>ভোটার হিসাব</strong><span>বাড়ি ধরে ভোটার, গোষ্ঠী, জয়ের পূর্বাভাস</span></a>
+    <a href="hisab.html"><b><i data-i="users"></i></b><strong>ভোটার হিসাব</strong><span>বাড়ি ধরে ভোটার, জয়ের পূর্বাভাস — নমুনা দেখা যায়</span></a>
     <a href="votedin.html"><b><i data-i="vote"></i></b><strong>এজেন্ট ও ফল গণনা</strong><span>কোন কক্ষে কে এজেন্ট, ভোটের রাতের হিসাব</span></a>
     <a href="poster.html"><b><i data-i="image"></i></b><strong>পোস্টার ও লিফলেট মেকার</strong><span>৩১টি ডিজিটাল পোস্টার, ৯টি লিফলেট, কভার ও ফ্রেম</span></a>
     <a href="khujun.html"><b><i data-i="search"></i></b><strong>ইউনিয়ন খুঁজুন</strong><span>আপনার ইউনিয়নের ভোট কোন ধাপে, কবে</span></a>
@@ -310,7 +312,7 @@
   <div class="bar"><button id="cl">✕ বন্ধ</button><button class="od" id="od">অর্ডার</button><button class="nx" id="nx">পরেরটি ▶</button></div>
 </div>
 
-<script src="assets/site.js?v=21"></script>
+<script src="assets/site.js?v=22"></script>
 <script>
 { // the next phase-1 deadline, with the page that helps with it
   const i = VP.DUE.findIndex(d => daysTo(d[0]) >= 0), d = VP.DUE[i];

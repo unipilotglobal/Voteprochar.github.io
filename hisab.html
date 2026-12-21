@@ -174,6 +174,40 @@
 .clue{margin-top:6px;font-size:14px}.clue ul,.cl2{margin:4px 0 0;padding-left:20px}.clue li,.cl2 li{margin:2px 0}
 .lvl{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;color:#fff;margin-right:4px}
 .lvl.g{background:#1f9d55}.lvl.y{background:#c98a00}.lvl.r{background:#8a5a00}
+.start2{display:grid;gap:10px;margin-top:12px}
+.start2 .btn{width:100%;min-height:60px;font-size:19px}
+.start2 .lnk{text-align:center;font-size:16px;min-height:44px;display:grid;place-items:center}
+.demo{background:#fff3c4;border:2px solid var(--gold,#f2b632);border-radius:14px;padding:12px 14px;margin-top:16px;display:grid;gap:10px;font-size:17px}
+.demo .btn{min-height:48px}
+.wgo{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:16px;background:var(--g);color:#fff;padding:16px;margin-bottom:12px;cursor:pointer;font:inherit}
+.wgo span{font-size:34px;line-height:1}.wgo b{display:block;font-size:20px;line-height:1.25}.wgo small{font-size:15px;color:#fff!important}
+#walk{position:fixed;inset:0;z-index:9000;background:#f4f7f5;display:flex;flex-direction:column}
+#walk[hidden]{display:none}
+.wh{background:var(--gd);color:#fff;padding:10px 14px;display:grid;gap:8px}
+.wh>div{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.wh button{min-width:48px;min-height:48px;border:2px solid rgba(255,255,255,.5);border-radius:12px;background:none;color:#fff;font:inherit;font-weight:700;padding:0 12px;cursor:pointer}
+.wh select{flex:1;min-width:0;min-height:48px;border:0;border-radius:12px;font:inherit;font-size:16px;padding:0 8px;background:#fff;color:#111}
+.wpr{height:8px;border-radius:4px;background:rgba(255,255,255,.25)}.wpr i{display:block;height:100%;border-radius:4px;background:#ffd21f}
+.wb{flex:1;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.wb>div{max-width:640px;margin:0 auto}
+.wb h2{font-size:26px;line-height:1.25;margin:0;border:0;padding:0}
+.wb .sub2{color:var(--mut);font-size:16px;margin:4px 0 12px}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.wall button,.wm button{border:2px solid var(--line);background:#fff;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;color:#111}
+.wall button{min-height:64px;font-size:16px;line-height:1.25}
+.wm{background:#fff;border:1px solid var(--line);border-left:8px solid #cfd8d3;border-radius:14px;padding:10px 12px;margin-bottom:10px;display:grid;gap:8px}
+.wm.g{border-left-color:#1f9d55}.wm.y{border-left-color:#f2b632}.wm.r{border-left-color:#e8243a}.wm.st{opacity:.6}
+.wm b{font-size:18px}.wm small{display:block;color:var(--mut);font-size:14.5px}
+.wm>div:last-child{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wm button{min-height:50px;font-size:15px;padding:0 2px;line-height:1.15}
+.wm button[aria-pressed=true][data-c=g]{background:#1f9d55;border-color:#1f9d55;color:#fff}.wm button[aria-pressed=true][data-c=y]{background:#f2b632;border-color:#f2b632}.wm button[aria-pressed=true][data-c=r]{background:#e8243a;border-color:#e8243a;color:#fff}.wm button[aria-pressed=true][data-c=st]{background:#555;border-color:#555;color:#fff}
+.wf{display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.wf .btn{flex:2;min-height:60px;font-size:20px}.wf .btn.light{flex:1;font-size:17px;padding:0 8px}
+.hlst{display:grid;gap:6px;margin-top:12px}.hlst div{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.hlst button{min-width:44px;min-height:44px;border:0;background:none;color:var(--r);font-size:18px;cursor:pointer}
+.hf{display:grid;gap:10px}.hf input[type=text]{width:100%;box-sizing:border-box;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:18px}
+.hf label.l{display:grid;gap:4px;font-weight:600}
+.bkup{border-left:5px solid #e0a800;background:#fff8e6;border-radius:10px;padding:12px;margin-top:12px;display:grid;gap:8px}
 </style>
 </head>
 <body data-page="hisab">
@@ -183,7 +217,8 @@
   <p>তালিকার কতজন আসলে এলাকায় আছেন, কোন পাড়ায় কতজনের বাড়িতে যাওয়া হলো, জিততে আর কত ভোট লাগবে — প্রতিদিনের হিসাব এক জায়গায়।</p>
 </div></header>
 <main class="wrap">
-  <div class="note" style="margin-top:16px"><i data-i="lock"></i> <b>তালিকা আর চিহ্ন শুধু এই মোবাইলে থাকে</b> — আমাদের কাছে বা ইন্টারনেটে কোথাও যায় না। কর্মীকে দিতে চাইলে নিচের “ভাগ করুন” দিয়ে ফাইল পাঠান।</div>
+
+  <div class="demo" id="demobar" hidden><span><b>👀 এটা নমুনা।</b> সব নাম, বাড়ি ও সংখ্যা কাল্পনিক। যা খুশি চেপে দেখুন — কিছুই সেভ হবে না, আপনার আসল তালিকাও ঠিক থাকবে।</span><a class="btn" href="hisab.html">নমুনা বন্ধ করে নিজের তালিকা দিন</a></div>
 
   <div class="form" style="margin-top:16px">
     <div class="box" id="loadbox">
@@ -191,6 +226,7 @@
       <div id="whobox" hidden>
         <div class="who"><div><b id="wn"></b><div class="hint" id="wd" style="margin:0"></div></div><span class="wpill" id="wt"></span></div>
       </div>
+      <a class="btn" id="demogo" href="hisab.html?demo=1" style="width:100%;min-height:60px;box-sizing:border-box;margin-bottom:12px;background:#fff3c4;color:#2a2200;border:2px solid #f2b632" hidden>👀 আগে নমুনা দেখুন</a>
       <label class="drop" id="drop" style="margin-top:10px">
         <span style="font-size:36px"><i data-i="folder"></i></span>
         <b id="dropb">ইসির ভোটার তালিকার PDF বা Excel দিন</b>
@@ -199,10 +235,37 @@
       </label>
       <div class="vfiles" id="vfiles" hidden></div>
       <p class="stat" id="st" role="status"></p>
+      <div class="start2" id="start2" hidden>
+        <button type="button" class="btn light" id="hopen">✍️ ফাইল নেই? হাতে লিখে শুরু করুন</button>
+        <a class="lnk" href="niyom.html#voterlist">ভোটার তালিকা কোথায় পাবেন?</a>
+      </div>
+    </div>
+
+  <div class="note" id="privn" style="margin:0"><i data-i="lock"></i> <b>তালিকা আর চিহ্ন শুধু এই মোবাইলে থাকে</b> — আমাদের কাছে বা ইন্টারনেটে কোথাও যায় না। কর্মীকে দিতে চাইলে নিচের “ভাগ করুন” দিয়ে ফাইল পাঠান।</div>
+    <div class="box" id="handbox" hidden>
+      <h3 style="font-size:20px">✍️ হাতে ভোটার যোগ করুন</h3>
+      <p class="hint" style="margin-top:0">একটি বাড়ির নাম লিখুন, তারপর সেই বাড়ির ভোটারদের একে একে যোগ করুন। বাড়ির নাম থেকে যাবে, শুধু মানুষের নাম বদলাবেন।</p>
+      <form class="hf" id="hf" autocomplete="off">
+        <div class="two">
+          <label class="l">বাড়ির নাম<input type="text" id="hh" placeholder="যেমন: মিয়া বাড়ি" required></label>
+          <label class="l">পাড়া বা গ্রাম<input type="text" id="har" placeholder="যেমন: পূর্ব পাড়া" required></label>
+        </div>
+        <label class="l">ভোটারের নাম<input type="text" id="hn" placeholder="যেমন: করিম মিয়া" required></label>
+        <label class="l">পিতা বা স্বামীর নাম <small style="font-weight:400">(জানা থাকলে — আত্মীয় মেলাতে লাগে)</small><input type="text" id="hfa"></label>
+        <div class="two">
+          <fieldset><legend>পুরুষ না নারী?</legend><div class="chips"><label><input type="radio" name="hg" value="পুরুষ" checked><span>পুরুষ</span></label><label><input type="radio" name="hg" value="নারী"><span>নারী</span></label></div></fieldset>
+          <label class="l">বয়স <small style="font-weight:400">(আনুমানিক, না দিলেও চলে)</small><input type="text" inputmode="numeric" id="hag" maxlength="3"></label>
+        </div>
+        <button type="submit" class="btn">＋ যোগ করুন</button>
+      </form>
+      <p class="stat" id="hst" role="status"></p>
+      <div class="hlst" id="hlst"></div>
+      <p class="tiny">পরে ইসির তালিকা পেলে ওপরের “হাতে লেখা” অংশটি ✕ চেপে বাদ দিন, নইলে একই মানুষ দুইবার গোনা হবে।</p>
     </div>
 
     <div class="box" id="menubox" hidden>
-      <h3 style="font-size:20px">কী করতে চান?</h3>
+      <button type="button" class="wgo" id="wgo"><span>🚶</span><i style="font-style:normal"><b>বাড়ি বাড়ি যাওয়া শুরু করুন</b><small id="wgot">একটা একটা করে বাড়ি আসবে, শুধু রঙে চাপ দিন</small></i></button>
+      <h3 style="font-size:20px">আর কী করতে চান?</h3>
       <div class="menu">
         <button type="button" data-go="fambox"><span>🏠</span><b>বাড়ি ধরে ভোটার</b><small>কোন বাড়িতে কতজন, কে প্রধান</small></button>
         <button type="button" data-go="listbox"><span>🔍</span><b>ভোটার খুঁজে চিহ্ন দিন</b><small>সবুজ · হলুদ · লাল</small></button>
@@ -212,6 +275,8 @@
         <button type="button" data-go="pagebox"><span>👥</span><b>পাতা প্রধান</b><small>প্রতি ৩০ জনে একজন কর্মী</small></button>
         <button type="button" data-go="relbox"><span>🤝</span><b>আত্মীয় দিয়ে বলান</b><small>সমর্থকের মাধ্যমে পরিবার</small></button>
         <button type="button" data-go="issbox"><span>📢</span><b>এলাকার দাবি</b><small>মানুষ কী চায়</small></button>
+        <button type="button" data-go="repbox"><span>📨</span><b>আজকের রিপোর্ট</b><small>হোয়াটসঅ্যাপে পাঠান, কপি রাখুন</small></button>
+        <button type="button" id="hopen2"><span>✍️</span><b>হাতে ভোটার যোগ</b><small>তালিকায় নেই এমন কেউ</small></button>
       </div>
     </div>
 
@@ -248,6 +313,15 @@
       <h3><i>৫</i>আজকের কৌশল</h3>
       <p class="hint" style="margin-top:0">আপনার তালিকা আর কর্মীদের দেওয়া চিহ্ন দেখে নিজে থেকে তৈরি — প্রতিদিন বদলায়। “দেখুন” চাপলে সেই ভোটার বা বাড়িগুলো খুলবে।</p>
       <ul class="tips strat" id="strat"></ul>
+    </div>
+
+    <div class="box" id="repbox" hidden>
+      <h3>📨 আজকের রিপোর্ট</h3>
+      <div class="kpis" id="repk"></div>
+      <ul class="tips" id="repw"></ul>
+      <div class="bulk"><a class="btn wa" id="repgo" target="_blank" rel="noopener">হোয়াটসঅ্যাপে রিপোর্ট পাঠান</a></div>
+      <p class="tiny">রিপোর্টে শুধু সংখ্যা যায় — কোনো ভোটারের নাম বা রং যায় না।</p>
+      <div class="bkup"><b>💾 মোবাইল হারালে বা নষ্ট হলে?</b><span id="bkt"></span><button type="button" class="btn light" id="bkb">পুরো হিসাবের কপি রাখুন</button><p class="stat" id="bks" style="font-size:16px"></p></div>
     </div>
 
     <div class="box" id="fambox" hidden>
@@ -380,13 +454,20 @@
   </div>
 </main>
 <div id="vp-end"></div>
+<div id="walk" hidden role="dialog" aria-modal="true" aria-label="বাড়ি বাড়ি যাওয়া">
+  <div class="wh"><div><button type="button" id="wx" aria-label="বন্ধ করুন">✕ শেষ</button><select id="wa" aria-label="এলাকা বা পাড়া"></select></div><div><span id="wc"></span></div><div class="wpr" style="display:block"><i id="wpi"></i></div></div>
+  <div class="wb" id="wbd"><div id="wbo"></div></div>
+  <div class="wf"><button type="button" class="btn light" id="wp">← আগের</button><button type="button" class="btn" id="wn2">পরের বাড়ি →</button></div>
+</div>
 <div id="sheet"></div>
-<script src="assets/site.js?v=21"></script>
-<script src="assets/voterlist.js?v=7"></script>
+<script src="assets/site.js?v=22"></script>
+<script src="assets/voterlist.js?v=8"></script>
 <script src="assets/voterrel.js?v=8"></script>
 <script>
 {
 let rows = [], marks = {}, cand = {}, shown = 15;
+const DEMO = /[?&]demo\b/.test(location.search);
+if (DEMO) { const mem = {}; VL.store = { get: async k => mem[k], set: async (k, v) => { mem[k] = v; }, del: async k => { delete mem[k]; } }; }   // the sample never touches the real list on the phone
 const K = r => r.__k || (r.__k = VL.key(r));
 const num = s => parseInt(VL.toEn(s || ""), 10);
 const fmt = n => bn(Math.round(n).toLocaleString("en-IN"));
@@ -399,6 +480,12 @@ let saveT;
 function saveMarks() { clearTimeout(saveT); saveT = setTimeout(() => VL.store.set("marks", marks).catch(() => status("st", "চিহ্ন সেভ করা গেল না — ব্রাউজারের জায়গা দেখুন।", false)), 250); }
 
 async function init() {
+  if (DEMO) {
+    $("demobar").hidden = false; $("loadbox").hidden = $("privn").hidden = true;
+    try { await new Promise((ok, no) => { const j = document.createElement("script"); j.src = "assets/demolist.js?v=1"; j.onload = ok; j.onerror = no; document.head.append(j); }); }
+    catch (e) { $("loadbox").hidden = false; status("st", "নমুনা আনা গেল না — ইন্টারনেট দেখে আবার চেষ্টা করুন।", false); render(); return; }
+    rows = VPDEMO.rows; cand = VPDEMO.cand; marks = VPDEMO.marks(K); render(); return;
+  }
   const [s, m] = await Promise.all([VL.store.get("list"), VL.store.get("marks")]);
   marks = m || {};
   if (s && s.rows && s.rows.length) {
@@ -418,8 +505,8 @@ async function init() {
 function render() {
   G = null;
   const has = rows.length > 0;
-  ["menubox","sumbox","areabox","segbox","stratbox","fambox","pagebox","relbox","issbox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
-  $("whobox").hidden = !has;
+  ["menubox","sumbox","areabox","segbox","stratbox","repbox","fambox","pagebox","relbox","issbox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
+  $("whobox").hidden = !has; $("start2").hidden = $("demogo").hidden = has; if (has && !handOpen) $("handbox").hidden = true;
   $("dropb").textContent = has ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
   VL.fileBox($("vfiles"), rows,
     async src => { rows = rows.filter(x => (x.src || "") !== src); await VL.store.set("list", { rows: rows.map(clean), at: Date.now(), cand }).catch(() => {}); status("st", "✓ ফাইলটি বাদ দেওয়া হয়েছে — মোট " + fmt(rows.length) + " জন", true); render(); },
@@ -431,7 +518,7 @@ function render() {
   $("wt").textContent = "মোট " + fmt(rows.length) + " জন";
   const opts = '<option value="">সব এলাকা</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join("");
   ["fa","xa","ffa","da","pga","isa"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
-  workers(); summary(); areaTable(); segments(); strategy(); fams(); pages(); rels(); issues(); list(); day();
+  workers(); summary(); areaTable(); segments(); strategy(); report(); fams(); pages(); rels(); issues(); list(); day();
 }
 
 // ---- phase (vote date) ----
@@ -447,6 +534,7 @@ function workers() {
 }
 // ---- age ----
 function age(r) {
+  if (!r.d && r.ag) return +r.ag;   // hand-written voter: age as told, no birth date is made up
   const m = VL.toEn(r.d || "").match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/); if (!m) return null;
   const v = new Date(PH[phase()].vote), a = v.getFullYear() - +m[3] - ((v.getMonth() + 1 < +m[2] || (v.getMonth() + 1 === +m[2] && v.getDate() < +m[1])) ? 1 : 0);
   return a >= 17 && a < 120 ? a : null;
@@ -476,7 +564,7 @@ function summary() {
   // forecast: green mostly vote for you, yellow about half, unknown a fair share; turnout applied to all
   const T = t / 100, seenP = o.real ? o.seen / o.real : 0;
   const est = Math.round(T * (o.g * 0.95 + o.y * 0.5 + o.r * 0.05 + o.u / c)), lo = Math.round(T * (o.g * 0.85 + o.y * 0.3 + o.u * 0.6 / c)), hi = Math.round(T * (o.g + o.y * 0.7 + o.r * 0.1 + o.u * 1.4 / c));
-  const lvl = est >= half ? ["g", "ভালো অবস্থান", "এভাবে চললে জয়ের সম্ভাবনা বেশি।"] : est >= eq * 1.15 ? ["y", "এগিয়ে, তবে নিশ্চিত নয়", "হলুদ ভোটারদের সবুজ করতে পারলে জয় নিশ্চিত হবে।"] : ["r", "কঠিন — আরও কাজ দরকার", "এখনো অনেক ভোটারের কাছে যাওয়া বাকি বা হলুদ-লাল বেশি।"];
+  const lvl = est >= half ? ["g", "ভালো অবস্থান", "এভাবে চললে জয়ের সম্ভাবনা বেশি।"] : est >= eq * 1.15 ? ["y", "এগিয়ে, তবে নিশ্চিত নয়", "হলুদ ভোটারদের সবুজ করতে পারলে জয়ের সম্ভাবনা অনেক বাড়বে।"] : ["r", "কঠিন — আরও কাজ দরকার", "এখনো অনেক ভোটারের কাছে যাওয়া বাকি বা হলুদ-লাল বেশি।"];
   const gain = Math.round(T * o.y * 0.45);
   const fc = seenP < 0.05 ? '<div class="fc"><b>🔮 জয়ের পূর্বাভাস</b><p>অন্তত ' + fmt(Math.ceil(o.real * 0.05)) + ' জন ভোটারের বাড়িতে গিয়ে চিহ্ন দিলে এখানে পূর্বাভাস দেখাবে।</p></div>'
     : '<div class="fc ' + lvl[0] + '"><b>🔮 জয়ের পূর্বাভাস: ' + lvl[1] + '</b><div class="fcn">আপনি পেতে পারেন প্রায় <strong>' + fmt(est) + '</strong> ভোট <small>(' + fmt(lo) + ' থেকে ' + fmt(hi) + ')</small></div>' +
@@ -558,7 +646,7 @@ function setMark(r, patch) {
   if (el) { const open = el.querySelector("details") && el.querySelector("details").open, tmp = document.createElement("div"); tmp.innerHTML = rowHTML(r); if (open) tmp.firstChild.querySelector("details").open = true; el.replaceWith(tmp.firstChild); }
   summary(); areaTable(); later();
 }
-let lt; function later() { clearTimeout(lt); lt = setTimeout(() => { segments(); strategy(); fams(true); day(); }, 400); }
+let lt; function later() { clearTimeout(lt); lt = setTimeout(() => { segments(); strategy(); report(); fams(true); day(); }, 400); }
 $("vlist").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const r = byKey(b.closest(".vr").dataset.k); if (!r) return;
@@ -768,7 +856,7 @@ function simBox(h, gr) {
     '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">তালিকায় নেই? অন্য বাড়ি খুঁজে এক করুন</button></div></div></details>';
 }
 $("fams").addEventListener("toggle", e => { const d = e.target.closest && e.target.closest("details.simh"); if (d) simOpen = d.open ? d.dataset.sim : (simOpen === d.dataset.sim ? "" : simOpen); }, true);
-function markMany(list, c) { const now = Date.now(); list.forEach(r => { const k = K(r), o = marks[k] || {}; if (isAway(o)) return; marks[k] = Object.assign({}, o, { c, t: now, seen: now, nv: (o.nv || 0) + 1 }); }); saveMarks(); summary(); fams(true); clearTimeout(raT); raT = setTimeout(() => { areaTable(); segments(); strategy(); list_(); day(); }, 60); }
+function markMany(list, c) { const now = Date.now(); list.forEach(r => { const k = K(r), o = marks[k] || {}; if (isAway(o)) return; marks[k] = Object.assign({}, o, { c, t: now, seen: now, nv: (o.nv || 0) + 1 }); }); saveMarks(); summary(); fams(true); clearTimeout(raT); raT = setTimeout(() => { areaTable(); segments(); strategy(); report(); list_(); day(); }, 60); }
 const list_ = () => list(true);
 $("fams").addEventListener("click", e => {
   const gr = graph(), b = e.target.closest("button"); if (!b) return;
@@ -937,22 +1025,24 @@ $("file").addEventListener("change", async e => {
 
 // ---- share with workers ----
 const clean = r => { const o = {}; for (const k in r) if (k !== "__k" && r[k]) o[k] = r[k]; return o; };
-$("xp").addEventListener("click", async () => {
-  const xa = $("xa").value, xw = $("xwk").value, part = rows.filter(r => (!xa || r.ar === xa) && (!xw || mk(r).w === xw)), keys = new Set(part.map(K)), mm = {};
-  if (!part.length) { status("xst", "এই বাছাইয়ে কোনো ভোটার নেই।", false); return; }
+$("xp").addEventListener("click", () => sendFile($("xa").value, $("xwk").value, pick("xw") === "l", "xst"));
+async function sendFile(xa, xw, full, out) {
+  const part = rows.filter(r => (!xa || r.ar === xa) && (!xw || mk(r).w === xw)), keys = new Set(part.map(K)), mm = {};
+  if (!part.length) { status(out, "এই বাছাইয়ে কোনো ভোটার নেই।", false); return false; }
   const gr = graph(); part.forEach(r => { const h = gr.houseOf[r.__i]; if (h) keys.add("h|" + h); });
   Object.keys(marks).forEach(k => { if (keys.has(k)) mm[k] = marks[k]; });
   if (marks.hx) mm.hx = marks.hx;   // the same house joins for the worker
   const data = { t: "voteprochar-hisab", v: 1, at: Date.now(), area: xa, marks: mm };
-  if (pick("xw") === "l") { data.rows = part.map(clean); data.cand = cand; }
+  if (full) { data.rows = part.map(clean); data.cand = cand; }
   const d = new Date(), stamp = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getHours() + d.getMinutes();
   const name = "vote-hisab-" + (xa ? "area" + ([...new Set(rows.map(r => r.ar).filter(Boolean))].indexOf(xa) + 1) + "-" : "") + (xw ? "worker-" : "") + stamp + ".json";
   const blob = new Blob([JSON.stringify(data)], { type: "application/json" }), file = new File([blob], name, { type: "application/json" });
   try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার হিসাব" }); status("xst", "✓ ফাইল পাঠানো হয়েছে", true); }
-    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); status("xst", "✓ ফাইল সেভ হয়েছে — হোয়াটসঅ্যাপে পাঠাতে পারেন", true); }
-  } catch (e) { if (!(e && e.name === "AbortError")) status("xst", "ফাইল পাঠানো গেল না।", false); }
-});
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার হিসাব" }); status(out, "✓ ফাইল পাঠানো হয়েছে", true); }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); status(out, "✓ ফাইল সেভ হয়েছে — হোয়াটসঅ্যাপে পাঠাতে পারেন", true); }
+    return true;
+  } catch (e) { if (!(e && e.name === "AbortError")) status(out, "ফাইল পাঠানো গেল না।", false); return false; }
+}
 $("xi").addEventListener("change", async e => {
   let added = 0, upd = 0, newRows = 0;
   for (const f of e.target.files) {
@@ -1188,6 +1278,117 @@ function issues() {
 $("isa").addEventListener("change", issues);
 function smsLink(ph, msg) { const d = VL.toEn(ph || "").replace(/[^\d+]/g, ""); return d ? "sms:" + d + "?body=" + encodeURIComponent(msg) : ""; }
 VP.voice($("q")); VP.voice($("ffq"));
+// ================= হাতে ভোটার যোগ =================
+const HAND = "হাতে লেখা";
+var handOpen = false;
+const openHand = () => { handOpen = true; $("handbox").hidden = false; handList(); $("handbox").scrollIntoView({ behavior: "smooth", block: "start" }); };
+$("hopen").addEventListener("click", openHand); $("hopen2").addEventListener("click", openHand);
+function handList() {
+  const l = rows.filter(r => r.hid).slice(-8).reverse();
+  $("hlst").innerHTML = l.map(r => '<div><span><b>' + esc(r.n) + '</b> <small>' + esc([r.a, r.ag && bn(r.ag) + " বছর"].filter(Boolean).join(" · ")) + '</small></span><button type="button" data-hd="' + esc(r.hid) + '" aria-label="' + esc(r.n) + ' বাদ দিন">✕</button></div>').join("");
+}
+$("hf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const g = id => $(id).value.normalize("NFC").replace(/\s+/g, " ").trim();
+  let h = g("hh"); const ar = g("har"), n = g("hn"), f = g("hfa"), ag = parseInt(VL.toEn(g("hag")), 10);
+  if (!h || !ar || !n) return;
+  if (!/(বাড়ি|বাড়ী|ভিলা|মঞ্জিল|কুটির|হাউস)/.test(h.replace(/ড\u09BC/g, "ড়"))) h += " বাড়ি";
+  const gd = pick("hg"), dup = rows.some(r => norm(r.n) === norm(n) && norm(r.f || "") === norm(f) && r.g === gd);
+  if (dup && !confirm("“" + n + "” নামে একজন আগেই তালিকায় আছেন। তবু যোগ করবেন?")) return;
+  if (ag && (ag < 18 || ag > 119)) { status("hst", "বয়স ১৮ বা বেশি হতে হবে।", false); $("hag").focus(); return; }
+  const r = { n, g: gd, a: h + ", " + ar, ar, src: HAND, hid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+  if (f) r.f = f; if (ag) r.ag = ag;
+  rows.push(r);
+  try { await VL.store.set("list", { rows: rows.map(clean), at: Date.now(), cand }); } catch (x) { rows.pop(); status("hst", "সেভ করা গেল না — মোবাইলের জায়গা দেখুন।", false); return; }
+  $("hh").value = h; $("hn").value = ""; $("hag").value = ""; $("hn").focus();
+  render(); handList();
+  status("hst", "✓ " + n + " যোগ হয়েছেন — " + h + ", মোট " + bn(rows.filter(x => x.hid && x.a === r.a).length) + " জন", true);
+});
+$("hlst").addEventListener("click", async e => {
+  const b = e.target.closest("[data-hd]"); if (!b) return;
+  const r = rows.find(x => x.hid === b.dataset.hd); if (!r || !confirm("“" + r.n + "” বাদ দেবেন?")) return;
+  delete marks[K(r)]; saveMarks(); rows = rows.filter(x => x !== r);
+  await VL.store.set("list", { rows: rows.map(clean), at: Date.now(), cand }).catch(() => {});
+  render(); handList(); status("hst", "✓ বাদ দেওয়া হয়েছে", true);
+});
+
+// ================= আজকের রিপোর্ট ও কপি =================
+const today0 = () => new Date().setHours(0, 0, 0, 0);
+function report() {
+  if (!rows.length) return;
+  const t0 = today0(), o = count(rows), td = rows.filter(r => { const m = mk(r); return m.seen >= t0 && m.c && !isAway(m); }), c = count(td), fresh = td.filter(r => (mk(r).nv || 1) === 1).length;
+  const left = daysTo(PH[phase()].vote), goal = left > 0 ? Math.ceil((o.u + fresh) / left) : 0;
+  const kp = (cls, l, v, s2) => '<div class="kpi ' + cls + '"><span>' + l + '</span><strong>' + v + '</strong>' + (s2 ? '<small>' + s2 + '</small>' : '') + '</div>';
+  $("repk").innerHTML = kp("", "আজ কথা হয়েছে", fmt(td.length) + " জন", goal ? "আজকের লক্ষ্য " + fmt(goal) + " জন" : "") + kp("g", "🟢 সবুজ", fmt(c.g), "") + kp("y", "🟡 হলুদ", fmt(c.y), "") + kp("r", "🔴 লাল", fmt(c.r), "");
+  const by = {}; td.forEach(r => { const w = mk(r).w; if (w) by[w] = (by[w] || 0) + 1; });
+  const ws = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  const L = [!td.length ? "আজ এখনো কোনো চিহ্ন দেওয়া হয়নি।" : goal && fresh >= goal ? "<b>✓ আজকের লক্ষ্য পূরণ হয়েছে!</b>" : goal ? "আজকের লক্ষ্যে পৌঁছাতে নতুন আরও <b>" + fmt(goal - fresh) + " জন</b> বাকি।" : ""];
+  ws.forEach(([w, n]) => L.push("<b>" + esc(w) + "</b>-এর দায়িত্বের " + fmt(n) + " জনের সাথে আজ কথা হয়েছে"));
+  $("repw").innerHTML = L.filter(Boolean).map(x => "<li>" + x + "</li>").join("");
+  const half = Math.floor(Math.round(o.real * +pick("to") / 100) / 2) + 1;
+  const msg = ["📨 আজকের রিপোর্ট" + (DEMO ? " (নমুনা)" : "") + " — " + new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long" }), cand.n || "", "", "আজ কথা হয়েছে: " + fmt(td.length) + " জন" + (goal ? " (লক্ষ্য " + fmt(goal) + ")" : ""), "🟢 " + fmt(c.g) + "  🟡 " + fmt(c.y) + "  🔴 " + fmt(c.r)].concat(ws.length ? [""].concat(ws.map(([w, n]) => "• " + w + ": " + fmt(n) + " জন")) : [], ["", "এ পর্যন্ত মোট: " + fmt(o.seen) + " / " + fmt(o.real) + " জন", "নিশ্চিত সমর্থক: " + fmt(o.g) + " (লক্ষ্য " + fmt(half) + ")", left > 0 ? "ভোটের আর " + bn(left) + " দিন" : ""]).filter((x, i, a) => x || (i && a[i - 1])).join("\n");
+  $("repgo").href = "https://wa.me/?text=" + encodeURIComponent(msg.trim());
+  let bk = 0; try { bk = +localStorage.getItem("vp-hisab-bk") || 0; } catch (e) {}
+  const nw = Object.values(marks).filter(m => (m.t || 0) > bk).length;
+  $("bkt").innerHTML = DEMO ? "আসল তালিকা দিলে এখান থেকে পুরো হিসাবের একটি কপি নিজের হোয়াটসঅ্যাপে বা অন্য মোবাইলে রাখতে পারবেন।" : (bk ? "শেষ কপি: <b>" + ago(bk) + "</b>। " + (nw ? "এরপর " + fmt(nw) + "টি নতুন চিহ্ন হয়েছে — আবার কপি রাখুন।" : "নতুন কিছু বদলায়নি।") : "সব হিসাব শুধু এই মোবাইলে আছে। প্রতিদিন একটি কপি নিজের হোয়াটসঅ্যাপে বা বিশ্বস্ত কারও মোবাইলে রাখুন।") + " ফেরত আনতে: “কর্মীর ফাইল যোগ করুন”। কপিতে ভোটারের নাম থাকে, তাই অন্য কাউকে দেবেন না।";
+  $("bkb").disabled = DEMO;
+}
+$("bkb").addEventListener("click", async () => { if (await sendFile("", "", true, "bks")) { try { localStorage.setItem("vp-hisab-bk", String(Date.now())); } catch (e) {} report(); } });
+
+// ================= বাড়ি বাড়ি যাওয়া: one house at a time, big buttons =================
+let WL = [], wi = 0, wOpen = false, wDirty = false;
+function walkList(sel) {
+  const gr = graph(), byP = {}, L = [];
+  gr.houses.forEach(h => { const m = h.list.map(i => rows[i]); L.push({ name: h.name, para: h.para || h.ar || "", ar: h.ar || "", head: h.headMan ? rows[h.head] : null, m }); });
+  // voters whose address has no house name: small groups of the same place, so nobody is missed
+  const lone = {}; rows.forEach(r => { if (gr.houseOf[r.__i] == null) { const a = String(r.a || "").split(",")[0].trim() || r.ar || ""; (lone[a] = lone[a] || []).push(r); } });
+  Object.entries(lone).forEach(([a, l]) => { for (let i = 0; i < l.length; i += 8) L.push({ name: a || "বাড়ির নাম নেই", para: a, ar: l[i].ar || "", head: null, lone: true, m: l.slice(i, i + 8) }); });
+  const todo = x => x.m.filter(r => !mk(r).c && !isAway(mk(r))).length;
+  L.forEach(x => { x.u = todo(x); byP[x.para] = (byP[x.para] || 0) + x.u; });
+  return { byP, list: L.filter(x => x.u && (!sel || x.para === sel)).sort((a, b) => byP[b.para] - byP[a.para] || (a.para < b.para ? -1 : a.para > b.para ? 1 : 0) || (!!a.lone - !!b.lone) || b.u - a.u) };
+}
+function walkShow() {
+  const n = WL.length, x = WL[wi], done = WL.filter(h => h.m.every(r => mk(r).c || isAway(mk(r)))).length;
+  $("wpi").style.width = (n ? done * 100 / n : 100) + "%";
+  $("wc").innerHTML = n ? '<b>' + (wi < n ? bn(wi + 1) + " নম্বর বাড়ি" : "শেষ") + '</b> · ' + bn(n) + 'টির মধ্যে ' + bn(done) + 'টি শেষ' : "";
+  $("wp").disabled = wi === 0; $("wn2").textContent = !x ? "বন্ধ করুন" : wi === n - 1 ? "শেষ করুন" : "পরের বাড়ি →";
+  if (!x) { $("wbo").innerHTML = '<div style="text-align:center;padding:40px 10px"><div style="font-size:64px">' + (n && n === done ? "🎉" : "🏁") + '</div><h2>' + (n ? "এই তালিকার শেষে চলে এসেছেন" : "এখানে কোনো বাড়ি বাকি নেই") + '</h2><p style="font-size:18px">' + (n - done > 0 ? bn(n - done) + 'টি বাড়ি এখনো বাকি — পরে আবার খুললে সেগুলোই আগে আসবে।' : 'ওপর থেকে অন্য পাড়া বেছে নিন, অথবা হলুদ ভোটারদের কাছে আবার যান।') + '</p></div>'; return; }
+  const btn = (r, c, l, on) => '<button type="button" data-c="' + c + '" aria-pressed="' + !!on + '" aria-label="' + esc(r.n) + ' ' + l + '">' + l + '</button>';
+  $("wbo").innerHTML = '<h2>' + (x.lone ? "📍 " : "🏠 ") + esc(x.name) + '</h2><p class="sub2">' + esc([x.para !== x.name && x.para, bn(x.m.length) + " জন ভোটার", x.head && "প্রধান: " + x.head.n].filter(Boolean).join(" · ")) + '</p>' +
+    (x.lone || x.m.length < 2 ? "" : '<div class="wall" role="group" aria-label="বাড়ির সবাইকে একসাথে"><button type="button" data-all="g">🟢<br>সবাই আমার</button><button type="button" data-all="y">🟡<br>সবাই ভাবছে</button><button type="button" data-all="r">🔴<br>সবাই কঠিন</button></div>') +
+    x.m.map((r, i) => { const m = mk(r), a = isAway(m); return '<div class="wm ' + (a ? "st" : m.c || "") + '" data-i="' + i + '"><div><b>' + esc(r.n) + '</b><small>' + esc([r.s && bn(r.s) + " নং", age(r) != null && bn(age(r)) + " বছর", r.f && (r.g === "নারী" ? "পিতা/স্বামী: " : "পিতা: ") + r.f].filter(Boolean).join(" · ")) + '</small></div><div role="group">' + btn(r, "g", "🟢 আমার", !a && m.c === "g") + btn(r, "y", "🟡 ভাবছে", !a && m.c === "y") + btn(r, "r", "🔴 কঠিন", !a && m.c === "r") + btn(r, "st", "এলাকায় নেই", a) + '</div></div>'; }).join("");
+}
+function walkMark(r, c) {
+  const k = K(r), o = marks[k] || {}, now = Date.now(), m = Object.assign({}, o, { t: now });
+  if (c === "st") { if (m.st) delete m.st; else m.st = "moved"; }
+  else if (!o.st && o.c === c) delete m.c;
+  else { delete m.st; m.c = c; m.nv = (o.nv || 0) + (o.seen && now - o.seen < 36e5 ? 0 : 1); m.seen = now; }
+  marks[k] = m; wDirty = true;
+}
+function walkOpen(sel) {
+  const w = walkList(sel || ""); WL = w.list; wi = 0;
+  if (!wOpen) {
+    const ps = Object.entries(w.byP).filter(p => p[1]).sort((a, b) => b[1] - a[1]);
+    $("wa").innerHTML = '<option value="">সব পাড়া</option>' + ps.map(p => '<option value="' + esc(p[0]) + '">' + esc(p[0] || "অন্যান্য") + ' — ' + bn(p[1]) + ' জন বাকি</option>').join("");
+    wOpen = true; $("walk").hidden = false; document.documentElement.style.overflow = "hidden"; history.pushState({ walk: 1 }, ""); $("wx").focus();
+  }
+  walkShow(); $("wbd").scrollTop = 0;
+}
+function walkClose() { if (!wOpen) return; wOpen = false; $("walk").hidden = true; document.documentElement.style.overflow = ""; if (wDirty) { wDirty = false; saveMarks(); renderAll(); report(); } }
+$("wgo").addEventListener("click", () => walkOpen(""));
+$("wa").addEventListener("change", e => walkOpen(e.target.value));
+$("wx").addEventListener("click", () => history.back());
+window.addEventListener("popstate", walkClose);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && wOpen) history.back(); });
+$("wp").addEventListener("click", () => { if (wi > 0) { wi--; walkShow(); $("wbd").scrollTop = 0; } });
+$("wn2").addEventListener("click", () => { if (wi >= WL.length) { history.back(); return; } wi++; walkShow(); $("wbd").scrollTop = 0; });
+$("wbo").addEventListener("click", e => {
+  const b = e.target.closest("button"), x = WL[wi]; if (!b || !x) return;
+  if (b.dataset.all) x.m.forEach(r => { const m = mk(r); if (!isAway(m) && m.c !== b.dataset.all) walkMark(r, b.dataset.all); });
+  else walkMark(x.m[+b.closest(".wm").dataset.i], b.dataset.c);
+  saveMarks(); walkShow();
+});
+
 init();
 }
 </script>
