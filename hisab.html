@@ -129,6 +129,14 @@
 .hsug .sgb{display:flex;gap:8px;flex-wrap:wrap}
 .hsug .sgb .btn{min-height:44px}
 .hvar{font-size:13.5px;color:var(--mut);margin-top:6px}
+.simh{margin-top:10px;border:2px solid #f0dca0;background:#fffbea;border-radius:12px}
+.simh>summary{cursor:pointer;padding:10px 12px;font-size:15px;list-style:none;min-height:24px}
+.simh>summary::-webkit-details-marker{display:none}
+.simh[open]>summary{border-bottom:1px dashed #e6cf8f}
+.simb{display:grid;gap:10px;padding:10px 12px}
+.sim1{display:grid;gap:6px;border-bottom:1px dashed #eee1b5;padding-bottom:10px}
+.sim1 small{color:var(--mut)}.sim1 .why{display:block;font-size:13px}
+.sim1 .sgb{display:flex;gap:8px;flex-wrap:wrap}.sim1 .btn{min-height:44px;padding:0 14px}
 .hvar b{color:#333}
 .lnk{border:0;background:none;color:var(--g);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
 .hvar .jl{display:grid;gap:6px;margin-top:6px}
@@ -375,7 +383,7 @@
 <div id="sheet"></div>
 <script src="assets/site.js?v=20"></script>
 <script src="assets/voterlist.js?v=7"></script>
-<script src="assets/voterrel.js?v=7"></script>
+<script src="assets/voterrel.js?v=8"></script>
 <script>
 {
 let rows = [], marks = {}, cand = {}, shown = 15;
@@ -618,7 +626,8 @@ function houseApart(a, b) { const x = hx(); x.t = Date.now(); const gr = graph()
   if (rb) ra.forEach(p => rb.forEach(q => x.apart.push([p, q])));
   else { ra.forEach((p, i) => ra.forEach((q, j) => { if (i < j) x.apart.push([p, q]); })); x.merge = x.merge.filter(m => !(ra.includes(m[0]) && ra.includes(m[1]))); }
   G = null; saveMarks(); renderAll(); }
-function renderAll() { summary(); areaTable(); segments(); strategy(); fams(true); pages(true); rels(true); issues(); list(true); day(); }
+// what the user is looking at first, the rest a moment later so a tap answers at once
+let raT; function renderAll() { summary(); fams(true); clearTimeout(raT); raT = setTimeout(() => { areaTable(); segments(); strategy(); pages(true); rels(true); issues(); list(true); day(); }, 60); }
 const stc = r => { const m = mk(r); return isAway(m) ? "a" : (m.c || ""); };
 const dot = r => '<span class="dot ' + stc(r) + '"></span>';
 const hm = key => { if (marks["h|" + key]) return marks["h|" + key]; const h = G && G.houseMap[key]; if (h) for (const k of h.raw) if (marks["h|" + k]) return marks["h|" + k]; return {}; };
@@ -688,26 +697,21 @@ function fams(keep) {
         '<input type="text" list="wlist" data-hw="' + esc(h.key) + '" value="' + esc(hmk.w || "") + '" placeholder="কর্মী" aria-label="এই বাড়ির দায়িত্বে কর্মী"></div>' +
         (h.other.length ? '<div class="hvar">একই বাড়ি ধরা হয়েছে (বানান আলাদা): <b>' + h.other.map(esc).join("</b>, <b>") + '</b> <button type="button" class="lnk" data-hsplit="' + esc(h.key) + '">ভুল? আলাদা করুন</button></div>' : '') +
         clanLine(h, gr) + issChips("hi", h.key, hmk.iss) +
-        '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">এই বাড়ি অন্য নামেও লেখা আছে? এক করুন</button></div></div>';
+        simBox(h, gr) + '</div>';
     });
     $("fmore").hidden = list.length <= fshown;
-    const sg = gr.suggest.filter(o => !fa || gr.houseMap[o.a].ar === fa).slice(0, 3);
-    $("hsug").hidden = !sg.length;
-    $("hsug").innerHTML = sg.length ? '<b>এই বাড়িগুলো কি একই বাড়ি?</b> <small>নামের মিল দেখে মনে হচ্ছে — আপনি নিশ্চিত করুন</small>' + sg.map(o => {
-      const A = gr.houseMap[o.a], B = gr.houseMap[o.b];
-      return '<div class="sg"><div>🏠 <b>' + esc(A.name) + '</b> (' + bn(A.list.length) + ' জন) আর 🏠 <b>' + esc(B.name) + '</b> (' + bn(B.list.length) + ' জন)<small>কারণ: ' + o.why.map(esc).join("; ") + ' — দুই নামে লেখা</small></div>' +
-        '<div class="sgb"><button type="button" class="btn" data-sgy="' + esc(o.a) + '" data-b="' + esc(o.b) + '">হ্যাঁ, একই বাড়ি</button><button type="button" class="btn light" data-sgn="' + esc(o.a) + '" data-b="' + esc(o.b) + '">না, আলাদা</button></div></div>';
-    }).join("") + (gr.suggest.length > 3 ? '<small>আরও ' + bn(gr.suggest.length - 3) + 'টি — এগুলো ঠিক করলে পরেরগুলো দেখাবে</small>' : '') : "";
+    $("hsug").hidden = true;
+    const noHouse = rows.filter(r => gr.houseOf[r.__i] == null).length;
+    $("fcnt").textContent = bn(list.length) + "টি বাড়ি, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "") + (noHouse ? " · " + fmt(noHouse) + " জনের ঠিকানায় বাড়ির নাম নেই" : "");
+  } else if (fv === "clan") {
+    $("hsug").hidden = true; $("hsug").innerHTML = "";
     const cs = gr.clanSug.filter(o => !fa || gr.houseMap[o.a].ar === fa).slice(0, 3);
-    if (cs.length) { $("hsug").hidden = false; $("hsug").innerHTML += '<b>এই বাড়িগুলো কি একই গোষ্ঠীর (একই বংশের)?</b> <small>শুধু ভোটার তালিকার নাম-পিতার নাম থেকে পাওয়া প্রমাণ দেখানো হচ্ছে</small>' + cs.map(o => {
+    if (cs.length) { $("hsug").hidden = false; $("hsug").innerHTML = '<b>এই বাড়িগুলো কি একই গোষ্ঠীর (একই বংশের)?</b> <small>শুধু ভোটার তালিকার নাম-পিতার নাম থেকে পাওয়া প্রমাণ দেখানো হচ্ছে</small>' + cs.map(o => {
       const A = gr.houseMap[o.a], B = gr.houseMap[o.b];
       return '<div class="sg"><div><span class="lvl r">হতে পারে</span> 🏠 <b>' + esc(A.name) + '</b> আর 🏠 <b>' + esc(B.name) + '</b><ul class="cl2">' + o.why.map(w => '<li>' + esc(w) + '</li>').join("") + '</ul><small>প্রমাণ দুর্বল, তাই আপনি না বলা পর্যন্ত যোগ করা হয়নি। আপনি এলাকা চেনেন — ঠিক হলে “হ্যাঁ” দিন।</small></div>' +
         '<div class="sgb"><button type="button" class="btn" data-cly="' + esc(o.a) + '" data-b="' + esc(o.b) + '">হ্যাঁ, একই গোষ্ঠী</button><button type="button" class="btn light" data-cln="' + esc(o.a) + '" data-b="' + esc(o.b) + '">না</button></div></div>';
     }).join(""); }
-    const noHouse = rows.filter(r => gr.houseOf[r.__i] == null).length;
-    $("fcnt").textContent = bn(list.length) + "টি বাড়ি, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "") + (noHouse ? " · " + fmt(noHouse) + " জনের ঠিকানায় বাড়ির নাম নেই" : "");
-  } else if (fv === "clan") {
-    $("hsug").hidden = true;
+
     const list = gr.clans.filter(c => !fa || c.ar === fa).map(c => ({ c, m: c.list.map(i => rows[i]) }))
       .filter(x => { x.o = hstat(x.m); return passes(x.o) && (!q || x.c.houses.some(k => VR.nn(gr.houseMap[k].name).includes(q)) || x.m.some(r => VR.nn(r.n).includes(q))); });
     votes = list.reduce((a, x) => a + x.o.real, 0);
@@ -723,7 +727,7 @@ function fams(keep) {
     });
     $("fmore").hidden = list.length <= fshown;
     $("fcnt").textContent = list.length ? bn(list.length) + "টি গোষ্ঠী, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "") :
-      "এখনো কোনো গোষ্ঠী পাওয়া যায়নি। “বাড়ি ধরে” দেখার সময় হলুদ বাক্সে “একই গোষ্ঠী” প্রশ্নের উত্তর দিন, বা বাড়ির কার্ডে “অন্য বাড়ি এই গোষ্ঠীতে যোগ করুন” চাপুন।";
+      "এখনো কোনো গোষ্ঠী পাওয়া যায়নি। পুরুষ ও মহিলা দুই তালিকাই দিলে গোষ্ঠী ভালো পাওয়া যায়। বাড়ির কার্ডে “আত্মীয়-বাড়ি যোগ করুন” চেপেও যোগ করা যায়।";
   } else if (fv === "fam") {
     $("hsug").hidden = true;
     const list = gr.fams.map(ix => ix.map(i => rows[i])).filter(m => (!fa || m.some(r => r.ar === fa)))
@@ -753,7 +757,18 @@ function fams(keep) {
   }
   $("fams").innerHTML = cards.length ? cards.join("") : '<div class="empty">এই বাছাইয়ে কিছু নেই।</div>';
 }
-function markMany(list, c) { const now = Date.now(); list.forEach(r => { const k = K(r), o = marks[k] || {}; if (isAway(o)) return; marks[k] = Object.assign({}, o, { c, t: now, seen: now, nv: (o.nv || 0) + 1 }); }); saveMarks(); summary(); areaTable(); segments(); strategy(); fams(true); list_(); day(); }
+// "মিল আছে এমন বাড়ি": under each house, closed until tapped; joins only when the user says so
+let simOpen = "";
+function simBox(h, gr) {
+  const sim = VR.similar(gr, h.key, hx().apart), open = simOpen === h.key;
+  if (!sim.length) return '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">এই বাড়ি অন্য নামেও লেখা আছে? খুঁজে এক করুন</button></div>';
+  return '<details class="simh" data-sim="' + esc(h.key) + '"' + (open ? " open" : "") + '><summary>🔍 এই নামের মতো আরও <b>' + bn(sim.length) + 'টি বাড়ি</b> আছে — একই বাড়ি কিনা দেখুন</summary>' +
+    '<div class="simb">' + sim.map(o => '<div class="sim1"><div>🏠 <b>' + esc(o.name) + '</b> <small>' + bn(o.n) + ' জন' + (o.para ? ' · ' + esc(o.para) : '') + '</small><small class="why">' + o.why.map(esc).join(" · ") + '</small></div>' +
+      '<div class="sgb"><button type="button" class="btn" data-sgy="' + esc(h.key) + '" data-b="' + esc(o.key) + '">✓ একই বাড়ি</button><button type="button" class="btn light" data-sgn="' + esc(h.key) + '" data-b="' + esc(o.key) + '">✗ আলাদা</button></div></div>').join("") +
+    '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">তালিকায় নেই? অন্য বাড়ি খুঁজে এক করুন</button></div></div></details>';
+}
+$("fams").addEventListener("toggle", e => { const d = e.target.closest && e.target.closest("details.simh"); if (d) simOpen = d.open ? d.dataset.sim : (simOpen === d.dataset.sim ? "" : simOpen); }, true);
+function markMany(list, c) { const now = Date.now(); list.forEach(r => { const k = K(r), o = marks[k] || {}; if (isAway(o)) return; marks[k] = Object.assign({}, o, { c, t: now, seen: now, nv: (o.nv || 0) + 1 }); }); saveMarks(); summary(); fams(true); clearTimeout(raT); raT = setTimeout(() => { areaTable(); segments(); strategy(); list_(); day(); }, 60); }
 const list_ = () => list(true);
 $("fams").addEventListener("click", e => {
   const gr = graph(), b = e.target.closest("button"); if (!b) return;
@@ -761,6 +776,8 @@ $("fams").addEventListener("click", e => {
   else if (b.dataset.fa) { const r = byKey(b.dataset.id), f = r && gr.famOf[r.__i]; if (f != null) markMany(gr.fams[f].map(i => rows[i]), b.dataset.fa); }
   else if (b.dataset.ia) { const r = byKey(b.dataset.id); if (r) { setMark(r, { c: mk(r).c === b.dataset.ia ? "" : b.dataset.ia }); fams(true); } }
   else if (b.dataset.hm) { setH(b.dataset.hm, { met: hm(b.dataset.hm).met ? 0 : Date.now() }); fams(true); strategy(); }
+  else if (b.dataset.sgy) { b.disabled = true; b.textContent = "এক করা হচ্ছে…"; setTimeout(() => houseJoin(b.dataset.sgy, b.dataset.b), 20); }
+  else if (b.dataset.sgn) { const row = b.closest(".sim1"); if (row) row.remove(); setTimeout(() => houseApart(b.dataset.sgn, b.dataset.b), 20); }
   else if (b.dataset.hsplit) { if (confirm("এই নামগুলোকে আলাদা আলাদা বাড়ি ধরা হবে। ঠিক আছে?")) houseApart(b.dataset.hsplit); }
   else if (b.dataset.hjoin) pickJoin(b.dataset.hjoin, b);
   else if (b.dataset.hjoinTo) { if (b.dataset.mode === "clan") clanJoin(b.dataset.hjoinTo, b.dataset.with); else houseJoin(b.dataset.hjoinTo, b.dataset.with); }

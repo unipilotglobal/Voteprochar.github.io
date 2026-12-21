@@ -14,7 +14,12 @@
   // phon() turns a name into a "sounds the same" key, so spelling differences stop splitting people and houses.
   var ABBR = [[/(^|\s)আঃ\s*/g, "$1আবদুল "], [/(^|\s)মোঃ\s*/g, "$1"], [/(^|\s)মোছাঃ\s*/g, "$1"], [/(^|\s)ডাঃ\s*/g, "$1ডাক্তার "], [/(^|\s)হাঃ\s*/g, "$1হাজী "]];
   var TITLE = /(^|\s)(?:মোহাম্মদ|মুহাম্মদ|মোহাম্মাদ|মুহম্মদ|মোহম্মদ|মোঃ|মো\.|মোছাঃ|মোছা\.?|মোসাঃ|মোসাম্মৎ|মোসাম্মাৎ|মোসাম্মত|মৃত|মরহুম|মরহুমা|আলহাজ্ব|আলহাজ|শ্রী|শ্রীমতী|শ্রীমতি|md\.?)(?=\s|$)/gi;
+  var PH = new Map(), HK = new Map();
   function phon(x) {
+    x = String(x || ""); var c = PH.get(x); if (c !== undefined) return c;
+    c = phon0(x); if (PH.size > 60000) PH.clear(); PH.set(x, c); return c;
+  }
+  function phon0(x) {
     var t = " " + String(x || "").normalize("NFC") + " ";
     ABBR.forEach(function (a) { t = t.replace(a[0], a[1]); });
     t = t.replace(TITLE, " ").replace(TITLE, " ");
@@ -40,6 +45,10 @@
   // the house name alone, as a sound key: "জাবের মাষ্টারের বাড়ী" and "জাবের মাস্টার বাড়ি" give the same key
   var QUAL = /(উত্তর|দক্ষিণ|দক্ষিন|পূর্ব|পুর্ব|পশ্চিম|বড়|বড|ছোট|মেজ|সেজ|নতুন|নুতন|পুরান|পুরাতন|পুরানো|উপর|নিচ|[০-৯0-9]+)/g;
   function hkey(name) {
+    name = String(name || ""); var c = HK.get(name); if (c) return c;
+    c = hkey0(name); if (HK.size > 20000) HK.clear(); HK.set(name, c); return c;
+  }
+  function hkey0(name) {
     var t = String(name || "").normalize("NFC").replace(/(বাড়ি|বাড়ী|বাড়|বাডি|বাসা|ভবন|মঞ্জিল|কুটির|হাউস|দরজা|ঘর)/g, " ")
       // short forms written in the lists: সওঃ = সওদাগর, হাঃ = হাজী, মাঃ = মাস্টার, চৌঃ = চৌধুরী …
       .replace(/(^|\s)সওঃ/g, "$1সওদাগর").replace(/(^|\s)সঃ(?=\s|$)/g, "$1সওদাগর").replace(/(^|\s)হাঃ/g, "$1হাজি").replace(/(^|\s)মাঃ/g, "$1মাস্টার").replace(/(^|\s)চৌঃ/g, "$1চৌধুরি")
@@ -47,7 +56,11 @@
       .replace(/(সওদাগার|সওদাগর|সওদাগড়|সদাগর|সওদাগরের|সওদাগারের)/g, "সওদাগর").replace(/(মৌলভী|মৌলবী|মৌলভি)/g, "মৌলভি")
       .replace(/(মাষ্টার|মাস্টার|মাস্তার)/g, "মাস্টার").replace(/(হাজী|হাজি|আলহাজ্ব|আলহাজ)/g, "হাজি").replace(/(মুন্সী|মুন্সি|মুনসী|মুনসি)/g, "মুন্সি")
       .replace(/(মিয়া|মিঞা|মিয়াঁ|মিঁয়া|মিয়)/g, "মিয়া").replace(/(চৌধুরী|চৌধুরি)/g, "চৌধুরি").replace(/(মোল্লা|মোল্যা|মোল্লাহ)/g, "মোল্লা")
-      .replace(/(সরকার|ছরকার)/g, "সরকার").replace(/(ডাক্তার|ডাঃ)/g, "ডাক্তার");
+      .replace(/(সরকার|ছরকার)/g, "সরকার").replace(/(ডাক্তার|ডাঃ)/g, "ডাক্তার")
+      .replace(/(পাটওয়ারী|পাটোয়ারী|পাটওয়ারি|পাটোয়ারি|পাটোয়ারী|পাটওয়ারী)/g, "পাটওয়ারি").replace(/(ভূঁইয়া|ভুঁইয়া|ভূইয়া|ভুইয়া|ভূঞা|ভুঞা)/g, "ভূঁইয়া")
+      .replace(/(সর্দার|সরদার)/g, "সরদার").replace(/(মণ্ডল|মন্ডল)/g, "মন্ডল").replace(/(হাওলাদার|হাওলদার)/g, "হাওলাদার")
+      .replace(/(পণ্ডিত|পন্ডিত)/g, "পন্ডিত").replace(/(কাজী|কাজি)/g, "কাজি").replace(/(গাজী|গাজি)/g, "গাজি").replace(/(মজুমদার|মজুমদার)/g, "মজুমদার")
+      .replace(/(বেপারী|বেপারি|ব্যাপারী|ব্যাপারি)/g, "বেপারি").replace(/(শিকদার|সিকদার)/g, "সিকদার");
     // possessive endings: জাবেরের / জাবের / জাবেরদের
     t = t.split(/\s+/).filter(Boolean).map(function (w) { var o; do { o = w; w = w.replace(/(?:দের|গো|এর|ের)$/, ""); } while (w !== o && w.length > 1); return w.replace(/(.{3,})র$/, "$1"); }).filter(Boolean).join(" ");
     var w = t.split(/\s+/).map(phon).filter(function (x) { return x.length >= 3 && !NAMEPART.test(x); });
@@ -87,15 +100,15 @@
     ((opts && opts.apart) || []).forEach(function (p) { apart[p[0] + "\n" + p[1]] = apart[p[1] + "\n" + p[0]] = 1; });
     var by = {}; keys.forEach(function (k) { var h = raw[k]; h.hk = hkey(h.name); h.pp = phon(h.para); (by[h.ar] = by[h.ar] || []).push(k); });
     Object.keys(by).forEach(function (ar) {
-      var l = by[ar];
-      for (var x = 0; x < l.length; x++) for (var y = x + 1; y < l.length; y++) {
+      var l = by[ar].slice().sort(function (p, q) { return raw[p].hk.k < raw[q].hk.k ? -1 : raw[p].hk.k > raw[q].hk.k ? 1 : 0; });
+      for (var x = 0; x < l.length; x++) for (var y = x + 1; y < l.length && raw[l[y]].hk.k === raw[l[x]].hk.k; y++) {
         var a = raw[l[x]], b = raw[l[y]];
         if (apart[l[x] + "\n" + l[y]]) continue;
         if (a.hk.q !== b.hk.q) continue;                       // উত্তর / দক্ষিণ, বড় / ছোট … are different houses
         if (a.pp && b.pp && a.pp !== b.pp) continue;           // different para
-        var m = Math.min(a.hk.k.length, b.hk.k.length), lim = m >= 10 ? 2 : m >= 6 ? 1 : 0;
-        if (!a.hk.k || !b.hk.k) continue;
-        if (a.hk.k === b.hk.k || lev(a.hk.k, b.hk.k, lim) <= lim) u(l[x], l[y]);
+        // joined by itself only when the names sound exactly the same (বাড়ী/বাড়ি, মাষ্টার/মাস্টার, সওঃ/সওদাগর …);
+        // names that are only close are offered under the house as "মিল আছে এমন বাড়ি" — the user decides
+        if (a.hk.k && a.hk.k === b.hk.k) u(l[x], l[y]);
       }
     });
     ((opts && opts.merge) || []).forEach(function (p) { u(p[0], p[1]); });
@@ -187,11 +200,10 @@
     // clue E: the two men the houses are named after are brothers (both are on the list with the same father)
     var fatherOf = {};
     rows.forEach(function (r) { if (isWoman(r)) return; var a = (r.ar || "") + "|", nm = houseParts(r.n).founder, fa = houseParts(r.f).founder; if (nm.length >= 4 && fa.length >= 4 && !common(a + nm)) fatherOf[a + nm] = fa; });
-    for (var e1 = 0; e1 < keys.length; e1++) for (var e2 = e1 + 1; e2 < keys.length; e2++) {
-      var H1 = houses[keys[e1]], H2 = houses[keys[e2]]; if (H1.ar !== H2.ar) continue;
-      var f1 = fatherOf[H1.ar + "|" + info[keys[e1]].founder], f2 = fatherOf[H2.ar + "|" + info[keys[e2]].founder];
-      if (f1 && f1 === f2) add(keys[e1], keys[e2], "E", true, "দুই বাড়ি যাঁদের নামে, তাঁরা দুই ভাই — দুজনেরই পিতার নাম এক");
-    }
+    var byFa = {};   // houses grouped by the father of the man each is named after
+    keys.forEach(function (k) { var H = houses[k], fa = fatherOf[H.ar + "|" + info[k].founder]; if (fa) (byFa[H.ar + "|" + fa] = byFa[H.ar + "|" + fa] || []).push(k); });
+    Object.keys(byFa).forEach(function (g) { var l = byFa[g]; for (var e1 = 0; e1 < l.length; e1++) for (var e2 = e1 + 1; e2 < l.length; e2++)
+      add(l[e1], l[e2], "E", true, "দুই বাড়ি যাঁদের নামে, তাঁরা দুই ভাই — দুজনেরই পিতার নাম এক"); });
     // supporting clue only: the same family title (never enough alone)
     Object.keys(pair).forEach(function (k) {
       var o = pair[k], t = info[o.a].titles.filter(function (z) { return info[o.b].titles.indexOf(z) >= 0; });
@@ -328,12 +340,17 @@
     });
     // the same family title in two house names (দুই নামেই “সওদাগর”), when few houses in the area carry it
     var wcount = {};
-    Object.keys(houses).forEach(function (k) { var h = houses[k], ws = {}; hkey(h.name).w.forEach(function (x) { ws[x] = 1; }); h._w = Object.keys(ws); h._w.forEach(function (x) { var c = h.ar + "|" + x; wcount[c] = (wcount[c] || 0) + 1; }); });
-    var hk = Object.keys(houses);
-    for (var x1 = 0; x1 < hk.length; x1++) for (var y1 = x1 + 1; y1 < hk.length; y1++) {
+    Object.keys(houses).forEach(function (k) { var h = houses[k], ws = {}, hh = hkey(h.name); h._q = hh.q; h._k = hh.k; h._p = phon(h.para); hh.w.forEach(function (x) { ws[x] = 1; }); h._w = Object.keys(ws); h._w.forEach(function (x) { var c = h.ar + "|" + x; wcount[c] = (wcount[c] || 0) + 1; }); });
+    // only houses that share a rare word can match: group by those words instead of comparing every pair
+    var byW = {}, seenP = {};
+    Object.keys(houses).forEach(function (k) { var h = houses[k]; if (h._w.length < 2) return; h._w.forEach(function (x) { if (wcount[h.ar + "|" + x] <= 3) (byW[h.ar + "|" + x] = byW[h.ar + "|" + x] || []).push(k); }); });
+    var cand = [];
+    Object.keys(byW).forEach(function (g) { var l = byW[g]; for (var i1 = 0; i1 < l.length; i1++) for (var j1 = i1 + 1; j1 < l.length; j1++) { var pk = l[i1] < l[j1] ? l[i1] + "\n" + l[j1] : l[j1] + "\n" + l[i1]; if (!seenP[pk]) { seenP[pk] = 1; cand.push([l[i1], l[j1]]); } } });
+    for (var c1 = 0; c1 < cand.length; c1++) {
+      var hk = cand[c1], x1 = 0, y1 = 1;
       var A1 = houses[hk[x1]], B1 = houses[hk[y1]]; if (A1.ar !== B1.ar) continue;
-      if (A1.para && B1.para && phon(A1.para) !== phon(B1.para)) continue;
-      if (hkey(A1.name).q !== hkey(B1.name).q) continue;             // উত্তর / দক্ষিণ, পূর্ব / পশ্চিম … stay apart
+      if (A1._p && B1._p && A1._p !== B1._p) continue;
+      if (A1._q !== B1._q) continue;                                 // উত্তর / দক্ষিণ, পূর্ব / পশ্চিম … stay apart
       if (A1._w.length < 2 || B1._w.length < 2) continue;            // "মাস্টার বাড়ি" alone says too little
       var share = A1._w.filter(function (x) { return B1._w.indexOf(x) >= 0 && wcount[A1.ar + "|" + x] <= 3; });
       if (!share.length) continue;
@@ -346,5 +363,27 @@
     return { houses: hl, houseMap: houses, houseOf: hOf, rel: rel, fams: fams, famOf: famOf, famHead: famHead, score: score, age: A, suggest: suggest,
       clans: cl.clans, clanOf: cl.clanOf, clanLinks: cl.links, clanSug: cl.sug };
   }
-  window.VR = { nn: nn, phon: phon, hkey: hkey, houseParts: houseParts, houseOf: houseOf, build: build, head: head, isWoman: isWoman };
+  /* houses that may be the same as this one, best first — shown under the house card, never joined by themselves.
+     Reasons: almost the same spelling; a rare shared word (সওদাগর, অদু …); husband and wife or father and son
+     listed under the two names. Houses the user already said are different are left out. */
+  function similar(gr, key, apartPairs) {
+    var h = gr.houseMap[key]; if (!h) return [];
+    var ap = {}; (apartPairs || []).forEach(function (p) { ap[p[0] + "\n" + p[1]] = ap[p[1] + "\n" + p[0]] = 1; });
+    var isAp = function (o) { for (var a = 0; a < h.raw.length; a++) for (var b = 0; b < o.raw.length; b++) if (ap[h.raw[a] + "\n" + o.raw[b]]) return true; return false; };
+    var sg = {}; gr.suggest.forEach(function (s) { if (s.a === key) sg[s.b] = s; else if (s.b === key) sg[s.a] = s; });
+    var out = [];
+    gr.houses.forEach(function (o) {
+      if (o.key === key || o.ar !== h.ar) return;
+      if (h._p && o._p && h._p !== o._p) return;
+      var why = [], sc = 0;
+      if (o._q === h._q && h._k && o._k) {
+        var m = Math.min(h._k.length, o._k.length), lim = m >= 10 ? 2 : m >= 6 ? 1 : 0;
+        if (lim && lev(h._k, o._k, lim) <= lim) { why.push("নামের বানান প্রায় এক"); sc += 5; }
+      }
+      if (sg[o.key]) { sg[o.key].why.forEach(function (w) { if (why.indexOf(w) < 0) why.push(w); }); sc += sg[o.key].n; }
+      if (why.length && !isAp(o)) out.push({ key: o.key, name: o.name, n: o.list.length, para: o.para, why: why.slice(0, 2), sc: sc });
+    });
+    return out.sort(function (a, b) { return b.sc - a.sc || b.n - a.n; }).slice(0, 6);
+  }
+  window.VR = { nn: nn, phon: phon, hkey: hkey, houseParts: houseParts, houseOf: houseOf, build: build, head: head, isWoman: isWoman, similar: similar };
 })();
