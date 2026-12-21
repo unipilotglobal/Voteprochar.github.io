@@ -16,6 +16,7 @@ function copyText(t, btn) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
 }
 function waLink(text, to) { return "https://wa.me/" + (to ? en(to) : "") + "?text=" + encodeURIComponent(text); }
+VP.wa = waLink;
 
 
 /* ---- line icons (24px, stroke) ---- */
@@ -308,7 +309,7 @@ VP.cand = {
 
 /* ---------- our own service: campaign videos. One card in the flow of each page, and a small player ---------- */
 (function () {
-  var home = document.body.dataset.page === "home";
+  var home = document.body.dataset.page === "home", waLink = VP.wa;   // our own copy: a page may have a function of the same name
   VP.play = function (id, msg) {
     var m = document.createElement("div"); m.className = "vplay"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "নমুনা ভিডিও");
     m.innerHTML = '<video src="v/' + id + '.mp4" poster="v/' + id + '.webp" controls autoplay playsinline></video><div><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(msg, VP.WHATSAPP) + '">' + icon("chat") + ' এমন ভিডিও চাই</a><button type="button" class="btn light">বন্ধ করুন</button></div>';
