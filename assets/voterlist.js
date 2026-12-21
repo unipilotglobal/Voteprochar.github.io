@@ -152,6 +152,7 @@
       var ch = t.slice(o.at, i + 1 < idx.length ? idx[i + 1].at : t.length);
       var r = { s: toBn(o.s) };
       for (var k in LABELS) r[k] = field(ch, LABELS[k]);
+      r.fl = /(?:^|[\s,.।])স্বামী\s*[:ঃ]/.test(ch) ? "স্বামী" : /(?:^|[\s,.।])পিতা\s*[:ঃ]/.test(ch) ? "পিতা" : "";
       r.v = toBn(r.v.replace(/\s/g, "")); r.d = toBn(r.d);
       // footer text (page numbers, printing dates) leaks into the last address on a page
       r.a = r.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ|চূড়ান্ত ভোটার তালিকা|[০-৯0-9]{1,5}\s*[.।]\s*মাইগ্রে).*$/i, "").trim();
