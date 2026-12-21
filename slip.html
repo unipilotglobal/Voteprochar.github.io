@@ -39,8 +39,8 @@
 .designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
 .designs label{display:block;cursor:pointer}
 .designs input{position:absolute;opacity:0}
-.designs span{display:grid;gap:2px;border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;font-size:15px;height:100%;box-sizing:border-box}
-.designs span b{font-size:17px}
+.designs label>span{display:grid;gap:2px;border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;font-size:15px;height:100%;box-sizing:border-box}
+.designs label>span>b{font-size:17px}
 .designs input:checked+span{border-color:var(--g);background:var(--gl);outline:2px solid var(--g)}
 .designs input:focus-visible+span{outline:3px solid var(--gd)}
 
@@ -90,6 +90,103 @@
 .slip.sc-big .c,.slip.sc-big .q~.c{grid-column:1/-1}
 .slip.mn.sc-big .nb{min-width:.7in}
 .slip.mn.sc-big .nb strong{font-size:2em}
+/* design picker thumbnails */
+.designs{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.designs .th{width:151px;height:91px;overflow:hidden;margin-top:6px;border-radius:4px;background:#fff;pointer-events:none}
+.designs .th .slip{transform:scale(.45);transform-origin:0 0}
+.designs label>span>small{color:var(--mut);font-size:13px}
+/* ---------- new designs: shared parts ---------- */
+.slip.sd{display:grid;padding:0;border:1.5px solid #000;font-size:7.6pt;line-height:1.2;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slip.lg.sd{font-size:8.6pt}
+.sd .bk{background:#000;color:#fff}
+.sd .one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd .pho{object-fit:cover;filter:grayscale(1) contrast(1.1);background:#ddd;display:flex;align-items:center;justify-content:center;font-size:.8em;color:#555}
+.sd .sym{object-fit:contain;filter:grayscale(1) contrast(1.3)}
+.sd .nsym{display:flex;align-items:center;justify-content:center;border:1px dashed #000;font-size:.75em;text-align:center}
+.sd .pp{font-size:.62em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd .qq img{width:.55in;height:.55in;display:block}
+.slip.lg.sd .qq img{width:.62in;height:.62in}
+.sd .dl{display:flex;gap:3px;min-width:0;border-bottom:1px dotted #000;padding:1px 0}
+.sd .dl b{flex:none}
+.sd .dl span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* poster: round photo, name ribbon, big symbol */
+.sd-poster{grid-template-columns:1.02in minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto}
+.sd-poster .tp{grid-column:2;text-align:center;font-size:.85em;font-weight:700;border-bottom:1.5px solid #000;margin:2px 6px 0;padding-bottom:1px}
+.sd-poster .tp small{display:block;font-weight:400;font-size:.8em}
+.sd-poster .phw{grid-column:1;grid-row:1/4;display:flex;align-items:center;justify-content:center}
+.sd-poster .pho{width:.9in;height:.9in;border-radius:50%;border:2.5px solid #000;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #000}
+.slip.lg.sd-poster .pho{width:.95in;height:.95in}
+.sd-poster .nm{grid-column:2;font-weight:700;font-size:1.45em;padding:1px 10px 1px 8px;margin:3px 0 0 -12px;border-radius:0 16px 16px 0}
+.sd-poster .mk{grid-column:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px;padding:2px 6px}
+.sd-poster .mk .sym,.sd-poster .mk .nsym{width:.5in;height:.5in}
+.sd-poster .mk b{font-size:1.15em;display:block}
+.sd-poster .mk i{font-style:normal;font-size:.78em}
+.sd-poster .badge{border:1.5px solid #000;border-radius:10px;padding:1px 6px;font-weight:700;text-align:center;font-size:.85em;line-height:1.1;max-width:.9in}
+.sd-poster .ln{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:1px 8px;align-content:start}
+.sd-poster .ln.hq{grid-template-columns:1fr 1fr auto}
+.sd-poster .ln .qq{grid-column:3;grid-row:1/5}
+.sd-poster .ft{grid-column:1/-1;padding:1px 6px;display:flex;justify-content:space-between;gap:6px}
+/* table: header, 'ভোটার স্লিপ' pill, black label cells */
+.sd-table{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr auto;padding:3px 5px 0}
+.sd-table .pho{grid-row:1;width:.6in;height:.66in;border:1.5px solid #000;border-radius:4px}
+.sd-table .hd{text-align:center;min-width:0;padding:0 4px}
+.sd-table .hd .t1{font-size:.72em}
+.sd-table .hd .t2{font-size:.85em;font-weight:700}
+.sd-table .hd .po{font-size:1.5em;font-weight:700;line-height:1.05}
+.sd-table .sym,.sd-table .nsym{grid-row:1;width:.62in;height:.62in;border:1.5px solid #000;border-radius:50%;padding:3px;box-sizing:border-box}
+.sd-table .nm{grid-column:1/-1;font-weight:700;font-size:1.3em;text-align:center;border-radius:4px;padding:0 6px;margin:2px 0 0}
+.sd-table .sl{grid-column:1/-1;text-align:center;font-size:.8em;padding:1px 0}
+.sd-table .pill{grid-column:1/-1;justify-self:center;border-radius:10px;padding:0 14px;font-weight:700;font-size:.95em;margin:1px 0 2px}
+.sd-table .tb{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5px;align-content:start;min-height:0;overflow:hidden}
+.sd-table .tb.hq{grid-template-columns:auto minmax(0,1fr) auto}
+.sd-table .tb b{background:#000;color:#fff;padding:0 5px;border-radius:2px;font-size:.9em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sd-table .tb span{border-bottom:1px solid #999;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-table .tb .qq{grid-column:3;grid-row:1/6;padding-left:4px}
+.sd-table .pp{grid-column:1/-1;border-top:1px solid #000;margin-top:2px}
+/* split: candidate half | voter half */
+.sd-split{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
+.sd-split .l{border-right:1.5px dashed #000;padding:3px 5px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:2px 4px;align-items:center;min-width:0}
+.sd-split .l .t1{grid-column:1/-1;font-size:.72em;text-align:center}
+.sd-split .l .po{grid-column:1/-1;font-weight:700;font-size:1.35em;text-align:center;border:1.5px solid #000;border-radius:3px;line-height:1.1}
+.sd-split .l .pho{width:.55in;height:.62in;border:1px solid #000}
+.sd-split .l .sym,.sd-split .l .nsym{width:.55in;height:.5in;justify-self:center}
+.sd-split .l .nm{grid-column:1/-1;font-weight:700;font-size:1.15em;text-align:center;padding:0 4px;border-radius:3px}
+.sd-split .l .vd{grid-column:1/-1;text-align:center;font-weight:700;font-size:.95em}
+.sd-split .r{padding:3px 5px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sd-split .r .kc{font-weight:700;border-bottom:1.5px solid #000;padding-bottom:1px;margin-bottom:1px}
+.sd-split .r .qq{align-self:flex-end;margin-top:auto}
+.sd-split .pp{grid-column:1/-1;border-top:1px solid #000;padding:0 5px}
+/* ticket: main part + tear-off stub with the serial number */
+.sd-ticket{grid-template-columns:minmax(0,1fr) .82in;grid-template-rows:auto 1fr auto auto}
+.slip.lg.sd-ticket{grid-template-columns:minmax(0,1fr) .92in}
+.sd-ticket .hh{grid-column:1;display:flex;align-items:center;gap:5px;padding:3px 6px;border-bottom:1.5px solid #000}
+.sd-ticket .hh .sym,.sd-ticket .hh .nsym{width:.42in;height:.42in}
+.sd-ticket .hh b{font-size:1.2em;display:block}
+.sd-ticket .hh i{font-style:normal;font-size:.8em}
+.sd-ticket .ii{grid-column:1;padding:2px 6px;min-width:0;display:flex;flex-direction:column;gap:0}
+.sd-ticket .st{grid-column:2;grid-row:1/5;border-left:2px dashed #000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3px 2px;text-align:center}
+.sd-ticket .st .t{font-weight:700;font-size:.85em;padding:1px 5px;border-radius:3px}
+.sd-ticket .st strong{font-size:2.2em;line-height:1}
+.sd-ticket .st small{font-size:.68em}
+.sd-ticket .st .pho{width:.5in;height:.55in;border:1px solid #000}
+.sd-ticket .sc{position:absolute;right:.82in;top:-2px;transform:translateX(50%);background:#fff;font-size:9px;line-height:1}
+.slip.lg.sd-ticket .sc{right:.92in}
+.sd-ticket .ws{grid-column:1;padding:1px 6px;font-weight:700;font-size:.8em}
+.sd-ticket .pp{grid-column:1;border-top:1px solid #000;padding:0 6px}
+/* banner: black top band, symbol column */
+.sd-banner{grid-template-columns:minmax(0,1fr) .95in;grid-template-rows:auto 1fr auto}
+.slip.lg.sd-banner{grid-template-columns:minmax(0,1fr) 1.05in}
+.sd-banner .bn{grid-column:1/-1;padding:2px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-width:0}
+.sd-banner .bn b{font-size:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-banner .bn i{font-style:normal;font-size:.85em;flex:none;border:1px solid #fff;border-radius:8px;padding:0 6px}
+.sd-banner .ii{padding:3px 8px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.sd-banner .ii .sl{font-size:.78em;font-style:italic;margin-top:2px}
+.sd-banner .rc{border-left:1.5px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;text-align:center}
+.sd-banner .rc .pho{width:.62in;height:.62in;border-radius:50%;border:1.5px solid #000}
+.sd-banner .rc .sym,.sd-banner .rc .nsym{width:.5in;height:.42in}
+.sd-banner .rc b{font-size:1em;line-height:1.1}
+.sd-banner .rc.hq .pho{display:none}
+.sd-banner .pp{grid-column:1/-1;border-top:1px solid #000;padding:0 6px}
 #sheet{display:none}
 @media print{
   @page{size:A4;margin:8mm}
@@ -119,6 +216,8 @@
         <label class="f">ইউনিয়ন<input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
         <label class="f">প্রতীক (মার্কা) <span class="req">*</span><input type="text" id="cs" placeholder="যেমন: টেবিল ঘড়ি" list="symlist"><datalist id="symlist"></datalist></label>
         <label class="f">ভোটের তারিখ<input type="text" id="cd" value="২১ জানুয়ারি ২০২৭"></label>
+        <label class="f">উপরের ছোট লেখা <small>(ইচ্ছা হলে)</small><input type="text" id="ct" placeholder="যেমন: বিসমিল্লাহির রাহমানির রাহিম"></label>
+        <label class="f">স্লোগান <small>(নতুন নকশাগুলোতে)</small><input type="text" id="cl" value="আপনার মূল্যবান ভোট দিয়ে সেবা করার সুযোগ দিন"></label>
         <label class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে — সাদা-কালো ছাপা হবে)</small><input type="file" id="cph" accept="image/*"></label>
         <label class="f">প্রতীকের আসল ছবি <small>(রিটার্নিং অফিসারের দেওয়া — প্রতীক পাতায় একবার দিলে এখানে নিজে বসে যায়)</small><input type="file" id="ci" accept="image/*"></label>
       </div>
@@ -188,16 +287,12 @@
 
     <div class="box">
       <h3><i>৫</i>নকশা বেছে নিন</h3>
-      <fieldset><legend>স্লিপের নকশা</legend><div class="designs">
-        <label><input type="radio" name="ds" value="classic" checked><span><b>সাধারণ</b>ডট-লাইনের ঘর, কম কালি</span></label>
-        <label><input type="radio" name="ds" value="card"><span><b>কার্ড</b>কালো শিরোনাম, ফ্রেমে বাঁধা</span></label>
-        <label><input type="radio" name="ds" value="big"><span><b>বড় ক্রমিক নং</b>কেন্দ্রে দেখানো সবচেয়ে সহজ</span></label>
-      </div></fieldset>
+      <fieldset><legend>স্লিপের নকশা <small>(আপনার ছবি, নাম ও প্রতীক দিয়ে দেখানো হচ্ছে)</small></legend><div class="designs" id="dsx"></div></fieldset>
       <fieldset><legend>স্লিপের মাপ</legend><div class="chips">
         <label><input type="radio" name="sz" value="sm" checked><span>৩.৫×২.১ ইঞ্চি — এক পাতায় ১০টি</span></label>
         <label><input type="radio" name="sz" value="lg"><span>৩.৭৫×২.৬ ইঞ্চি — এক পাতায় ৮টি</span></label>
         <label><input type="radio" name="sz" value="mn"><span>ছোট ৩.৬×১.৫ ইঞ্চি — এক পাতায় ১৪টি, কম খরচ</span></label>
-      </div></fieldset>
+      </div><p class="hint" id="sznote" hidden style="margin:6px 0 0">এই নকশা ছোট মাপে আঁটে না — ৩.৫×২.১ ইঞ্চিতে ছাপা হবে (এক পাতায় ১০টি)।</p></fieldset>
       <fieldset><legend>স্লিপে যা থাকবে</legend><div class="chips">
         <label><input type="checkbox" name="sh" value="f" checked><span>পিতা/স্বামী</span></label>
         <label><input type="checkbox" name="sh" value="m"><span>মাতা</span></label>
@@ -265,7 +360,7 @@ if (q.get("post")) $("cp").value = q.get("post");
 if (window.VPSYM) $("symlist").innerHTML = Object.keys(VPSYM.list).map(k => '<option value="' + k + '">').join("");
 $("cs").addEventListener("input", () => drawSample());
 // remember candidate + printer fields on this device only
-const KEEP = ["cn","cp","cu","cs","cd","pn","pa","pm","ow","oc"];
+const KEEP = ["cn","cp","cu","cs","cd","ct","cl","pn","pa","pm","ow","oc"];
 try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"); KEEP.forEach(k => { if (sv[k] && !$(k).value) $(k).value = sv[k]; });
   if (sv.ds) { const x = document.querySelector('input[name="ds"][value="' + sv.ds + '"]'); if (x) x.checked = true; } } catch (e) {}
 const save = () => { try { const o = { ds: pick("ds") }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {} };
@@ -392,8 +487,21 @@ $("ci").addEventListener("change", e => { const f = e.target.files[0]; if (!f) r
 
 // ---- slip ----
 const SHORT = { f: "পিতা/স্বামী", m: "মাতা", v: "ভোটার নং", d: "জন্ম তারিখ", o: "পেশা", a: "ঠিকানা", ar: "এলাকা" };
-function slipHTML(r) {
-  const sh = picks("sh").split(", "), sz = pick("sz"), ds = pick("ds"), mini = sz === "mn";
+const DESIGNS = [
+  ["classic", "সাধারণ", "ডট-লাইনের ঘর, কম কালি"],
+  ["card", "কার্ড", "কালো শিরোনাম, ফ্রেমে বাঁধা"],
+  ["big", "বড় ক্রমিক নং", "কেন্দ্রে দেখানো সহজ"],
+  ["poster", "পোস্টার", "গোল ছবি, নামের ফিতা, বড় প্রতীক"],
+  ["table", "টেবিল", "কালো ঘরে ভোটারের তথ্য"],
+  ["split", "দুই ভাগ", "বাঁয়ে প্রার্থী, ডানে ভোটার"],
+  ["ticket", "টিকিট", "ছিঁড়ে রাখার অংশে ক্রমিক নং"],
+  ["banner", "ব্যানার", "উপরে কালো পট্টি, পাশে প্রতীক"]
+];
+const NEWD = ["poster", "table", "split", "ticket", "banner"];
+function slipHTML(r, dsOver, szOver) {
+  const sh = picks("sh").split(", "), ds = dsOver || pick("ds");
+  let sz = szOver || pick("sz"); if (sz === "mn" && NEWD.includes(ds)) sz = "sm";   // new designs need the normal size
+  const mini = sz === "mn";
   const s = r.s || "", c = r.c || $("oc").value.trim(), w = r.w || $("ow").value.trim();
   const sym = $("cs").value.trim() || "[প্রতীক]";
   const sk = window.VPSYM && Object.keys(VPSYM.list).find(k => k.replace(/\s|-/g, "") === sym.replace(/\s|-/g, ""));
@@ -403,22 +511,90 @@ function slipHTML(r) {
   if (w) info.push(["ওয়ার্ড", bn(w)]);
   if (c) info.push(["কেন্দ্র", c]);
   info.push(["ভোটের তারিখ", $("cd").value]);
-  // small slips: keep what fits — name, one family name, centre, date
+  const printer = 'মুদ্রণে: ' + esc([$("pn").value.trim(), $("pa").value.trim(), $("pm").value.trim() && bn($("pm").value.trim())].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value);
+  const qr = qrImg ? '<div class="q"><img alt="" src="' + qrImg + '">স্ক্যান করুন</div>' : '';
+  if (NEWD.includes(ds)) return newSlip(ds, sz, r, s, info, sym, sImg, printer);
   if (mini) info = info.filter(x => ["নাম","পিতা/স্বামী","কেন্দ্র","ভোটের তারিখ","এলাকা"].includes(x[0])).slice(0, ds === "big" ? 4 : 3);
   const cls = "slip " + (sz === "lg" ? "lg " : mini ? "mn " : "") + (ds === "card" ? "sc-card" : ds === "big" ? "sc-big" : "");
   const who = esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (($("cp").value.trim() || $("cu").value.trim()) && !mini ? ', ' + esc([$("cp").value.trim(), $("cu").value.trim()].filter(Boolean).join(", ")) : '');
-  const qr = qrImg ? '<div class="q"><img alt="" src="' + qrImg + '">স্ক্যান করুন</div>' : '';
   return '<div class="' + cls + '">' +
     '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
     (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span></div>' : '') +
     '<div class="b"><div class="i">' + info.map(x => '<div><b>' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join("") + '</div></div>' + qr +
     '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + photo + '">' : '') + (sImg ? '<img alt="" src="' + sImg + '">' : '') +
       '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div></div>' +
-    '<div class="p">মুদ্রণে: ' + esc([$("pn").value.trim(), $("pa").value.trim(), $("pm").value.trim() && bn($("pm").value.trim())].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value) + '</div>' +
+    '<div class="p">' + printer + '</div>' +
   '</div>';
 }
+// the five newer designs share these parts
+function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
+  const name = esc($("cn").value.trim() || "[প্রার্থীর নাম]"), post = esc($("cp").value.trim() || "পদপ্রার্থী");
+  const uni = $("cu").value.trim(), top = esc($("ct").value.trim()), slogan = esc($("cl").value.trim());
+  const elec = esc("আসন্ন " + (uni ? uni + (/পরিষদ/.test(uni) ? "" : " পরিষদ") : "ইউনিয়ন পরিষদ") + " নির্বাচন");
+  const ph = cls => photo ? '<img class="pho ' + (cls || "") + '" alt="" src="' + photo + '">' : '<div class="pho ' + (cls || "") + '">ছবি</div>';
+  const sy = () => sImg ? '<img class="sym" alt="" src="' + sImg + '">' : '<div class="nsym">' + esc(sym) + '</div>';
+  const qq = qrImg ? '<div class="qq"><img alt="" src="' + qrImg + '"></div>' : '';
+  const sn = esc(s ? bn(s) : "—");
+  const dl = (k, v) => '<div class="dl"><b>' + k + ':</b><span>' + esc(v) + '</span></div>';
+  const cls = "slip sd sd-" + ds + (sz === "lg" ? " lg" : "");
+  const rest = info.filter(x => x[0] !== "নাম");
+  if (ds === "poster") {
+    const lines = [["ক্রমিক নং", sn ? bn(s || "—") : "—"]].concat(info).slice(0, sz === "lg" ? 10 : 8);
+    return '<div class="' + cls + '">' +
+      '<div class="tp">' + (top ? '<small>' + top + '</small>' : '') + elec + '</div>' +
+      '<div class="phw">' + ph() + '</div>' +
+      '<div class="nm bk one">' + name + '-কে</div>' +
+      '<div class="mk">' + sy() + '<div style="min-width:0"><b class="one">' + esc(sym) + ' মার্কায়</b><i>' + slogan + '</i></div><div class="badge">' + post + '</div></div>' +
+      '<div class="ln' + (qq ? ' hq' : '') + '">' + lines.map(x => dl(x[0], x[1])).join("") + qq + '</div>' +
+      '<div class="ft bk pp"><span class="one">' + printer + '</span><span>স্লিপটি সাথে রাখুন</span></div></div>';
+  }
+  if (ds === "table") {
+    const tb = [["ক্রমিক নং", bn(s || "—")]].concat(info).slice(0, sz === "lg" ? 8 : 6);
+    return '<div class="' + cls + '">' + ph() +
+      '<div class="hd">' + (top ? '<div class="t1 one">' + top + '</div>' : '') + '<div class="t2 one">' + elec + '</div><div class="po one">' + post + '</div></div>' + sy() +
+      '<div class="nm bk one">' + name + '-কে</div>' +
+      '<div class="sl one"><b>' + esc(sym) + ' মার্কায় ভোট দিন</b>' + (sz === "lg" && slogan ? ' · ' + slogan : '') + '</div>' +
+      '<div class="pill bk">ভোটার স্লিপ</div>' +
+      '<div class="tb' + (qq ? ' hq' : '') + '">' + tb.map(x => '<b>' + x[0] + '</b><span>' + esc(x[1]) + '</span>').join("") + qq + '</div>' +
+      '<div class="pp">' + printer + '</div></div>';
+  }
+  if (ds === "split") {
+    const cen = info.find(x => x[0] === "কেন্দ্র");
+    const lines = [["ক্রমিক", bn(s || "—")]].concat(info.filter(x => x[0] !== "কেন্দ্র")).slice(0, sz === "lg" ? 9 : 7);
+    return '<div class="' + cls + '"><div class="l">' +
+      '<div class="t1 one">' + (top || elec) + '</div><div class="po one">' + post + '</div>' +
+      ph() + sy() + '<div class="nm bk one">' + name + '-কে</div><div class="vd one">' + esc(sym) + ' মার্কায় ভোট দিন</div></div>' +
+      '<div class="r"><div class="kc one">' + (cen ? 'কেন্দ্র: ' + esc(cen[1]) : 'ভোটার স্লিপ') + '</div>' +
+      lines.map(x => dl(x[0], x[1])).join("") + qq + '</div>' +
+      '<div class="pp">' + printer + '</div></div>';
+  }
+  if (ds === "ticket") {
+    const lines = info.slice(0, sz === "lg" ? 8 : 6);
+    return '<div class="' + cls + '"><span class="sc" aria-hidden="true">✂</span>' +
+      '<div class="hh">' + sy() + '<div style="min-width:0"><b class="one">' + esc(sym) + ' মার্কায় ভোট দিন</b><i class="one" style="display:block">' + name + ' · ' + post + '</i></div></div>' +
+      '<div class="ii">' + lines.map(x => dl(x[0], x[1])).join("") + '</div>' +
+      '<div class="ws one">' + (slogan || elec) + '</div>' +
+      '<div class="pp">' + printer + '</div>' +
+      '<div class="st"><div class="t bk">ভোটার স্লিপ</div><div><small>ক্রমিক নং</small><br><strong>' + sn + '</strong></div>' + (qq || ph()) + '<small>কেন্দ্রে দেখান</small></div></div>';
+  }
+  // banner
+  const lines = [["ক্রমিক নং", bn(s || "—")]].concat(info).slice(0, sz === "lg" ? 9 : 7);
+  return '<div class="' + cls + '"><div class="bn bk"><b>' + name + '-কে</b><i>' + post + '</i></div>' +
+    '<div class="ii">' + lines.map(x => dl(x[0], x[1])).join("") + (slogan ? '<div class="sl one">' + slogan + '</div>' : '') + '</div>' +
+    '<div class="rc' + (qq ? ' hq' : '') + '">' + ph() + sy() + '<b>' + esc(sym) + '<br>মার্কায় ভোট দিন</b>' + qq + '</div>' +
+    '<div class="pp">' + printer + '</div></div>';
+}
 const SAMPLE = { s: "১", n: "মোঃ করিম মিয়া", f: "আব্দুল হক", m: "জমিলা খাতুন", v: "১২৩৪৫৬৭৮৯০১২", d: "১৫/০৪/১৯৭০", o: "কৃষক", a: "চাঁনপুর", ar: "চাঁনপুর" };
-function drawSample() { $("pv").innerHTML = slipHTML(one || rows[0] || SAMPLE); }
+let savedDs = "classic"; try { savedDs = (JSON.parse(localStorage.getItem("vp-slip") || "{}").ds) || "classic"; } catch (e) {}
+$("dsx").innerHTML = DESIGNS.map(d => '<label><input type="radio" name="ds" value="' + d[0] + '"' + (d[0] === savedDs ? " checked" : "") + '><span><b>' + d[1] + '</b><small>' + d[2] + '</small><div class="th" aria-hidden="true"></div></span></label>').join("");
+if (!document.querySelector('input[name="ds"]:checked')) document.querySelector('input[name="ds"]').checked = true;
+let thT;
+function drawThumbs() { clearTimeout(thT); thT = setTimeout(() => { const r = one || rows[0] || SAMPLE; document.querySelectorAll("#dsx label").forEach(l => { l.querySelector(".th").innerHTML = slipHTML(r, l.querySelector("input").value, "sm"); }); }, 150); }
+function drawSample() {
+  $("pv").innerHTML = slipHTML(one || rows[0] || SAMPLE);
+  const ds = pick("ds"); $("sznote").hidden = !(NEWD.includes(ds) && pick("sz") === "mn");
+  drawThumbs();
+}
 document.querySelectorAll(".form input").forEach(i => i.addEventListener("input", () => { drawSample(); save(); }));
 document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"]').forEach(i => i.addEventListener("change", () => { drawSample(); save(); }));
 
@@ -455,7 +631,20 @@ $("oneshare").addEventListener("click", async () => {
   try {
     if (!window.html2canvas) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
     const el = $("pv").querySelector(".slip");
-    const cv = await html2canvas(el, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
+    // html2canvas cannot draw SVG pictures or CSS filters: turn every picture into a grey PNG first
+    const imgs = [...el.querySelectorAll("img")], png = await Promise.all(imgs.map(im => new Promise(ok => {
+      const w = Math.max(1, Math.round(im.getBoundingClientRect().width * 3)), h = Math.max(1, Math.round(im.getBoundingClientRect().height * 3));
+      const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+      const src = new Image(); src.onload = () => {
+        x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.filter = "grayscale(1)";
+        const fit = getComputedStyle(im).objectFit, r = src.naturalWidth / src.naturalHeight || 1;
+        let dw = w, dh = h; if (fit === "cover" ? w / h < r : w / h > r) dw = h * r; else dh = w / r;
+        if (fit === "cover") { if (w / h < r) { dh = h; dw = h * r; } else { dw = w; dh = w / r; } }
+        x.drawImage(src, (w - dw) / 2, (h - dh) / 2, dw, dh); ok(c.toDataURL("image/png"));
+      }; src.onerror = () => ok(im.src); src.src = im.src;
+    })));
+    const cv = await html2canvas(el, { scale: 3, backgroundColor: "#ffffff", useCORS: true,
+      onclone: d => { d.querySelectorAll("#pv .slip img").forEach((im, i) => { if (png[i]) { im.src = png[i]; im.style.filter = "none"; im.style.objectFit = "fill"; } }); } });
     const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
     const name = "voter-slip-" + VL.toEn(one && one.s || "1") + ".png", file = new File([blob], name, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার স্লিপ" }); st.textContent = "✓ শেয়ার করা হয়েছে"; }
@@ -471,7 +660,7 @@ $("go").addEventListener("click", () => {
   const list = rows.filter(r => { const s = num(r.s); return (!fa || r.ar === fa) && (!fg || r.g === fg) && (isNaN(a) || isNaN(s) || s >= a) && (isNaN(b) || isNaN(s) || s <= b); });
   if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
   $("er").textContent = "";
-  const per = { sm: 10, lg: 8, mn: 14 }[pick("sz")];
+  const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
   let h = "";
   for (let i = 0; i < list.length; i += per) h += '<div class="pg">' + list.slice(i, i + per).map(slipHTML).join("") + "</div>";
   $("sheet").innerHTML = h;
