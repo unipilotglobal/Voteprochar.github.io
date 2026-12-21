@@ -116,12 +116,13 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   top.className = "vp-bar";
   top.innerHTML = '<div class="wrap"><a class="vp-brand" href="index.html">' + LOGO + 'ভোট প্রচার</a>' +
     (VP.WHATSAPP ? '<a class="vp-wa" href="https://wa.me/' + VP.WHATSAPP + '">' + icon('chat') + '<span>হোয়াটসঅ্যাপ</span></a>' : '') +
-    '<button type="button" class="vp-menu" aria-haspopup="dialog" aria-controls="vp-sheet"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>মেনু</span></button></div>';
+    '<button type="button" class="vp-menu" aria-haspopup="dialog" aria-controls="vp-sheet"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>সব কাজ</span></button></div>';
   var nav = document.createElement("nav");
   nav.className = "vp-nav"; nav.setAttribute("aria-label", "পাতাগুলো");
-  nav.innerHTML = "<ul>" + PAGES.map(function (p) {
+  var MAIN = ["home", "video", "slip", "hisab", "poster", "khujun"];
+  nav.innerHTML = "<ul>" + PAGES.filter(function (p) { return MAIN.indexOf(p[1]) >= 0 || p[1] === cur; }).map(function (p) {
     return '<li><a href="' + p[0] + '"' + (p[1] === cur ? ' aria-current="page"' : '') + '>' + icon(p[2]) + '<span>' + p[3] + '</span></a></li>';
-  }).join("") + "</ul>";
+  }).join("") + '<li><a href="#vp-sheet" class="allw" role="button">' + icon("grid") + "<span>সব কাজ</span></a></li></ul>";
   var n = daysTo(PH[0].vote), s = daysTo(PH[0].sym);
   var strip = document.createElement("a");
   strip.className = "vp-strip"; strip.href = "khujun.html";
@@ -138,13 +139,13 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   var home = cur === "home" ? "" : "index.html";
   var dock = document.createElement("nav");
   dock.className = "tabbar"; dock.setAttribute("aria-label", "প্রধান কাজ");
-  var TABS = [["index.html", "home", "home", "হোম"], ["slip.html", "slip", "receipt", "স্লিপ"], ["hisab.html", "hisab", "users", "ভোটার হিসাব"], ["tools.html", "tools", "grid", "সব টুল"], [home + "#order", "order", "video", "ভিডিও অর্ডার"]];
+  var TABS = [["index.html", "home", "home", "হোম"], ["slip.html", "slip", "receipt", "স্লিপ"], ["hisab.html", "hisab", "users", "ভোটার হিসাব"], [home + "#video", "order", "video", "ভিডিও"], ["#vp-sheet", "all", "grid", "সব কাজ"]];
   dock.innerHTML = TABS.map(function (t) { return '<a href="' + t[0] + '" class="t-' + t[1] + '"' + (t[1] === cur ? ' aria-current="page"' : '') + '>' + icon(t[2]) + '<span>' + t[3] + '</span></a>'; }).join("");
   // one menu with every page, grouped the way a candidate thinks
   var G = [
+    ["প্রচারের ভিডিও", [[home + "#demo", "play", "নমুনা ভিডিও", "আগে দেখে নিন"], [home + "#pack", "wallet", "প্যাকেজ ও দাম", ""], [home + "#order", "video", "ভিডিও অর্ডার করুন", "ছবি ও মার্কা পাঠান"]]],
     ["প্রচারের কাজ", [["slip.html", "receipt", "ভোটার স্লিপ", "তালিকা দিন, স্লিপ প্রিন্ট বা শেয়ার"], ["hisab.html", "users", "ভোটার হিসাব", "বাড়ি ধরে ভোটার, জয়ের হিসাব"], ["votedin.html", "vote", "এজেন্ট ও ফল গণনা", "পোলিং এজেন্ট, ভোটের রাতের হিসাব"], ["poster.html", "image", "পোস্টার ও লিফলেট", "ডিজিটাল পোস্টার, সাদা-কালো লিফলেট"], ["tools.html", "grid", "সব ফ্রি টুল", "খরচ, মাইক, ব্যানার, লেখা, QR"]]],
-    ["তথ্য ও নিয়ম", [["khujun.html", "calendar", "ভোট কবে", "আপনার ইউনিয়নের ধাপ ও তারিখ"], ["niyom.html", "pen", "মনোনয়ন ও নিয়ম", "ফরম, কাগজপত্র, আচরণবিধি"], ["protik.html", "tag", "প্রতীক", "৪২টি প্রতীক"], ["koushol.html", "target", "জয়ের কৌশল", "দিনভিত্তিক প্রচার পরিকল্পনা"]]],
-    ["প্রচারের ভিডিও", [[home + "#demo", "play", "নমুনা ভিডিও", "আগে দেখে নিন"], [home + "#pack", "wallet", "প্যাকেজ ও দাম", ""], [home + "#order", "video", "ভিডিও অর্ডার করুন", "ছবি ও মার্কা পাঠান"]]]
+    ["তথ্য ও নিয়ম", [["khujun.html", "calendar", "ভোট কবে", "আপনার ইউনিয়নের ধাপ ও তারিখ"], ["niyom.html", "pen", "মনোনয়ন ও নিয়ম", "ফরম, কাগজপত্র, আচরণবিধি"], ["protik.html", "tag", "প্রতীক", "৪২টি প্রতীক"], ["koushol.html", "target", "জয়ের কৌশল", "দিনভিত্তিক প্রচার পরিকল্পনা"]]]
   ];
   var sheet = document.createElement("div");
   sheet.id = "vp-sheet"; sheet.className = "vp-sheet"; sheet.hidden = true; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "সব পাতা");
@@ -154,6 +155,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   var openSheet = function () { sheet.hidden = false; document.documentElement.classList.add("sh-open"); setTimeout(function () { sheet.querySelector(".sh-x").focus(); }, 30); };
   var closeSheet = function () { sheet.hidden = true; document.documentElement.classList.remove("sh-open"); };
   top.querySelector(".vp-menu").addEventListener("click", openSheet);
+  [nav, dock].forEach(function (n) { n.addEventListener("click", function (e) { if (e.target.closest('a[href="#vp-sheet"]')) { e.preventDefault(); openSheet(); } }); });
   sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest(".sh-x") || e.target.closest("a")) closeSheet(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
   document.body.append(sheet);
@@ -333,5 +335,6 @@ VP.cand = {
     tools: ["লেখা পড়েন অল্প মানুষ। ভিডিও দেখেন অনেকে।", "আপনার প্রতিশ্রুতি নিয়ে এক মিনিটের ভিডিও।"]
   }[document.body.dataset.page];
   var foot = document.querySelector("footer");
-  if (T && foot) { var w = document.createElement("section"), c = document.createElement("div"); w.className = "wrap"; w.append(c); foot.before(w); VP.videoCard(c, { t: T[0], b: T[1], m: "আসসালামু আলাইকুম। একটি প্রচার ভিডিও বানাতে চাই।" }); }
+  if (T && foot) { document.querySelectorAll(".big-cta").forEach(function (x) { x.remove(); });   // one video card is enough
+    var w = document.createElement("section"), c = document.createElement("div"); w.className = "wrap"; w.append(c); foot.before(w); VP.videoCard(c, { t: T[0], b: T[1], m: "আসসালামু আলাইকুম। একটি প্রচার ভিডিও বানাতে চাই।" }); }
 })();
