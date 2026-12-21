@@ -99,6 +99,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
 (function () {
   var PAGES = [
     ["index.html", "home", "home", "হোম"],
+    ["index.html#video", "video", "video", "প্রচার ভিডিও"],
     ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
     ["hisab.html", "hisab", "users", "ভোটার হিসাব"],
     ["votedin.html", "votedin", "vote", "এজেন্ট ও ফল"],
@@ -301,4 +302,36 @@ VP.cand = {
   if (and) d.querySelector("a").href = "intent://" + url + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + url) + ";end";
   d.querySelector("button").onclick = function () { d.remove(); try { sessionStorage.setItem("vp-iab", "1"); } catch (e) {} };
   var put = function () { document.body.prepend(d); }; if (document.body) put(); else document.addEventListener("DOMContentLoaded", put);
+})();
+
+/* ---------- our own service: campaign videos. One card in the flow of each page, and a small player ---------- */
+(function () {
+  var home = document.body.dataset.page === "home";
+  VP.play = function (id, msg) {
+    var m = document.createElement("div"); m.className = "vplay"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "নমুনা ভিডিও");
+    m.innerHTML = '<video src="v/' + id + '.mp4" poster="v/' + id + '.webp" controls autoplay playsinline></video><div><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(msg, VP.WHATSAPP) + '">' + icon("chat") + ' এমন ভিডিও চাই</a><button type="button" class="btn light">বন্ধ করুন</button></div>';
+    var close = function () { m.remove(); removeEventListener("keydown", key); }, key = function (e) { if (e.key === "Escape") close(); };
+    m.querySelector("button").onclick = close; m.onclick = function (e) { if (e.target === m) close(); }; addEventListener("keydown", key);
+    document.body.append(m); m.querySelector("button").focus();
+  };
+  var S = ["n01", "n05", "n08"], si = new Date().getDate() % S.length;
+  VP.videoCard = function (el, o) {
+    var id = o.id || S[si], e = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    el.className = "vcard";
+    el.innerHTML = '<button type="button" class="vc-p" aria-label="নমুনা ভিডিও চালান" style="background-image:url(v/' + id + '.webp)"><i>▶</i></button><div class="vc-t"><small>🎬 আমাদের ভিডিও সেবা</small><b>' + e(o.t) + '</b><p>' + e(o.b) + '</p><p class="vc-k">ছবি আর নাম পাঠান, বাকিটা আমরা করি · এক দিনে ডেলিভারি · টাকা ভিডিও তৈরির পর</p></div>' +
+      '<div class="vc-b"><a class="btn red" target="_blank" rel="noopener" href="' + waLink(o.m, VP.WHATSAPP) + '">ভিডিও বানাতে চাই</a><a class="btn light" href="' + (home ? "" : "index.html") + '#video">আরও নমুনা</a></div>';
+    el.querySelector(".vc-p").onclick = function () { VP.play(id, o.m); };
+  };
+  var T = {
+    slip: ["স্লিপে নম্বর চেনে। ভিডিওতে মানুষ আপনাকে চেনে।", "স্লিপের সাথে ভিডিওর লিংকটাও পাঠান।"],
+    poster: ["পোস্টার চুপ থাকে। ভিডিও কথা বলে।", "একই ছবি দিয়েই আপনার কথা, কণ্ঠ আর এলাকার ম্যাপসহ ভিডিও।"],
+    khujun: ["ভোটের তারিখ জানলেন। এবার মানুষ আপনাকে জানুক।", "তারিখের আগেই পরিচিতি ভিডিওটা তৈরি রাখুন।"],
+    niyom: ["কাগজ তৈরি? প্রচারের ভিডিওটাও তৈরি রাখুন।", "প্রতীক পাওয়ার দিনই ছাড়তে পারবেন।"],
+    protik: ["মার্কা চিনলে ভোট সহজ হয়।", "আপনার মার্কা আর মুখ একসাথে মনে রাখার মতো ভিডিও।"],
+    koushol: ["কৌশল ঠিক হলো। এবার আপনার কথাটা সবার কাছে যাক।", "একটি ভিডিওতে একটি বিষয় — মানুষ সেটাই মনে রাখে।"],
+    votedin: ["ভোটের দিনের আগে শেষ কথাটা ভিডিওতে বলুন।", "কেন আপনাকে ভোট দেবেন — এক মিনিটে।"],
+    tools: ["লেখা পড়েন অল্প মানুষ। ভিডিও দেখেন অনেকে।", "আপনার প্রতিশ্রুতি নিয়ে এক মিনিটের ভিডিও।"]
+  }[document.body.dataset.page];
+  var foot = document.querySelector("footer");
+  if (T && foot) { var w = document.createElement("section"), c = document.createElement("div"); w.className = "wrap"; w.append(c); foot.before(w); VP.videoCard(c, { t: T[0], b: T[1], m: "আসসালামু আলাইকুম। একটি প্রচার ভিডিও বানাতে চাই।" }); }
 })();

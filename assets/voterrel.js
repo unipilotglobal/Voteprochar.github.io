@@ -223,12 +223,30 @@
     Object.keys(pair).forEach(function (k) {
       var o = pair[k]; if (apart[k]) return;
       var sure = o.firm > 0 || join[k];
-      if (sure) { P[f(o.a)] = f(o.b); }
-      else if (o.weak > 0) sug.push(o);
+      if (!sure && o.weak > 0) sug.push(o);
       if (sure) { var lv = join[k] && !o.firm ? "আপনি নিশ্চিত করেছেন" : o.level;
         (links[o.a] = links[o.a] || []).push({ h: o.b, why: o.why, level: lv }); (links[o.b] = links[o.b] || []).push({ h: o.a, why: o.why, level: lv }); }
     });
     Object.keys(join).forEach(function (k) { if (pair[k]) return; var ab = k.split("\n"); P[f(ab[0])] = f(ab[1]); (links[ab[0]] = links[ab[0]] || []).push({ h: ab[1], why: ["আপনি নিজে যোগ করেছেন"], level: "আপনি নিশ্চিত করেছেন" }); (links[ab[1]] = links[ab[1]] || []).push({ h: ab[0], why: ["আপনি নিজে যোগ করেছেন"], level: "আপনি নিশ্চিত করেছেন" }); });
+    // Being related is not passed along a chain: A–B and B–C do not make A and C one clan (one wrong clue
+    // would tie half the village together). Start from every house alone and join the two closest groups,
+    // only while most of the houses on both sides are linked to each other. What the user joined always stays.
+    var L = {}; Object.keys(links).forEach(function (a) { links[a].forEach(function (l) { (L[a] = L[a] || {})[l.h] = l.level === "আপনি নিশ্চিত করেছেন" ? 9 : (l.level === "নিশ্চিত" ? 2 : 1) + Math.min(3, l.why.length) * .2; }); });
+    var grp = {}, comp = {}; keys.forEach(function (k) { if (links[k]) { grp[k] = [k]; comp[k] = k; } });
+    var near = {};   // near[a][b] = [total strength, number of linked pairs]
+    Object.keys(L).forEach(function (a) { near[a] = {}; Object.keys(L[a]).forEach(function (b) { if (grp[b]) near[a][b] = [L[a][b], 1]; }); });
+    for (;;) {
+      var best = null, bs = 0;
+      Object.keys(near).forEach(function (a) { Object.keys(near[a]).forEach(function (b) { if (a >= b) return;
+        var x = near[a][b], n = grp[a].length * grp[b].length; if (x[1] / n < .5) return;
+        var sc = x[0] / n; if (sc > bs) { bs = sc; best = [a, b]; } }); });
+      if (!best) break;
+      var u = best[0], v = best[1]; grp[u] = grp[u].concat(grp[v]);
+      Object.keys(near[v]).forEach(function (c) { if (c === u) return; var y = near[u][c] || [0, 0], z = near[v][c], t = [y[0] + z[0], y[1] + z[1]]; near[u][c] = t; near[c][u] = t; delete near[c][v]; });
+      delete near[u][v]; delete near[v]; delete grp[v];
+    }
+    Object.keys(grp).forEach(function (r) { grp[r].forEach(function (m) { if (f(m) !== f(r)) P[f(m)] = f(r); }); });
+    Object.keys(join).forEach(function (k) { var ab = k.split("\n"); if (f(ab[0]) !== f(ab[1])) P[f(ab[0])] = f(ab[1]); });
     var g = {}; keys.forEach(function (k) { (g[f(k)] = g[f(k)] || []).push(k); });
     var out = [], clanOf = {};
     Object.keys(g).forEach(function (r) {

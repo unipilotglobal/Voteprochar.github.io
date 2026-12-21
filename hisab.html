@@ -7,7 +7,7 @@
 <meta name="description" content="ইসির ভোটার তালিকা দিন — কে এলাকায় আছেন, কে বিদেশে, কোন পাড়ায় কতজনের বাড়িতে যাওয়া হলো, জিততে আর কত ভোট লাগবে — সব হিসাব এক জায়গায়। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
 <link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=17">
+<link rel="stylesheet" href="assets/site.css?v=18">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop b{font-size:20px}
@@ -175,6 +175,7 @@
 .clue{margin-top:6px;font-size:14px}.clue ul,.cl2{margin:4px 0 0;padding-left:20px}.clue li,.cl2 li{margin:2px 0}
 .lvl{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;color:#fff;margin-right:4px}
 .lvl.g{background:#1f9d55}.lvl.y{background:#c98a00}.lvl.r{background:#8a5a00}
+.slim:not(.full) #drop,.slim:not(.full) #vfiles{display:none!important}
 .start2{display:grid;gap:10px;margin-top:12px}
 .start2 .btn{width:100%;min-height:60px;font-size:19px}
 .start2 .lnk{text-align:center;font-size:16px;min-height:44px;display:grid;place-items:center}
@@ -211,6 +212,14 @@
 .hf{display:grid;gap:10px}.hf input[type=text]{width:100%;box-sizing:border-box;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:18px}
 .hf label.l{display:grid;gap:4px;font-weight:600}
 .bkup{border-left:5px solid #e0a800;background:#fff8e6;border-radius:10px;padding:12px;margin-top:12px;display:grid;gap:8px}
+.fam>.vb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fam>.vb button{padding:0 4px!important;font-size:15px;min-height:48px}.fam>.vb .cm{grid-column:1/-1}
+.fold2,.fam .iss,.fam .simh{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px}
+.fold2>summary,.fam .iss>summary,.fam .simh>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;font-size:16px;color:var(--ink,#111);font-weight:400}
+.fold2>summary::after,.fam .iss>summary::after,.fam .simh>summary::after{content:"▾";margin-left:auto;color:var(--g);font-size:20px}
+.fold2[open]>summary::after,.fam .iss[open]>summary::after,.fam .simh[open]>summary::after{content:"▴"}
+.fold2>summary::-webkit-details-marker,.fam .iss>summary::-webkit-details-marker{display:none}
+.f2b{padding:4px 12px 12px}.fam .iss .ichips{padding:0 12px 12px}
+.whyd summary{cursor:pointer;color:var(--gd);font-size:15px;min-height:34px;display:flex;align-items:center;text-decoration:underline}
 </style>
 </head>
 <body data-page="hisab">
@@ -236,6 +245,7 @@
         <span><b>একসাথে কয়েকটি ফাইল</b> দেওয়া যায় — পুরুষ, মহিলা, সব এলাকা; পরে আরও যোগ করলে আগেরগুলো থেকে যায়। আগে <a href="slip.html">ভোটার স্লিপ</a> পাতায় তালিকা দিলে এখানে নিজে চলে আসে।</span>
         <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
       </label>
+      <button type="button" class="btn light" id="addf" hidden style="margin-top:10px;width:100%">📂 আরও ফাইল দিন বা তালিকা বদলান</button>
       <div class="vfiles" id="vfiles" hidden></div>
       <p class="stat" id="st" role="status"></p>
       <div class="start2" id="start2" hidden>
@@ -299,6 +309,8 @@
       <p class="tiny">“আসল ভোটার” = তালিকার মোট ভোটার থেকে যাঁরা বিদেশে, অন্য জায়গায় থাকেন বা মারা গেছেন, তাঁদের বাদ দিয়ে। কর্মীরা নিচের তালিকায় যত চিহ্ন দেবেন, হিসাব তত সঠিক হবে।</p>
     </div>
 
+    <div id="hvid" hidden></div>
+
     <div class="box fold closed" id="areabox" hidden>
       <h3><i>৩</i>এলাকাভিত্তিক অগ্রগতি</h3>
       <div class="areas"><table id="areas"></table></div>
@@ -312,13 +324,13 @@
       <div class="areas" style="margin-top:10px"><table id="seg"></table></div>
     </div>
 
-    <div class="box" id="stratbox" hidden>
+    <div class="box fold closed" id="stratbox" hidden>
       <h3><i>৫</i>আজকের কৌশল</h3>
       <p class="hint" style="margin-top:0">আপনার তালিকা আর কর্মীদের দেওয়া চিহ্ন দেখে নিজে থেকে তৈরি — প্রতিদিন বদলায়। “দেখুন” চাপলে সেই ভোটার বা বাড়িগুলো খুলবে।</p>
       <ul class="tips strat" id="strat"></ul>
     </div>
 
-    <div class="box" id="repbox" hidden>
+    <div class="box fold closed" id="repbox" hidden>
       <h3>📨 আজকের রিপোর্ট</h3>
       <div class="kpis" id="repk"></div>
       <ul class="tips" id="repw"></ul>
@@ -327,7 +339,7 @@
       <div class="bkup"><b>💾 মোবাইল হারালে বা নষ্ট হলে?</b><span id="bkt"></span><button type="button" class="btn light" id="bkb">পুরো হিসাবের কপি রাখুন</button><p class="stat" id="bks" style="font-size:16px"></p></div>
     </div>
 
-    <div class="box" id="fambox" hidden>
+    <div class="box fold closed" id="fambox" hidden>
       <h3><i>৬</i>বাড়ি, পরিবার ও প্রভাবশালী ভোটার</h3>
       <p class="hint" style="margin-top:0">ঠিকানার প্রথম অংশ থেকে <b>বাড়ির নাম</b>, আর পিতা/স্বামী ও মাতার নাম মিলিয়ে <b>কে কার বাবা-মা, স্বামী-স্ত্রী, ভাই-বোন</b> বের করা হয়। বানান আলাদা হলেও (বাড়ী/বাড়ি, মাষ্টার/মাস্টার, আঃ/আব্দুল) একই বাড়ি ও একই মানুষ ধরা হয়। একই বাড়ি দুই নামে লেখা মনে হলে আপনাকে জিজ্ঞেস করা হয় — আপনি “হ্যাঁ” বা “না” বলুন। <b>গোষ্ঠী</b> (একই বংশের আলাদা বাড়ি) ধরা হয় শুধু তালিকায় যাচাই করা যায় এমন প্রমাণে — যাঁর নামে বাড়ি তিনি অন্য বাড়ির কারও পিতা, দুই বাড়িতে বাবা-ছেলে বা ভাই, অথবা দুই বাড়ি যাঁদের নামে তাঁরা ভাই। শুধু একই উপাধি (মিয়া, সওদাগর) থাকলে গোষ্ঠী ধরা হয় না। কোনো ভুল দেখলে বাড়ির নিচের লেখায় চাপ দিয়ে ঠিক করুন।</p>
       <div class="tools2">
@@ -354,7 +366,7 @@
       <div class="bulk"><button type="button" class="btn light" id="fprint"><i data-i="print"></i> বাড়ি ধরে হাঁটার তালিকা প্রিন্ট (কর্মীদের জন্য)</button></div>
     </div>
 
-    <div class="box" id="pagebox" hidden>
+    <div class="box fold closed" id="pagebox" hidden>
       <h3><i>৭</i>পাতা প্রধান — প্রতি ৩০ জনে একজন কর্মী</h3>
       <p class="hint" style="margin-top:0">পুরো তালিকা ছোট ছোট “পাতায়” ভাগ হয় — প্রতি পাতায় প্রায় ৩০ জন ভোটার, একই বাড়ির সবাই এক পাতায়। প্রতিটি পাতার দায়িত্ব একজন কর্মীকে দিন; তিনি ওই ৩০ জনকে চেনেন, বারবার যান, আর ভোটের দিন কেন্দ্রে নিয়ে আসেন। যে পাতায় কাজ কম, সেটি লাল দেখাবে।</p>
       <div class="tools2">
@@ -366,7 +378,7 @@
       <button type="button" class="btn light more" id="pgmore" hidden>আরও পাতা দেখুন</button>
     </div>
 
-    <div class="box" id="relbox" hidden>
+    <div class="box fold closed" id="relbox" hidden>
       <h3><i>৮</i>আত্মীয় দিয়ে বলান</h3>
       <p class="hint" style="margin-top:0">মানুষ সবচেয়ে বেশি শোনে নিজের পরিবারের কথা। যিনি আপনার পক্ষে (সবুজ), তাঁর যে আত্মীয়রা এখনো সবুজ নন — তাঁদের সাথে কথা বলতে তাঁকেই অনুরোধ করুন। ফোন নম্বর থাকলে এক চাপে হোয়াটসঅ্যাপ বার্তা যায়।</p>
       <p class="hint" id="rlc" style="margin:0"></p>
@@ -374,14 +386,14 @@
       <button type="button" class="btn light more" id="rlmore" hidden>আরও দেখুন</button>
     </div>
 
-    <div class="box" id="issbox" hidden>
+    <div class="box fold closed" id="issbox" hidden>
       <h3><i>৯</i>এলাকার দাবি — মানুষ কী চায়</h3>
       <p class="hint" style="margin-top:0">বাড়িতে গিয়ে শুধু ভোট চাইবেন না — জিজ্ঞেস করুন “এলাকার সবচেয়ে বড় সমস্যা কী?” বাড়ির কার্ডে বা ভোটারের “আরও”-তে দাবি চিহ্ন দিন। এখানে দেখাবে কোন পাড়ায় কোন দাবি সবচেয়ে বেশি — সেটাই হবে আপনার প্রতিশ্রুতি আর বক্তব্যের মূল কথা।</p>
       <div class="tools2"><select id="isa" aria-label="এলাকা"><option value="">সব এলাকা</option></select></div>
       <div id="iss"></div>
     </div>
 
-    <div class="box" id="listbox" hidden>
+    <div class="box fold closed" id="listbox" hidden>
       <h3><i>১০</i>ভোটার ধরে চিহ্ন দিন</h3>
       <p class="hint" style="margin-top:0">বাড়িতে গিয়ে কথা বলার পর চিহ্ন দিন — কবে যাওয়া হলো নিজে থেকে লেখা থাকে। “আরও” খুলে ভোটারের অনুমতি নিয়ে ফোন নম্বর আর দায়িত্বপ্রাপ্ত কর্মীর নাম রাখতে পারেন।</p>
       <div class="tools2">
@@ -464,11 +476,13 @@
   <div class="wf"><button type="button" class="btn light" id="wp">← আগের</button><button type="button" class="btn" id="wn2">পরের বাড়ি →</button></div>
 </div>
 <div id="sheet"></div>
-<script src="assets/site.js?v=22"></script>
+<script src="assets/site.js?v=23"></script>
 <script src="assets/voterlist.js?v=8"></script>
-<script src="assets/voterrel.js?v=8"></script>
+<script src="assets/voterrel.js?v=9"></script>
 <script>
 {
+// one section open at a time, so the page stays short; closed ones are one tap away
+function goBox(id) { document.querySelectorAll(".box.fold").forEach(b => b.classList.toggle("closed", b.id !== id)); $(id).classList.remove("closed"); $(id).scrollIntoView({ behavior: "smooth", block: "start" }); }
 let rows = [], marks = {}, cand = {}, shown = 15;
 const DEMO = /[?&]demo\b/.test(location.search);
 if (DEMO) { const mem = {}; VL.store = { get: async k => mem[k], set: async (k, v) => { mem[k] = v; }, del: async k => { delete mem[k]; } }; }   // the sample never touches the real list on the phone
@@ -510,7 +524,7 @@ function render() {
   G = null;
   const has = rows.length > 0;
   ["menubox","sumbox","areabox","segbox","stratbox","repbox","fambox","pagebox","relbox","issbox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
-  $("whobox").hidden = !has; $("start2").hidden = $("demogo").hidden = has; if (has && !handOpen) $("handbox").hidden = true;
+  $("whobox").hidden = !has; $("start2").hidden = $("demogo").hidden = has; $("addf").hidden = !has; $("loadbox").classList.toggle("slim", has); $("privn").hidden = has || DEMO; if (has && !handOpen) $("handbox").hidden = true;
   $("dropb").textContent = has ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
   VL.fileBox($("vfiles"), rows,
     async src => { rows = rows.filter(x => (x.src || "") !== src); await VL.store.set("list", { rows: rows.map(clean), at: Date.now(), cand }).catch(() => {}); status("st", "✓ ফাইলটি বাদ দেওয়া হয়েছে — মোট " + fmt(rows.length) + " জন", true); render(); },
@@ -788,12 +802,11 @@ function fams(keep) {
       return '<div class="fam" data-h="' + esc(h.key) + '"><div class="fh"><b>🏠 ' + esc(h.name) + '</b><span>' + bn(o.real) + ' ভোট</span></div>' +
         '<div class="meta">' + [h.para, h.ar, o.men && "পুরুষ " + bn(o.men), o.women && "নারী " + bn(o.women), o.young && "<b>নতুন ভোটার " + bn(o.young) + "</b>", o.away && "এলাকায় নেই " + bn(o.away), hmk.met && "<b>✓ বৈঠক হয়েছে " + ago(hmk.met) + "</b>", hmk.w && "কর্মী: " + esc(hmk.w)].filter(Boolean).map(x => '<span>' + x + '</span>').join("") + '</div>' + bar(o) +
         '<div class="who2">' + (h.headMan ? 'বাড়ির প্রধান: ' + jb(head) + (elder !== head ? ' · মুরুব্বি: ' + jb(elder) : '') : 'বাড়ির প্রধান: <b>' + esc(h.headName) + '</b> <small style="color:var(--mut)">(পুরুষদের তালিকা দিলে আরও ঠিক হবে)</small>') + '</div>' +
-        '<div class="hl">' + famLines(m, gr) + '</div>' + markBtns("ha", h.key) +
-        '<button type="button" class="cm" data-hm="' + esc(h.key) + '" aria-pressed="' + (hmk.met ? "true" : "false") + '">' + (hmk.met ? "✓ বৈঠক হয়েছে" : "বৈঠক হয়েছে?") + '</button>' +
-        '<input type="text" list="wlist" data-hw="' + esc(h.key) + '" value="' + esc(hmk.w || "") + '" placeholder="কর্মী" aria-label="এই বাড়ির দায়িত্বে কর্মী"></div>' +
+        markBtns("ha", h.key) + '<button type="button" class="cm" data-hm="' + esc(h.key) + '" aria-pressed="' + (hmk.met ? "true" : "false") + '">' + (hmk.met ? "✓ বৈঠক হয়েছে" : "বৈঠক হয়েছে?") + '</button></div>' +
+        fold2(h.key + "|f", "👪 কে কে আছেন <b>(" + bn(m.length) + " জন)</b>", '<div class="hl">' + famLines(m, gr) + '</div><label class="pgw" style="margin-top:8px">এই বাড়ির দায়িত্বে কর্মী<input type="text" list="wlist" data-hw="' + esc(h.key) + '" value="' + esc(hmk.w || "") + '" placeholder="যেমন: রফিক"></label>') +
+        clanLine(h, gr) + issChips("hi", h.key, hmk.iss) + simBox(h, gr) +
         (h.other.length ? '<div class="hvar">একই বাড়ি ধরা হয়েছে (বানান আলাদা): <b>' + h.other.map(esc).join("</b>, <b>") + '</b> <button type="button" class="lnk" data-hsplit="' + esc(h.key) + '">ভুল? আলাদা করুন</button></div>' : '') +
-        clanLine(h, gr) + issChips("hi", h.key, hmk.iss) +
-        simBox(h, gr) + '</div>';
+        '</div>';
     });
     $("fmore").hidden = list.length <= fshown;
     $("hsug").hidden = true;
@@ -858,7 +871,7 @@ let simOpen = "";
 function simBox(h, gr) {
   const sim = VR.similar(gr, h.key, hx().apart), open = simOpen === h.key;
   if (!sim.length) return '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">এই বাড়ি অন্য নামেও লেখা আছে? খুঁজে এক করুন</button></div>';
-  return '<details class="simh" data-sim="' + esc(h.key) + '"' + (open ? " open" : "") + '><summary>🔍 এই নামের মতো আরও <b>' + bn(sim.length) + 'টি বাড়ি</b> আছে — একই বাড়ি কিনা দেখুন</summary>' +
+  return '<details class="simh" data-sim="' + esc(h.key) + '"' + (open ? " open" : "") + '><summary>🔍 একই বাড়ি, নাম অন্যভাবে লেখা? <b>(' + bn(sim.length) + 'টি)</b></summary>' +
     '<div class="simb">' + sim.map(o => '<div class="sim1"><div>🏠 <b>' + esc(o.name) + '</b> <small>' + bn(o.n) + ' জন' + (o.para ? ' · ' + esc(o.para) : '') + '</small><small class="why">' + o.why.map(esc).join(" · ") + '</small></div>' +
       '<div class="sgb"><button type="button" class="btn" data-sgy="' + esc(h.key) + '" data-b="' + esc(o.key) + '">✓ একই বাড়ি</button><button type="button" class="btn light" data-sgn="' + esc(h.key) + '" data-b="' + esc(o.key) + '">✗ আলাদা</button></div></div>').join("") +
     '<div class="hvar"><button type="button" class="lnk" data-hjoin="' + esc(h.key) + '">তালিকায় নেই? অন্য বাড়ি খুঁজে এক করুন</button></div></div></details>';
@@ -877,6 +890,7 @@ $("fams").addEventListener("click", e => {
   else if (b.dataset.hsplit) { if (confirm("এই নামগুলোকে আলাদা আলাদা বাড়ি ধরা হবে। ঠিক আছে?")) houseApart(b.dataset.hsplit); }
   else if (b.dataset.hjoin) pickJoin(b.dataset.hjoin, b);
   else if (b.dataset.hjoinTo) { if (b.dataset.mode === "clan") clanJoin(b.dataset.hjoinTo, b.dataset.with); else houseJoin(b.dataset.hjoinTo, b.dataset.with); }
+  else if (b.dataset.clno) { b.disabled = true; setTimeout(() => clanApart(b.dataset.clno, b.dataset.b), 20); }
   else if (b.dataset.cladd) pickJoin(b.dataset.cladd, b, "clan");
   else if (b.dataset.clout) { const c = gr.clans[+b.dataset.c]; if (c && confirm("“" + gr.houseMap[b.dataset.clout].name + "” এই গোষ্ঠী থেকে আলাদা করবেন?")) { const x = hx(); x.t = Date.now(); c.houses.forEach(k => { if (k !== b.dataset.clout) x.clanApart.push([b.dataset.clout, k]); }); x.clanJoin = x.clanJoin.filter(p => !p.includes(b.dataset.clout)); G = null; saveMarks(); renderAll(); } }
   else if (b.dataset.cm) { const k = "c|" + b.dataset.cm; marks[k] = Object.assign({}, marks[k] || {}, { met: (marks[k] || {}).met ? 0 : Date.now(), t: Date.now() }); saveMarks(); fams(true); }
@@ -916,6 +930,7 @@ document.addEventListener("click", e => {
   $("fl").value = "all"; $("fw").value = ""; $("fa").value = r.ar || ""; $("q").value = r.v ? bn(r.v) : bn(r.s || "");
   list();
   const el = $("vlist").querySelector('[data-k="' + CSS.escape(K(r)) + '"]');
+  document.querySelectorAll(".box.fold").forEach(b => b.classList.toggle("closed", b.id !== "listbox"));
   if (el) { el.classList.add("flash"); const d = el.querySelector("details"); if (d) d.open = true; el.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.classList.remove("flash"), 2500); }
 });
 // links shown inside each voter's "আরও"
@@ -963,8 +978,8 @@ function strategy() {
 $("strat").addEventListener("click", e => {
   const b = e.target.closest("[data-go]"); if (!b) return;
   const go = Object.fromEntries(b.dataset.go.split("|").map(x => x.split(":")));
-  if (go.fv) { $("fv").value = go.fv; $("ffl").value = go.ffl || "all"; $("ffq").value = ""; fams(); $("fambox").scrollIntoView({ behavior: "smooth" }); }
-  if (go.fl) { $("fl").value = go.fl; $("q").value = ""; list(); $("listbox").scrollIntoView({ behavior: "smooth" }); }
+  if (go.fv) { $("fv").value = go.fv; $("ffl").value = go.ffl || "all"; $("ffq").value = ""; fams(); goBox("fambox"); }
+  if (go.fl) { $("fl").value = go.fl; $("q").value = ""; list(); goBox("listbox"); }
 });
 
 // ---- walking list: house by house, for workers ----
@@ -1008,13 +1023,14 @@ $("found").addEventListener("click", e => {
   setMark(r, mk(r).vt ? { vt: 0 } : { vt: 1, st: "" }); day();   // someone who came to vote is not away
   if (mk(r).vt) { $("ds").value = ""; $("ds").focus(); setTimeout(day, 0); }
 });
-$("dlate").addEventListener("click", () => { $("fl").value = "late"; $("fa").value = $("da").value; $("q").value = ""; list(); $("listbox").scrollIntoView({ behavior: "smooth" }); });
-$("dcall").addEventListener("click", () => { $("fl").value = "gnv"; $("fa").value = $("da").value; $("q").value = ""; list(); $("listbox").scrollIntoView({ behavior: "smooth" }); });
+$("dlate").addEventListener("click", () => { $("fl").value = "late"; $("fa").value = $("da").value; $("q").value = ""; list(); goBox("listbox"); });
+$("dcall").addEventListener("click", () => { $("fl").value = "gnv"; $("fa").value = $("da").value; $("q").value = ""; list(); goBox("listbox"); });
 $("q").addEventListener("input", () => list());
 $("fa").addEventListener("change", () => list());
 $("fl").addEventListener("change", () => list());
 $("more").addEventListener("click", () => { shown += 30; list(true); });
 $("nc").addEventListener("input", summary);
+$("addf").addEventListener("click", () => $("loadbox").classList.toggle("full"));
 document.querySelectorAll('input[name="to"]').forEach(x => x.addEventListener("change", summary));
 
 // ---- load a list here ----
@@ -1094,24 +1110,27 @@ $("wipe").addEventListener("click", async () => {
 // ---- simple menu and folding sections (less-used parts stay closed until tapped) ----
 document.querySelectorAll(".box.fold>h3").forEach(h => {
   h.setAttribute("role", "button"); h.tabIndex = 0;
-  const go = () => { h.parentNode.classList.toggle("closed"); };
+  const go = () => { if (h.parentNode.classList.contains("closed")) goBox(h.parentNode.id); else h.parentNode.classList.add("closed"); };
   h.addEventListener("click", go); h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
-document.querySelectorAll("#menubox [data-go]").forEach(b => b.addEventListener("click", () => {
-  const box = $(b.dataset.go); box.classList.remove("closed"); box.scrollIntoView({ behavior: "smooth", block: "start" });
-}));
+document.querySelectorAll("#menubox [data-go]").forEach(b => b.addEventListener("click", () => goBox(b.dataset.go)));
 
 
 // ================= গোষ্ঠী on a house card =================
 const lvlCls = l => l === "নিশ্চিত" || l === "আপনি নিশ্চিত করেছেন" ? "g" : l === "খুব সম্ভব" ? "y" : "r";
 function clanLine(h, gr) {
-  const ci = gr.clanOf[h.key], ls = gr.clanLinks[h.key] || [];
-  if (ci == null) return '<div class="hvar"><button type="button" class="lnk" data-cladd="' + esc(h.key) + '">🏘️ এই বাড়ির আত্মীয়-বাড়ি (একই গোষ্ঠী) আছে? যোগ করুন</button></div>';
-  const c = gr.clans[ci], o = hstat(c.list.map(i => rows[i]));
-  return '<div class="clanl">🏘️ <b>' + esc(c.name) + 'র</b> অংশ — ' + bn(c.houses.length) + 'টি বাড়ি, ' + bn(o.real) + ' ভোট: ' +
-    c.houses.filter(k => k !== h.key).map(k => esc(gr.houseMap[k].name)).join(", ") +
-    ls.map(l => '<div class="clue"><span class="lvl ' + lvlCls(l.level) + '">' + esc(l.level) + '</span> “' + esc(gr.houseMap[l.h].name) + '”-এর সাথে যে প্রমাণে:<ul>' + l.why.map(w => '<li>' + esc(w) + '</li>').join("") + '</ul></div>').join("") + '</div>';
+  const ord = l => l.level === "আপনি নিশ্চিত করেছেন" ? 0 : l.level === "নিশ্চিত" ? 1 : 2, ls = (gr.clanLinks[h.key] || []).slice().sort((a, b) => ord(a) - ord(b));
+  const add = '<button type="button" class="lnk" data-cladd="' + esc(h.key) + '">＋ আত্মীয়-বাড়ি যোগ করুন</button>', ci = gr.clanOf[h.key];
+  if (!ls.length) return fold2(h.key + "|c", "🏘️ আত্মীয়-বাড়ি", '<p style="margin:0 0 4px">তালিকা থেকে কোনো আত্মীয়-বাড়ি পাওয়া যায়নি। জানা থাকলে যোগ করুন।</p>' + add);
+  const one = l => { const x = gr.houseMap[l.h]; return '<div class="sim1"><div>🏠 <b>' + esc(x.name) + '</b> <small>' + bn(x.list.length) + ' ভোট</small> <span class="lvl ' + lvlCls(l.level) + '">' + esc(l.level) + '</span></div><details class="whyd"><summary>কেন মনে হলো?</summary><ul class="cl2">' + l.why.map(w => '<li>' + esc(w) + '</li>').join("") + '</ul></details><div class="sgb"><button type="button" class="btn light" data-clno="' + esc(h.key) + '" data-b="' + esc(l.h) + '">✗ আত্মীয় নয়</button></div></div>'; };
+  const c = ci != null ? gr.clans[ci] : null;
+  return fold2(h.key + "|c", "🏘️ আত্মীয়-বাড়ি হতে পারে <b>(" + bn(ls.length) + "টি)</b>", '<div class="simb" style="padding:0">' + (c ? '<div>একসাথে ধরা হয়েছে: <b>' + esc(c.name) + '</b> — ' + bn(c.houses.length) + 'টি বাড়ি, ' + bn(hstat(c.list.map(i => rows[i])).real) + ' ভোট</div>' : "") +
+    ls.slice(0, 4).map(one).join("") + (ls.length > 4 ? '<details class="whyd"><summary>আরও ' + bn(ls.length - 4) + 'টি দেখুন</summary><div class="simb" style="padding:10px 0 0">' + ls.slice(4).map(one).join("") + '</div></details>' : "") + '<div>' + add + '</div></div>');
 }
+// a folded part of a house card; it stays open when the card is drawn again
+const F2 = new Set();
+function fold2(k, title, body) { return '<details class="fold2" data-f2="' + esc(k) + '"' + (F2.has(k) ? " open" : "") + '><summary>' + title + '</summary><div class="f2b">' + body + '</div></details>'; }
+$("fams").addEventListener("toggle", e => { const k = e.target.dataset && e.target.dataset.f2; if (k) F2[e.target.open ? "add" : "delete"](k); }, true);
 // ================= পাতা প্রধান: the list split into pages of ~30, whole houses kept together =================
 let pgShown = 8;
 function makePages() {
@@ -1265,14 +1284,22 @@ document.addEventListener("click", e => {
   open.querySelector("summary").innerHTML = "📢 দাবি" + (on.length ? ": <b>" + on.map(esc).join(", ") + "</b>" : "");
   saveMarks(); clearTimeout(window.__issT); window.__issT = setTimeout(issues, 600);
 });
+// the most common demand becomes the idea for a video; only the subject goes into the message, never a voter
+function videoIdea(top) {
+  const el = $("hvid"); el.hidden = !rows.length; if (!rows.length) return;
+  const me = DEMO ? "" : [cand.n, cand.p, cand.u].filter(Boolean).join(", ");
+  VP.videoCard(el, top ? { t: "“" + top.t + "” — " + bn(top.homes) + "টি বাড়ির দাবি", b: "মানুষ যা চায়, তা নিয়েই আপনার ভিডিও হোক: সমস্যাটা কী, আর আপনি কী করবেন।", m: "আসসালামু আলাইকুম। আমার এলাকায় মানুষের সবচেয়ে বড় দাবি “" + top.t + "”। এ নিয়ে একটি প্রচার ভিডিও বানাতে চাই।" + (me ? "\n" + me : "") }
+    : { t: "বাড়ি বাড়ি যাওয়ার আগে মুখটা চিনিয়ে দিন", b: "আগে ভিডিও দেখা থাকলে দরজায় দাঁড়িয়ে নতুন করে পরিচয় দিতে হয় না।", m: "আসসালামু আলাইকুম। একটি পরিচিতি ভিডিও বানাতে চাই।" + (me ? "\n" + me : "") });
+}
 function issues() {
-  if (!rows.length) return;
+  if (!rows.length) { videoIdea(); return; }
   const gr = graph(), fa = $("isa").value, cnt = {}, byPara = {};
   const addT = (t, para, homes, votes) => { const o = cnt[t] = cnt[t] || { t, homes: 0, votes: 0, para: {} }; o.homes += homes; o.votes += votes; o.para[para] = (o.para[para] || 0) + votes; };
   const inHouse = new Set();
   gr.houses.forEach(h => { if (fa && h.ar !== fa) return; const m = hm(h.key); if (!(m.iss && m.iss.length)) return; h.list.forEach(i => inHouse.add(i)); m.iss.forEach(t => addT(t, h.para || h.ar || "—", 1, h.list.length)); });
   rows.forEach(r => { if (fa && r.ar !== fa) return; const m = mk(r); if (!(m.iss && m.iss.length) || inHouse.has(r.__i)) return; const h = gr.houseOf[r.__i]; m.iss.forEach(t => addT(t, (h && gr.houseMap[h].para) || r.ar || "—", 1, 1)); });
   const list = Object.values(cnt).sort((a, b) => b.votes - a.votes);
+  if (!fa) videoIdea(list.find(o => o.homes >= 3));
   if (!list.length) { $("iss").innerHTML = '<div class="empty">এখনো কোনো দাবি লেখা হয়নি। বাড়ির কার্ডে “📢 দাবি”-তে চাপ দিয়ে সমস্যা চিহ্ন দিন।</div>'; return; }
   const max = list[0].votes;
   $("iss").innerHTML = '<div class="ibars">' + list.map(o => {
@@ -1362,7 +1389,7 @@ function walkShow() {
   $("wpi").style.width = (n ? done * 100 / n : 100) + "%";
   $("wc").innerHTML = n ? '<b>' + (wi < n ? bn(wi + 1) + " নম্বর বাড়ি" : "শেষ") + '</b> · ' + bn(n) + 'টির মধ্যে ' + bn(done) + 'টি শেষ' : "";
   $("wp").disabled = wi === 0; $("wn2").textContent = !x ? "বন্ধ করুন" : wi === n - 1 ? "শেষ করুন" : "পরের বাড়ি →";
-  if (!x) { $("wbo").innerHTML = '<div style="text-align:center;padding:40px 10px"><div style="font-size:64px">' + (n && n === done ? "🎉" : "🏁") + '</div><h2>' + (n ? "এই তালিকার শেষে চলে এসেছেন" : "এখানে কোনো বাড়ি বাকি নেই") + '</h2><p style="font-size:18px">' + (n - done > 0 ? bn(n - done) + 'টি বাড়ি এখনো বাকি — পরে আবার খুললে সেগুলোই আগে আসবে।' : 'ওপর থেকে অন্য পাড়া বেছে নিন, অথবা হলুদ ভোটারদের কাছে আবার যান।') + '</p></div>'; return; }
+  if (!x) { $("wbo").innerHTML = '<div style="text-align:center;padding:40px 10px"><div style="font-size:64px">' + (n && n === done ? "🎉" : "🏁") + '</div><h2>' + (n ? "এই তালিকার শেষে চলে এসেছেন" : "এখানে কোনো বাড়ি বাকি নেই") + '</h2><p style="font-size:18px">' + (n - done > 0 ? bn(n - done) + 'টি বাড়ি এখনো বাকি — পরে আবার খুললে সেগুলোই আগে আসবে।' : 'ওপর থেকে অন্য পাড়া বেছে নিন, অথবা হলুদ ভোটারদের কাছে আবার যান।') + '</p></div><div id="wvid"></div>'; VP.videoCard($("wvid"), { t: "আজ যাঁদের সাথে কথা হলো, তাঁদের ভিডিওটা পাঠান", b: "দেখা হওয়ার পর একটি ছোট ভিডিও থাকলে আপনার কথা মনে থাকে।", m: "আসসালামু আলাইকুম। ভোটারদের পাঠানোর জন্য একটি প্রচার ভিডিও বানাতে চাই।" }); return; }
   const btn = (r, c, l, on) => '<button type="button" data-c="' + c + '" aria-pressed="' + !!on + '" aria-label="' + esc(r.n) + ' ' + l + '">' + l + '</button>';
   $("wbo").innerHTML = '<h2>' + (x.lone ? "📍 " : "🏠 ") + esc(x.name) + '</h2><p class="sub2">' + esc([x.para !== x.name && x.para, bn(x.m.length) + " জন ভোটার", x.head && "প্রধান: " + x.head.n].filter(Boolean).join(" · ")) + '</p>' +
     '<details class="wsay"' + (sayOpen ? " open" : "") + '><summary>💬 কী বলবেন? (৪ ধাপ)</summary><ol><li><b>আগে শুনুন:</b> “এলাকার সবচেয়ে বড় সমস্যা কোনটা?”</li><li><b>একটি কাজের কথা বলুন:</b> যেটা সত্যিই করতে পারবেন।</li><li><b>প্রশ্ন করতে দিন</b> — উত্তর জানা না থাকলে “জেনে জানাব” বলুন।</li><li><b>সমর্থক হলে জিজ্ঞেস করুন:</b> “ভোটের দিন কখন যাবেন, কার সাথে?”</li></ol><p style="margin:0 0 10px">টাকা, উপহার, ভয় বা অন্য প্রার্থীর বদনাম — কখনো নয়। <a href="koushol.html#gobeshona">কেন? গবেষণা দেখুন</a></p></details>' +
