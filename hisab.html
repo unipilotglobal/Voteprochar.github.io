@@ -163,6 +163,9 @@
 .law{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin:2px 0 4px}
 .clanl{background:#eef6ff;border:1px solid #c7ddf5;border-radius:10px;padding:8px 10px;font-size:14.5px;margin-top:6px}
 .clanl small{display:block;color:var(--mut);margin-top:2px}
+.clue{margin-top:6px;font-size:14px}.clue ul,.cl2{margin:4px 0 0;padding-left:20px}.clue li,.cl2 li{margin:2px 0}
+.lvl{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;color:#fff;margin-right:4px}
+.lvl.g{background:#1f9d55}.lvl.y{background:#c98a00}.lvl.r{background:#8a5a00}
 </style>
 </head>
 <body data-page="hisab">
@@ -241,7 +244,7 @@
 
     <div class="box" id="fambox" hidden>
       <h3><i>৬</i>বাড়ি, পরিবার ও প্রভাবশালী ভোটার</h3>
-      <p class="hint" style="margin-top:0">ঠিকানার প্রথম অংশ থেকে <b>বাড়ির নাম</b>, আর পিতা/স্বামী ও মাতার নাম মিলিয়ে <b>কে কার বাবা-মা, স্বামী-স্ত্রী, ভাই-বোন</b> বের করা হয়। বানান আলাদা হলেও (বাড়ী/বাড়ি, মাষ্টার/মাস্টার, আঃ/আব্দুল) একই বাড়ি ও একই মানুষ ধরা হয়। একই বাড়ি দুই নামে লেখা মনে হলে আপনাকে জিজ্ঞেস করা হয় — আপনি “হ্যাঁ” বা “না” বলুন। কোনো ভুল দেখলে বাড়ির নিচের লেখায় চাপ দিয়ে ঠিক করুন।</p>
+      <p class="hint" style="margin-top:0">ঠিকানার প্রথম অংশ থেকে <b>বাড়ির নাম</b>, আর পিতা/স্বামী ও মাতার নাম মিলিয়ে <b>কে কার বাবা-মা, স্বামী-স্ত্রী, ভাই-বোন</b> বের করা হয়। বানান আলাদা হলেও (বাড়ী/বাড়ি, মাষ্টার/মাস্টার, আঃ/আব্দুল) একই বাড়ি ও একই মানুষ ধরা হয়। একই বাড়ি দুই নামে লেখা মনে হলে আপনাকে জিজ্ঞেস করা হয় — আপনি “হ্যাঁ” বা “না” বলুন। <b>গোষ্ঠী</b> (একই বংশের আলাদা বাড়ি) ধরা হয় শুধু তালিকায় যাচাই করা যায় এমন প্রমাণে — যাঁর নামে বাড়ি তিনি অন্য বাড়ির কারও পিতা, দুই বাড়িতে বাবা-ছেলে বা ভাই, অথবা দুই বাড়ি যাঁদের নামে তাঁরা ভাই। শুধু একই উপাধি (মিয়া, সওদাগর) থাকলে গোষ্ঠী ধরা হয় না। কোনো ভুল দেখলে বাড়ির নিচের লেখায় চাপ দিয়ে ঠিক করুন।</p>
       <div class="tools2">
         <select id="fv" aria-label="কীভাবে দেখাবে">
           <option value="house">🏠 বাড়ি ধরে</option>
@@ -372,7 +375,7 @@
 <div id="sheet"></div>
 <script src="assets/site.js?v=17"></script>
 <script src="assets/voterlist.js?v=6"></script>
-<script src="assets/voterrel.js?v=6"></script>
+<script src="assets/voterrel.js?v=7"></script>
 <script>
 {
 let rows = [], marks = {}, cand = {}, shown = 15;
@@ -695,9 +698,9 @@ function fams(keep) {
         '<div class="sgb"><button type="button" class="btn" data-sgy="' + esc(o.a) + '" data-b="' + esc(o.b) + '">হ্যাঁ, একই বাড়ি</button><button type="button" class="btn light" data-sgn="' + esc(o.a) + '" data-b="' + esc(o.b) + '">না, আলাদা</button></div></div>';
     }).join("") + (gr.suggest.length > 3 ? '<small>আরও ' + bn(gr.suggest.length - 3) + 'টি — এগুলো ঠিক করলে পরেরগুলো দেখাবে</small>' : '') : "";
     const cs = gr.clanSug.filter(o => !fa || gr.houseMap[o.a].ar === fa).slice(0, 3);
-    if (cs.length) { $("hsug").hidden = false; $("hsug").innerHTML += '<b>এই বাড়িগুলো কি একই গোষ্ঠীর (একই বংশের)?</b> <small>আলাদা বাড়ি, কিন্তু আত্মীয় — গোষ্ঠী ধরলে ভোটের হিসাব সহজ হয়</small>' + cs.map(o => {
+    if (cs.length) { $("hsug").hidden = false; $("hsug").innerHTML += '<b>এই বাড়িগুলো কি একই গোষ্ঠীর (একই বংশের)?</b> <small>শুধু ভোটার তালিকার নাম-পিতার নাম থেকে পাওয়া প্রমাণ দেখানো হচ্ছে</small>' + cs.map(o => {
       const A = gr.houseMap[o.a], B = gr.houseMap[o.b];
-      return '<div class="sg"><div>🏠 <b>' + esc(A.name) + '</b> আর 🏠 <b>' + esc(B.name) + '</b><small>কারণ: ' + o.why.map(esc).join("; ") + '</small></div>' +
+      return '<div class="sg"><div><span class="lvl r">হতে পারে</span> 🏠 <b>' + esc(A.name) + '</b> আর 🏠 <b>' + esc(B.name) + '</b><ul class="cl2">' + o.why.map(w => '<li>' + esc(w) + '</li>').join("") + '</ul><small>প্রমাণ দুর্বল, তাই আপনি না বলা পর্যন্ত যোগ করা হয়নি। আপনি এলাকা চেনেন — ঠিক হলে “হ্যাঁ” দিন।</small></div>' +
         '<div class="sgb"><button type="button" class="btn" data-cly="' + esc(o.a) + '" data-b="' + esc(o.b) + '">হ্যাঁ, একই গোষ্ঠী</button><button type="button" class="btn light" data-cln="' + esc(o.a) + '" data-b="' + esc(o.b) + '">না</button></div></div>';
     }).join(""); }
     const noHouse = rows.filter(r => gr.houseOf[r.__i] == null).length;
@@ -709,12 +712,11 @@ function fams(keep) {
     votes = list.reduce((a, x) => a + x.o.real, 0);
     cards = list.slice(0, fshown).map(({ c, m, o }) => {
       const cm = marks["c|" + c.key] || {}, el = c.elder != null ? rows[c.elder] : null;
-      const why = [...new Set(c.houses.flatMap(k => (gr.clanLinks[k] || []).flatMap(l => l.why)))].slice(0, 2);
       return '<div class="fam"><div class="fh"><b>🏘️ ' + esc(c.name) + '</b><span>' + bn(o.real) + ' ভোট</span></div>' +
         '<div class="meta">' + [bn(c.houses.length) + 'টি বাড়ি', c.ar, o.men && "পুরুষ " + bn(o.men), o.women && "নারী " + bn(o.women), o.young && "<b>নতুন ভোটার " + bn(o.young) + "</b>", cm.met && "<b>✓ গোষ্ঠী বৈঠক হয়েছে " + ago(cm.met) + "</b>"].filter(Boolean).map(x => '<span>' + x + '</span>').join("") + '</div>' + bar(o) +
         (el ? '<div class="who2">গোষ্ঠীর মুরুব্বি: ' + dot(el) + jb(el) + '</div>' : '') +
         '<div class="hl">' + c.houses.map(k => { const h = gr.houseMap[k], hs = hstat(h.list.map(i => rows[i])); return '<div><em>🏠</em><span><b>' + esc(h.name) + '</b> <small style="color:var(--mut)">' + bn(h.list.length) + ' জন · 🟢' + bn(hs.g) + ' 🟡' + bn(hs.y) + ' 🔴' + bn(hs.r) + '</small> <button type="button" class="lnk" data-clout="' + esc(k) + '" data-c="' + c.i + '">এই গোষ্ঠীর নয়?</button></span></div>'; }).join("") + '</div>' +
-        (why.length ? '<div class="hvar">কেন এক গোষ্ঠী: ' + why.map(esc).join("; ") + '</div>' : '') +
+        '<details class="iss"><summary>কেন এক গোষ্ঠী — প্রমাণ দেখুন</summary>' + c.houses.flatMap(k => (gr.clanLinks[k] || []).filter(l => k < l.h).map(l => '<div class="clue"><span class="lvl ' + lvlCls(l.level) + '">' + esc(l.level) + '</span> “' + esc(gr.houseMap[k].name) + '” ও “' + esc(gr.houseMap[l.h].name) + '”<ul>' + l.why.map(w => '<li>' + esc(w) + '</li>').join("") + '</ul></div>')).join("") + '</details>' +
         '<div class="vb"><button type="button" data-cm="' + esc(c.key) + '" aria-pressed="' + (cm.met ? "true" : "false") + '">' + (cm.met ? "✓ গোষ্ঠী বৈঠক হয়েছে" : "গোষ্ঠী বৈঠক হয়েছে?") + '</button></div>' +
         '<div class="hvar"><button type="button" class="lnk" data-cladd="' + esc(c.key) + '">আরও একটি বাড়ি এই গোষ্ঠীতে যোগ করুন</button></div></div>';
     });
@@ -983,13 +985,14 @@ document.querySelectorAll("#menubox [data-go]").forEach(b => b.addEventListener(
 
 
 // ================= গোষ্ঠী on a house card =================
+const lvlCls = l => l === "নিশ্চিত" || l === "আপনি নিশ্চিত করেছেন" ? "g" : l === "খুব সম্ভব" ? "y" : "r";
 function clanLine(h, gr) {
   const ci = gr.clanOf[h.key], ls = gr.clanLinks[h.key] || [];
   if (ci == null) return '<div class="hvar"><button type="button" class="lnk" data-cladd="' + esc(h.key) + '">🏘️ এই বাড়ির আত্মীয়-বাড়ি (একই গোষ্ঠী) আছে? যোগ করুন</button></div>';
   const c = gr.clans[ci], o = hstat(c.list.map(i => rows[i]));
   return '<div class="clanl">🏘️ <b>' + esc(c.name) + 'র</b> অংশ — ' + bn(c.houses.length) + 'টি বাড়ি, ' + bn(o.real) + ' ভোট: ' +
     c.houses.filter(k => k !== h.key).map(k => esc(gr.houseMap[k].name)).join(", ") +
-    (ls.length ? '<small>কারণ: ' + esc(ls[0].why[0]) + '</small>' : '') + '</div>';
+    ls.map(l => '<div class="clue"><span class="lvl ' + lvlCls(l.level) + '">' + esc(l.level) + '</span> “' + esc(gr.houseMap[l.h].name) + '”-এর সাথে যে প্রমাণে:<ul>' + l.why.map(w => '<li>' + esc(w) + '</li>').join("") + '</ul></div>').join("") + '</div>';
 }
 // ================= পাতা প্রধান: the list split into pages of ~30, whole houses kept together =================
 let pgShown = 8;
