@@ -10,7 +10,7 @@
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop b{font-size:20px}
-.drop input{display:none}
+.drop input,.drop input[type=file]{display:none!important}
 .stat{font-weight:700;font-size:18px;margin:0}
 .ok{color:var(--gd)}.bad{color:var(--r)}
 .who{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -698,7 +698,7 @@ $("ds").addEventListener("input", day);
 $("found").addEventListener("click", e => {
   const b = e.target.closest("button[data-dv]"); if (!b) return;
   const r = byKey(b.closest(".found").dataset.k); if (!r) return;
-  setMark(r, { vt: mk(r).vt ? 0 : 1 }); day();
+  setMark(r, mk(r).vt ? { vt: 0 } : { vt: 1, st: "" }); day();   // someone who came to vote is not away
   if (mk(r).vt) { $("ds").value = ""; $("ds").focus(); setTimeout(day, 0); }
 });
 $("dcall").addEventListener("click", () => { $("fl").value = "gnv"; $("fa").value = $("da").value; $("q").value = ""; list(); $("listbox").scrollIntoView({ behavior: "smooth" }); });

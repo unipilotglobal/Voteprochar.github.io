@@ -11,7 +11,7 @@
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop.on{background:#c9e8d6}
 .drop b{font-size:20px}
-.drop input{display:none}
+.drop input,.drop input[type=file]{display:none!important}
 .or{display:flex;gap:10px;flex-wrap:wrap}
 .or button,.or a{flex:1 1 150px}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
@@ -119,7 +119,8 @@
 .sd-poster .nm{grid-column:2;font-weight:700;font-size:1.45em;padding:1px 10px 1px 8px;margin:3px 0 0 -12px;border-radius:0 16px 16px 0}
 .sd-poster .mk{grid-column:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px;padding:2px 6px}
 .sd-poster .mk .sym,.sd-poster .mk .nsym{width:.5in;height:.5in}
-.sd-poster .mk b{font-size:1.15em;display:block}
+.sd-poster .mk b{font-size:1.1em;display:block;line-height:1.1}
+.sd-poster .mk i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sd-poster .mk i{font-style:normal;font-size:.78em}
 .sd-poster .badge{border:1.5px solid #000;border-radius:10px;padding:1px 6px;font-weight:700;text-align:center;font-size:.85em;line-height:1.1;max-width:.9in}
 .sd-poster .ln{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:1px 8px;align-content:start}
@@ -544,7 +545,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
       '<div class="tp">' + (top ? '<small>' + top + '</small>' : '') + elec + '</div>' +
       '<div class="phw">' + ph() + '</div>' +
       '<div class="nm bk one">' + name + '-কে</div>' +
-      '<div class="mk">' + sy() + '<div style="min-width:0"><b class="one">' + esc(sym) + ' মার্কায়</b><i>' + slogan + '</i></div><div class="badge">' + post + '</div></div>' +
+      '<div class="mk">' + sy() + '<div style="min-width:0"><b>' + esc(sym) + ' মার্কায়</b><i>' + slogan + '</i></div><div class="badge">' + post + '</div></div>' +
       '<div class="ln' + (qq ? ' hq' : '') + '">' + lines.map(x => dl(x[0], x[1])).join("") + qq + '</div>' +
       '<div class="ft bk pp"><span class="one">' + printer + '</span><span>স্লিপটি সাথে রাখুন</span></div></div>';
   }
@@ -553,7 +554,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
     return '<div class="' + cls + '">' + ph() +
       '<div class="hd">' + (top ? '<div class="t1 one">' + top + '</div>' : '') + '<div class="t2 one">' + elec + '</div><div class="po one">' + post + '</div></div>' + sy() +
       '<div class="nm bk one">' + name + '-কে</div>' +
-      '<div class="sl one"><b>' + esc(sym) + ' মার্কায় ভোট দিন</b>' + (sz === "lg" && slogan ? ' · ' + slogan : '') + '</div>' +
+      '<div class="sl one"><b>' + esc(sym) + ' মার্কায় ভোট দিন</b></div>' +
       '<div class="pill bk">ভোটার স্লিপ</div>' +
       '<div class="tb' + (qq ? ' hq' : '') + '">' + tb.map(x => '<b>' + x[0] + '</b><span>' + esc(x[1]) + '</span>').join("") + qq + '</div>' +
       '<div class="pp">' + printer + '</div></div>';
