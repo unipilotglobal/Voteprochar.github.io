@@ -10,7 +10,7 @@
 </head>
 <body data-page="tools">
 <header class="pagehead"><div class="wrap">
-  <span class="eyebrow">২০টির বেশি টুল · সম্পূর্ণ ফ্রি</span>
+  <span class="eyebrow">২০টির বেশি ফ্রি টুল</span>
   <h1>প্রার্থীদের <span class="acc">ফ্রি টুলস</span></h1>
   <p>টাকা লাগবে না, রেজিস্ট্রেশন লাগবে না। সব হিসাব আপনার মোবাইলেই হয় — কোনো তথ্য আমাদের কাছে আসে না।</p>
 </div></header>
@@ -30,13 +30,16 @@
     <a href="#house"><b><i data-i="home"></i></b><strong>দিনে কয়টি বাড়ি</strong></a>
     <a href="#budget"><b><i data-i="wallet"></i></b><strong>বাজেট ক্যালকুলেটর</strong></a>
     <a href="#ledger"><b><i data-i="notebook"></i></b><strong>খরচের খাতা</strong></a>
-    <a href="#agent"><b><i data-i="users"></i></b><strong>পোলিং এজেন্ট</strong></a>
+    <a href="votedin.html" class="hot"><b><i data-i="vote"></i></b><strong>পোলিং এজেন্ট ও ফল গণনা</strong></a>
   </div>
   <h3 class="tgh">লেখা তৈরি</h3>
   <div class="hub hub3">
     <a href="#post"><b><i data-i="pen"></i></b><strong>ফেসবুক পোস্ট</strong></a>
     <a href="#slogan"><b><i data-i="megaphone"></i></b><strong>স্লোগান</strong></a>
     <a href="#letter"><b><i data-i="file"></i></b><strong>সভার চিঠি</strong></a>
+    <a href="#complaint" class="hot"><b><i data-i="alert"></i></b><strong>অনিয়মের অভিযোগ</strong></a>
+    <a href="#appeal" class="hot"><b><i data-i="shield"></i></b><strong>মনোনয়ন বাতিলের আপিল</strong></a>
+    <a href="#eagent"><b><i data-i="user"></i></b><strong>নির্বাচনী এজেন্টের তথ্য</strong></a>
     <a href="#ro"><b><i data-i="file"></i></b><strong>রিটার্নিং অফিসারের তথ্য</strong></a>
   </div>
   <h3 class="tgh">নিয়ম যাচাই</h3>
@@ -111,6 +114,7 @@
           <label class="f">টাকা<input type="text" id="lga" inputmode="numeric" placeholder="যেমন: ১৫০০"></label>
         </div>
         <fieldset><legend>খাত</legend><div class="chips" id="lgc"></div></fieldset>
+        <p class="tiny" id="lgn"></p>
         <button type="button" class="btn" id="lgadd">+ খাতায় যোগ করুন</button>
         <div class="res" id="lgr"></div>
         <div class="tbl"><table id="lgt"></table></div>
@@ -128,6 +132,7 @@
           <label class="f">একজন এজেন্টের খাবার-যাতায়াত (৳)<input type="text" id="agf" inputmode="numeric" placeholder="যেমন: ৫০০"></label>
         </div>
         <div class="res" id="agr"><p>কেন্দ্র ও বুথের সংখ্যা লিখুন।</p></div>
+        <a class="btn" href="votedin.html"><i data-i="users"></i> কে কোন কক্ষে, লিখে রাখুন</a>
       </div>
     </details>
 
@@ -195,6 +200,66 @@
         <p class="err" id="ltw"></p>
         <div class="out" id="lto"></div>
         <div class="btns"><button type="button" id="ltc"><i data-i="copy"></i> কপি</button><button type="button" id="ltp"><i data-i="print"></i> প্রিন্ট</button></div>
+      </div>
+    </details>
+
+<details class="tool" id="complaint">
+      <summary><b><i data-i="alert"></i></b><div><strong>আচরণবিধি ভাঙার অভিযোগ</strong><span>কী ঘটেছে বাছুন — রিটার্নিং অফিসারের কাছে লিখিত অভিযোগ তৈরি</span></div></summary>
+      <div class="tbody form">
+        <p class="tiny">শুধু যা নিজে দেখেছেন বা যার প্রমাণ আছে, তাই লিখুন। ঝগড়ায় জড়াবেন না। ছবি বা ভিডিও নিজের কাছে রেখে দিন, আর জমা দেওয়া কপিতে প্রাপ্তির সই নিন। মারামারি বা প্রাণের ঝুঁকি থাকলে আগে ৯৯৯-এ ফোন করুন।</p>
+        <fieldset><legend>কী ঘটেছে?</legend><div class="chips" id="cpk"></div></fieldset>
+        <div class="two">
+          <label class="f">আপনার নাম<input type="text" id="cp1"></label>
+          <label class="f">পদ ও ইউনিয়ন<input type="text" id="cp2" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী, ৫ নং পাঁচথুবী ইউনিয়ন"></label>
+          <label class="f">কার বিরুদ্ধে<input type="text" id="cp3" placeholder="নাম ও পদ — না জানলে “অজ্ঞাত ব্যক্তি”"></label>
+          <label class="f">ঘটনার জায়গা<input type="text" id="cp4" placeholder="যেমন: চাঁনপুর বাজার, ৩ নং ওয়ার্ড"></label>
+          <label class="f">তারিখ<input type="date" id="cp5"></label>
+          <label class="f">সময়<input type="time" id="cp6"></label>
+          <label class="f">মোবাইল<input type="text" id="cp7" inputmode="tel"></label>
+        </div>
+        <label class="f">কী দেখেছেন — ছোট করে লিখুন<textarea id="cp8" rows="3" placeholder="যেমন: দেয়ালে আঠা দিয়ে পোস্টার লাগানো হচ্ছিল"></textarea></label>
+        <label class="f">সাক্ষী <small>(থাকলে — নাম ও মোবাইল)</small><input type="text" id="cp9"></label>
+        <fieldset><legend>কী প্রমাণ আছে?</legend><div class="chips" id="cpe"></div></fieldset>
+        <div class="out" id="cpo"></div>
+        <div class="btns"><button type="button" id="cpc"><i data-i="copy"></i> কপি</button><button type="button" id="cpp"><i data-i="print"></i> প্রিন্ট</button></div>
+      </div>
+    </details>
+
+<details class="tool" id="appeal">
+      <summary><b><i data-i="shield"></i></b><div><strong>মনোনয়ন বাতিল হলে আপিল</strong><span>১ম ধাপে আপিল ২৮–৩০ ডিসেম্বর — আবেদনের খসড়া তৈরি</span></div></summary>
+      <div class="tbody form">
+        <p class="tiny">হাতে মাত্র তিন দিন, তাই বাতিলের আদেশের কপি সেদিনই চেয়ে নিন। কোন কর্মকর্তার কাছে, কত কপি আর কোন ফরমে আপিল দিতে হবে, রিটার্নিং অফিসারের অফিসে জেনে নিন। বড় আইনি প্রশ্ন থাকলে আইনজীবীর পরামর্শ নিন।</p>
+        <fieldset><legend>কেন বাতিল হয়েছে?</legend><div class="chips" id="apk"></div></fieldset>
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="ap1"></label>
+          <label class="f">পিতা / স্বামীর নাম<input type="text" id="ap2"></label>
+          <label class="f">পদ ও ইউনিয়ন<input type="text" id="ap3" placeholder="যেমন: চেয়ারম্যান পদ, ৫ নং পাঁচথুবী ইউনিয়ন"></label>
+          <label class="f">বাতিলের তারিখ<input type="date" id="ap4"></label>
+          <label class="f">যাঁর কাছে আপিল<input type="text" id="ap5" value="আপিল কর্তৃপক্ষ"></label>
+          <label class="f">মোবাইল<input type="text" id="ap6" inputmode="tel"></label>
+        </div>
+        <label class="f">আপনার যুক্তি — কেন সিদ্ধান্তটি ঠিক নয়<textarea id="ap7" rows="3" placeholder="যেমন: ব্যাংকের ঋণ ১০ ডিসেম্বর পরিশোধ করেছি, ব্যাংকের চিঠি সংযুক্ত"></textarea></label>
+        <label class="f">সাথে যে কাগজ দিচ্ছেন <small>(প্রতি লাইনে একটি)</small><textarea id="ap8" rows="3">বাতিলের আদেশের কপি
+মনোনয়নপত্রের কপি</textarea></label>
+        <div class="out" id="apo"></div>
+        <div class="btns"><button type="button" id="apc"><i data-i="copy"></i> কপি</button><button type="button" id="app"><i data-i="print"></i> প্রিন্ট</button></div>
+      </div>
+    </details>
+
+<details class="tool" id="eagent">
+      <summary><b><i data-i="user"></i></b><div><strong>নির্বাচনী এজেন্ট নিয়োগের তথ্য</strong><span>রিটার্নিং অফিসারকে যা জানাতে হয় — খসড়া</span></div></summary>
+      <div class="tbody form">
+        <p class="tiny">নির্বাচনী এজেন্ট একজনই, আপনার পুরো নির্বাচনের খরচ আর কাজ দেখেন। কাউকে নিয়োগ না দিলে আপনি নিজেই নিজের এজেন্ট। যেকোনো সময় বদলানো যায়। জমা দিতে হয় নির্ধারিত ফরমে — এটি দেখে লেখার খসড়া।</p>
+        <div class="two">
+          <label class="f">প্রার্থীর নাম<input type="text" id="ea1"></label>
+          <label class="f">পদ ও ইউনিয়ন<input type="text" id="ea2"></label>
+          <label class="f">এজেন্টের নাম<input type="text" id="ea3"></label>
+          <label class="f">এজেন্টের পিতার নাম<input type="text" id="ea4"></label>
+          <label class="f">এজেন্টের ঠিকানা<input type="text" id="ea5"></label>
+          <label class="f">এজেন্টের মোবাইল<input type="text" id="ea6" inputmode="tel"></label>
+        </div>
+        <div class="out" id="eao"></div>
+        <div class="btns"><button type="button" id="eac"><i data-i="copy"></i> কপি</button><button type="button" id="eap"><i data-i="print"></i> প্রিন্ট</button></div>
       </div>
     </details>
 
@@ -311,7 +376,7 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=20"></script>
+<script src="assets/site.js?v=21"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script>
@@ -459,6 +524,10 @@ function ledger() {
   $("lgt").innerHTML = LG.length ? "<tr><th>তারিখ</th><th>খাত</th><th>বিবরণ</th><th>টাকা</th><th></th></tr>" + LG.map((x, i) =>
     "<tr><td>" + esc(x.d) + "</td><td>" + esc(x.c) + "</td><td>" + esc(x.i) + "</td><td>" + tk(x.a) + '</td><td><button type="button" class="del" data-i="' + i + '" aria-label="মুছুন">✕</button></td></tr>').join("") : "<tr><td>এখনো কোনো খরচ লেখা হয়নি।</td></tr>";
 }
+// rules that depend on the amount: cheque from 20,000 (chairman), voucher from 500
+function lgNote() { const a = N($("lga").value), c = pick("lp") === "c";
+  $("lgn").textContent = c && a >= 20000 ? "⚠ চেয়ারম্যান প্রার্থীর এক খাতে ২০ হাজার টাকা বা বেশি খরচ চেকে দিতে হয়।" : a >= 500 ? "বিল বা ভাউচার রেখে দিন — ৫০০ টাকা বা বেশি খরচের প্রমাণ লাগে।" : c ? "চেয়ারম্যান প্রার্থী: ফলের গেজেট প্রকাশের ৩০ দিনের মধ্যে খরচের হিসাব জমা দিতে হয়।" : ""; }
+$("lga").addEventListener("input", lgNote); document.querySelectorAll('input[name="lp"]').forEach(r => r.addEventListener("change", lgNote)); lgNote();
 $("lgadd").addEventListener("click", () => {
   const a = N($("lga").value); if (!a) { $("lga").focus(); return; }
   const d = new Date(bdToday());
@@ -531,6 +600,32 @@ function letters() {
   $("lto").textContent =
     "১. অনুমতির আবেদন\n\nতারিখ: ....................\nবরাবর\n" + v("lt9") + "\n\nবিষয়: " + t + " আয়োজনের অনুমতির আবেদন।\n\nজনাব,\nআমি " + v("lt1") + ", " + v("lt2") + " (প্রতীক: " + v("lt3") + ")। আমার নির্বাচনী প্রচারের অংশ হিসেবে একটি " + body + "\n\nঅতএব, উক্ত " + t + " আয়োজনের অনুমতি দানে আপনার সদয় মর্জি কামনা করছি।\n\nবিনীত\n" + v("lt1") + "\nমোবাইল: " + v("lt10") +
     "\n\n— — — — — — — — — —\n\n২. থানায় অবহিতকরণ\n\nতারিখ: ....................\nবরাবর\nভারপ্রাপ্ত কর্মকর্তা\n" + v("lt8") + " থানা\n\nবিষয়: " + t + " অনুষ্ঠানের বিষয়ে অবহিতকরণ।\n\nজনাব,\nআমি " + v("lt1") + ", " + v("lt2") + " (প্রতীক: " + v("lt3") + ")। আপনাকে জানাচ্ছি যে, আমার একটি " + body + "\n\nআইনশৃঙ্খলা রক্ষায় আপনার সহযোগিতা কামনা করছি।\n\nবিনীত\n" + v("lt1") + "\nমোবাইল: " + v("lt10");
+}
+// ===== complaint, appeal, election agent =====
+{
+  const v = id => $(id).value.trim() || "....................";
+  const day = id => { const x = $(id).value; if (!x) return "...................."; const [y, m, d] = x.split("-").map(Number); return bn(d) + " " + BM[m - 1] + " " + bn(y); };
+  const clock = id => { const x = $(id).value; if (!x) return "...................."; const [h, m] = x.split(":").map(Number); return (h < 5 ? "রাত" : h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 18 ? "বিকাল" : h < 20 ? "সন্ধ্যা" : "রাত") + " " + bn(h % 12 || 12) + ":" + bn(String(m).padStart(2, "0")); };
+  const on = (box, fn) => { $(box).addEventListener("input", fn); $(box).addEventListener("change", fn); fn(); };
+  const wire = (c, p, o) => { $(c).addEventListener("click", e => copyText($(o).textContent, e.currentTarget)); $(p).addEventListener("click", () => printText($(o).textContent)); };
+  const CP = [["পোস্টার লাগানো", "নিষিদ্ধ পোস্টার ব্যবহার করা হয়েছে"], ["রঙিন বা বড় ব্যানার", "নির্ধারিত মাপ বা সাদা-কালো নিয়ম না মেনে ব্যানার/ফেস্টুন লাগানো হয়েছে"], ["মিছিল / শোডাউন", "মিছিল বা শোডাউন করা হয়েছে"], ["মাইকের নিয়ম ভাঙা", "নির্ধারিত সময় বা সংখ্যার বাইরে মাইক চালানো হয়েছে"], ["টাকা / উপহার / খাবার", "ভোটারদের টাকা, উপহার বা খাবার দেওয়া হয়েছে"], ["ভয় দেখানো / হামলা", "আমার কর্মী বা ভোটারদের ভয় দেখানো বা হামলা করা হয়েছে"], ["প্রচারসামগ্রী নষ্ট", "আমার ব্যানার বা ফেস্টুন ছেঁড়া বা নষ্ট করা হয়েছে"], ["মিথ্যা / এআই ভিডিও", "মিথ্যা, বিকৃত বা এআই দিয়ে বানানো ছবি-ভিডিও ছড়ানো হয়েছে"], ["উপাসনালয়ে প্রচার", "উপাসনালয় বা সরকারি অফিসে নির্বাচনী প্রচার চালানো হয়েছে"], ["অন্য", ""]];
+  chipsInto("cpk", "cpk", CP.map(x => x[0])); chipsInto("cpe", "cpe", ["ছবি", "ভিডিও", "অডিও", "স্ক্রিনশট ও লিংক", "লিখিত সাক্ষ্য"], "checkbox", []);
+  on("complaint", () => {
+    const k = CP.find(x => x[0] === pick("cpk")) || CP[0], ev = picks("cpe");
+    $("cpo").textContent = "তারিখ: ....................\nবরাবর\nরিটার্নিং অফিসার\n....................\n\nবিষয়: নির্বাচন আচরণবিধি লঙ্ঘনের অভিযোগ।\n\nজনাব,\nআমি " + v("cp1") + ", " + v("cp2") + "। জানাচ্ছি যে, " + day("cp5") + " তারিখ " + clock("cp6") + " সময়ে " + v("cp4") + "-এ " + (k[1] || "একটি অনিয়ম ঘটেছে") + "।\n\nঅভিযুক্ত: " + v("cp3") + "\nঘটনার বিবরণ: " + v("cp8") + "\nসাক্ষী: " + ($("cp9").value.trim() || "নেই") + "\nসংযুক্ত প্রমাণ: " + (ev || "নেই") +
+      "\n\nইউনিয়ন পরিষদ (নির্বাচন আচরণ) বিধিমালা, ২০২৬ অনুযায়ী বিষয়টি তদন্ত করে প্রয়োজনীয় ব্যবস্থা নিতে আপনার কাছে অনুরোধ করছি।\n\nবিনীত\n" + v("cp1") + "\nমোবাইল: " + v("cp7") + "\n\nঅনুলিপি: উপজেলা নির্বাচন অফিসার";
+  });
+  const AP = [["স্বাক্ষরে সমস্যা", "প্রস্তাবকারী বা সমর্থনকারীর স্বাক্ষর সঠিক নয়"], ["কাগজ কম", "প্রয়োজনীয় কাগজপত্র সংযুক্ত করা হয়নি"], ["ঋণ বা বিল বাকি", "ঋণ বা বিল খেলাপির অভিযোগ রয়েছে"], ["ভুল তথ্য", "মনোনয়নপত্র বা হলফনামার তথ্যে ভুল রয়েছে"], ["অযোগ্যতা", "আমি প্রার্থী হওয়ার যোগ্য নই"], ["অন্য", "...................."]];
+  chipsInto("apk", "apk", AP.map(x => x[0]));
+  on("appeal", () => {
+    const k = AP.find(x => x[0] === pick("apk")) || AP[0], minor = k === AP[1] || k === AP[3];
+    $("apo").textContent = "তারিখ: ....................\nবরাবর\n" + v("ap5") + "\n....................\n\nবিষয়: মনোনয়নপত্র বাতিলের সিদ্ধান্তের বিরুদ্ধে আপিল।\n\nজনাব,\nআমি " + v("ap1") + ", পিতা/স্বামী: " + v("ap2") + ", " + v("ap3") + "-এ মনোনয়নপত্র জমা দিয়েছিলাম। " + day("ap4") + " তারিখে রিটার্নিং অফিসার এই কারণে তা বাতিল করেন যে, " + k[1] + "।\n\nআমি মনে করি এই সিদ্ধান্ত ঠিক হয়নি, কারণ:\n" + v("ap7") + (minor ? "\n\nগুরুতর নয় এমন ত্রুটির জন্য মনোনয়নপত্র বাতিল না করে তা সংশোধনের সুযোগ দেওয়ার কথা কমিশনের নির্দেশনায় রয়েছে।" : "") +
+      "\n\nঅতএব, আমার আপিল গ্রহণ করে বাতিলের আদেশ রদ এবং মনোনয়নপত্র বৈধ ঘোষণার জন্য আবেদন করছি।\n\nসংযুক্তি:\n" + $("ap8").value.split(/\n+/).map(x => x.trim()).filter(Boolean).map((x, i) => bn(i + 1) + ". " + x).join("\n") + "\n\nবিনীত\n" + v("ap1") + "\nমোবাইল: " + v("ap6");
+  });
+  on("eagent", () => { $("eao").textContent = "নির্বাচনী এজেন্ট নিয়োগের তথ্য (খসড়া)\n\nতারিখ: ....................\nবরাবর\nরিটার্নিং অফিসার\n....................\n\nআমি " + v("ea1") + ", " + v("ea2") + ", নিচের ব্যক্তিকে আমার নির্বাচনী এজেন্ট নিয়োগ করলাম।\n\nনাম: " + v("ea3") + "\nপিতার নাম: " + v("ea4") + "\nঠিকানা: " + v("ea5") + "\nমোবাইল: " + v("ea6") + "\n\n\nপ্রার্থীর স্বাক্ষর ....................          এজেন্টের স্বাক্ষর ...................."; });
+  wire("cpc", "cpp", "cpo"); wire("apc", "app", "apo"); wire("eac", "eap", "eao");
+  const c = VP.cand.get(), pu = [c.p, c.u].filter(Boolean).join(", ");
+  [["cp1", c.n], ["cp2", pu], ["ap1", c.n], ["ap3", pu], ["ea1", c.n], ["ea2", pu]].forEach(([id, x]) => { if (x && !$(id).value) { $(id).value = x; $(id).dispatchEvent(new Event("input", { bubbles: true })); } });
 }
 document.querySelectorAll("#letter input").forEach(i => i.addEventListener("input", letters));
 document.querySelectorAll('input[name="mt"]').forEach(r => r.addEventListener("change", letters));

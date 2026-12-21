@@ -81,6 +81,15 @@ var PH = [
   { n: "৪র্থ ধাপ", sym: "", vote: "2027-05-13" },
   { n: "৫ম ধাপ", sym: "", vote: "2027-05-27" }
 ];
+/* phase 1 deadlines (EC circular, 10 Dec 2026): [last day, what, where to go, button] */
+VP.DUE = [
+  ["2026-12-24", "মনোনয়নপত্র জমার শেষ দিন", "niyom.html", "কাগজপত্র মিলিয়ে নিন"],
+  ["2026-12-27", "মনোনয়নপত্র বাছাই শেষ", "niyom.html", "বাছাইয়ের আগে মিলিয়ে নিন"],
+  ["2026-12-30", "বাতিল হলে আপিলের শেষ দিন", "tools.html#appeal", "আপিলের আবেদন লিখুন"],
+  ["2027-01-03", "প্রার্থিতা প্রত্যাহারের শেষ দিন", "koushol.html", "প্রচারের পরিকল্পনা করুন"],
+  ["2027-01-04", "প্রতীক বরাদ্দ — এর পর প্রচার শুরু", "poster.html", "লিফলেট তৈরি রাখুন"],
+  ["2027-01-21", "ভোটের দিন", "votedin.html", "এজেন্ট ঠিক করুন"]
+];
 var BM = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 function bdToday() { var d = new Date(Date.now() + 6 * 3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
 function dayOf(s) { var p = s.split("-").map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); }
@@ -92,6 +101,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
     ["index.html", "home", "home", "হোম"],
     ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
     ["hisab.html", "hisab", "users", "ভোটার হিসাব"],
+    ["votedin.html", "votedin", "vote", "এজেন্ট ও ফল"],
     ["poster.html", "poster", "image", "পোস্টার ও লিফলেট"],
     ["tools.html", "tools", "grid", "সব ফ্রি টুল"],
     ["khujun.html", "khujun", "calendar", "ভোট কবে"],
@@ -131,7 +141,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   dock.innerHTML = TABS.map(function (t) { return '<a href="' + t[0] + '" class="t-' + t[1] + '"' + (t[1] === cur ? ' aria-current="page"' : '') + '>' + icon(t[2]) + '<span>' + t[3] + '</span></a>'; }).join("");
   // one menu with every page, grouped the way a candidate thinks
   var G = [
-    ["প্রচারের কাজ", [["slip.html", "receipt", "ভোটার স্লিপ", "তালিকা দিন, স্লিপ প্রিন্ট বা শেয়ার"], ["hisab.html", "users", "ভোটার হিসাব", "বাড়ি ধরে ভোটার, জয়ের হিসাব"], ["poster.html", "image", "পোস্টার ও লিফলেট", "ডিজিটাল পোস্টার, সাদা-কালো লিফলেট"], ["tools.html", "grid", "সব ফ্রি টুল", "খরচ, মাইক, ব্যানার, লেখা, QR"]]],
+    ["প্রচারের কাজ", [["slip.html", "receipt", "ভোটার স্লিপ", "তালিকা দিন, স্লিপ প্রিন্ট বা শেয়ার"], ["hisab.html", "users", "ভোটার হিসাব", "বাড়ি ধরে ভোটার, জয়ের হিসাব"], ["votedin.html", "vote", "এজেন্ট ও ফল গণনা", "পোলিং এজেন্ট, ভোটের রাতের হিসাব"], ["poster.html", "image", "পোস্টার ও লিফলেট", "ডিজিটাল পোস্টার, সাদা-কালো লিফলেট"], ["tools.html", "grid", "সব ফ্রি টুল", "খরচ, মাইক, ব্যানার, লেখা, QR"]]],
     ["তথ্য ও নিয়ম", [["khujun.html", "calendar", "ভোট কবে", "আপনার ইউনিয়নের ধাপ ও তারিখ"], ["niyom.html", "pen", "মনোনয়ন ও নিয়ম", "ফরম, কাগজপত্র, আচরণবিধি"], ["protik.html", "tag", "প্রতীক", "৪২টি প্রতীক"], ["koushol.html", "target", "জয়ের কৌশল", "দিনভিত্তিক প্রচার পরিকল্পনা"]]],
     ["প্রচারের ভিডিও", [[home + "#demo", "play", "নমুনা ভিডিও", "আগে দেখে নিন"], [home + "#pack", "wallet", "প্যাকেজ ও দাম", ""], [home + "#order", "video", "ভিডিও অর্ডার করুন", "ছবি ও মার্কা পাঠান"]]]
   ];

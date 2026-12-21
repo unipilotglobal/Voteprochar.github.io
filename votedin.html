@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পোলিং এজেন্ট ও ভোটের ফল গণনা — ফ্রি | ভোট প্রচার</title>
+<meta name="description" content="কোন কেন্দ্রের কোন কক্ষে কে এজেন্ট, এজেন্টদের নিয়মের পাতা প্রিন্ট, আর ভোটের রাতে কেন্দ্র ধরে ফল যোগ করে কে এগিয়ে দেখুন — ফ্রি।">
+<link rel="stylesheet" href="assets/fonts.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=17">
+<style>
+.vt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.vt button{min-height:60px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:16px;line-height:1.25;padding:6px 4px;cursor:pointer}
+.vt button[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ct{background:#fff;border:1.5px solid var(--line);border-radius:16px;margin-top:12px}
+.ct>summary{cursor:pointer;list-style:none;padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:18px}
+.ct>summary::-webkit-details-marker{display:none}
+.ct>summary span{flex:none;font-size:15px;font-weight:700;border-radius:10px;padding:4px 10px;background:#fde7ea;color:#7a1020}
+.ct>summary span.ok{background:var(--gl);color:var(--gd)}
+.ct .in{padding:0 14px 14px;display:grid;gap:12px}
+.rm{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:8px}
+.rm>b{font-size:17px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.vin{width:100%;min-height:50px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:17px;box-sizing:border-box;background:#fff;color:var(--ink)}
+.vin:focus{outline:none;border-color:var(--g)}
+.lb{display:grid;gap:4px;font-weight:600;font-size:16px}
+.lnk{border:0;background:none;color:var(--gd);text-decoration:underline;font:inherit;font-size:16px;min-height:44px;padding:0;cursor:pointer;text-align:left}
+.lnk.d{color:var(--r)}
+.tk{display:flex;gap:8px;align-items:center;font-size:16px;min-height:44px}.tk input{width:24px;height:24px;accent-color:var(--g);flex:none}
+.cd2{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center}
+.cd2 button{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:18px;cursor:pointer}
+.bars2{display:grid;gap:12px}
+.bars2 div{display:grid;gap:4px}
+.bars2 p{margin:0;display:flex;justify-content:space-between;gap:10px;font-size:18px}
+.bars2 i{display:block;height:20px;border-radius:6px;background:#9fb3a8;min-width:3px}
+.bars2 .me i{background:var(--g)}.bars2 .me p{font-weight:700}
+.big2{font-size:clamp(24px,7vw,34px);font-weight:700;color:var(--gd);line-height:1.2;margin:0}
+.big2.no{color:#a81a2b}
+.warn2{background:var(--y);color:#5c4400;border-radius:12px;padding:10px 12px;margin:0;font-size:16px}
+.er2{color:#a81a2b;font-weight:700;margin:0;font-size:16px}
+.pcs{display:grid;gap:10px}
+.pcs button{display:grid;gap:2px;text-align:left;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.pcs b{font-size:18px}.pcs span{font-size:15px;color:var(--mut)}
+[hidden]{display:none!important}
+.A{font:14pt/1.5 Kalpurush,"Noto Sans Bengali",serif;color:#000;break-after:page;white-space:normal}
+.A:last-child{break-after:auto}
+.A h1{font-size:21pt;margin:0 0 2mm;text-align:center;color:#000}
+.A h1::before,.A h2::before{display:none}
+.A p{margin:0 0 3mm}.A .s{font-size:11pt;color:#333}.A .c{text-align:center}
+.A table{width:100%;border-collapse:collapse;margin:3mm 0}
+.A td,.A th{border:.35mm solid #000;padding:2mm;text-align:left;vertical-align:top;font-size:13pt}
+.A .w{height:11mm}.A ol,.A ul{margin:0 0 3mm;padding-left:8mm}.A li{margin-bottom:1.6mm}
+.A .sg{display:flex;justify-content:space-between;gap:10mm;margin-top:16mm}.A .sg span{border-top:.35mm solid #000;padding-top:1mm;flex:1;text-align:center;font-size:12pt}
+</style>
+<style media="print">@page{size:A4;margin:14mm}#printarea{white-space:normal!important}</style>
+</head>
+<body data-page="votedin">
+<header class="pagehead"><div class="wrap">
+  <span class="eyebrow">ফ্রি · তথ্য আপনার মোবাইলেই থাকে</span>
+  <h1>পোলিং এজেন্ট ও <span class="acc">ফল গণনা</span></h1>
+  <p>কোন কক্ষে কে এজেন্ট ঠিক করুন, নিয়মের পাতা ছেপে দিন, আর ভোটের রাতে কেন্দ্র ধরে ফল যোগ করুন।</p>
+</div></header>
+<main>
+<section class="wrap" id="agentform" hidden></section>
+<section class="wrap" id="main">
+  <div class="vt" role="tablist" aria-label="ধাপ">
+    <button type="button" role="tab" data-t="ag" aria-selected="true">১. এজেন্ট ঠিক করুন</button>
+    <button type="button" role="tab" data-t="pr" aria-selected="false">২. প্রিন্ট করুন</button>
+    <button type="button" role="tab" data-t="rs" aria-selected="false">৩. ভোটের ফল</button>
+  </div>
+
+  <div id="p-ag">
+    <h2>কোন কেন্দ্রে কে এজেন্ট</h2>
+    <p class="sub">প্রতি ভোটকক্ষে (বুথে) আপনি একজন এজেন্ট দিতে পারবেন। তাঁকে ওই এলাকার ভোটার হতে হবে।</p>
+    <div class="res" id="agsum"></div>
+    <div id="cts"></div>
+    <div class="ct"><div class="in" style="padding-top:14px">
+      <b>+ নতুন ভোটকেন্দ্র</b>
+      <label class="lb">কেন্দ্রের নাম<input class="vin" id="nc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
+      <div class="g2"><label class="lb">কয়টি ভোটকক্ষ (বুথ)<input class="vin" id="nr" inputmode="numeric" placeholder="যেমন: ৫"></label>
+      <label class="lb">মোট ভোটার <small>(জানা থাকলে)</small><input class="vin" id="nv" inputmode="numeric" placeholder="যেমন: ২১০০"></label></div>
+      <p class="er2" id="ncer"></p>
+      <button type="button" class="btn" id="nadd">কেন্দ্র যোগ করুন</button>
+    </div></div>
+  </div>
+
+  <div id="p-pr" hidden>
+    <h2>প্রিন্ট করে এজেন্টদের দিন</h2>
+    <p class="sub">ভোটকক্ষে মোবাইল ব্যবহার করা যায় না, তাই কাগজেই দিন।</p>
+    <div class="pcs">
+      <button type="button" data-p="rules"><b>এজেন্টের নিয়মের পাতা</b><span>কী সাথে নেবেন, কী করবেন, কী করবেন না — প্রত্যেককে এক কপি</span></button>
+      <button type="button" data-p="count"><b>ফল লেখার খালি ফরম</b><span>প্রতি কেন্দ্রের জন্য এক পাতা — গণনার সময় হাতে লিখবেন</span></button>
+      <button type="button" data-p="list"><b>সব এজেন্টের তালিকা</b><span>কেন্দ্র, কক্ষ, নাম ও মোবাইল — আপনার নিজের কাছে রাখুন</span></button>
+      <button type="button" data-p="appt"><b>নিয়োগপত্রের তথ্য (খসড়া)</b><span>আসল ফরম ‘জ-১’ পূরণের সময় দেখে লেখার জন্য</span></button>
+    </div>
+    <p class="warn2" style="margin-top:12px">নিয়োগপত্রের আসল ফরম ‘জ-১’ রিটার্নিং অফিসারের অফিস থেকে নিন। এজেন্টের ছবিসহ এক কপি ভোট শুরুর আগেই প্রিজাইডিং অফিসারকে দিতে হয়।</p>
+  </div>
+
+  <div id="p-rs" hidden>
+    <h2>কেন্দ্র ধরে ফল যোগ করুন</h2>
+    <details class="ct" id="cbox"><summary><b>প্রার্থীদের নাম</b><span id="ccount"></span></summary><div class="in">
+      <p class="sub" style="margin:0">আপনার পদের সব প্রার্থীর নাম বা মার্কা লিখুন। নিজের নামের পাশে টিক দিন।</p>
+      <div id="cands" class="in" style="padding:0"></div>
+      <button type="button" class="btn light" id="cadd">+ আরেকজন প্রার্থী</button>
+    </div></details>
+    <div class="res" id="tot" style="margin-top:12px"></div>
+    <div class="btns" id="rbt" style="margin-top:12px"><button type="button" class="w" id="rwa">হোয়াটসঅ্যাপে পাঠান</button><button type="button" id="rpr"><i data-i="print"></i> প্রিন্ট</button></div>
+    <div id="rcs"></div>
+    <p class="warn2" style="margin-top:12px">এটি আপনার নিজের হিসাব, সরকারি ফল নয়। রিটার্নিং অফিসারের ঘোষণাই চূড়ান্ত — তার আগে জয়ের ঘোষণা দেবেন না।</p>
+  </div>
+  <p class="tiny" style="margin-top:18px">নিয়মের সূত্র: পোলিং এজেন্ট বিষয়ে নির্বাচন কমিশনের ২১ ডিসেম্বর ২০২৬-এর পরিপত্র নিয়ে সারাবাংলা ও এনটিভির প্রতিবেদন। চূড়ান্ত নিয়ম রিটার্নিং অফিসারের কাছ থেকে জেনে নিন।</p>
+</section>
+</main>
+<datalist id="vl"></datalist>
+<div id="printarea"></div>
+<div id="vp-end"></div>
+<script src="assets/site.js?v=21"></script>
+<script src="assets/voterlist.js?v=7"></script>
+<script>
+{
+const KEY = "vp-votedin";
+const nn = x => { const v = parseInt(en(String(x == null ? "" : x)).replace(/[^0-9]/g, ""), 10); return isNaN(v) ? null : v; };
+const f = n => bn(Number(n || 0).toLocaleString("en-IN"));
+const uid = () => Math.random().toString(36).slice(2, 8);
+let S = null; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S || !Array.isArray(S.cs) || !Array.isArray(S.ct)) { const c = VP.cand.get(); S = { cs: [c.s || c.n || "", "", ""], me: 0, ct: [] }; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { alert("মোবাইলে জায়গা নেই — সেভ করা গেল না।"); } };
+const cn = i => S.cs[i] || "প্রার্থী " + bn(i + 1);
+const byId = id => S.ct.find(c => c.id === id);
+let openC = "";
+
+// ---- tabs ----
+function tab(t) { document.querySelectorAll(".vt button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t)); ["ag", "pr", "rs"].forEach(x => $("p-" + x).hidden = x !== t); openC = ""; if (t === "ag") agents(); if (t === "rs") results(); }
+document.querySelector(".vt").addEventListener("click", e => { const b = e.target.closest("button"); if (b) tab(b.dataset.t); });
+
+// ---- agents ----
+function sum() {
+  const rooms = S.ct.reduce((a, c) => a + c.ag.length, 0), got = S.ct.reduce((a, c) => a + c.ag.filter(x => x.n).length, 0);
+  $("agsum").innerHTML = S.ct.length ? '<p class="big2' + (got < rooms ? " no" : "") + '">' + (got < rooms ? bn(rooms - got) + "টি কক্ষে এজেন্ট বাকি" : "✓ সব কক্ষে এজেন্ট আছে") + '</p><p>' + bn(S.ct.length) + "টি কেন্দ্র, " + bn(rooms) + "টি কক্ষ, " + bn(got) + " জন এজেন্ট ঠিক হয়েছে</p>" : "<p>প্রথমে নিচে আপনার ভোটকেন্দ্রের নাম লিখে যোগ করুন।</p>";
+}
+const tag = c => { const m = c.ag.filter(x => !x.n).length; return m ? "<span>" + bn(m) + " জন বাকি</span>" : '<span class="ok">✓ পূর্ণ</span>'; };
+function agents() {
+  sum();
+  $("cts").innerHTML = S.ct.map(c => '<details class="ct" data-c="' + c.id + '"' + (openC === c.id ? " open" : "") + '><summary><b>' + esc(c.n) + '</b>' + tag(c) + '</summary><div class="in">' +
+    c.ag.map((a, i) => '<div class="rm" data-i="' + i + '"><b>কক্ষ ' + bn(i + 1) + '</b><input class="vin" data-k="n" list="vl" autocomplete="off" value="' + esc(a.n || "") + '" placeholder="এজেন্টের নাম" aria-label="এজেন্টের নাম"><div class="g2"><input class="vin" data-k="f" value="' + esc(a.f || "") + '" placeholder="পিতা / স্বামীর নাম" aria-label="পিতা বা স্বামীর নাম"><input class="vin" data-k="p" inputmode="tel" value="' + esc(a.p || "") + '" placeholder="মোবাইল" aria-label="মোবাইল"></div>' +
+      '<label class="tk"><input type="radio" name="cnt' + c.id + '" data-k="cnt"' + (c.cnt === i ? " checked" : "") + '> গণনার সময় ইনি থাকবেন</label></div>').join("") +
+    '<div class="g2"><button type="button" class="lnk" data-a="room">+ আরেকটি কক্ষ</button>' + (c.ag.length > 1 ? '<button type="button" class="lnk" data-a="less">শেষ কক্ষটি বাদ দিন</button>' : '') + '<button type="button" class="lnk d" data-a="del">এই কেন্দ্র মুছুন</button></div></div></details>').join("");
+}
+$("nadd").addEventListener("click", () => {
+  const n = $("nc").value.trim(), r = nn($("nr").value);
+  if (!n) { $("ncer").textContent = "কেন্দ্রের নাম লিখুন।"; $("nc").focus(); return; }
+  if (!r || r > 40) { $("ncer").textContent = "কয়টি কক্ষ লিখুন (১ থেকে ৪০)।"; $("nr").focus(); return; }
+  $("ncer").textContent = "";
+  const c = { id: uid(), n, v: nn($("nv").value) || 0, ag: Array.from({ length: r }, () => ({})), cnt: 0, res: null };
+  S.ct.push(c); save(); openC = c.id; ["nc", "nr", "nv"].forEach(i => $(i).value = ""); agents();
+});
+$("cts").addEventListener("toggle", e => { const d = e.target; if (d.open) openC = d.dataset.c; else if (openC === d.dataset.c) openC = ""; }, true);
+$("cts").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return; const c = byId(b.closest(".ct").dataset.c); openC = c.id;
+  if (b.dataset.a === "room") c.ag.push({});
+  if (b.dataset.a === "less") { const l = c.ag[c.ag.length - 1]; if (l.n && !confirm(l.n + "-কে বাদ দেবেন?")) return; c.ag.pop(); if (c.cnt >= c.ag.length) c.cnt = 0; }
+  if (b.dataset.a === "del") { if (!confirm("“" + c.n + "” ও এর সব এজেন্ট, ফল মুছবেন?")) return; S.ct = S.ct.filter(x => x !== c); }
+  save(); agents();
+});
+$("cts").addEventListener("change", e => {
+  const k = e.target.dataset.k; if (!k) return; const box = e.target.closest(".ct"), c = byId(box.dataset.c), i = +e.target.closest(".rm").dataset.i;
+  if (k === "cnt") c.cnt = i;
+  else {
+    c.ag[i][k] = e.target.value.trim();
+    if (k === "n") { const m = hits.filter(r => r.n === c.ag[i].n); if (m.length === 1 && m[0].f && !c.ag[i].f) { c.ag[i].f = m[0].f; e.target.closest(".rm").querySelector("[data-k=f]").value = m[0].f; }
+      const dup = S.ct.some(x => x.ag.some((a, j) => !(x === c && j === i) && a.n && a.n === c.ag[i].n && (!a.p || !c.ag[i].p || a.p === c.ag[i].p)));
+      if (dup) alert("“" + c.ag[i].n + "” নামে আরেকটি কক্ষেও এজেন্ট আছে। একই মানুষ দুই কক্ষে থাকতে পারবেন না — মিলিয়ে নিন।"); }
+  }
+  save(); sum(); box.querySelector("summary span").outerHTML = tag(c);
+});
+// names come from the voter list already loaded on this phone (an agent must be a local voter)
+let voters = null, hits = [];
+$("cts").addEventListener("input", async e => {
+  if (e.target.dataset.k !== "n") return; const q = e.target.value.trim(); if (q.length < 2) return;
+  if (!voters) { const l = await VL.store.get("list"); voters = (l && l.rows) || []; }
+  hits = voters.filter(r => (r.n || "").includes(q)).slice(0, 12);
+  $("vl").innerHTML = hits.map(r => '<option value="' + esc(r.n) + '">' + esc([r.f && "পিতা/স্বামী: " + r.f, r.s && "ক্রমিক " + bn(r.s)].filter(Boolean).join(", ")) + "</option>").join("");
+});
+
+// ---- printing ----
+const who = () => { const c = VP.cand.get(); return [c.n, c.p, c.u].filter(Boolean).join(" · "); };
+const RULES = '<div class="A"><h1>পোলিং এজেন্টের নিয়ম</h1><p class="c">' + '%W%' + '</p>' +
+  '<p><b>সকালে সাথে নিন</b></p><ul><li>নিয়োগপত্র (ফরম জ-১) ও নিজের জাতীয় পরিচয়পত্র</li><li>রিটার্নিং অফিসারের দেওয়া ছবিসহ পরিচয়পত্র — সবসময় বুকে ঝুলিয়ে রাখবেন, আর বাহুবন্ধনী</li><li>দুপুরের খাবার ও পানি — খাবারের জন্য বাইরে যাওয়া যাবে না</li><li>কলম, সাদা কাগজ ও ফল লেখার খালি ফরম</li></ul>' +
+  '<p><b>যা করবেন</b></p><ol><li>ভোট শুরুর আগেই পৌঁছান। ছবিসহ নিয়োগপত্র প্রিজাইডিং অফিসারের কাছে জমা পড়েছে কিনা দেখুন।</li><li>শান্তভাবে ভোট নেওয়া দেখুন। ভোটার চিনতে সাহায্য করুন।</li><li>অনিয়ম মনে হলে তর্ক না করে প্রিজাইডিং অফিসারকে বলুন। সময় ও ঘটনা কাগজে লিখে রাখুন।</li><li>যে ফরমে সই করতে বলা হবে, পড়ে তারপর সই করুন।</li><li>গণনায় যাঁর নাম ফরমে লেখা আছে, শুধু তিনিই থাকবেন। প্রতিটি প্রার্থীর ভোট ও বাতিল ভোট লিখে নিন, ফলাফল বিবরণীর কপি চান।</li></ol>' +
+  '<p><b>যা করবেন না</b></p><ul><li>ভোটকক্ষে মোবাইল ব্যবহার নয়</li><li>গোপন কক্ষে (যেখানে সিল মারা হয়) ঢুকবেন না</li><li>প্রার্থীর ছবি, মার্কা বা অন্য কোনো কার্ড দেখানো বা ঝোলানো নয়</li><li>ভোট চলার সময় কক্ষ ছাড়বেন না। শুধু টয়লেটের দরকারে গিয়ে দ্রুত ফিরবেন — শেষ এক ঘণ্টায় একদম বের হওয়া যাবে না</li><li>ভোটারকে কাকে ভোট দেবেন বলা, চাপ দেওয়া বা ঝগড়া নয়</li></ul>' +
+  '<p class="s">নির্বাচন কমিশনের ২১ ডিসেম্বর ২০২৬-এর পরিপত্র নিয়ে সংবাদমাধ্যমের প্রতিবেদন থেকে সংক্ষেপ। কেন্দ্রে প্রিজাইডিং অফিসারের নির্দেশ মানুন।</p></div>';
+function countSheet(c) {
+  return '<div class="A"><h1>কেন্দ্রের ফল লেখার ফরম</h1><p class="c s">নিজেদের হিসাবের জন্য — সরকারি ফরম নয়</p><p><b>কেন্দ্র:</b> ' + esc(c.n) + (c.v ? ' &nbsp; <b>মোট ভোটার:</b> ' + f(c.v) : '') + '</p><p><b>গণনার এজেন্ট:</b> ' + esc((c.ag[c.cnt] || {}).n || "................................") + '</p>' +
+    '<table><tr><th style="width:12mm">নং</th><th>প্রার্থী / মার্কা</th><th style="width:35mm">ভোট (অঙ্কে)</th><th style="width:50mm">ভোট (কথায়)</th></tr>' + S.cs.map((x, i) => '<tr class="w"><td>' + bn(i + 1) + '</td><td>' + esc(x) + '</td><td></td><td></td></tr>').join("") +
+    '<tr class="w"><td></td><td><b>মোট বৈধ ভোট</b></td><td></td><td></td></tr><tr class="w"><td></td><td><b>বাতিল ভোট</b></td><td></td><td></td></tr><tr class="w"><td></td><td><b>মোট ভোট পড়েছে</b></td><td></td><td></td></tr></table>' +
+    '<p>মিলিয়ে নিন: সব প্রার্থীর ভোট + বাতিল ভোট = মোট ভোট পড়েছে।</p><p>গণনা শেষের সময়: ....................</p><div class="sg"><span>এজেন্টের সই</span><span>প্রিজাইডিং অফিসারের নাম</span></div></div>';
+}
+function doPrint(html) { VP.adGate(() => { $("printarea").innerHTML = html; setTimeout(() => window.print(), 60); }); }
+document.querySelector(".pcs").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (!b) return; const p = b.dataset.p;
+  if (p === "rules") return doPrint(RULES.replace("%W%", esc(who())));
+  if (!S.ct.length) { alert("আগে “১. এজেন্ট ঠিক করুন”-এ কেন্দ্র যোগ করুন।"); tab("ag"); return; }
+  if (p === "count") return doPrint(S.ct.map(countSheet).join(""));
+  if (p === "list") return doPrint('<div class="A"><h1>পোলিং এজেন্টদের তালিকা</h1><p class="c">' + esc(who()) + '</p>' + S.ct.map(c => '<p style="margin-top:5mm"><b>' + esc(c.n) + '</b></p><table><tr><th style="width:16mm">কক্ষ</th><th>নাম</th><th>পিতা / স্বামী</th><th style="width:38mm">মোবাইল</th></tr>' + c.ag.map((a, i) => '<tr><td>' + bn(i + 1) + '</td><td>' + esc(a.n || "") + (c.cnt === i && a.n ? " (গণনা)" : "") + '</td><td>' + esc(a.f || "") + '</td><td>' + esc(bn(a.p || "")) + '</td></tr>').join("") + '</table>').join("") + '</div>');
+  const all = S.ct.flatMap(c => c.ag.map((a, i) => ({ c, a, i })).filter(x => x.a.n));
+  if (!all.length) { alert("এখনো কোনো এজেন্টের নাম লেখা হয়নি।"); tab("ag"); return; }
+  doPrint(all.map(({ c, a, i }) => '<div class="A"><h1>পোলিং এজেন্ট নিয়োগের তথ্য</h1><p class="c"><b>খসড়া — জমা দেওয়ার ফরম নয়।</b> আসল ফরম ‘জ-১’ রিটার্নিং অফিসারের অফিস থেকে নিয়ে দেখে লিখুন।</p><table>' +
+    [["প্রার্থী", who() || "................................"], ["ভোটকেন্দ্র", c.n], ["ভোটকক্ষ নং", bn(i + 1)], ["এজেন্টের নাম", a.n], ["পিতা / স্বামী", a.f || ""], ["মোবাইল", bn(a.p || "")], ["গণনার সময় থাকবেন", c.cnt === i ? "হ্যাঁ" : "না"]].map(r => '<tr><th style="width:52mm">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>').join("") +
+    '</table><p>সাথে লাগবে: এজেন্টের ছবি। ভোট শুরুর আগেই প্রিজাইডিং অফিসারকে দিতে হবে।</p></div>').join(""));
+});
+
+// ---- results ----
+const sumV = r => r.v.reduce((a, x) => a + (x || 0), 0);
+function bad(v, inv, voters) { // arithmetic that cannot be right
+  if (v.some(x => x == null)) return "সব প্রার্থীর ভোট লিখুন (না পেলে ০)।";
+  const t = v.reduce((a, x) => a + x, 0) + (inv || 0);
+  if (voters && t > voters) return "মোট ভোট (" + f(t) + ") কেন্দ্রের ভোটারের (" + f(voters) + ") চেয়ে বেশি — আবার দেখুন।";
+  return "";
+}
+function totals() { const t = S.cs.map(() => 0); let inv = 0, n = 0; S.ct.forEach(c => { if (!c.res) return; n++; inv += c.res.b || 0; t.forEach((_, i) => t[i] += c.res.v[i] || 0); }); return { t, inv, n }; }
+function cands() {
+  $("ccount").textContent = bn(S.cs.length) + " জন"; $("ccount").className = S.cs.every(Boolean) ? "ok" : "";
+  $("cands").innerHTML = S.cs.map((x, i) => '<div class="cd2" data-i="' + i + '"><input class="vin" value="' + esc(x) + '" placeholder="প্রার্থীর নাম বা মার্কা" aria-label="প্রার্থী ' + bn(i + 1) + '"><label class="tk"><input type="radio" name="me"' + (S.me === i ? " checked" : "") + '> আমি</label><button type="button" aria-label="বাদ দিন">✕</button></div>').join("");
+}
+function board() {
+  const { t, inv, n } = totals(), left = S.ct.filter(c => !c.res);
+  $("rbt").hidden = !n;
+  if (!S.ct.length) { $("tot").innerHTML = "<p>আগে “১. এজেন্ট ঠিক করুন”-এ ভোটকেন্দ্র যোগ করুন।</p>"; return; }
+  if (!n) { $("tot").innerHTML = "<p>" + bn(S.ct.length) + "টি কেন্দ্রের ফল বাকি। প্রথম ফল এলেই এখানে মোট হিসাব দেখাবে।</p>"; return; }
+  const rk = t.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v), mx = Math.max(1, rk[0].v), my = t[S.me] || 0, opp = Math.max(0, ...t.filter((_, i) => i !== S.me)), d = my - opp;
+  const known = left.every(c => c.v), rest = left.reduce((a, c) => a + c.v, 0);
+  let msg = "";
+  if (!left.length) msg = "সব কেন্দ্রের ফল যোগ হয়েছে।";
+  else if (known && d > rest) msg = "বাকি " + bn(left.length) + "টি কেন্দ্রের সব ভোটার (" + f(rest) + ") অন্য একজনকে দিলেও আপনি এগিয়ে থাকবেন।";
+  else if (known && -d > rest) msg = "বাকি " + bn(left.length) + "টি কেন্দ্রে ভোটার " + f(rest) + " জন — ব্যবধান তার চেয়ে বেশি।";
+  else msg = bn(left.length) + "টি কেন্দ্র বাকি" + (known ? ", ভোটার " + f(rest) + " জন" : "") + " — ফল এখনো বদলাতে পারে।";
+  $("tot").innerHTML = '<p class="big2' + (d < 0 ? " no" : "") + '">' + (d > 0 ? "আপনি " + f(d) + " ভোটে এগিয়ে" : d < 0 ? "আপনি " + f(-d) + " ভোটে পিছিয়ে" : "সমান সমান") + '</p><p>' + bn(S.ct.length) + "টির মধ্যে " + bn(n) + "টি কেন্দ্রের ফল · " + msg + '</p><div class="bars2">' +
+    rk.map(x => '<div class="' + (x.i === S.me ? "me" : "") + '"><p><span>' + esc(cn(x.i)) + '</span><span>' + f(x.v) + '</span></p><i style="width:' + (x.v * 100 / mx) + '%"></i></div>').join("") + '</div>' + (inv ? "<p>বাতিল ভোট " + f(inv) + "</p>" : "");
+}
+function results() {
+  cands(); board();
+  $("rcs").innerHTML = S.ct.map(c => { const r = c.res; return '<details class="ct" data-c="' + c.id + '"' + (openC === c.id ? " open" : "") + '><summary><b>' + esc(c.n) + '</b>' + (r ? '<span class="ok">আপনি ' + f(r.v[S.me]) + '</span>' : '<span>ফল বাকি</span>') + '</summary><div class="in">' +
+    S.cs.map((x, i) => '<label class="lb">' + esc(cn(i)) + '<input class="vin" inputmode="numeric" data-v="' + i + '" value="' + (r && r.v[i] != null ? bn(r.v[i]) : "") + '"></label>').join("") +
+    '<div class="g2"><label class="lb">বাতিল ভোট<input class="vin" inputmode="numeric" data-v="b" value="' + (r && r.b ? bn(r.b) : "") + '"></label><label class="lb">কেন্দ্রের মোট ভোটার<input class="vin" inputmode="numeric" data-v="t" value="' + (c.v ? bn(c.v) : "") + '"></label></div>' +
+    '<p class="er2"></p><button type="button" class="btn" data-a="save">ফল সেভ করুন</button><button type="button" class="btn light" data-a="link">এজেন্টকে ফল পাঠানোর লিংক দিন</button>' + (r ? '<button type="button" class="lnk d" data-a="clr">এই কেন্দ্রের ফল মুছুন</button>' : '') + '</div></details>'; }).join("");
+}
+$("rcs").addEventListener("toggle", e => { const d = e.target; if (d.open) openC = d.dataset.c; else if (openC === d.dataset.c) openC = ""; }, true);
+$("rcs").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return; const box = b.closest(".ct"), c = byId(box.dataset.c);
+  if (b.dataset.a === "clr") { if (!confirm("“" + c.n + "”-এর ফল মুছবেন?")) return; c.res = null; save(); return results(); }
+  if (b.dataset.a === "link") {
+    if (!S.cs.every(Boolean)) { alert("আগে উপরে সব প্রার্থীর নাম লিখুন।"); $("cbox").open = true; $("cbox").scrollIntoView({ block: "center" }); return; }
+    const url = location.href.split("#")[0] + "#e=" + pack({ i: c.id, n: c.n, k: S.cs, t: c.v || 0 }), a = c.ag[c.cnt] || {};
+    location.href = waLink("আসসালামু আলাইকুম" + (a.n ? ", " + a.n : "") + "।\n“" + c.n + "” কেন্দ্রের গণনা শেষ হলে কেন্দ্র থেকে বেরিয়ে এই লিংকে ফল লিখে আমাকে পাঠাবেন:\n" + url, phone(a.p));
+    return;
+  }
+  const g = k => nn(box.querySelector('[data-v="' + k + '"]').value), v = S.cs.map((_, i) => g(i)), inv = g("b") || 0, tv = g("t") || 0, er = bad(v, inv, tv);
+  if (er) { box.querySelector(".er2").textContent = er; return; }
+  c.v = tv; c.res = { v, b: inv, at: Date.now() }; save(); openC = ""; results(); $("tot").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+$("cands").addEventListener("change", e => { const i = +e.target.closest(".cd2").dataset.i; if (e.target.type === "radio") S.me = i; else S.cs[i] = e.target.value.trim(); save(); results(); });
+$("cands").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const i = +b.closest(".cd2").dataset.i; if (S.cs.length < 3) return alert("অন্তত দুজন প্রার্থী থাকতে হবে।");
+  if (i === S.me) return alert("নিজেকে বাদ দেওয়া যাবে না।");
+  if (S.ct.some(c => c.res && c.res.v[i]) && !confirm("এই প্রার্থীর লেখা ভোটও মুছে যাবে। বাদ দেবেন?")) return;
+  S.cs.splice(i, 1); S.ct.forEach(c => { if (c.res) c.res.v.splice(i, 1); }); if (S.me > i) S.me--; save(); results(); });
+$("cadd").addEventListener("click", () => { S.cs.push(""); S.ct.forEach(c => { if (c.res) c.res.v.push(0); }); save(); results(); $("cands").lastElementChild.querySelector("input").focus(); });
+function report() { const { t, inv, n } = totals(); return "ফলের হিসাব (আমাদের এজেন্টদের পাঠানো, সরকারি ফল নয়)\n" + bn(S.ct.length) + "টির মধ্যে " + bn(n) + "টি কেন্দ্র\n\n" + t.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v).map(x => cn(x.i) + ": " + f(x.v)).join("\n") + (inv ? "\nবাতিল: " + f(inv) : ""); }
+$("rwa").addEventListener("click", () => { location.href = waLink(report()); });
+$("rpr").addEventListener("click", () => { const { t, inv } = totals();
+  doPrint('<div class="A"><h1>কেন্দ্র ধরে ফলের হিসাব</h1><p class="c s">আমাদের এজেন্টদের পাঠানো — সরকারি ফল নয়</p><table><tr><th>কেন্দ্র</th>' + S.cs.map((_, i) => "<th>" + esc(cn(i)) + "</th>").join("") + "<th>বাতিল</th></tr>" + S.ct.map(c => "<tr><td>" + esc(c.n) + "</td>" + S.cs.map((_, i) => "<td>" + (c.res ? f(c.res.v[i]) : "—") + "</td>").join("") + "<td>" + (c.res ? f(c.res.b) : "—") + "</td></tr>").join("") + "<tr><th>মোট</th>" + t.map(v => "<th>" + f(v) + "</th>").join("") + "<th>" + f(inv) + "</th></tr></table></div>"); });
+
+// ---- links: the numbers travel inside the link itself, nothing goes to a server ----
+const pack = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unpack = s => { try { return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return null; } };
+const phone = p => { let d = en(p || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "88" + d; return d.length >= 12 ? d : ""; };
+const home = () => { history.replaceState(null, "", location.pathname); };
+function fromLink() {
+  const m = /^#([er])=(.+)$/.exec(location.hash); if (!m) return;
+  const o = unpack(m[2]); if (!o) { alert("লিংকটি পুরো আসেনি। আবার পাঠাতে বলুন।"); return home(); }
+  if (m[1] === "e" && typeof o.n === "string" && Array.isArray(o.k) && o.k.length < 40) return entry(o);
+  if (m[1] === "r" && Array.isArray(o.v)) return receive(o);
+  home();
+}
+function entry(o) { // the agent's phone
+  $("main").hidden = true; const A = $("agentform"); A.hidden = false;
+  A.innerHTML = '<h2>' + esc(o.n) + ' — ফল লিখুন</h2><p class="sub">গণনা শেষে কেন্দ্র থেকে বেরিয়ে লিখুন। ভোটকক্ষে মোবাইল ব্যবহার করা যায় না।</p><div class="ct"><div class="in" style="padding-top:14px">' +
+    o.k.map((x, i) => '<label class="lb">' + esc(x) + '<input class="vin" inputmode="numeric" data-v="' + i + '"></label>').join("") + '<label class="lb">বাতিল ভোট<input class="vin" inputmode="numeric" data-v="b"></label><p class="er2"></p><button type="button" class="btn">হোয়াটসঅ্যাপে ফল পাঠান</button></div></div>';
+  A.querySelector("button").addEventListener("click", () => {
+    const g = k => nn(A.querySelector('[data-v="' + k + '"]').value), v = o.k.map((_, i) => g(i)), b = g("b") || 0, er = bad(v, b, +o.t || 0);
+    A.querySelector(".er2").textContent = er; if (er) return;
+    location.href = waLink(o.n + " কেন্দ্রের ফল\n" + o.k.map((x, i) => x + ": " + f(v[i])).join("\n") + "\nবাতিল: " + f(b) + "\n\nআপনার হিসাবে যোগ করতে চাপুন:\n" + location.href.split("#")[0] + "#r=" + pack({ i: o.i, v, b }));
+  });
+}
+function receive(o) { // the candidate's phone
+  home(); const c = byId(o.i), v = o.v.map(x => Number.isInteger(x) && x >= 0 ? x : null), b = Number.isInteger(o.b) && o.b >= 0 ? o.b : 0;
+  if (!c || v.length !== S.cs.length) return alert("এই ফলটি এই মোবাইলের হিসাবের সাথে মিলছে না। যে মোবাইল থেকে লিংক দিয়েছিলেন, সেটিতে খুলুন।");
+  tab("rs"); const er = bad(v, b, c.v); if (er) return alert(er);
+  if (confirm(c.n + "\n\n" + v.map((x, i) => cn(i) + ": " + f(x)).join("\n") + "\nবাতিল: " + f(b) + (c.res ? "\n\nআগে লেখা ফল বদলে যাবে।" : "") + "\n\nহিসাবে যোগ করবেন?")) { c.res = { v, b, at: Date.now() }; save(); results(); }
+}
+window.addEventListener("hashchange", fromLink);
+agents(); if (location.hash === "#fol") tab("rs"); else fromLink();
+}
+</script>
+</body>
+</html>
