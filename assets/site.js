@@ -154,7 +154,8 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
 
 /* ---------- free-download ad: our video service, shown before any download, print or share ---------- */
 (function () {
-  var last = 0, open = false;
+  var last = 0, open = false, GAP = 30 * 60 * 1000;
+  try { last = +localStorage.getItem("vp-ad-last") || 0; } catch (e) {}
   var VIDS = ["n01", "n03", "n05", "n08", "n11"];
   function show(go) {
     if (open) return; open = true;
@@ -170,22 +171,25 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
       '<button type="button" class="vpad-go" disabled>৩ সেকেন্ড পর ডাউনলোড…</button></div>' +
       '<button type="button" class="vpad-x" aria-label="বন্ধ করুন" hidden>' + icon("x") + '</button></div>';
     document.body.append(m);
-    var b = m.querySelector(".vpad-go"), x = m.querySelector(".vpad-x"), n = 3;
+    var b = m.querySelector(".vpad-go"), x = m.querySelector(".vpad-x"), day = new Date().toDateString(), seenToday = false;
+    try { seenToday = localStorage.getItem("vp-ad-day") === day; localStorage.setItem("vp-ad-day", day); } catch (e) {}
+    var n = seenToday ? 1 : 3;
     var t = setInterval(function () {
       n--; if (n > 0) { b.textContent = bn(n) + " সেকেন্ড পর ডাউনলোড…"; return; }
       clearInterval(t); b.disabled = false; b.textContent = "ধন্যবাদ, ডাউনলোড চালিয়ে যান"; x.hidden = false; b.focus();
     }, 1000);
+    if (seenToday) { clearInterval(t); b.disabled = false; b.textContent = "ডাউনলোড চালিয়ে যান"; x.hidden = false; }
     function close() { clearInterval(t); m.remove(); open = false; }
-    b.addEventListener("click", function () { close(); last = Date.now(); go(); });
+    b.addEventListener("click", function () { close(); last = Date.now(); try { localStorage.setItem("vp-ad-last", String(last)); } catch (e) {} go(); });
     x.addEventListener("click", close);
     m.addEventListener("click", function (e) { if (e.target === m && !b.disabled) close(); });
   }
-  VP.adGate = function (go) { if (Date.now() - last < 8000) return go(); show(go); };
+  VP.adGate = function (go) { if (Date.now() - last < GAP) return go(); show(go); };
   // 1) buttons marked data-ad: the ad first, then the button's own action
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-ad]");
     if (!el || el.__vpPass) return;
-    if (Date.now() - last < 8000) return;
+    if (Date.now() - last < GAP) return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(function () { el.__vpPass = true; try { el.click(); } finally { el.__vpPass = false; } });
   }, true);
@@ -196,7 +200,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   var origClick = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
     var a = this;
-    if (!a.hasAttribute("download") || Date.now() - last < 8000) return origClick.call(a);
+    if (!a.hasAttribute("download") || Date.now() - last < GAP) return origClick.call(a);
     var href = a.href, keep = href.indexOf("blob:") === 0 ? fetch(href).then(function (r) { return r.blob(); }).catch(function () { return null; }) : Promise.resolve(null);
     show(function () {
       keep.then(function (bl) {

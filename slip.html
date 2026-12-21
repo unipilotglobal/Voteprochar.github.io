@@ -215,6 +215,9 @@ details.more[open]{padding-bottom:10px}
 }
 .sel2{width:100%;min-height:50px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
 .pnote{display:block;color:#b00020;font-weight:600;margin-top:4px}
+.parts{border:2px solid var(--g);border-radius:14px;padding:12px;background:var(--gl);display:grid;gap:10px;margin:10px 0}
+.parts .pbtn{display:grid;gap:8px}.parts .btn{justify-content:flex-start}.parts .btn.done{opacity:.6}.parts .btn.done::after{content:" ✓"}
+.parts .lnk{border:0;background:none;color:var(--g);text-decoration:underline;font:inherit;cursor:pointer;justify-self:start}
 </style>
 </head>
 <body data-page="slip">
@@ -362,6 +365,7 @@ details.more[open]{padding-bottom:10px}
         <label class="f">কোন নম্বর পর্যন্ত<input type="text" id="r2" inputmode="numeric" placeholder="শেষ পর্যন্ত"></label>
       </div></details>
       <p class="err" id="er" role="alert"></p>
+      <div class="parts" id="parts" hidden></div>
       <button class="send" type="button" id="go"><i data-i="print"></i> স্লিপ প্রিন্ট করুন / PDF সেভ করুন</button>
       <ol class="psteps">
         <li>লাল বোতামে চাপ দিন — প্রিন্টের পাতা খুলবে।</li>
@@ -377,7 +381,7 @@ details.more[open]{padding-bottom:10px}
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/symbols.js?v=9"></script>
-<script src="assets/site.js?v=19"></script>
+<script src="assets/site.js?v=20"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=6"></script>
@@ -385,6 +389,18 @@ details.more[open]{padding-bottom:10px}
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
 let tab = null, rows = [], migrated = [], symImg = "", photo = "", qrImg = "", one = null;
+// A picture written as text (data:…) inside 2,000 slips makes 2,000 copies and a very slow print.
+// Turn it into one in-memory file once; every slip then points to that same file.
+const PICS = new Map();
+function short(u) {
+  if (!u || u.indexOf("data:") !== 0) return u;
+  if (PICS.has(u)) return PICS.get(u);
+  try { const [h, d] = u.split(","), mime = (h.match(/data:([^;]+)/) || [])[1] || "image/png";
+    const bin = /;base64/.test(h) ? atob(d) : decodeURIComponent(d), a = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    const b = URL.createObjectURL(new Blob([a], { type: mime })); PICS.set(u, b); return b;
+  } catch (e) { return u; }
+}
 try { photo = localStorage.getItem("vp-photo") || ""; } catch (e) {}
 $("pd").value = (() => { const d = new Date(bdToday()); return bn(d.getUTCDate()) + "/" + bn(d.getUTCMonth()+1) + "/" + bn(d.getUTCFullYear()); })();
 const q = new URLSearchParams(location.search);
@@ -595,7 +611,7 @@ function slipHTML(r, dsOver, szOver) {
   if (c) info.push(["কেন্দ্র", c]);
   info.push(["ভোটের তারিখ", $("cd").value]);
   const printer = 'মুদ্রণে: ' + esc([$("pn").value.trim(), $("pa").value.trim(), $("pm").value.trim() && bn($("pm").value.trim())].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value);
-  const qr = qrImg ? '<div class="q"><img alt="" src="' + qrImg + '">স্ক্যান করুন</div>' : '';
+  const qr = qrImg ? '<div class="q"><img alt="" src="' + short(qrImg) + '">স্ক্যান করুন</div>' : '';
   if (NEWD.includes(ds)) return newSlip(ds, sz, r, s, info, sym, sImg, printer);
   info = keep(info, (ROOM[ds] || ROOM.classic)[sz] || 7);
   const cls = "slip " + (sz === "lg" ? "lg " : mini ? "mn " : "") + (ds === "card" ? "sc-card" : ds === "big" ? "sc-big" : "");
@@ -604,7 +620,7 @@ function slipHTML(r, dsOver, szOver) {
     '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
     (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span></div>' : '') +
     '<div class="b"><div class="i">' + info.map(x => '<div><b>' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join("") + '</div></div>' + qr +
-    '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + photo + '">' : '') + (sImg ? '<img alt="" src="' + sImg + '">' : '') +
+    '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + (sImg ? '<img alt="" src="' + short(sImg) + '">' : '') +
       '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div></div>' +
     '<div class="p">' + printer + '</div>' +
   '</div>';
@@ -614,9 +630,9 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
   const name = esc($("cn").value.trim() || "[প্রার্থীর নাম]"), post = esc($("cp").value.trim() || "পদপ্রার্থী");
   const uni = $("cu").value.trim(), top = esc($("ct").value.trim()), slogan = esc($("cl").value.trim());
   const elec = esc("আসন্ন " + (uni ? uni + (/পরিষদ/.test(uni) ? "" : " পরিষদ") : "ইউনিয়ন পরিষদ") + " নির্বাচন");
-  const ph = cls => photo ? '<img class="pho ' + (cls || "") + '" alt="" src="' + photo + '">' : '<div class="pho ' + (cls || "") + '">ছবি</div>';
-  const sy = () => sImg ? '<img class="sym" alt="" src="' + sImg + '">' : '<div class="nsym">' + esc(sym) + '</div>';
-  const qq = qrImg ? '<div class="qq"><img alt="" src="' + qrImg + '"></div>' : '';
+  const ph = cls => photo ? '<img class="pho ' + (cls || "") + '" alt="" src="' + short(photo) + '">' : '<div class="pho ' + (cls || "") + '">ছবি</div>';
+  const sy = () => sImg ? '<img class="sym" alt="" src="' + short(sImg) + '">' : '<div class="nsym">' + esc(sym) + '</div>';
+  const qq = qrImg ? '<div class="qq"><img alt="" src="' + short(qrImg) + '"></div>' : '';
   const sn = esc(s ? bn(s) : "—");
   const dl = (k, v) => '<div class="dl"><b>' + k + ':</b><span>' + esc(v) + '</span></div>';
   const cls = "slip sd sd-" + ds + (sz === "lg" ? " lg" : "");
@@ -673,15 +689,24 @@ function over(el) {
   for (const x of el.querySelectorAll(".b,.i,.ii,.ln,.tb,.r,.l,.hd")) if (x.scrollHeight > x.clientHeight + 1) return true;
   return false;
 }
-function fitSlips(root) {
-  let list = [...root.querySelectorAll(".slip")];
-  list.forEach(el => { el.style.fontSize = ""; });
-  let fs = list.map(el => parseFloat(getComputedStyle(el).fontSize));
+function fitOne(list) {
+  let fs = list.map(el => { el.style.fontSize = ""; return parseFloat(getComputedStyle(el).fontSize); });
   for (let step = 0; step < 14 && list.length; step++) {
     const bad = list.map(over), nl = [], nf = [];
     list.forEach((el, k) => { if (bad[k] && fs[k] * 0.93 >= 8) { fs[k] *= 0.93; el.style.fontSize = fs[k] + "px"; nl.push(el); nf.push(fs[k]); } });
     list = nl; fs = nf;
   }
+}
+function fitSlips(root) {
+  const all = [...root.querySelectorAll(".slip")];
+  if (all.length < 30) return fitOne(all);
+  // slips with the same design and about the same amount of text need the same size: fit one of each kind,
+  // give that size to the rest, then check them all once and fit only the few that still overflow
+  const groups = new Map();
+  all.forEach(el => { const k = el.className + "|" + Math.round(el.textContent.length / 10); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(el); });
+  const firsts = [...groups.values()].map(g => g[0]); fitOne(firsts);
+  groups.forEach(g => { const f = g[0].style.fontSize; g.forEach(el => el.style.fontSize = f); });
+  const still = all.filter(over); if (still.length) fitOne(still);
 }
 function fitSheet() {
   const sh = $("sheet"); sh.style.cssText = "display:block;position:absolute;left:-10000px;top:0";
@@ -781,12 +806,28 @@ $("go").addEventListener("click", () => {
   if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
   $("er").textContent = "";
   const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
+  const PART = per * 50;   // 50 pages at a time: fast even on a cheap phone
+  if (list.length > PART && !window.__allAtOnce) {
+    const parts = []; for (let i = 0; i < list.length; i += PART) parts.push([i, Math.min(list.length, i + PART)]);
+    $("parts").hidden = false;
+    $("parts").innerHTML = '<b>' + bn(list.length) + 'টি স্লিপ — মোবাইলে দ্রুত করতে ভাগে ভাগে প্রিন্ট / PDF করুন:</b><div class="pbtn">' +
+      parts.map(([a, b], i) => '<button type="button" class="btn" data-pa="' + a + '" data-pb="' + b + '">অংশ ' + bn(i + 1) + ': ' + bn(a + 1) + '–' + bn(b) + ' <small>(' + bn(Math.ceil((b - a) / per)) + ' পাতা)</small></button>').join("") +
+      '</div><button type="button" class="lnk" data-pall="1">না, সব একসাথে (কম্পিউটারে)</button>';
+    $("parts").onclick = e => { const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.pall) { window.__allAtOnce = true; $("go").click(); window.__allAtOnce = false; return; }
+      b.classList.add("done"); printList(list.slice(+b.dataset.pa, +b.dataset.pb), per); };
+    $("parts").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  printList(list, per);
+});
+function printList(list, per) {
   let h = "";
   for (let i = 0; i < list.length; i += per) h += '<div class="pg">' + list.slice(i, i + per).map(r => slipHTML(r)).join("") + "</div>";
   $("sheet").innerHTML = h; fitSheet();
   status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা — প্রিন্টের পাতা খুলছে", true);
   setTimeout(() => window.print(), 300);
-});
+}
 if (q.get("qr") === "link") document.querySelector('input[name="qm"][value="link"]').checked = true;
 updateQR(); find();
 }
