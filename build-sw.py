@@ -2,7 +2,7 @@
 """Run before every publish: writes the file list and a new version into sw.js.
 Only what the pages need is kept on the phone at first; everything else is kept when it is first used."""
 import re, glob, hashlib, os
-pages = sorted(p for p in glob.glob("*.html") if not p.startswith("_") and p != "kode.html")
+pages = sorted(p for p in glob.glob("*.html") if not p.startswith("_") and p not in ("kode.html", "404.html"))
 files = ["./"] + pages
 for p in pages:
     for u in re.findall(r'(?:src|href)="(assets/[^"]+\.(?:js|css)(?:\?v=\w+)?)"', open(p, encoding="utf-8").read()):
