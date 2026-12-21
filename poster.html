@@ -52,6 +52,8 @@
 .law div{display:flex;gap:10px;align-items:flex-start}
 .law .ic{flex:none;margin-top:3px}
 .law .ok .ic{color:var(--g)}.law .no .ic{color:var(--r)}
+.clrc{margin:0 0 12px}
+.topsnow{display:flex;gap:10px;flex-wrap:wrap}.topsnow span{position:relative}.topsnow img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid var(--line)}.topsnow button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--r);color:#fff;font-size:16px;line-height:1;cursor:pointer}
 #printarea{display:none}
 @media print{#printarea{display:block}#printarea img{width:100%;height:auto;display:block}}
 </style>
@@ -68,7 +70,7 @@
     <button type="button" data-k="poster" aria-pressed="true"><b>ডিজিটাল পোস্টার</b><span>ফেসবুক-হোয়াটসঅ্যাপ · ২৩টি</span></button>
     <button type="button" data-k="leaflet" aria-pressed="false"><b>লিফলেট</b><span>A4 সাদা-কালো · ৯টি</span></button>
     <button type="button" data-k="story" aria-pressed="false"><b>স্টোরি / স্ট্যাটাস</b><span>ফেসবুক-হোয়াটসঅ্যাপ · ৩টি</span></button>
-    <button type="button" data-k="square" aria-pressed="false"><b>বর্গ পোস্ট</b><span>দোয়া, ধন্যবাদ, কাজ · ৩টি</span></button>
+    <button type="button" data-k="square" aria-pressed="false"><b>ফেসবুক বর্গ পোস্ট</b><span>পোস্টার, দোয়া, ধন্যবাদ · ৩টি</span></button>
     <button type="button" data-k="festoon" aria-pressed="false"><b>ফেস্টুন</b><span>১৮×২৪ ইঞ্চি · ৪টি</span></button>
     <button type="button" data-k="banner" aria-pressed="false"><b>ব্যানার</b><span>১০×৪ ফুট সাদা-কালো · ২টি</span></button>
     <button type="button" data-k="cover" aria-pressed="false"><b>ফেসবুক কভার</b><span>পেজ/প্রোফাইল · ৩টি</span></button>
@@ -77,6 +79,10 @@
 
   <h2 id="galh">ডিজাইন বাছাই করুন</h2>
   <p class="sub" id="galsub"></p>
+  <div class="chips clrc" id="clrc" role="group" aria-label="রং">
+    <label><input type="radio" name="clr" value="" checked><span>🎨 রঙিন</span></label>
+    <label><input type="radio" name="clr" value="bw"><span>⚫ সাদা-কালো</span></label>
+  </div>
   <div class="gal" id="gal" role="group" aria-label="ডিজাইন"></div>
 
   <div class="ed">
@@ -112,6 +118,15 @@
           <label><input type="radio" name="font" value="modern"><span><b style="font-family:'Anek Bangla';font-weight:800">ভোট চাই</b><small>আধুনিক</small></span></label>
           <label><input type="radio" name="font" value="fun"><span><b style="font-family:'Atma';font-weight:700">ভোট চাই</b><small>নরম গোল</small></span></label>
         </div>
+      </div>
+
+      <div class="grp">
+        <h3><i data-i="pen"></i> উপরের ছবি ও পরিচয়</h3>
+        <label class="f">উপরে ছোট ছবি <small>(ইচ্ছা হলে, সর্বোচ্চ ৩টি — যেমন বাবা/দাদার ছবি)</small><input type="file" id="topsf" accept="image/*" multiple></label>
+        <div class="topsnow" id="topsnow" hidden></div>
+        <p class="tiny" style="margin:0">⚠ আচরণবিধিতে প্রচারসামগ্রীতে প্রার্থী ছাড়া অন্য নেতার ছবি দেওয়া নিষেধ — ছবি দেওয়ার আগে <a href="niyom.html#achoron">নিয়ম</a> দেখে নিন।</p>
+        <label class="f">পরিচয়ের লাইন <small>(ইচ্ছা হলে)</small><input type="text" id="lineage" placeholder="যেমন: এলাকার প্রবীণ সমাজসেবকের নাতী"></label>
+        <label class="f">নামের নিচের লাইন<input type="text" id="doa" list="doalist" placeholder="আপনাদের সকলের দোয়া ও সমর্থন প্রত্যাশী।"><datalist id="doalist"><option value="আপনাদের সকলের দোয়া ও সমর্থন প্রত্যাশী।"><option value="আপনাদের দোয়া, সহযোগিতা ও সমর্থন প্রত্যাশী।"><option value="এলাকার উন্নয়নে আপনার মূল্যবান ভোট চাই।"></datalist></label>
       </div>
 
       <div class="grp">
@@ -173,7 +188,7 @@
 <script src="assets/site.js?v=20"></script>
 <script src="assets/bdpath.js?v=5"></script>
 <script src="assets/symbols.js?v=9"></script>
-<script src="assets/posterkit.js?v=11"></script>
+<script src="assets/posterkit.js?v=13"></script>
 <script>
 {
 const SYMS = {
@@ -183,7 +198,7 @@ const SYMS = {
 };
 const INFO = {
   story: ["স্টোরি / স্ট্যাটাস — ৩টি ডিজাইন", "১০৮০×১৯২০ — ফেসবুক স্টোরি ও হোয়াটসঅ্যাপ স্ট্যাটাসে পুরো স্ক্রিন জুড়ে দেখায়।"],
-  square: ["বর্গ পোস্ট — ৩টি ডিজাইন", "১০৮০×১০৮০ — দোয়া চাওয়া, ধন্যবাদ জানানো ও এলাকার কাজের পোস্ট।"],
+  square: ["ফেসবুক বর্গ পোস্ট — ৩টি ডিজাইন", "১০৮০×১০৮০ — ফেসবুক ফিডে পুরো জায়গা জুড়ে দেখায়। নির্বাচনী পোস্টার, দোয়া চাওয়া, ধন্যবাদ ও এলাকার কাজের পোস্ট।"],
   banner: ["ব্যানার — ২টি ডিজাইন", "১০×৪ ফুট (সর্বোচ্চ মাপ), সাদা-কালো, ছাপাখানার তথ্যসহ। ফাইলটি ছাপাখানায় দিন।"],
   poster: ["ডিজিটাল পোস্টার — ২৩টি ডিজাইন", "১০৮০×১৩৫০ পিক্সেল — ফেসবুক ও হোয়াটসঅ্যাপে পুরো স্ক্রিন জুড়ে দেখায়। ছাপানোর জন্য নয়।"],
   leaflet: ["লিফলেট — ৯টি ডিজাইন", "A4 মাপ, ৩০০ ডিপিআই, সাদা-কালো — যেকোনো ছাপাখানায় বা ফটোকপিতে চলবে। নিচে ছাপাখানার নাম বসে যায়।"],
@@ -193,7 +208,7 @@ const INFO = {
 };
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return true; } catch (e) { return false; } };
-const TXT = ["name","nick","toplabel","title","union","ward","upazila","district","slogan","commits","bio","phone","prochare","printer"];
+const TXT = ["name","nick","toplabel","title","union","ward","upazila","district","slogan","commits","bio","phone","prochare","printer","lineage","doa"];
 let KIND = "poster", IDX = 0, data = {};
 const prm = new URLSearchParams(location.search);
 if (prm.get("k") && PK.KINDS[prm.get("k")]) KIND = prm.get("k");
@@ -225,6 +240,7 @@ if (saved.sym || symFromProtik) {
 if (prm.get("sym")) { const s = prm.get("sym"), post = Object.keys(SYMS).find(p => SYMS[p].includes(s)); if (post) { document.querySelectorAll('input[name=post]').forEach(r => r.checked = r.value === post); fillSym(); $("sym").value = s; } }
 $("phase").value = saved.phase || "0";
 if (saved.cut) $("cut").checked = true;
+if (saved.bw) document.querySelector('input[name=clr][value=bw]').checked = true;
 ["zoom","px","py"].forEach(k => { if (saved[k] != null) $(k).value = saved[k]; });
 
 const loadImg = src => new Promise(r => { if (!src) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
@@ -241,12 +257,18 @@ function collect() {
   o.post = pick("post"); o.font = pick("font") || "poster"; o.sym = $("sym").value; o.phase = +$("phase").value; o.cut = $("cut").checked;
   o.zoom = +$("zoom").value; o.px = +$("px").value; o.py = +$("py").value;
   o.commits = o.commits ? o.commits.split(/\n+/).map(s => s.trim()).filter(Boolean) : [];
+  o.bw = pick("clr") === "bw";
   return o;
 }
 function persist(o) { const s = Object.assign({}, o); s.commits = $("commits").value; put("vp-poster", JSON.stringify(s));
   const k = VP.postKey(o.post, o.sym); VP.cand.set({ n: o.name, p: k ? VP.POSTS[k].label : o.post, s: o.sym, u: o.union, w: o.ward }); }
 
 // gallery
+const cnt = k => bn(PK.KINDS[k].list.length) + "টি";
+Object.keys(INFO).forEach(k => { INFO[k][0] = INFO[k][0].replace(/[০-৯]+টি/, cnt(k)); });
+document.querySelectorAll(".kinds button").forEach(b => { const sp = b.querySelector("span"); sp.textContent = sp.textContent.replace(/[০-৯]+টি/, cnt(b.dataset.k)); });
+{ const tot = Object.keys(PK.KINDS).reduce((n, k) => n + PK.KINDS[k].list.length, 0), eb = document.querySelector(".pagehead .eyebrow");
+  eb.textContent = cnt("poster") + " পোস্টার · " + cnt("square") + " ফেসবুক পোস্ট · " + cnt("leaflet") + " লিফলেট · স্টোরি · ব্যানার · ফেস্টুন · কভার · ফ্রেম — মোট " + bn(tot) + "টি ডিজাইন, রঙিন ও সাদা-কালো"; }
 function buildGallery() {
   const k = PK.KINDS[KIND];
   $("galh").textContent = INFO[KIND][0]; $("galsub").textContent = INFO[KIND][1];
@@ -281,6 +303,7 @@ async function boot() {
   try { await Promise.all(PK.fonts.map(f => document.fonts.load(f))); } catch (e) {}
   window.__D = data;
   data.photo = await loadImg(get("vp-photo"));
+  data.tops = (await Promise.all(TOPS.map(loadImg))).filter(Boolean); showTops();
   if (data.photo && get("vp-photo-cut") === "1") $("cut").checked = true;
   data.symImg = (get("vp-symimg") && get("vp-sym") === $("sym").value) ? await loadImg(get("vp-symimg")) : null;
   data.symDraw = await VPSYM.img($("sym").value);
@@ -318,6 +341,22 @@ $("photo").addEventListener("change", async e => {
   await setPhoto(origUrl, png);
   if (!png) autoCut();
 });
+let TOPS = []; try { TOPS = JSON.parse(get("vp-tops") || "[]"); } catch (e) {}
+function showTops() {
+  $("topsnow").hidden = !TOPS.length;
+  $("topsnow").innerHTML = TOPS.map((u, i) => '<span><img alt="" src="' + u + '"><button type="button" data-tx="' + i + '" aria-label="ছবি মুছুন">×</button></span>').join("");
+}
+async function setTops(list) {
+  TOPS = list.slice(0, 3); if (!put("vp-tops", JSON.stringify(TOPS))) put("vp-tops", null);
+  data.tops = (await Promise.all(TOPS.map(loadImg))).filter(Boolean); showTops(); update();
+}
+$("topsf").addEventListener("change", async e => {
+  const fs = [...e.target.files]; if (!fs.length) return;
+  const urls = await Promise.all(fs.map(f => shrink(f, 420, false)));
+  await setTops(TOPS.concat(urls).slice(-3)); e.target.value = "";
+});
+$("topsnow").addEventListener("click", e => { const b = e.target.closest("[data-tx]"); if (b) setTops(TOPS.filter((u, i) => i !== +b.dataset.tx)); });
+document.querySelectorAll("input[name=clr]").forEach(r => r.addEventListener("change", () => update()));
 $("bgrb").addEventListener("click", autoCut);
 $("bgru").addEventListener("click", async () => { if (origUrl) await setPhoto(origUrl, false); $("bgr").hidden = true; });
 $("symf").addEventListener("change", async e => {

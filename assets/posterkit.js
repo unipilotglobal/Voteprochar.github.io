@@ -168,7 +168,7 @@
     var where = (isM || isW) && ward ? wardNo + " " + (isW ? "নং সংরক্ষিত ওয়ার্ডের" : "নং ওয়ার্ডের") : unr;
     var sym = d.sym || "প্রতীক";
     return {
-      name: d.name || "আপনার নাম", nick: (d.nick || "").trim(), toplabel: (d.toplabel || "").trim(), post: post, isM: isM, isW: isW, isC: !isM && !isW,
+      name: d.name || "আপনার নাম", nick: (d.nick || "").trim(), lineage: (d.lineage || "").trim(), toplabel: (d.toplabel || "").trim(), post: post, isM: isM, isW: isW, isC: !isM && !isW,
       postLine: (isM ? "মেম্বার" : isW ? "মহিলা সদস্য" : "চেয়ারম্যান") + " পদপ্রার্থী", postPade: postPade,
       wardNo: wardNo, wardLbl: wardLbl, hasWard: (isM || isW) && !!ward,
       un: un, place: ((isM || isW) && ward ? wardNo + " " + wardLbl.replace("ওয়ার্ডের", "ওয়ার্ড") + ", " : "") + un,
@@ -1043,6 +1043,313 @@
     { n: "ফেস্টুন — গোল আলো", f: R(refE, "bw") }
   );
 
+  /* =========================================================
+     Famous Bangladeshi election-poster styles (2026-12)
+     All drawn in a 1080-wide space; v = H/1350 squeezes them into a square.
+     Extra: up to 3 small photos on top (d.tops), a family line (d.lineage),
+     and the line under the name (d.doa).
+     ========================================================= */
+  function NV(H) { var v = H / 1350; return { v: v, Y: function (y) { return y * v; }, S: function (s) { return s * (0.55 + 0.45 * v); } }; }
+  function coverIn(c, im, x, y, w, h, gray) {
+    var s = Math.max(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s;
+    if (gray) c.filter = "grayscale(1)";
+    c.drawImage(im, x + (w - iw) / 2, y + (h - ih) * 0.2, iw, ih); c.filter = "none";
+  }
+  /* small round photos (leaders / family) in a row; a = "left" | "right" | "center" */
+  function topsRow(c, d, x, y, r, a, ring) {
+    var L = (d.tops || []).filter(Boolean); if (!L.length) return 0;
+    var gap = r * 0.35, tw = L.length * r * 2 + (L.length - 1) * gap;
+    var x0 = a === "right" ? x - tw : a === "center" ? x - tw / 2 : x;
+    L.forEach(function (im, i) {
+      var cx = x0 + r + i * (2 * r + gap);
+      c.save(); c.beginPath(); c.arc(cx, y, r + r * 0.09, 0, 7); c.fillStyle = ring || "#fff"; c.fill();
+      c.beginPath(); c.arc(cx, y, r, 0, 7); c.clip(); c.fillStyle = "#ddd"; c.fillRect(cx - r, y - r, 2 * r, 2 * r);
+      coverIn(c, im, cx - r, y - r, 2 * r, 2 * r); c.restore();
+    });
+    return tw;
+  }
+  function oneTop(c, im, cx, cy, r, ring, bgc) {
+    c.save(); c.beginPath(); c.arc(cx, cy, r * 1.06, 0, 7); c.fillStyle = ring || "#fff"; c.fill();
+    c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip();
+    c.fillStyle = bgc ? rad(c, cx, cy, r, "#ffffff", bgc) : "#e9eee9"; c.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    coverIn(c, im, cx - r, cy - r, 2 * r, 2 * r); c.restore();
+  }
+  /* text in several colours (vertical slices), like printed posters */
+  function multi(c, t, x, y, o, cols) {
+    var size = o.maxW ? fit(c, t, o.w || 900, o.size, o.f, o.maxW, o.min) : o.size;
+    c.font = font(o.w || 900, size, o.f); var w = c.measureText(t).width;
+    var left = o.a === "center" ? x - w / 2 : o.a === "right" ? x - w : x, n = cols.length;
+    for (var i = 0; i < n; i++) {
+      c.save(); c.beginPath(); c.rect(left + i * w / n - (i ? 0 : size), y - size * 1.6, w / n + (i === n - 1 ? size * 2 : 0) + (i ? 0 : size), size * 2.4); c.clip();
+      T(c, t, x, y, { size: size, w: o.w || 900, f: o.f, c: cols[i], a: o.a, stroke: o.stroke, sw: o.sw }); c.restore();
+    }
+    return size;
+  }
+  /* festive election badge with balloons: "আসন্ন নির্বাচনে / <প্রতীক> মার্কায় / ভোট দিয়ে জয়যুক্ত করুন" */
+  function greetB(c, txt, cx, cy, r, top, bot) {
+    var cols = ["#e8243a", "#1e88e5", "#43a047", "#fdd835", "#8e24aa", "#fb8c00", "#00acc1"];
+    c.save();
+    for (var i = 0; i < 9; i++) { // confetti
+      var a = Math.PI * (1.05 + i * 0.11), rr0 = r * (1.05 + (i % 3) * 0.08);
+      c.save(); c.translate(cx + Math.cos(a) * rr0, cy - r * 0.35 + Math.sin(a) * rr0 * 0.75); c.rotate(i); c.fillStyle = cols[i % 7]; c.fillRect(-r * 0.03, -r * 0.012, r * 0.06, r * 0.024); c.restore();
+    }
+    for (var j = 0; j < 7; j++) { // balloons
+      var bx = cx - r * 0.75 + j * r * 0.25, by = cy - r * 0.62 - Math.sin(j * 1.3) * r * 0.14, br = r * 0.13;
+      c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx, by + br); c.lineTo(bx + 4, cy - r * 0.35); c.stroke();
+      c.beginPath(); c.ellipse(bx, by, br * 0.85, br, 0, 0, 7); c.fillStyle = cols[j]; c.fill();
+      c.beginPath(); c.ellipse(bx - br * 0.3, by - br * 0.35, br * 0.18, br * 0.28, -0.5, 0, 7); c.fillStyle = "rgba(255,255,255,.6)"; c.fill();
+    }
+    rr(c, cx - r * 0.7, cy - r * 0.47, r * 1.4, r * 0.3, r * 0.06); c.fillStyle = "#0b6b4f"; c.fill(); c.strokeStyle = "#ffd21f"; c.lineWidth = r * 0.025; c.stroke();
+    T(c, top || "আসন্ন নির্বাচনে", cx, cy - r * 0.26, { size: r * 0.17, w: 700, f: H2, c: "#fff", a: "center", maxW: r * 1.3 });
+    rr(c, cx - r, cy - r * 0.17, r * 2, r * 0.5, r * 0.12); c.fillStyle = "#e8243a"; c.fill(); c.strokeStyle = "#ffd21f"; c.lineWidth = r * 0.035; c.stroke();
+    T(c, txt, cx, cy + r * 0.2, { size: r * 0.32, w: 900, f: H1, c: "#ffd21f", a: "center", maxW: r * 1.85, min: r * 0.14, stroke: "#7a0010", sw: r * 0.05 });
+    rr(c, cx - r * 0.85, cy + r * 0.36, r * 1.7, r * 0.4, r * 0.2); c.fillStyle = "#0b6b4f"; c.fill(); c.strokeStyle = "#ffd21f"; c.lineWidth = r * 0.025; c.stroke();
+    T(c, bot || "ভোট দিয়ে জয়যুক্ত করুন", cx, cy + r * 0.65, { size: r * 0.21, w: 800, f: H2, c: "#fff", a: "center", maxW: r * 1.55 });
+    c.restore();
+  }
+  function nm(x) { return x.name + (x.nick ? " (" + x.nick + ")" : ""); }
+  function doa(d) { return d.doa || "আপনাদের সকলের দোয়া ও সমর্থন প্রত্যাশী।"; }
+  function postWord(x) { return x.isM ? "মেম্বার" : x.isW ? "মহিলা মেম্বার" : "চেয়ারম্যান"; }
+  function wardTxt(x) { return x.hasWard ? x.wardNo + " " + x.wardLbl : ""; }
+
+  /* N1 — sky poster: big pink post word, green wave with yellow name (most common UP poster) */
+  function N1(c, W, H, d, x) {
+    var k = NV(H), Y = k.Y, S = k.S;
+    bg(c, W, H, lin(c, 0, 0, 0, H, ["#dceffa", "#f6fbff", "#fffbe6"]));
+    if (x.toplabel) { T(c, x.toplabel, W / 2, Y(36), { size: S(24), w: 600, f: H2, c: "#222", a: "center", maxW: 700 }); }
+    var tops = (d.tops || []).filter(Boolean), circR = Y(150);
+    // top-left circle: first extra photo, otherwise the symbol
+    if (tops[0]) oneTop(c, tops[0], 200, Y(225), circR, "#fff", "#0b8a4a");
+    else { c.save(); c.shadowColor = "rgba(0,0,0,.18)"; c.shadowBlur = 20; c.beginPath(); c.arc(200, Y(225), circR + 10, 0, 7); c.fillStyle = "#fff"; c.fill(); c.restore(); sym2(c, d, x, 200, Y(225), circR, { ink: "#0b5d3b", ring: "#0b8a4a" }); }
+    if (tops.length > 1) topsRow(c, { tops: tops.slice(1) }, 1040, Y(250), Y(52), "right");
+    var ly = Y(100);
+    if (x.lineage) ly = wrap(c, x.lineage, 720, Y(100), 640, S(50), { size: S(34), w: 700, f: H2, c: "#1d2f8f", a: "center", maxLines: 2 });
+    // festive badge with the symbol
+    var gy = Math.max(ly + Y(130), Y(tops.length > 1 ? 400 : 330));
+    greetB(c, x.markay, 860, gy, Y(170));
+    if (tops[0]) { c.save(); c.beginPath(); c.arc(330, Y(330), Y(78), 0, 7); c.fillStyle = "#fff"; c.fill(); c.restore(); sym2(c, d, x, 330, Y(330), Y(72), { ink: "#0b5d3b", ring: "#0b8a4a" }); }
+    // candidate
+    cutout(c, d, 470, Y(500), 610, Y(1200) - Y(500), { fallback: "rounded", ringC: "#fff" });
+    // left column
+    var py = Y(445);
+    c.font = font(700, S(30), H2); var pt = "আসন্ন " + x.un, pw = Math.min(c.measureText(pt).width + 50, 470);
+    rr(c, 230 - pw / 2, py - Y(42), pw, Y(58), Y(14)); c.fillStyle = lin(c, 0, 0, 470, 0, ["#e8186d", "#ff2d2d"]); c.fill();
+    T(c, pt, 230, py, { size: S(30), w: 700, f: H2, c: "#fff", a: "center", maxW: pw - 30 });
+    var yy = py + Y(22) + S(50);
+    T(c, "পরিষদ", 230, yy, { size: S(52), w: 900, f: H1, c: "#111", a: "center" });
+    multi(c, "নির্বাচনে", 230, yy + S(108), { size: S(112), f: H1, a: "center", maxW: 440, stroke: "#fff", sw: S(10) }, ["#0b8a4a", "#e8243a", "#1d2f8f", "#e8186d"]);
+    var y = yy + S(108) + S(68);
+    if (x.hasWard) { T(c, x.wardNo, 165, y, { size: S(54), w: 900, f: H1, c: "#e8243a", a: "right" }); T(c, x.wardLbl, 180, y, { size: S(40), w: 700, f: H2, c: "#111", maxW: 280 }); y += Y(60); }
+    y = wrap(c, x.title, 230, y + Y(10), 430, S(46), { size: S(36), w: 700, f: H2, c: "#1565c0", a: "center", maxLines: k.v < 0.9 ? 1 : 2 });
+    T(c, postWord(x), 240, Y(1150) - S(150) * 0.98, { size: S(x.isW ? 120 : 170), w: 900, f: H1, c: "#e8186d", a: "center", maxW: 470, stroke: "#fff", sw: S(14) });
+    T(c, "পদপ্রার্থী", 255, Y(1150), { size: S(150), w: 900, f: H1, c: "#0b5d3b", a: "center", maxW: 500, stroke: "#fff", sw: S(14) });
+    // green wave
+    c.beginPath(); c.moveTo(0, Y(1190)); c.bezierCurveTo(300, Y(1150), 700, Y(1230), W, Y(1160)); c.lineTo(W, H); c.lineTo(0, H); c.closePath();
+    c.fillStyle = "#ffe600"; c.fill();
+    c.beginPath(); c.moveTo(0, Y(1205)); c.bezierCurveTo(300, Y(1165), 700, Y(1245), W, Y(1176)); c.lineTo(W, H); c.lineTo(0, H); c.closePath();
+    c.fillStyle = "#0b5d2e"; c.fill();
+    T(c, "জনাব", 40, Y(1238), { size: S(30), w: 700, f: H2, c: "#ffe600" });
+    T(c, nm(x), W / 2, Y(1290), { size: S(78), w: 900, f: H1, c: "#ffe600", a: "center", maxW: 1000 });
+    T(c, doa(d), W / 2, Y(1325), { size: S(26), w: 600, f: H2, c: "#fff", a: "center", maxW: 900 });
+    T(c, "প্রচারে: " + x.prochare + (x.dateShort ? "  ·  " + x.dateShort : ""), W / 2, H - Y(6), { size: S(17), w: 600, f: H2, c: "#ffe600", a: "center", maxW: 1000 });
+  }
+
+  /* N2 — cream poster with red swoosh, commitments note, "… হিসেবে দেখতে চাই" */
+  function N2(c, W, H, d, x) {
+    var k = NV(H), Y = k.Y, S = k.S, red = "#c4161c";
+    bg(c, W, H, "#fbf3d9");
+    c.fillStyle = rad(c, 780, Y(500), 700, "rgba(255,255,255,.75)", "rgba(255,255,255,0)"); c.fillRect(0, 0, W, H);
+    if (x.toplabel) T(c, x.toplabel, W / 2, Y(34), { size: S(22), w: 600, f: H2, c: "#5a2a00", a: "center", maxW: 600 });
+    var tw = topsRow(c, d, 50, Y(125), Y(62), "left", "#fff");
+    sym2(c, d, x, 940, Y(150), Y(95), { ink: "#0b5d3b", ring: "#0b8a4a" });
+    T(c, x.markay + " ভোট দিন", 940, Y(285), { size: S(24), w: 800, f: H2, c: "#0b5d3b", a: "center", maxW: 240 });
+    var y = Y(tw ? 250 : 120);
+    if (x.lineage) y = wrap(c, x.lineage, 50, y, 640, S(36), { size: S(26), w: 600, f: H2, c: "#5a2a00", maxLines: 2 }) + Y(6);
+    y = wrap(c, x.top1, 50, y + Y(20), 640, S(44), { size: S(34), w: 700, f: H2, c: "#222", maxLines: 2 });
+    y = wrap(c, x.title, 50, y + Y(6), 640, S(40), { size: S(30), w: 600, f: H2, c: "#0b5d3b", maxLines: 2 });
+    y = wrap(c, nm(x), 50, y + Y(80), 660, S(96), { size: S(86), w: 900, f: H1, c: red, maxLines: 2 });
+    c.font = font(900, S(70), H1); var pw = c.measureText(postWord(x)).width + 40;
+    rr(c, 50, y - Y(30), pw, Y(100), 8); c.fillStyle = red; c.fill();
+    T(c, postWord(x), 50 + pw / 2, y + Y(46), { size: S(70), w: 900, f: H1, c: "#fff", a: "center" });
+    T(c, "হিসেবে দেখতে চাই", 50 + pw + 18, y + Y(42), { size: S(42), w: 800, f: H2, c: "#222", maxW: 640 - pw });
+    // commitments note
+    var nx = 700, ny = Y(330), nw = 340, nh = Y(320);
+    c.save(); c.translate(nx + nw / 2, ny + nh / 2); c.rotate(0.03); c.shadowColor = "rgba(0,0,0,.2)"; c.shadowBlur = 14; c.shadowOffsetY = 6;
+    c.fillStyle = "#fff6a8"; c.fillRect(-nw / 2, -nh / 2, nw, nh); c.shadowColor = "transparent";
+    c.beginPath(); c.arc(0, -nh / 2 + 10, 12, 0, 7); c.fillStyle = red; c.fill();
+    x.commits.slice(0, 5).forEach(function (t, i) { check(c, -nw / 2 + 22, -nh / 2 + Y(58) + i * Y(56), 18, "#0b8a4a"); T(c, t, -nw / 2 + 52, -nh / 2 + Y(64) + i * Y(56), { size: S(22), w: 600, f: H2, c: "#222", maxW: nw - 66 }); });
+    c.restore();
+    // red swoosh
+    c.beginPath(); c.moveTo(0, Y(1030)); c.bezierCurveTo(300, Y(960), 600, Y(1150), W, Y(1080)); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fillStyle = "#8f0d12"; c.fill();
+    c.beginPath(); c.moveTo(0, Y(1060)); c.bezierCurveTo(300, Y(990), 600, Y(1180), W, Y(1110)); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fillStyle = red; c.fill();
+    cutout(c, d, 440, Y(560), 640, H - Y(560), { fallback: "rounded", ringC: "#fff" });
+    wrap(c, doa(d), 50, Y(1190), 440, S(42), { size: S(32), w: 800, f: H2, c: "#fff", maxLines: 2 });
+    T(c, "প্রচারে: " + x.prochare, 50, Y(1310), { size: S(20), w: 600, f: H2, c: "#ffe9e9", maxW: 420 });
+  }
+
+  /* N3 — newspaper style, plain black & white */
+  function N3(c, W, H, d, x) {
+    var k = NV(H), Y = k.Y, S = k.S, p = PAL.bw;
+    bg(c, W, H, "#fff");
+    c.strokeStyle = "#111"; c.lineWidth = 6; c.strokeRect(14, 14, W - 28, H - 28); c.lineWidth = 2; c.strokeRect(26, 26, W - 52, H - 52);
+    if (x.toplabel) T(c, x.toplabel, W / 2, Y(68), { size: S(24), w: 600, f: H2, c: "#111", a: "center", maxW: 700 });
+    T(c, x.postLine, W / 2, Y(175), { size: S(100), w: 900, f: H1, c: "#111", a: "center", maxW: 960 });
+    var y = Y(225);
+    if (x.lineage) y = wrap(c, x.lineage, W / 2, y + Y(10), 900, S(36), { size: S(28), w: 600, f: H2, c: "#111", a: "center", maxLines: 2 });
+    T(c, x.top1, W / 2, y + Y(22), { size: S(30), w: 700, f: H2, c: "#111", a: "center", maxW: 960 });
+    var top = y + Y(50);
+    topsRow(c, d, 60, top + Y(50), Y(45), "left", "#111");
+    sym2(c, d, x, 265, top + Y(310), Y(170), { ink: "#111", ring: "#111", gray: true });
+    tag(c, x.markay + " ভোট দিন", 265, top + Y(560), S(30), p);
+    c.save(); c.fillStyle = "#111"; c.fillRect(540, top, 490, Y(640)); c.restore();
+    c.fillStyle = "#fff"; c.fillRect(548, top + 8, 474, Y(640) - 16);
+    photo(c, d, "rect", 548, top + 8, 474, Y(640) - 16, { gray: true, forceCrop: true, ph: "#ddd", phFg: "#999" });
+    nameBand(c, x, top + Y(670), Y(120), W, p);
+    var by = wrap(c, x.title, W / 2, top + Y(850), 940, S(40), { size: S(32), w: 700, f: H2, c: "#111", a: "center", maxLines: 2 });
+    wrap(c, doa(d), W / 2, by + Y(14), 940, S(40), { size: S(32), w: 800, f: H2, c: "#111", a: "center", maxLines: 2 });
+    T(c, "প্রচারে: " + x.prochare, W / 2, H - Y(46), { size: S(22), w: 600, f: H2, c: "#111", a: "center", maxW: 960 });
+  }
+
+  /* N4 — green & red flag style, "নির্বাচনে" in white */
+  function N4(c, W, H, d, x) {
+    var k = NV(H), Y = k.Y, S = k.S;
+    bg(c, W, H, lin(c, 0, 0, W, H, ["#0f7a55", "#06553a"]));
+    stripes(c, W, H, "#fff", 60, 0.04);
+    c.beginPath(); c.arc(720, Y(640), Y(380), 0, 7); c.fillStyle = "#e8243a"; c.fill();
+    c.beginPath(); c.arc(720, Y(640), Y(400), 0, 7); c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 4; c.stroke();
+    if (x.toplabel) T(c, x.toplabel, W / 2, Y(40), { size: S(24), w: 600, f: H2, c: "#fff", a: "center", maxW: 700 });
+    var tw = topsRow(c, d, 50, Y(120), Y(55), "left", "#ffd21f");
+    cutout(c, d, 420, Y(240), 600, Y(1040) - Y(240), { fallback: "circle", ringC: "#fff", clip: [0, 0, W, Y(1040)] });
+    var y = Y(tw ? 250 : 170);
+    y += S(40); T(c, "আসন্ন " + x.un, 50, y, { size: S(34), w: 700, f: H2, c: "#fff", maxW: 420 });
+    y += S(56); T(c, "পরিষদ", 50, y, { size: S(46), w: 800, f: H1, c: "#ffd21f" });
+    y += S(118); T(c, "নির্বাচনে", 40, y, { size: S(120), w: 900, f: H1, c: "#fff", maxW: 440, stroke: "#b3122b", sw: S(12) });
+    y += S(76);
+    if (x.hasWard) { T(c, wardTxt(x), 50, y, { size: S(38), w: 700, f: H2, c: "#fff", maxW: 400 }); y += Y(60); }
+    T(c, x.postPade, 50, y, { size: S(56), w: 900, f: H1, c: "#ffd21f", maxW: 420 });
+    y = wrap(c, x.title, 50, y + Y(56), 380, S(38), { size: S(30), w: 600, f: H2, c: "#fff", maxLines: 2 });
+    if (x.lineage) y = wrap(c, x.lineage, 50, y + Y(4), 380, S(32), { size: S(24), w: 500, f: H2, c: "#d8f3e6", maxLines: k.v < 0.9 ? 2 : 3 });
+    sym2(c, d, x, 190, Math.min(Math.max(Y(930), y + Y(110)), Y(1060) - Y(130)), Y(115), { ink: "#0b5d3b", ring: "#ffd21f", rw: 10 });
+    c.fillStyle = "#b3122b"; c.fillRect(0, Y(1060), W, Y(150));
+    c.fillStyle = "#ffd21f"; c.fillRect(0, Y(1060), W, Y(8)); c.fillRect(0, Y(1202), W, Y(8));
+    T(c, nm(x) + "-কে", W / 2, Y(1160), { size: S(78), w: 900, f: H1, c: "#fff", a: "center", maxW: 1000 });
+    T(c, x.markay + " ভোট দিন", W / 2, Y(1270), { size: S(54), w: 900, f: H1, c: "#ffd21f", a: "center", maxW: 1000 });
+    T(c, doa(d) + "   প্রচারে: " + x.prochare, W / 2, H - Y(24), { size: S(20), w: 600, f: H2, c: "#e6fff3", a: "center", maxW: 1040 });
+  }
+
+  /* N5 — royal navy & gold, salam to voters */
+  function N5(c, W, H, d, x) {
+    var k = NV(H), Y = k.Y, S = k.S, gold = "#f4c542";
+    bg(c, W, H, lin(c, 0, 0, W, H, ["#0b1f4d", "#123a80", "#0b1f4d"]));
+    c.fillStyle = rad(c, 760, Y(560), 620, "rgba(120,170,255,.35)", "rgba(0,0,0,0)"); c.fillRect(0, 0, W, H);
+    rings(c, 760, Y(600), 200, 70, 6, "#fff", 0.06, 3);
+    if (x.toplabel) T(c, x.toplabel, W / 2, Y(40), { size: S(24), w: 600, f: H2, c: gold, a: "center", maxW: 700 });
+    var tw = topsRow(c, d, 50, Y(125), Y(55), "left", gold);
+    cutout(c, d, 400, Y(260), 680, Y(1150) - Y(260), { fallback: "rounded", ringC: gold, glow: "rgba(255,220,120,.6)", clip: [0, 0, W, Y(1150)] });
+    var y = Y(tw ? 270 : 170);
+    T(c, "সুপ্রিয় ভোটারবৃন্দ", 50, y, { size: S(36), w: 700, f: H2, c: "#fff", maxW: 420 });
+    y += S(50); T(c, "আসসালামু আলাইকুম", 50, y, { size: S(34), w: 700, f: H2, c: gold, maxW: 420 });
+    y += S(72); T(c, "আসন্ন " + x.un + " পরিষদ", 50, y, { size: S(32), w: 700, f: H2, c: "#fff", maxW: 430 });
+    y += S(106); T(c, "নির্বাচনে", 46, y, { size: S(104), w: 900, f: H1, c: gold, maxW: 440 });
+    y += S(72);
+    if (x.hasWard) { T(c, wardTxt(x), 50, y, { size: S(36), w: 700, f: H2, c: "#fff", maxW: 420 }); y += Y(56); }
+    T(c, x.postPade, 50, y, { size: S(58), w: 900, f: H1, c: "#fff", maxW: 420 });
+    y = wrap(c, doa(d), 50, y + Y(60), 380, S(40), { size: S(30), w: 600, f: H2, c: "#dfe8ff", maxLines: 3 });
+    sym2(c, d, x, 175, Math.max(y + Y(130), Y(960)), Y(110), { ink: "#0b1f4d", ring: gold, rw: 8 });
+    poly(c, [0, Y(1150), W, Y(1110), W, H, 0, H], gold);
+    poly(c, [0, Y(1170), W, Y(1130), W, H, 0, H], "#0b1f4d");
+    if (x.lineage) T(c, x.lineage, W / 2, Y(1185), { size: S(24), w: 600, f: H2, c: gold, a: "center", maxW: 1000 });
+    T(c, nm(x), W / 2, Y(1265), { size: S(80), w: 900, f: H1, c: gold, a: "center", maxW: 1000 });
+    T(c, x.title + "  ·  " + x.markay + " ভোট দিন", W / 2, Y(1320), { size: S(24), w: 600, f: H2, c: "#fff", a: "center", maxW: 1020 });
+  }
+
+  /* N6 — colourful banner style with framed border */
+  function N6(c, W, H, d, x) {
+    var k = NV(H), Y = k.Y, S = k.S;
+    bg(c, W, H, "#fff");
+    c.fillStyle = "#0b8a4a"; c.fillRect(0, 0, W, 22); c.fillRect(0, H - 22, W, 22); c.fillRect(0, 0, 22, H); c.fillRect(W - 22, 0, 22, H);
+    c.strokeStyle = "#e8243a"; c.lineWidth = 5; c.strokeRect(32, 32, W - 64, H - 64);
+    c.fillStyle = rad(c, 300, Y(830), 420, "rgba(11,138,74,.16)", "rgba(11,138,74,0)"); c.fillRect(0, 0, W, H);
+    var tops = (d.tops || []).filter(Boolean);
+    if (tops[0]) oneTop(c, tops[0], 120, Y(140), Y(70), "#0b8a4a");
+    if (tops[1]) oneTop(c, tops[1], W - 120, Y(140), Y(70), "#0b8a4a");
+    if (tops[2]) oneTop(c, tops[2], 120, Y(300), Y(55), "#0b8a4a");
+    T(c, x.toplabel || "বিসমিল্লাহির রাহমানির রাহিম", W / 2, Y(80), { size: S(26), w: 700, f: H2, c: "#e8243a", a: "center", maxW: 640 });
+    T(c, "আসন্ন " + x.un + " পরিষদ", W / 2, Y(150), { size: S(42), w: 800, f: H2, c: "#0b5d3b", a: "center", maxW: 700 });
+    var yN = Y(160) + S(150);
+    multi(c, "নির্বাচনে", W / 2, yN, { size: S(150), f: H1, a: "center", maxW: 700, stroke: "#fff", sw: S(8) }, ["#e8243a", "#0b8a4a", "#1d2f8f"]);
+    var bt = yN + Y(40), bh = S(92);
+    // post in two coloured boxes
+    var pw1 = postWord(x), pw2 = "পদপ্রার্থী"; c.font = font(900, S(64), H1);
+    var w1 = c.measureText(pw1).width + 40, w2 = c.measureText(pw2).width + 40, sx = W / 2 - (w1 + w2 + 12) / 2;
+    rr(c, sx, bt, w1, bh, 10); c.fillStyle = "#e8243a"; c.fill(); T(c, pw1, sx + w1 / 2, bt + bh * 0.72, { size: S(64), w: 900, f: H1, c: "#fff", a: "center" });
+    rr(c, sx + w1 + 12, bt, w2, bh, 10); c.fillStyle = "#0b8a4a"; c.fill(); T(c, pw2, sx + w1 + 12 + w2 / 2, bt + bh * 0.72, { size: S(64), w: 900, f: H1, c: "#fff", a: "center" });
+    var y = bt + bh + S(44);
+    if (x.hasWard) { T(c, wardTxt(x) + " জনগণের প্রিয়", W / 2, y, { size: S(32), w: 700, f: H2, c: "#1d2f8f", a: "center", maxW: 800 }); y += Y(46); }
+    if (x.lineage) wrap(c, x.lineage, W / 2, y, 860, S(34), { size: S(26), w: 600, f: H2, c: "#444", a: "center", maxLines: 2 });
+    cutout(c, d, 50, Y(560), 540, Y(1140) - Y(560), { fallback: "rounded", ringC: "#0b8a4a" });
+    sym2(c, d, x, 820, Y(760), Y(150), { ink: "#0b5d3b", ring: "#e8243a", rw: 10 });
+    T(c, x.markay + " ভোট দিন", 820, Y(975), { size: S(44), w: 900, f: H1, c: "#e8243a", a: "center", maxW: 420 });
+    wrap(c, x.title, 820, Y(1035), 400, S(38), { size: S(30), w: 700, f: H2, c: "#0b5d3b", a: "center", maxLines: 2 });
+    rr(c, 60, Y(1150), W - 120, Y(110), Y(55)); c.fillStyle = "#e8243a"; c.fill();
+    T(c, nm(x), W / 2, Y(1228), { size: S(70), w: 900, f: H1, c: "#fff", a: "center", maxW: W - 200 });
+    T(c, doa(d) + "  প্রচারে: " + x.prochare, W / 2, Y(1296), { size: S(22), w: 600, f: H2, c: "#222", a: "center", maxW: W - 120 });
+  }
+
+  /* N7 — festive poster: balloons badge with the symbol */
+  function N7(c, W, H, d, x) {
+    var k = NV(H), Y = k.Y, S = k.S;
+    bg(c, W, H, lin(c, 0, 0, 0, H, ["#fff4f8", "#fffdf2", "#eef9ff"]));
+    var cols = ["#e8243a", "#1e88e5", "#43a047", "#fdd835", "#8e24aa", "#fb8c00"];
+    for (var i = 0; i < 70; i++) { var px = (i * 157) % W, py = ((i * 263) % 1350) * k.v; c.save(); c.translate(px, py); c.rotate(i); c.globalAlpha = .5; c.fillStyle = cols[i % 6]; c.fillRect(-6, -2.5, 12, 5); c.restore(); }
+    if (x.toplabel) T(c, x.toplabel, W / 2, Y(40), { size: S(24), w: 600, f: H2, c: "#333", a: "center", maxW: 700 });
+    topsRow(c, d, W - 40, Y(105), Y(48), "right", "#e8243a");
+    greetB(c, x.markay, 330, Y(330), Y(230));
+    cutout(c, d, 500, Y(380), 580, Y(1170) - Y(380), { fallback: "rounded", ringC: "#e8243a", clip: [0, 0, W, Y(1170)] });
+    var y = Y(660);
+    if (x.lineage) y = wrap(c, x.lineage, 50, y, 450, S(36), { size: S(26), w: 600, f: H2, c: "#1d2f8f", maxLines: 3 }) + Y(10);
+    T(c, x.postLine, 50, y + Y(40), { size: S(46), w: 900, f: H1, c: "#e8243a", maxW: 440 });
+    y = wrap(c, x.place, 50, y + Y(90), 440, S(38), { size: S(30), w: 700, f: H2, c: "#333", maxLines: 2 });
+    sym2(c, d, x, 180, Math.max(y + Y(120), Y(960)), Y(110), { ink: "#0b5d3b", ring: "#0b8a4a" });
+    c.fillStyle = "#0b5d3b"; c.fillRect(0, Y(1170), W, H - Y(1170)); c.fillStyle = "#ffd21f"; c.fillRect(0, Y(1170), W, Y(8));
+    T(c, nm(x), W / 2, Y(1255), { size: S(76), w: 900, f: H1, c: "#ffd21f", a: "center", maxW: 1000 });
+    T(c, doa(d) + "  ·  " + x.markay + " ভোট দিন", W / 2, Y(1315), { size: S(26), w: 600, f: H2, c: "#fff", a: "center", maxW: 1020 });
+  }
+
+  /* N8 — green arch with gold frame */
+  function N8(c, W, H, d, x) {
+    var k = NV(H), Y = k.Y, S = k.S, gold = "#e9c46a";
+    bg(c, W, H, lin(c, 0, 0, 0, H, ["#0a4d34", "#0f6b47", "#073826"]));
+    dots(c, W, H, "#fff", 46, 2, 0.08);
+    if (x.toplabel) T(c, x.toplabel, W / 2, Y(48), { size: S(28), w: 700, f: H2, c: gold, a: "center", maxW: 700 });
+    if (x.lineage) wrap(c, x.lineage, W / 2, Y(96), 900, S(34), { size: S(26), w: 600, f: H2, c: "#e6f5ec", a: "center", maxLines: 2 });
+    var tops = (d.tops || []).filter(Boolean);
+    if (tops[0]) oneTop(c, tops[0], 120, Y(300), Y(72), gold);
+    if (tops[1]) oneTop(c, tops[1], W - 120, Y(300), Y(72), gold);
+    if (tops[2]) oneTop(c, tops[2], 120, Y(480), Y(60), gold);
+    var ax = 250, aw = 580, ay = Y(170), ah = Y(760);
+    c.save(); shapePath(c, "arch", ax - 14, ay - 14, aw + 28, ah + 28); c.fillStyle = gold; c.fill(); c.restore();
+    c.save(); shapePath(c, "arch", ax, ay, aw, ah); c.fillStyle = rad(c, ax + aw / 2, ay + ah * 0.45, aw * 0.8, "#e9fff3", "#8fd1ae"); c.fill(); c.clip();
+    if (d.photo && d.cut) { var im = d.photo, s = Math.min(aw / im.width, ah / im.height) * 1.05 * (d.zoom || 1); c.drawImage(im, ax + (aw - im.width * s) / 2 + (d.px || 0) * aw, ay + ah - im.height * s + (d.py || 0) * ah, im.width * s, im.height * s); }
+    else if (d.photo) coverIn(c, d.photo, ax, ay, aw, ah);
+    else photo(c, d, "rect", ax, ay, aw, ah, {});
+    c.restore();
+    sym2(c, d, x, 860, Y(830), Y(105), { ink: "#0a4d34", ring: gold, rw: 8 });
+    T(c, nm(x), W / 2, Y(1020), { size: S(80), w: 900, f: H1, c: gold, a: "center", maxW: 1000 });
+    T(c, x.top1, W / 2, Y(1075), { size: S(30), w: 700, f: H2, c: "#fff", a: "center", maxW: 1000 });
+    T(c, (x.hasWard ? wardTxt(x) + " " : "") + x.postPade + " " + x.markay + " ভোট দিন", W / 2, Y(1140), { size: S(42), w: 900, f: H1, c: "#fff", a: "center", maxW: 1000 });
+    c.fillStyle = gold; c.fillRect(0, Y(1200), W, H - Y(1200));
+    T(c, doa(d), W / 2, Y(1262), { size: S(34), w: 800, f: H2, c: "#0a4d34", a: "center", maxW: 1000 });
+    T(c, "প্রচারে: " + x.prochare, W / 2, Y(1318), { size: S(22), w: 600, f: H2, c: "#0a4d34", a: "center", maxW: 1000 });
+  }
+
+  var NEWP = [
+    ["আকাশি — বড় পদ লেখা", N1], ["ক্রিম-লাল (প্রতিশ্রুতিসহ)", N2], ["খবরের কাগজ (সাদা-কালো)", N3], ["সবুজ-লাল পতাকা", N4],
+    ["নীল-সোনালি (সালাম)", N5], ["রঙিন ব্যানার ধাঁচ", N6], ["উৎসবের রঙে ভোট চাই", N7], ["সবুজ খিলান", N8]
+  ];
+  POSTERS.unshift.apply(POSTERS, NEWP.map(function (p) { return { n: p[0], f: p[1], nw: true }; }));
+  SQUARES.unshift.apply(SQUARES, NEWP.map(function (p) { return { n: "ফেসবুক — " + p[0], f: p[1], nw: true }; }));
+
   var KINDS = {
     poster:  { W: 1080, H: 1350, list: POSTERS },
     leaflet: { W: 2480, H: 3508, list: LEAFLETS },
@@ -1059,6 +1366,12 @@
     var c = cv.getContext("2d"); c.setTransform(s, 0, 0, s, 0, 0);
     var fs = FSTY[d.font] || FSTY.poster; H1 = fs[0]; H2 = fs[1]; F.b = fs[2] || '"Noto Sans Bengali","Anek Bangla",sans-serif';
     c.clearRect(0, 0, k.W, k.H); t.f(c, k.W, k.H, d, D(d));
+    if (d.bw) { // black & white copy of any design
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      var px = c.getImageData(0, 0, cv.width, cv.height), q = px.data;
+      for (var j = 0; j < q.length; j += 4) { var g = q[j] * 0.3 + q[j + 1] * 0.59 + q[j + 2] * 0.11; g = g < 128 ? g * 0.92 : Math.min(255, g * 1.04); q[j] = q[j + 1] = q[j + 2] = g; }
+      c.putImageData(px, 0, 0);
+    }
   }
   window.PK = { KINDS: KINDS, draw: draw, fonts: ['400 40px "Kalpurush"', '700 40px "Kalpurush"', '400 40px "SolaimanLipi"', '700 40px "SolaimanLipi"', '900 40px "Noto Sans Bengali"', '700 40px "Hind Siliguri"', '700 40px "Atma"', '800 40px "Baloo Da 2"', '600 40px "Baloo Da 2"', '900 40px "Noto Serif Bengali"', '700 40px "Noto Serif Bengali"', '800 40px "Anek Bangla"', '600 40px "Anek Bangla"', '700 40px "Tiro Bangla"', '400 40px "Galada"', '500 40px "Noto Sans Bengali"', '700 40px "Noto Sans Bengali"'] };
 })();
