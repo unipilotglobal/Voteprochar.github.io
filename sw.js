@@ -7,11 +7,17 @@ const PRE = ["./", "hisab.html", "index.html", "khujun.html", "koushol.html", "m
 // libraries the tools load from public CDNs (PDF reader, Excel, picture-to-text, slip image): kept after first use
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\//;
 const LIB = "vp-lib";
-const keep = (r, n) => { if (n.ok && n.status === 200 && !n.redirected) { const c = n.clone(); caches.open(V).then(x => x.put(r, c)).catch(() => {}); } return n; };
+const keep = (r, n) => { if (n.ok && n.status === 200) { const c = n.clone(); plain(c).then(p => caches.open(V).then(x => x.put(r, p))).catch(() => {}); } return n; };
+// The host forwards hisab.html to /hisab. A browser refuses to open a page from a forwarded ("redirected") copy
+// and shows ERR_FAILED, so every copy is rebuilt as a plain one, both when it is kept and when it is shown.
+async function plain(n) { return n.redirected ? new Response(await n.blob(), { status: n.status, statusText: n.statusText, headers: n.headers }) : n; }
+// one page has two addresses: /hisab and /hisab.html
+const names = u => { const a = u.origin + u.pathname; return u.pathname.endsWith("/") ? [a, a + "index.html"] : a.endsWith(".html") ? [a, a.slice(0, -5)] : [a + ".html", a]; };
+const saved = async u => { const c = await caches.open(V); for (const k of names(u)) { const m = await c.match(k); if (m) return plain(m); } };
 self.addEventListener("install", e => {
   // no-cache = ask the server only whether the file changed; three at a time, so the page being read is not slowed down
   e.waitUntil(caches.open(V).then(async c => {
-    const q = PRE.slice(), work = async () => { while (q.length) { const u = q.shift(); try { const n = await fetch(new Request(u, { cache: "no-cache" })); if (n.ok) await c.put(u, n); } catch (x) {} } };
+    const q = PRE.slice(), work = async () => { while (q.length) { const u = q.shift(); try { const n = await fetch(new Request(u, { cache: "no-cache" })); if (n.ok) await c.put(u, await plain(n)); } catch (x) {} } };
     await Promise.all([work(), work(), work()]);
   }).then(() => self.skipWaiting()));
 });
@@ -21,7 +27,7 @@ self.addEventListener("activate", e => {
     // if the connection broke during the update, keep the old copies of what is missing
     for (const k of ks) if (k !== V && k !== LIB) {
       const o = await caches.open(k);
-      for (const r of await o.keys()) { if (CDN.test(r.url)) { const l = await caches.open(LIB); await l.put(r, await o.match(r)); } else if (PRE.some(u => new URL(u, location).href === r.url) && !(await now.match(r))) await now.put(r, await o.match(r)); }
+      for (const r of await o.keys()) { if (CDN.test(r.url)) { const l = await caches.open(LIB); await l.put(r, await o.match(r)); } else if (PRE.some(u => new URL(u, location).href === r.url) && !(await now.match(r))) await now.put(r, await plain(await o.match(r))); }
       await caches.delete(k);
     }
     await self.clients.claim();
@@ -33,11 +39,9 @@ self.addEventListener("fetch", e => {
   if (u.origin === location.origin) {
     if (/\.mp4$/.test(u.pathname) || r.headers.has("range")) return;   // videos play straight from the internet
     if (r.mode === "navigate") {
-      const page = u.origin + u.pathname;
-      e.respondWith(caches.open(V).then(c => c.match(page)).then(m => {
-        const net = fetch(r).then(n => keep(page, n));
-        if (m) { e.waitUntil(net.catch(() => {})); return m; }
-        return net.catch(() => caches.match("index.html").then(x => x || new Response("ইন্টারনেট নেই", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })));
+      e.respondWith(saved(u).catch(() => undefined).then(m => {
+        if (m) { e.waitUntil(fetch(names(u)[0], { cache: "no-cache" }).then(n => keep(names(u)[0], n)).catch(() => {})); return m; }
+        return fetch(r).catch(() => saved(new URL("index.html", location)).then(x => x || new Response("ইন্টারনেট নেই", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })));
       }));
       return;
     }
