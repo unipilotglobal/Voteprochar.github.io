@@ -2,7 +2,7 @@
    Voter lists are never sent anywhere: they stay in the phone's own storage (IndexedDB), not in this cache.
    Pages: the phone's copy is shown at once; the newest one is fetched behind it for the next visit.
    Scripts and styles carry a version (?v=), so a kept copy is always the right one. V and PRE are written by build-sw.py. */
-const V = "vp-89c56dd7fa";
+const V = "vp-433899c315";
 const PRE = ["./", "hisab.html", "index.html", "khujun.html", "koushol.html", "monoyon.html", "niyom.html", "p.html", "poster.html", "privacy.html", "protik.html", "slip.html", "tools.html", "votedin.html", "assets/fonts.css?v=14", "assets/site.css?v=19", "assets/site.js?v=24", "assets/voterlist.js?v=8", "assets/voterrel.js?v=9", "assets/bdmap.js?v=5", "assets/dho.js?v=1", "assets/vpqr.js?v=3", "assets/bdpath.js?v=5", "assets/symbols.js?v=9", "assets/posterkit.js?v=13", "assets/qrcode.js", "assets/pay.js?v=4", "assets/demolist.js?v=1", "assets/fonts/kalpurush.woff2", "assets/fonts/hind-siliguri-bengali-400-normal.woff2", "assets/fonts/hind-siliguri-bengali-600-normal.woff2", "assets/fonts/vp-digits-400.woff2", "assets/fonts/vp-digits-500.woff2", "assets/fonts/vp-digits-600.woff2", "assets/fonts/vp-digits-700.woff2", "assets/icons/icon-192.png", "manifest.webmanifest"];
 // libraries the tools load from public CDNs (PDF reader, Excel, picture-to-text, slip image): kept after first use
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\//;
