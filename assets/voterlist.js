@@ -120,7 +120,18 @@
   }
   // Bangla words that still hold stray symbols: joined letters the font did not map
   var ODD = /[\u0980-\u09FF][^\s\u0980-\u09FF\d.,:;।()\/'"-]|[^\s\u0980-\u09FF\d.,:;।()\/'"-][\u0980-\u09FF]/;
-  function normText(t, mode) { t = String(t || ""); if (looksBijoy(t)) t = bijoy(t); if (mode === "half" || looksVisual(t)) t = fixVisual(t, mode); return t.normalize("NFC"); }
+  function normText(t, mode) {
+    t = String(t || ""); if (looksBijoy(t)) t = bijoy(t); if (mode === "half" || looksVisual(t)) t = fixVisual(t, mode);
+    return joinSplit(t.normalize("NFC"));
+  }
+  // PDFs cut words into pieces: "আব্দু ল", "মো হা ম্মদ". A vowel sign, hasanta or nukta never starts a word,
+  // so a space in front of one is a cut; stray zero-width marks and odd colons are tidied too.
+  function joinSplit(t) {
+    return t.replace(/[\uFF1A\uFE55\uA789\u02D0]/g, ":")
+      .replace(/[\u200B\uFEFF]/g, "").replace(/\u200C/g, "").replace(/\u200D(?!\u09CD\u09AF)/g, "")
+      .replace(/[ \t]+([\u09BE\u09C0-\u09C4\u09CB\u09CC\u09CD\u09D7\u0981\u0982\u09BC])/g, "$1")
+      .replace(/\u09CD[ \t]+(?=[\u0995-\u09B9\u09DC-\u09DF])/g, "\u09CD");
+  }
 
   /* ---------- EC voter list text ---------- */
   var LABELS = { n: "নাম", v: "ভোটার (?:নং|নম্বর|নাম্বার)", f: "(?:পিতা|স্বামী)", m: "মাতা", o: "পেশা", d: "জ\\S{0,4} ?তারিখ", a: "ঠিকানা" };
@@ -143,22 +154,40 @@
     var idx = [], m;
     START.lastIndex = 0;
     while ((m = START.exec(t))) idx.push({ at: m.index, s: m[1] });
-    var mig = [], mm, MIG = /(?:^|\s)([০-৯0-9]{1,5})\s*[.।)]?\s*মাইগ্রেট/g;
-    while ((mm = MIG.exec(t))) mig.push(toBn(mm[1]));
-    if (!idx.length) return mig.map(function (x) { return { s: x, mig: 1 }; });
+    var mig = [], mm, MIG = /(?:^|\s)([০-৯0-9]{1,5})\s*[.।)]?\s*মাইগ্রেট/g, why = {};
+    while ((mm = MIG.exec(t))) { mig.push(toBn(mm[1])); why[toBn(mm[1])] = "মাইগ্রেট হয়েছে"; }
+    // EC lists number every entry "০০৯৬." — any such serial that is not a voter is either a note
+    // (migrated, died, moved: wording and letters differ between lists) or a voter whose "নাম:" was not read
+    var ser = [], sm, SER = /(?:^|\s)([০-৯0-9]{4})\s*[.।]\s/g;
+    while ((sm = SER.exec(t))) ser.push({ at: sm.index, s: toBn(sm[1]), end: sm.index + sm[0].length });
+    var known = {}; idx.forEach(function (o) { known[toBn(o.s)] = 1; }); mig.forEach(function (x) { known[x] = 1; });
+    ser.forEach(function (o, i) {
+      if (known[o.s]) return;
+      var stop = t.length; [ser[i + 1] && ser[i + 1].at, (idx.find(function (q) { return q.at > o.at; }) || {}).at].forEach(function (v) { if (v != null && v < stop) stop = v; });
+      var ch = t.slice(o.end, stop);
+      if (new RegExp("(?:^|\\s)(?:" + LABELS.v + ")\\s*[:ঃ]").test(ch) && /(?:পিতা|স্বামী|মাতা)\s*[:ঃ]/.test(ch)) { idx.push({ at: o.at, s: o.s, rescue: 1 }); known[o.s] = 1; return; }
+      var note = ch.replace(FOOT, "").trim();
+      if (note && note.length <= 60 && !/[:ঃ]/.test(note)) { mig.push(o.s); why[o.s] = /^মাই\S*ট/.test(note) ? "মাইগ্রেট হয়েছে" : note; known[o.s] = 1; }
+    });
+    idx.sort(function (p, q) { return p.at - q.at; });
+    if (!idx.length) return mig.map(function (x) { return { s: x, mig: 1, why: why[x] || "" }; });
     var head = headerInfo(t.slice(0, idx[0].at));
     var base = {}; [head, meta || {}].forEach(function (o) { for (var k in o) if (o[k]) base[k] = o[k]; });
     return idx.map(function (o, i) {
       var ch = t.slice(o.at, i + 1 < idx.length ? idx[i + 1].at : t.length);
       var r = { s: toBn(o.s) };
       for (var k in LABELS) r[k] = field(ch, LABELS[k]);
+      if (o.rescue && !r.n) { // the name sits between the serial and the first label we can read
+        var nm = ch.replace(/^\s*[০-৯0-9]{1,5}\s*[.।)]?\s*/, "").split(new RegExp("\\s*(?:" + NEXT + ")\\s*[:ঃ]"))[0];
+        r.n = nm.replace(/^\S{0,4}\s*[:ঃ]\s*/, "").replace(/[,;।]+$/, "").trim(); r.chk = 1;
+      }
       r.fl = /(?:^|[\s,.।])স্বামী\s*[:ঃ]/.test(ch) ? "স্বামী" : /(?:^|[\s,.।])পিতা\s*[:ঃ]/.test(ch) ? "পিতা" : "";
       r.v = toBn(r.v.replace(/\s/g, "")); r.d = toBn(r.d);
       // footer text (page numbers, printing dates) leaks into the last address on a page
       tidy(r);
       for (var b in base) if (!r[b]) r[b] = base[b];
       return r;
-    }).filter(function (r) { return r.n; }).concat(mig.map(function (x) { var r = { s: x, mig: 1 }; for (var b in base) r[b] = base[b]; return r; }));
+    }).filter(function (r) { return r.n; }).concat(mig.map(function (x) { var r = { s: x, mig: 1, why: why[x] || "" }; for (var b in base) r[b] = base[b]; return r; }));
   }
 
   // page headers and footers of the EC PDF can leak into the last field read on a page
@@ -204,7 +233,16 @@
       if (!cur || Math.abs(it.y - cur.y) > 3) { cur = { y: it.y, a: [] }; out.push(cur); }
       cur.a.push(it);
     });
-    return out.map(function (l) { return l.a.sort(function (p, q) { return p.x - q.x; }).map(function (i) { return i.s; }).join(" "); }).join("\n");
+    // pieces of one word sit right next to each other: join them without a space ("আব্দু"+"ল" = "আব্দুল")
+    return out.map(function (l) {
+      var a = l.a.sort(function (p, q) { return p.x - q.x; }), t = "";
+      a.forEach(function (it, j) {
+        if (!j) { t = it.s; return; }
+        var pv = a[j - 1], gap = pv.w ? it.x - (pv.x + pv.w) : 99, h = it.h || pv.h || 10;
+        t += (gap < h * 0.12 && !/\s$/.test(pv.s) && !/^\s/.test(it.s) ? "" : " ") + it.s;
+      });
+      return t;
+    }).join("\n");
   }
   function pageText(items) {
     var anchors = items.filter(function (it) { return /(?:^|[\s.।)০-৯0-9])নাম\s*[:ঃ]?/.test(it.s) && !/এলাকার|পিতার|মাতার|স্বামীর|কেন্দ্রের/.test(it.s); });
@@ -288,7 +326,18 @@
       if (nums.length) for (var n = nums[0]; n <= nums[nums.length - 1] && gaps.length < 400; n++) if (!seen[n] && !migKey[k + "|" + n]) gaps.push({ area: k.split("|")[0], s: toBn(n) });
     });
     return { gaps: gaps, dups: dups, badV: badV, dupV: Object.keys(dupV).map(toBn), noFather: rows.filter(function (r) { return !r.f; }).length,
-      odd: rows.filter(function (r) { return ODD.test([r.n, r.f, r.m].join(" ")); }) };
+      odd: rows.filter(function (r) { return ODD.test([r.n, r.f, r.m].join(" ")); }),
+      susp: rows.filter(function (r) { return !!why(r); }).map(function (r) { return { s: r.s, why: why(r) }; }) };
+  }
+  // a value that cannot be right on a slip
+  function why(r) {
+    var nm = [r.n, r.f, r.m].join(" ");
+    if (/[0-9০-৯]/.test(nm)) return "নামে সংখ্যা";
+    if (/[A-Za-z]/.test(nm) && /[\u0980-\u09FF]/.test(nm)) return "নামে ইংরেজি অক্ষর";
+    if (/(?:^|\s)(?:নাম|পিতা|মাতা|স্বামী|ভোটার|পেশা|ঠিকানা|তারিখ)\s*[:ঃ]/.test(nm)) return "নামের সাথে অন্য ঘরের লেখা";
+    if (r.d) { var m = toEn(r.d).match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/), y = new Date().getFullYear();
+      if (!m || +m[1] < 1 || +m[1] > 31 || +m[2] < 1 || +m[2] > 12 || +m[3] < 1900 || +m[3] > y - 17) return "জন্ম তারিখ ঠিক নয়"; }
+    if (r.n && r.n.length < 2) return "নাম খুব ছোট";
   }
 
   /* ---------- files ---------- */
@@ -327,7 +376,7 @@
     for (var p = 1; p <= pdf.numPages; p++) {
       say("PDF পড়া হচ্ছে… পাতা " + toBn(p) + "/" + toBn(pdf.numPages));
       var page = await pdf.getPage(p), c = await page.getTextContent();
-      var items = c.items.filter(function (i) { return i.str && i.str.trim(); }).map(function (i) { return { s: i.str, x: i.transform[4], y: -i.transform[5] }; });
+      var items = c.items.filter(function (i) { return i.str && i.str.trim(); }).map(function (i) { return { s: i.str, x: i.transform[4], y: -i.transform[5], w: i.width, h: Math.abs(i.transform[3]) || i.height }; });
       if (bij === null) bij = looksBijoy(items.map(function (i) { return i.s; }).join(" "));
       if (bij) items.forEach(function (i) { i.s = bijoy(i.s); });
       var pt = pageText(items), h = headerInfo(pt.head);

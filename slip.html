@@ -405,7 +405,7 @@ details.more[open]{padding-bottom:10px}
 <script src="assets/site.js?v=20"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
-<script src="assets/voterlist.js?v=6"></script>
+<script src="assets/voterlist.js?v=7"></script>
 <script src="assets/pay.js?v=3"></script>
 <script>
 {
@@ -495,7 +495,13 @@ function report(info) {
     const by = {}; c.gaps.forEach(g => (by[g.area || "—"] = by[g.area || "—"] || []).push(g.s));
     li("x", "<b>" + bn(c.gaps.length) + "টি ক্রমিক নং পাওয়া যায়নি</b> — " + Object.entries(by).map(([a, s]) => (a !== "—" ? esc(a) + ": " : "") + few(s)).join("; ") + "। PDF-এর ওই পাতা দেখে “হাতে লিখে যোগ করুন”।");
   }
-  if (migrated.length) li("", bn(migrated.length) + " জন ভোটার তালিকায় “মাইগ্রেট হয়েছে” লেখা (অন্য এলাকায় চলে গেছেন) — ক্রমিক " + few(migrated.map(r => bn(r.s))) + "। তাঁদের স্লিপ লাগবে না।");
+  if (migrated.length) {
+    const mg = migrated.filter(r => !r.why || /মাইগ্রেট/.test(r.why)), other = migrated.filter(r => r.why && !/মাইগ্রেট/.test(r.why));
+    if (mg.length) li("", bn(mg.length) + " জন ভোটার তালিকায় “মাইগ্রেট হয়েছে” লেখা (অন্য এলাকায় চলে গেছেন) — ক্রমিক " + few(mg.map(r => bn(r.s))) + "। তাঁদের স্লিপ লাগবে না।");
+    if (other.length) li("", bn(other.length) + " টি ক্রমিকে ভোটারের বদলে শুধু একটি লেখা আছে — " + few(other.map(r => bn(r.s) + " (“" + r.why + "”)"), 6) + "। তাঁদের স্লিপ লাগবে না।");
+  }
+  if (c.susp.length) li("w", bn(c.susp.length) + " জনের তথ্যে ভুল থাকতে পারে — " + few(c.susp.map(r => "ক্রমিক " + bn(r.s) + " (" + r.why + ")"), 6) + "। নিচের তালিকায় খুঁজে মিলিয়ে নিন।");
+  { const rs = rows.filter(r => r.chk); if (rs.length) li("w", bn(rs.length) + " জনের “নাম:” লেখাটি PDF-এ ভাঙা ছিল, তবু নাম উদ্ধার করা হয়েছে — ক্রমিক " + few(rs.map(r => bn(r.s)), 8) + "। একবার মিলিয়ে নিন।"); }
   if (c.odd.length) li("w", "<b>" + bn(c.odd.length) + " জনের নামে কিছু যুক্তাক্ষর ঠিকভাবে পড়া যায়নি</b> (যেমন: ক্রমিক " + few(c.odd.map(r => bn(r.s)), 6) + ")। নিচের তালিকায় মিলিয়ে নিন।");
   if (c.dups.length) li("w", "একই ক্রমিক নং দুইবার: " + few(c.dups) + " — একই ফাইল দুইবার দিলেন কি না দেখুন।");
   if (c.badV.length) li("w", "ভোটার নং ঠিক মনে হচ্ছে না (সাধারণত ১২ সংখ্যা) — ক্রমিক " + few(c.badV) + "।");
