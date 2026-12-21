@@ -103,7 +103,7 @@
 @media print{html,body{padding:0!important;margin:0!important;min-height:0!important;background:#fff!important}
   @page{size:A4;margin:10mm}
   body>*:not(#sheet){display:none!important}
-  #sheet{display:block!important;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#000}
+  #sheet,body:not(#vp-x)>#sheet{display:block!important;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#000}
   #sheet h2{font-size:15pt;margin:0 0 4px}
   #sheet h3{font-size:12pt;margin:10px 0 4px}
   #sheet table{border-collapse:collapse;width:100%;font-size:10pt}
@@ -133,6 +133,24 @@
 .lnk{border:0;background:none;color:var(--g);text-decoration:underline;font:inherit;cursor:pointer;padding:4px 0}
 .hvar .jl{display:grid;gap:6px;margin-top:6px}
 .hvar .jl .btn{justify-content:flex-start;text-align:left}
+.fc{border-radius:14px;padding:12px 14px;background:#fff;border:2px solid var(--line);margin-bottom:12px;display:grid;gap:6px}
+.fc.g{border-color:#1f9d55;background:#ecf8f0}.fc.y{border-color:#f2b632;background:#fff8e6}.fc.r{border-color:#e8243a;background:#fdeef0}
+.fc>b{font-size:17px}.fc p{margin:0}.fc small{color:var(--mut)}
+.fcn strong{font-size:30px;line-height:1.1}.fcn small{color:var(--mut)}
+.fcm{position:relative;height:14px;border-radius:7px;background:#e5e9e6;margin:8px 0 18px}
+.fcm i{display:block;height:100%;border-radius:7px;background:var(--g)}
+.fcm span{position:absolute;top:-3px;bottom:-3px;border-left:3px solid #000;padding-left:4px;font-size:12px;white-space:nowrap;line-height:44px;transform:translateX(-1.5px)}
+.pages{display:grid;gap:10px;margin-top:8px}
+.pg2{border:2px solid var(--line);border-left-width:8px;border-radius:14px;padding:12px;background:#fff;display:grid;gap:6px}
+.pg2.r{border-left-color:#e8243a}.pg2.y{border-left-color:#f2b632}.pg2.g{border-left-color:#1f9d55}
+.ph2{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ph2 b{font-size:18px}.ph2 span{color:var(--mut);font-size:14px}
+.pg2 .meta{display:flex;gap:6px 10px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.pgs{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+.pgw{display:grid;gap:4px;font-size:14px;font-weight:600}
+.pgw input{min-height:46px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px}
+.pgb,.rl .vb{display:flex;gap:8px;flex-wrap:wrap}
+.rl.done{opacity:.6}
+.call.wa{background:#25d366;color:#fff!important}
 </style>
 </head>
 <body data-page="hisab">
@@ -168,7 +186,8 @@
         <button type="button" data-go="stratbox"><span>📋</span><b>আজ কী করবেন</b><small>কোথায় আগে যাবেন</small></button>
         <button type="button" data-go="sumbox"><span>🎯</span><b>জিততে কত ভোট</b><small>লক্ষ্য ও অগ্রগতি</small></button>
         <button type="button" data-go="daybox"><span>🗳️</span><b>ভোটের দিন</b><small>কে ভোট দিলেন</small></button>
-        <button type="button" data-go="sharebox"><span>👥</span><b>কর্মীদের দিন</b><small>তালিকা ভাগ করুন</small></button>
+        <button type="button" data-go="pagebox"><span>👥</span><b>পাতা প্রধান</b><small>প্রতি ৩০ জনে একজন কর্মী</small></button>
+        <button type="button" data-go="relbox"><span>🤝</span><b>আত্মীয় দিয়ে বলান</b><small>সমর্থকের মাধ্যমে পরিবার</small></button>
       </div>
     </div>
 
@@ -233,8 +252,28 @@
       <div class="bulk"><button type="button" class="btn light" id="fprint"><i data-i="print"></i> বাড়ি ধরে হাঁটার তালিকা প্রিন্ট (কর্মীদের জন্য)</button></div>
     </div>
 
+    <div class="box" id="pagebox" hidden>
+      <h3><i>৭</i>পাতা প্রধান — প্রতি ৩০ জনে একজন কর্মী</h3>
+      <p class="hint" style="margin-top:0">পুরো তালিকা ছোট ছোট “পাতায়” ভাগ হয় — প্রতি পাতায় প্রায় ৩০ জন ভোটার, একই বাড়ির সবাই এক পাতায়। প্রতিটি পাতার দায়িত্ব একজন কর্মীকে দিন; তিনি ওই ৩০ জনকে চেনেন, বারবার যান, আর ভোটের দিন কেন্দ্রে নিয়ে আসেন। যে পাতায় কাজ কম, সেটি লাল দেখাবে।</p>
+      <div class="tools2">
+        <select id="pga" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
+        <select id="pgs" aria-label="প্রতি পাতায় কতজন"><option value="20">প্রতি পাতায় ~২০ জন</option><option value="30" selected>প্রতি পাতায় ~৩০ জন</option><option value="50">প্রতি পাতায় ~৫০ জন</option></select>
+      </div>
+      <p class="hint" id="pgc" style="margin:8px 0 0"></p>
+      <div class="pages" id="pages"></div>
+      <button type="button" class="btn light more" id="pgmore" hidden>আরও পাতা দেখুন</button>
+    </div>
+
+    <div class="box" id="relbox" hidden>
+      <h3><i>৮</i>আত্মীয় দিয়ে বলান</h3>
+      <p class="hint" style="margin-top:0">মানুষ সবচেয়ে বেশি শোনে নিজের পরিবারের কথা। যিনি আপনার পক্ষে (সবুজ), তাঁর যে আত্মীয়রা এখনো সবুজ নন — তাঁদের সাথে কথা বলতে তাঁকেই অনুরোধ করুন। ফোন নম্বর থাকলে এক চাপে হোয়াটসঅ্যাপ বার্তা যায়।</p>
+      <p class="hint" id="rlc" style="margin:0"></p>
+      <div class="fams" id="rels"></div>
+      <button type="button" class="btn light more" id="rlmore" hidden>আরও দেখুন</button>
+    </div>
+
     <div class="box" id="listbox" hidden>
-      <h3><i>৭</i>ভোটার ধরে চিহ্ন দিন</h3>
+      <h3><i>৯</i>ভোটার ধরে চিহ্ন দিন</h3>
       <p class="hint" style="margin-top:0">বাড়িতে গিয়ে কথা বলার পর চিহ্ন দিন — কবে যাওয়া হলো নিজে থেকে লেখা থাকে। “আরও” খুলে ভোটারের অনুমতি নিয়ে ফোন নম্বর আর দায়িত্বপ্রাপ্ত কর্মীর নাম রাখতে পারেন।</p>
       <div class="tools2">
         <input type="search" id="q" placeholder="নাম, পিতা/মাতা, ক্রমিক বা ভোটার নং" autocomplete="off" aria-label="ভোটার খুঁজুন">
@@ -263,7 +302,7 @@
     </div>
 
     <div class="box fold closed" id="daybox" hidden>
-      <h3><i>৮</i>ভোটের দিন</h3>
+      <h3><i>১০</i>ভোটের দিন</h3>
       <p class="hint" style="margin-top:0">কেন্দ্রের বাইরের ক্যাম্পে বসে ক্রমিক নং লিখুন — কে ভোট দিয়ে এলেন চিহ্ন দিন। সবুজ ভোটারদের মধ্যে কে এখনো আসেননি, সাথে সাথে দেখা যাবে।</p>
       <div class="pad">
         <select id="da" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
@@ -277,7 +316,7 @@
     </div>
 
     <div class="box fold closed" id="sharebox" hidden>
-      <h3><i>৯</i>কর্মীদের সাথে ভাগ করুন</h3>
+      <h3><i>১১</i>কর্মীদের সাথে ভাগ করুন</h3>
       <p class="hint" style="margin-top:0">প্রতিটি পাড়ার কর্মী নিজের মোবাইলে চিহ্ন দেবেন, তারপর ফাইল পাঠাবেন। আপনি ফাইলগুলো “যোগ করুন” দিলে সবার কাজ এক হিসাবে মিলে যাবে — যার চিহ্ন পরে দেওয়া, সেটি থাকবে।</p>
       <div class="two">
         <label class="f">কোন এলাকার জন্য<select class="sel" id="xa" style="min-height:46px;border:2px solid var(--line);border-radius:10px;font-size:16px"><option value="">সব এলাকা</option></select></label>
@@ -296,7 +335,7 @@
     </div>
 
     <div class="box fold closed" id="endbox" hidden>
-      <h3><i>১০</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
+      <h3><i>১২</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
       <ul style="margin:0;padding-left:20px;font-size:17px;display:grid;gap:6px">
         <li>ভোটার তালিকা বা কারো রং-চিহ্ন ফেসবুক বা কোনো গ্রুপে প্রকাশ করবেন না।</li>
         <li>লাল চিহ্ন মানে শুধু “অন্যের সমর্থক” — সম্মান দেখান, চাপ বা ভয় দেখানো আইনত অপরাধ।</li>
@@ -346,7 +385,7 @@ async function init() {
 function render() {
   G = null;
   const has = rows.length > 0;
-  ["menubox","sumbox","areabox","segbox","stratbox","fambox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
+  ["menubox","sumbox","areabox","segbox","stratbox","fambox","pagebox","relbox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
   $("whobox").hidden = !has;
   $("dropb").textContent = has ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
   VL.fileBox($("vfiles"), rows,
@@ -358,8 +397,8 @@ function render() {
   $("wd").textContent = [cand.s && "মার্কা: " + cand.s, areas.length ? bn(areas.length) + "টি এলাকা" : ""].filter(Boolean).join(" · ");
   $("wt").textContent = "মোট " + fmt(rows.length) + " জন";
   const opts = '<option value="">সব এলাকা</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join("");
-  ["fa","xa","ffa","da"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
-  workers(); summary(); areaTable(); segments(); strategy(); fams(); list(); day();
+  ["fa","xa","ffa","da","pga"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
+  workers(); summary(); areaTable(); segments(); strategy(); fams(); pages(); rels(); list(); day();
 }
 
 // ---- phase (vote date) ----
@@ -401,7 +440,17 @@ function summary() {
   const need = Math.max(0, half - o.g), pct = x => o.real ? (x * 100 / o.real).toFixed(1) : 0;
   const left = daysTo(PH[phase()].vote), gr0 = graph(), fam = gr0.houses.filter(h => h.list.every(i => !mk(rows[i]).c && !isAway(mk(rows[i])))).length + rows.filter(r => gr0.houseOf[r.__i] == null && !mk(r).c && !isAway(mk(r))).length / 3;
   const daily = left > 0 ? Math.ceil(o.u / left) : 0, dailyF = left > 0 ? Math.ceil(fam / left) : 0;
-  $("goal").innerHTML =
+  // forecast: green mostly vote for you, yellow about half, unknown a fair share; turnout applied to all
+  const T = t / 100, seenP = o.real ? o.seen / o.real : 0;
+  const est = Math.round(T * (o.g * 0.95 + o.y * 0.5 + o.r * 0.05 + o.u / c)), lo = Math.round(T * (o.g * 0.85 + o.y * 0.3 + o.u * 0.6 / c)), hi = Math.round(T * (o.g + o.y * 0.7 + o.r * 0.1 + o.u * 1.4 / c));
+  const lvl = est >= half ? ["g", "ভালো অবস্থান", "এভাবে চললে জয়ের সম্ভাবনা বেশি।"] : est >= eq * 1.15 ? ["y", "এগিয়ে, তবে নিশ্চিত নয়", "হলুদ ভোটারদের সবুজ করতে পারলে জয় নিশ্চিত হবে।"] : ["r", "কঠিন — আরও কাজ দরকার", "এখনো অনেক ভোটারের কাছে যাওয়া বাকি বা হলুদ-লাল বেশি।"];
+  const gain = Math.round(T * o.y * 0.45);
+  const fc = seenP < 0.05 ? '<div class="fc"><b>🔮 জয়ের পূর্বাভাস</b><p>অন্তত ' + fmt(Math.ceil(o.real * 0.05)) + ' জন ভোটারের বাড়িতে গিয়ে চিহ্ন দিলে এখানে পূর্বাভাস দেখাবে।</p></div>'
+    : '<div class="fc ' + lvl[0] + '"><b>🔮 জয়ের পূর্বাভাস: ' + lvl[1] + '</b><div class="fcn">আপনি পেতে পারেন প্রায় <strong>' + fmt(est) + '</strong> ভোট <small>(' + fmt(lo) + ' থেকে ' + fmt(hi) + ')</small></div>' +
+      '<div class="fcm" role="img" aria-label="পূর্বাভাস"><i style="width:' + Math.min(100, est * 100 / Math.max(1, half * 1.4)) + '%"></i><span style="left:' + (100 / 1.4) + '%">জয়ের রেখা ' + fmt(half) + '</span></div>' +
+      '<p>' + lvl[2] + (o.y ? ' সবচেয়ে দ্রুত উপায়: <b>' + fmt(o.y) + ' জন হলুদ</b> ভোটার সবুজ হলে প্রায় <b>+' + fmt(gain) + ' ভোট</b>।' : '') + '</p>' +
+      '<small>' + fmt(o.seen) + ' জনের চিহ্ন দেখে আনুমানিক হিসাব (' + bn(Math.round(seenP * 100)) + '% ভোটার) — যত বেশি বাড়িতে যাবেন, তত ঠিক হবে।</small></div>';
+  $("goal").innerHTML = fc +
     '<p>ভোট পড়তে পারে প্রায়</p><div class="big">' + fmt(cast) + ' ভোট</div>' +
     '<p><b>নিশ্চিত জয়ের লক্ষ্য:</b> ' + fmt(half) + ' ভোট (মোট ভোটের অর্ধেকের বেশি)। ' + bn(c) + ' জন প্রার্থী সমান ভাগ পেলে প্রত্যেকে পেতেন ' + fmt(eq) + ' — জিততে এর চেয়ে বেশি লাগবে।</p>' +
     '<div class="gbar" role="img" aria-label="সবুজ ' + fmt(o.g) + ', হলুদ ' + fmt(o.y) + ', লাল ' + fmt(o.r) + '"><i class="bg" style="width:' + pct(o.g) + '%"></i><i class="by" style="width:' + pct(o.y) + '%"></i><i class="br" style="width:' + pct(o.r) + '%"></i></div>' +
@@ -444,7 +493,7 @@ function rowHTML(r) {
   const m = mk(r), away = isAway(m), k = esc(K(r));
   const pr = (cls, v, label, on) => '<button type="button" class="' + cls + '" data-a="' + v + '" aria-pressed="' + (on ? "true" : "false") + '">' + label + '</button>';
   return '<div class="vr ' + (away ? "away" : (m.c || "")) + '" data-k="' + k + '">' +
-    '<div><b>' + esc(bn(r.s || "—")) + ' · ' + esc(r.n) + '</b>' + (m.ph ? '<a class="call" href="tel:' + esc(VL.toEn(m.ph)) + '">📞 ' + esc(bn(m.ph)) + '</a>' : '') +
+    '<div><b>' + esc(bn(r.s || "—")) + ' · ' + esc(r.n) + '</b>' + (m.ph ? '<a class="call" href="tel:' + esc(VL.toEn(m.ph)) + '">📞 ' + esc(bn(m.ph)) + '</a><a class="call wa" target="_blank" rel="noopener" href="' + esc(waLink(m.ph, voterMsg(r))) + '">💬 বার্তা</a>' : '') +
       '<small>' + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar, r.g, age(r) && bn(age(r)) + " বছর"].filter(Boolean).join(" · ")) + '</small>' +
       ((m.seen || m.w) ? '<small>' + esc([m.seen && "শেষ দেখা: " + ago(m.seen) + (m.nv > 1 ? " (" + bn(m.nv) + " বার)" : ""), m.w && "কর্মী: " + m.w].filter(Boolean).join(" · ")) + '</small>' : '') + '</div>' +
     '<div class="vb" role="group" aria-label="' + esc(r.n) + ' — চিহ্ন">' +
@@ -541,7 +590,7 @@ function houseApart(a, b) { const x = hx(); x.t = Date.now(); const gr = graph()
   if (rb) ra.forEach(p => rb.forEach(q => x.apart.push([p, q])));
   else { ra.forEach((p, i) => ra.forEach((q, j) => { if (i < j) x.apart.push([p, q]); })); x.merge = x.merge.filter(m => !(ra.includes(m[0]) && ra.includes(m[1]))); }
   G = null; saveMarks(); renderAll(); }
-function renderAll() { summary(); areaTable(); segments(); strategy(); fams(true); list(true); day(); }
+function renderAll() { summary(); areaTable(); segments(); strategy(); fams(true); pages(true); rels(true); list(true); day(); }
 const stc = r => { const m = mk(r); return isAway(m) ? "a" : (m.c || ""); };
 const dot = r => '<span class="dot ' + stc(r) + '"></span>';
 const hm = key => { if (marks["h|" + key]) return marks["h|" + key]; const h = G && G.houseMap[key]; if (h) for (const k of h.raw) if (marks["h|" + k]) return marks["h|" + k]; return {}; };
@@ -857,8 +906,6 @@ $("wipe").addEventListener("click", async () => {
   await Promise.all([VL.store.del("list"), VL.store.del("marks")]);
   rows = []; marks = {}; cand = {}; render(); status("st", "✓ সব মুছে ফেলা হয়েছে", true);
 });
-init();
-}
 
 // ---- simple menu and folding sections (less-used parts stay closed until tapped) ----
 document.querySelectorAll(".box.fold>h3").forEach(h => {
@@ -869,6 +916,143 @@ document.querySelectorAll(".box.fold>h3").forEach(h => {
 document.querySelectorAll("#menubox [data-go]").forEach(b => b.addEventListener("click", () => {
   const box = $(b.dataset.go); box.classList.remove("closed"); box.scrollIntoView({ behavior: "smooth", block: "start" });
 }));
+
+// ================= পাতা প্রধান: the list split into pages of ~30, whole houses kept together =================
+let pgShown = 8;
+function makePages() {
+  const gr = graph(), fa = $("pga").value, S = +$("pgs").value, out = [];
+  const areas = [...new Set(rows.map(r => r.ar || ""))].filter(a => !fa || a === fa);
+  areas.forEach(ar => {
+    const mine = rows.filter(r => (r.ar || "") === ar), seenH = {}, units = [];
+    mine.slice().sort((a, b) => num(a.s) - num(b.s)).forEach(r => {
+      const h = gr.houseOf[r.__i];
+      if (h) { if (seenH[h]) return; seenH[h] = 1; units.push({ house: gr.houseMap[h], list: gr.houseMap[h].list.map(i => rows[i]).filter(x => (x.ar || "") === ar) }); }
+      else units.push({ house: null, list: [r] });
+    });
+    let cur = null;
+    units.forEach(u => {
+      if (!cur || (cur.list.length + u.list.length > S * 1.3 && cur.list.length >= S * 0.6) || cur.list.length >= S) { cur = { ar, list: [], houses: [] }; out.push(cur); }
+      cur.list = cur.list.concat(u.list); if (u.house) cur.houses.push(u.house.name);
+    });
+  });
+  out.forEach((p, i) => { p.no = i + 1; p.list.sort((a, b) => num(a.s) - num(b.s)); p.o = count(p.list);
+    const ws = {}; p.list.forEach(r => { const w = mk(r).w; if (w) ws[w] = (ws[w] || 0) + 1; });
+    p.w = Object.keys(ws).sort((a, b) => ws[b] - ws[a])[0] || ""; p.wAll = Object.keys(ws).length === 1 && ws[p.w] === p.list.length; });
+  return out;
+}
+function pages(keep) {
+  if (!rows.length) return;
+  if (!keep) pgShown = 8;
+  const ps = makePages(), noW = ps.filter(p => !p.w).length, weak = ps.filter(p => p.o.real && p.o.seen / p.o.real < 0.3).length;
+  $("pgc").innerHTML = '<b>' + bn(ps.length) + 'টি পাতা</b>' + (noW ? ' · <b style="color:#c0392b">' + bn(noW) + 'টিতে কর্মী নেই</b>' : ' · সব পাতায় কর্মী আছে ✓') + (weak ? ' · ' + bn(weak) + 'টি পাতায় কাজ কম (৩০%-এর কম বাড়িতে যাওয়া)' : '');
+  const sorted = ps.slice().sort((a, b) => (!!a.w - !!b.w) || (a.o.seen / (a.o.real || 1)) - (b.o.seen / (b.o.real || 1)));
+  $("pages").innerHTML = sorted.slice(0, pgShown).map(p => {
+    const pc = p.o.real ? Math.round(p.o.seen * 100 / p.o.real) : 0, cls = !p.w ? "r" : pc < 30 ? "y" : "g";
+    const first = p.list[0], last = p.list[p.list.length - 1];
+    return '<div class="pg2 ' + cls + '" data-pg="' + p.no + '"><div class="ph2"><b>পাতা ' + bn(p.no) + '</b><span>' + bn(p.list.length) + ' জন · ক্রমিক ' + esc(bn(first.s || "")) + '–' + esc(bn(last.s || "")) + '</span></div>' +
+      '<div class="meta">' + [p.ar, p.houses.length && "🏠 " + p.houses.slice(0, 3).map(esc).join(", ") + (p.houses.length > 3 ? " +" + bn(p.houses.length - 3) : "")].filter(Boolean).map(x => '<span>' + x + '</span>').join("") + '</div>' + bar(Object.assign({}, p.o, { real: p.o.real })) +
+      '<div class="pgs"><span>বাড়িতে যাওয়া ' + bn(pc) + '%</span><span>🟢 ' + bn(p.o.g) + '</span><span>🟡 ' + bn(p.o.y) + '</span><span>🔴 ' + bn(p.o.r) + '</span>' + (p.o.vt ? '<span>✓ ভোট ' + bn(p.o.vt) + '</span>' : '') + '</div>' +
+      '<label class="pgw">দায়িত্বে কর্মী:<input type="text" list="wlist" data-pgw="' + p.no + '" value="' + esc(p.w) + '" placeholder="কর্মীর নাম লিখুন"></label>' +
+      '<div class="pgb"><button type="button" class="btn light" data-pgp="' + p.no + '">🖨️ পাতা প্রিন্ট</button><button type="button" class="btn light" data-pgx="' + p.no + '">📤 কর্মীকে পাঠান</button></div></div>';
+  }).join("") || '<div class="empty">এই বাছাইয়ে কেউ নেই।</div>';
+  $("pgmore").hidden = sorted.length <= pgShown;
+}
+$("pga").addEventListener("change", () => pages());
+$("pgs").addEventListener("change", () => pages());
+$("pgmore").addEventListener("click", () => { pgShown += 10; pages(true); });
+$("pages").addEventListener("change", e => {
+  const inp = e.target.closest("[data-pgw]"); if (!inp) return;
+  const p = makePages().find(x => x.no === +inp.dataset.pgw); if (!p) return;
+  const w = inp.value.trim(), now = Date.now();
+  p.list.forEach(r => { const k = K(r); marks[k] = Object.assign({}, marks[k] || {}, { w, t: now }); if (!w) delete marks[k].w; });
+  saveMarks(); status("pgc", "✓ পাতা " + bn(p.no) + "-এর " + bn(p.list.length) + " জন ভোটার " + (w ? w + "-এর দায়িত্বে" : "— কর্মী সরানো হয়েছে"), true);
+  setTimeout(() => { pages(true); list(true); }, 900);
+});
+$("pages").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const p = makePages().find(x => x.no === +(b.dataset.pgp || b.dataset.pgx)); if (!p) return;
+  if (b.dataset.pgp) printPage(p); else sharePage(p);
+});
+function printPage(p) {
+  const gr = graph();
+  $("sheet").innerHTML = '<h2>পাতা ' + bn(p.no) + (p.w ? ' — দায়িত্বে: ' + esc(p.w) : '') + '</h2><p style="margin:0 0 6px">' + esc([cand.n, cand.s && cand.s + " মার্কা", p.ar].filter(Boolean).join(" · ")) + ' · ' + bn(p.list.length) + ' জন ভোটার</p>' +
+    '<table><tr><th>ক্রমিক</th><th>নাম</th><th>পিতা/স্বামী</th><th>বয়স</th><th>বাড়ি</th><th>ফোন</th><th>সবুজ / হলুদ / লাল</th><th>ভোট দিয়েছেন</th></tr>' +
+    p.list.map(r => { const m = mk(r), h = gr.houseOf[r.__i]; return '<tr><td>' + esc(bn(r.s || "")) + '</td><td>' + esc(r.n) + '</td><td>' + esc(r.f || "") + '</td><td>' + (age(r) != null ? bn(age(r)) : "") + '</td><td>' + esc(h ? gr.houseMap[h].name : "") + '</td><td>' + esc(m.ph ? bn(m.ph) : "") + '</td><td>' + (m.c === "g" ? "✓সবুজ" : m.c === "y" ? "হলুদ" : m.c === "r" ? "লাল" : "☐ ☐ ☐") + '</td><td>☐</td></tr>'; }).join("") + '</table>' +
+    '<p style="font-size:9pt;margin-top:8px">দলের ভেতরের কাজের জন্য — প্রকাশ করবেন না। কাজ শেষে নষ্ট করে ফেলুন।</p>';
+  setTimeout(() => window.print(), 200);
+}
+async function sharePage(p) {
+  const keys = new Set(p.list.map(K)), mm = {};
+  const gr = graph(); p.list.forEach(r => { const h = gr.houseOf[r.__i]; if (h) keys.add("h|" + h); });
+  Object.keys(marks).forEach(k => { if (keys.has(k)) mm[k] = marks[k]; }); if (marks.hx) mm.hx = marks.hx;
+  const data = { t: "voteprochar-hisab", v: 1, at: Date.now(), area: p.ar, marks: mm, rows: p.list.map(clean), cand };
+  const name = "vote-hisab-pata-" + p.no + (p.w ? "-" + VL.toEn(p.w).replace(/[^\w\u0980-\u09FF]+/g, "") : "") + ".json";
+  const blob = new Blob([JSON.stringify(data)], { type: "application/json" }), file = new File([blob], name, { type: "application/json" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার হিসাব — পাতা " + bn(p.no) }); status("pgc", "✓ পাতা " + bn(p.no) + " পাঠানো হয়েছে — কর্মী ফাইলটি ভোটার হিসাব পাতায় খুলবেন", true); }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); status("pgc", "✓ ফাইল সেভ হয়েছে — হোয়াটসঅ্যাপে কর্মীকে পাঠান", true); }
+  } catch (e) { if (!(e && e.name === "AbortError")) status("pgc", "ফাইল পাঠানো গেল না।", false); }
+}
+
+// ================= আত্মীয় দিয়ে বলান: supporters ask their own relatives =================
+let rlShown = 8;
+const relWord = (t, r) => { const F = VR.isWoman(r); return t === "par" ? (F ? "মা" : "বাবা") : t === "kids" ? (F ? "মেয়ে" : "ছেলে") : t === "sp" ? (F ? "স্ত্রী" : "স্বামী") : (F ? "বোন" : "ভাই"); };
+function relCards() {
+  const gr = graph(), out = [];
+  rows.forEach(r => {
+    const m = mk(r); if (m.c !== "g" || isAway(m)) return;
+    const l = gr.rel[r.__i], seen = new Set(), todo = [];
+    ["sp", "kids", "par", "sib"].forEach(t => l[t].forEach(j => { if (seen.has(j)) return; seen.add(j); const x = rows[j], xm = mk(x); if (xm.c !== "g" && !isAway(xm)) todo.push({ x, t, c: xm.c || "" }); }));
+    if (todo.length) out.push({ r, todo, done: m.rq });
+  });
+  return out.sort((a, b) => (!!a.done - !!b.done) || b.todo.length - a.todo.length);
+}
+function rels(keep) {
+  if (!rows.length) return;
+  if (!keep) rlShown = 8;
+  const cs = relCards(), votes = new Set(); cs.forEach(c => c.todo.forEach(t => votes.add(t.x.__i)));
+  $("rlc").innerHTML = cs.length ? '<b>' + bn(cs.length) + ' জন সমর্থক</b> তাঁদের পরিবারের <b>' + bn(votes.size) + ' জন</b> ভোটারকে বোঝাতে পারেন।' : 'এখনো দেখানোর মতো কেউ নেই — আগে বাড়িতে গিয়ে সমর্থকদের <b>🟢 সবুজ</b> চিহ্ন দিন। তারপর এখানে দেখাবে কাকে দিয়ে কাকে বলাবেন।';
+  $("rels").innerHTML = cs.slice(0, rlShown).map(({ r, todo, done }) => {
+    const m = mk(r), msg = askMsg(r, todo), wa = waLink(m.ph, msg);
+    return '<div class="fam rl' + (done ? ' done' : '') + '"><div class="fh"><b>🟢 ' + jb(r) + '</b><span>' + bn(todo.length) + ' জন আত্মীয়</span></div>' +
+      '<div class="hl"><div><em>বলবেন:</em>' + todo.map(t => '<span>' + dot(t.x) + jb(t.x) + ' <small style="color:var(--mut)">' + relWord(t.t, t.x) + (t.c === "y" ? " · হলুদ" : t.c === "r" ? " · লাল" : " · এখনো যাওয়া হয়নি") + '</small></span>').join("") + '</div></div>' +
+      '<div class="vb">' + (m.ph ? '<a class="btn light" href="tel:' + esc(VL.toEn(m.ph)) + '">📞 ফোন</a>' : '') +
+        (wa ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(wa) + '">💬 হোয়াটসঅ্যাপে অনুরোধ</a>' : '<button type="button" class="btn light" data-rqc="' + esc(K(r)) + '">💬 বার্তা কপি</button>') +
+        '<button type="button" class="btn light" data-rq="' + esc(K(r)) + '" aria-pressed="' + (done ? "true" : "false") + '">' + (done ? "✓ বলা হয়েছে " + ago(done) : "বলা হয়েছে?") + '</button></div></div>';
+  }).join("");
+  $("rlmore").hidden = cs.length <= rlShown;
+}
+$("rlmore").addEventListener("click", () => { rlShown += 10; rels(true); });
+$("rels").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.rq) { const r = byKey(b.dataset.rq); if (r) { setMark(r, { rq: mk(r).rq ? 0 : Date.now() }); rels(true); } }
+  else if (b.dataset.rqc) { const r = byKey(b.dataset.rqc), c = relCards().find(x => x.r === r); if (c) { try { await navigator.clipboard.writeText(askMsg(r, c.todo)); b.textContent = "✓ কপি হয়েছে"; } catch (er) { prompt("বার্তাটি কপি করুন:", askMsg(r, c.todo)); } } }
+});
+
+// ================= polite personal messages =================
+function callName(r) {
+  const nm = String(r.n || "").replace(/^(?:\s*(?:মোঃ|মো\.|মোছাঃ|মোছা\.?|মোসাম্মৎ|মোসাঃ|মোহাম্মদ|মুহাম্মদ|শ্রী|শ্রীমতী|মিসেস)\s*)+/, "").trim().split(/\s+/)[0] || r.n;
+  const a = age(r), F = VR.isWoman(r);
+  return nm + " " + (F ? (a >= 50 ? "খালা" : "আপা") : (a >= 50 ? "চাচা" : "ভাই"));
+}
+function candLine() { return [cand.n, cand.p].filter(Boolean).join(", ") || "আপনাদের প্রার্থী"; }
+function askMsg(r, todo) {
+  const who = todo.slice(0, 5).map(t => "আপনার " + relWord(t.t, t.x) + " " + t.x.n).join(", ");
+  return "প্রিয় " + callName(r) + ",\nআপনার দোয়া ও সমর্থনের জন্য কৃতজ্ঞ। " + who + (todo.length > 5 ? " ও আরও কয়েকজন" : "") + " — তাঁদেরও " + (cand.s ? cand.s + " মার্কায় " : "") + "ভোট দেওয়ার কথা একটু বলবেন? আপনার কথা তাঁরা শুনবেন।\n— " + candLine();
+}
+function voterMsg(r) {
+  const m = mk(r), d = PH[phase()].vote, ds = d ? new Date(d).toLocaleDateString("bn-BD", { day: "numeric", month: "long" }) : "";
+  if (m.vt) return "প্রিয় " + callName(r) + ",\nভোট দেওয়ার জন্য অনেক ধন্যবাদ। আপনার আস্থার মর্যাদা রাখব।\n— " + candLine();
+  if (m.c === "g") return "প্রিয় " + callName(r) + ",\nআপনার সমর্থনের জন্য কৃতজ্ঞ। " + (ds ? ds + " " : "") + "ভোটের দিন পরিবারের সবাইকে নিয়ে কেন্দ্রে আসবেন" + (cand.s ? " — " + cand.s + " মার্কা" : "") + "।\n— " + candLine();
+  return "প্রিয় " + callName(r) + ",\nআমি " + candLine() + "। এলাকার উন্নয়নে আপনার মতামত শুনতে চাই। " + (ds ? ds + " " : "") + "ভোটের দিন " + (cand.s ? cand.s + " মার্কায় " : "") + "আপনার মূল্যবান ভোট ও দোয়া চাই।";
+}
+function waLink(ph, msg) {
+  let d = VL.toEn(ph || "").replace(/\D/g, ""); if (!d) return "";
+  if (/^01\d{9}$/.test(d)) d = "88" + d; else if (/^1\d{9}$/.test(d)) d = "880" + d;
+  return "https://wa.me/" + d + "?text=" + encodeURIComponent(msg);
+}
+init();
+}
 </script>
 </body>
 </html>
