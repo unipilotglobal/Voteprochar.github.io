@@ -225,6 +225,14 @@ details.more[open]{padding-bottom:10px}
 .symw.bx .sbox .stp{position:static;width:78%;height:auto;opacity:1}
 .symw.bx .sbox small{font-size:5.5pt;font-weight:700;margin-top:1px;white-space:nowrap}
 .slip .c .symw img{width:.42in;height:.42in}
+.slip [data-p][hidden]{display:none!important}
+.slip .b .i{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.1in}
+.slip .b .i>div{grid-column:1/-1}
+.slip .b .i>div.s{grid-column:auto}
+.slip.dense .c{padding-top:2px}
+.slip.dense .c .ph,.slip.dense .c img,.slip.dense .c .symw img{width:.4in;height:.4in}
+.slip.dense .c .m{line-height:1.1}
+.slip .b .i>div{min-width:0}
 </style>
 </head>
 <body data-page="slip">
@@ -598,17 +606,19 @@ const DESIGNS = [
   ["banner", "ব্যানার", "উপরে কালো পট্টি, পাশে প্রতীক"]
 ];
 const NEWD = ["poster", "table", "split", "ticket", "banner"];
-// a slip has room for only so many lines: keep the most useful ones (in their normal order)
+// Every chosen line is drawn. Each line carries its importance (data-p: lower = more important);
+// fitting shrinks the text to fill the slip, and only if the text would become too small to read
+// are the least important lines hidden, one at a time.
 const PRI = ["নাম", "পিতা/স্বামী", "কেন্দ্র", "ভোটের তারিখ", "ভোটার নং", "ওয়ার্ড", "ঠিকানা", "মাতা", "এলাকা", "জন্ম তারিখ", "পেশা"];
+const SHORTK = ["মাতা", "এলাকা", "ভোটার নং", "জন্ম তারিখ", "পেশা", "ওয়ার্ড", "ভোটের তারিখ"];
 let dropped = [];
-function keep(info, max) {
-  if (info.length <= max) return info;
-  const pr = x => { const i = PRI.indexOf(x[0]); return i < 0 ? 99 : i; };
-  const on = new Set(info.slice().sort((a, b) => pr(a) - pr(b)).slice(0, max));
-  info.forEach(x => { if (!on.has(x) && !dropped.includes(x[0])) dropped.push(x[0]); });
-  return info.filter(x => on.has(x));
+const prA = k => { const i = PRI.indexOf(k); return i < 0 ? "" : ' data-p="' + i + '"'; };
+function keep(info) { return info; }
+// long lines first, then the short ones two per row
+function arrange(info) {
+  const head = info.filter(x => x[0] === "নাম" || x[0] === "পিতা/স্বামী"), shortL = info.filter(x => SHORTK.includes(x[0])), rest = info.filter(x => !head.includes(x) && !shortL.includes(x));
+  return head.concat(rest, shortL);
 }
-const ROOM = { classic: { sm: 7, lg: 9, mn: 3 }, card: { sm: 6, lg: 8, mn: 3 }, big: { sm: 6, lg: 8, mn: 4 } };
 // our own stamp drawing — a round rubber-stamp mark with a tick (not the Election Commission's seal)
 const STAMP = '<svg class="stp" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 50 50)" fill="none" stroke="#000"><circle cx="50" cy="50" r="44" stroke-width="7"/><circle cx="50" cy="50" r="34" stroke-width="3" stroke-dasharray="5 4"/><path d="M30 52l13 13 27-30" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
 function symWrap(inner) {
@@ -633,13 +643,13 @@ function slipHTML(r, dsOver, szOver) {
   const printer = 'মুদ্রণে: ' + esc([$("pn").value.trim(), $("pa").value.trim(), $("pm").value.trim() && bn($("pm").value.trim())].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value);
   const qr = qrImg ? '<div class="q"><img alt="" src="' + short(qrImg) + '">স্ক্যান করুন</div>' : '';
   if (NEWD.includes(ds)) return newSlip(ds, sz, r, s, info, sym, sImg, printer);
-  info = keep(info, (ROOM[ds] || ROOM.classic)[sz] || 7);
-  const cls = "slip " + (sz === "lg" ? "lg " : mini ? "mn " : "") + (ds === "card" ? "sc-card" : ds === "big" ? "sc-big" : "");
+  if (info.length > 5 && ds !== "big") info = arrange(info);
+  const cls = "slip " + (sz === "lg" ? "lg " : mini ? "mn " : "") + (ds === "card" ? "sc-card" : ds === "big" ? "sc-big" : "") + (info.length > 6 ? " dense" : "");
   const who = esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (($("cp").value.trim() || $("cu").value.trim()) && !mini ? ', ' + esc([$("cp").value.trim(), $("cu").value.trim()].filter(Boolean).join(", ")) : '');
   return '<div class="' + cls + '">' +
     '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
     (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span></div>' : '') +
-    '<div class="b"><div class="i">' + info.map(x => '<div><b>' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join("") + '</div></div>' + qr +
+    '<div class="b"><div class="i">' + info.map(x => '<div' + prA(x[0]) + (info.length > 5 && ds !== "big" && SHORTK.includes(x[0]) ? ' class="s"' : '') + '><b>' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join("") + '</div></div>' + qr +
     '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + (sImg ? symWrap('<img alt="" src="' + short(sImg) + '">') : '') +
       '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div></div>' +
     '<div class="p">' + printer + '</div>' +
@@ -654,11 +664,11 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
   const sy = () => symWrap(sImg ? '<img class="sym" alt="" src="' + short(sImg) + '">' : '<div class="nsym">' + esc(sym) + '</div>');
   const qq = qrImg ? '<div class="qq"><img alt="" src="' + short(qrImg) + '"></div>' : '';
   const sn = esc(s ? bn(s) : "—");
-  const dl = (k, v) => '<div class="dl"><b>' + k + ':</b><span>' + esc(v) + '</span></div>';
+  const dl = (k, v) => '<div class="dl"' + prA(k) + '><b>' + k + ':</b><span>' + esc(v) + '</span></div>';
   const cls = "slip sd sd-" + ds + (sz === "lg" ? " lg" : "");
   const rest = info.filter(x => x[0] !== "নাম");
   if (ds === "poster") {
-    const lines = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info, sz === "lg" ? 9 : 7));
+    const lines = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info));
     return '<div class="' + cls + '">' +
       '<div class="tp">' + (top ? '<small>' + top + '</small>' : '') + elec + '</div>' +
       '<div class="phw">' + ph() + '</div>' +
@@ -668,18 +678,18 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
       '<div class="ft bk pp"><span class="one">' + printer + '</span><span>স্লিপটি সাথে রাখুন</span></div></div>';
   }
   if (ds === "table") {
-    const tb = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info, sz === "lg" ? 7 : 5));
+    const tb = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info));
     return '<div class="' + cls + '">' + ph() +
       '<div class="hd">' + (top ? '<div class="t1 one">' + top + '</div>' : '') + '<div class="t2 one">' + elec + '</div><div class="po one">' + post + '</div></div>' + sy() +
       '<div class="nm bk one">' + name + '-কে</div>' +
       '<div class="sl one"><b>' + esc(sym) + ' মার্কায় ভোট দিন</b></div>' +
       '<div class="pill bk">ভোটার স্লিপ</div>' +
-      '<div class="tb' + (qq ? ' hq' : '') + '">' + tb.map(x => '<b>' + x[0] + '</b><span>' + esc(x[1]) + '</span>').join("") + qq + '</div>' +
+      '<div class="tb' + (qq ? ' hq' : '') + '">' + tb.map(x => '<b' + prA(x[0]) + '>' + x[0] + '</b><span' + prA(x[0]) + '>' + esc(x[1]) + '</span>').join("") + qq + '</div>' +
       '<div class="pp">' + printer + '</div></div>';
   }
   if (ds === "split") {
     const cen = info.find(x => x[0] === "কেন্দ্র");
-    const lines = [["ক্রমিক", bn(s || "—")]].concat(keep(info.filter(x => x[0] !== "কেন্দ্র"), sz === "lg" ? 8 : 6));
+    const lines = [["ক্রমিক", bn(s || "—")]].concat(keep(info.filter(x => x[0] !== "কেন্দ্র")));
     return '<div class="' + cls + '"><div class="l">' +
       '<div class="t1 one">' + (top || elec) + '</div><div class="po one">' + post + '</div>' +
       ph() + sy() + '<div class="nm bk one">' + name + '-কে</div><div class="vd one">' + esc(sym) + ' মার্কায় ভোট দিন</div></div>' +
@@ -688,7 +698,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
       '<div class="pp">' + printer + '</div></div>';
   }
   if (ds === "ticket") {
-    const lines = keep(info, sz === "lg" ? 8 : 6);
+    const lines = keep(info);
     return '<div class="' + cls + '"><span class="sc" aria-hidden="true">✂</span>' +
       '<div class="hh">' + sy() + '<div style="min-width:0"><b class="one">' + esc(sym) + ' মার্কায় ভোট দিন</b><i class="one" style="display:block">' + name + ' · ' + post + '</i></div></div>' +
       '<div class="ii">' + lines.map(x => dl(x[0], x[1])).join("") + '</div>' +
@@ -697,7 +707,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
       '<div class="st"><div class="t bk">ভোটার স্লিপ</div><div><small>ক্রমিক নং</small><br><strong>' + sn + '</strong></div>' + (qq || ph()) + '<small>কেন্দ্রে দেখান</small></div></div>';
   }
   // banner
-  const lines = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info, sz === "lg" ? 8 : 6));
+  const lines = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info));
   return '<div class="' + cls + '"><div class="bn bk"><b>' + name + '-কে</b><i>' + post + '</i></div>' +
     '<div class="ii">' + lines.map(x => dl(x[0], x[1])).join("") + (slogan ? '<div class="sl one">' + slogan + '</div>' : '') + '</div>' +
     '<div class="rc' + (qq ? ' hq' : '') + '">' + ph() + sy() + '<b>' + esc(sym) + '<br>মার্কায় ভোট দিন</b>' + qq + '</div>' +
@@ -706,17 +716,29 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
 // Make every slip's text fit inside its fixed box: shrink the font step by step (read all, then write all, so it stays quick).
 function over(el) {
   if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) return true;
-  for (const x of el.querySelectorAll(".b,.i,.ii,.ln,.tb,.r,.l,.hd")) if (x.scrollHeight > x.clientHeight + 1) return true;
+  for (const x of el.querySelectorAll(".b,.i,.ii,.ln,.tb,.r,.l,.hd,.ws,.pp,.p,.ft,.sl")) if (x.scrollHeight > x.clientHeight + 1) return true;
   return false;
 }
-function fitOne(list) {
-  let fs = list.map(el => { el.style.fontSize = ""; return parseFloat(getComputedStyle(el).fontSize); });
-  for (let step = 0; step < 14 && list.length; step++) {
-    const bad = list.map(over), nl = [], nf = [];
-    list.forEach((el, k) => { if (bad[k] && fs[k] * 0.93 >= 8) { fs[k] *= 0.93; el.style.fontSize = fs[k] + "px"; nl.push(el); nf.push(fs[k]); } });
-    list = nl; fs = nf;
+const MINPX = 9.3;   // about 7 pt — smaller is hard to read on paper
+function fitEl(el) {
+  el.style.fontSize = ""; el.querySelectorAll("[data-p]").forEach(x => x.hidden = false);
+  const base = parseFloat(getComputedStyle(el).fontSize);
+  for (let guard = 0; guard < 12; guard++) {
+    el.style.fontSize = base + "px"; if (!over(el)) return;
+    el.style.fontSize = MINPX + "px";
+    if (!over(el)) {   // somewhere between: find the largest size that fits
+      let lo = MINPX, hi = base;
+      for (let i = 0; i < 7; i++) { const mid = (lo + hi) / 2; el.style.fontSize = mid + "px"; if (over(el)) hi = mid; else lo = mid; }
+      el.style.fontSize = lo + "px"; return;
+    }
+    // still too much at the smallest readable size: hide the least important line and try again
+    const vis = [...el.querySelectorAll("[data-p]")].filter(x => !x.hidden);
+    if (!vis.length) return;
+    const worst = Math.max(...vis.map(x => +x.dataset.p));
+    vis.filter(x => +x.dataset.p === worst).forEach(x => x.hidden = true);
   }
 }
+function fitOne(list) { list.forEach(fitEl); }
 function fitSlips(root) {
   const all = [...root.querySelectorAll(".slip")];
   if (all.length < 30) return fitOne(all);
@@ -725,7 +747,8 @@ function fitSlips(root) {
   const groups = new Map();
   all.forEach(el => { const k = el.className + "|" + Math.round(el.textContent.length / 10); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(el); });
   const firsts = [...groups.values()].map(g => g[0]); fitOne(firsts);
-  groups.forEach(g => { const f = g[0].style.fontSize; g.forEach(el => el.style.fontSize = f); });
+  groups.forEach(g => { const f = g[0].style.fontSize, hid = [...g[0].querySelectorAll("[data-p]")].filter(x => x.hidden).map(x => x.dataset.p);
+    g.forEach(el => { el.style.fontSize = f; el.querySelectorAll("[data-p]").forEach(x => x.hidden = hid.includes(x.dataset.p)); }); });
   const still = all.filter(over); if (still.length) fitOne(still);
 }
 function fitSheet() {
@@ -739,7 +762,8 @@ if (!document.querySelector('input[name="ds"]:checked')) document.querySelector(
 let thT;
 function drawThumbs() { clearTimeout(thT); thT = setTimeout(() => { const r = one || rows[0] || SAMPLE; document.querySelectorAll("#dsx label").forEach(l => { l.querySelector(".th").innerHTML = slipHTML(r, l.querySelector("input").value, "sm"); fitSlips(l.querySelector(".th")); }); }, 150); }
 function drawSample() {
-  prtSum(); dropped = []; $("pv").innerHTML = slipHTML(one || rows[0] || SAMPLE); fitSlips($("pv"));
+  prtSum(); $("pv").innerHTML = slipHTML(one || rows[0] || SAMPLE); fitSlips($("pv"));
+  dropped = [...new Set([...$("pv").querySelectorAll("[data-p][hidden]")].filter(x => x.tagName === "B" || x.querySelector("b")).map(x => (x.tagName === "B" ? x : x.querySelector("b")).textContent.replace(/[:：]\s*$/, "").trim()).filter(Boolean))];
   $("dropnote").hidden = !dropped.length;
   $("dropnote").textContent = "জায়গা কম — এই নকশায় " + dropped.join(", ") + " আঁটছে না, তাই বাদ দেওয়া হয়েছে। বড় মাপ বেছে নিলে আরও তথ্য আঁটবে।";
   const ds = pick("ds"); $("sznote").hidden = !(NEWD.includes(ds) && pick("sz") === "mn");
