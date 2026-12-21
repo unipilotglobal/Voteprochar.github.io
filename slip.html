@@ -218,6 +218,13 @@ details.more[open]{padding-bottom:10px}
 .parts{border:2px solid var(--g);border-radius:14px;padding:12px;background:var(--gl);display:grid;gap:10px;margin:10px 0}
 .parts .pbtn{display:grid;gap:8px}.parts .btn{justify-content:flex-start}.parts .btn.done{opacity:.6}.parts .btn.done::after{content:" ✓"}
 .parts .lnk{border:0;background:none;color:var(--g);text-decoration:underline;font:inherit;cursor:pointer;justify-self:start}
+.symw{position:relative;display:inline-flex;align-items:center;flex:none;line-height:0}
+.symw .stp{position:absolute;right:-6%;bottom:-8%;width:64%;height:64%;opacity:.9;pointer-events:none}
+.symw.bx{gap:3px}
+.symw.bx .sbox{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid #000;width:.46in;height:.46in;line-height:1}
+.symw.bx .sbox .stp{position:static;width:78%;height:auto;opacity:1}
+.symw.bx .sbox small{font-size:5.5pt;font-weight:700;margin-top:1px;white-space:nowrap}
+.slip .c .symw img{width:.42in;height:.42in}
 </style>
 </head>
 <body data-page="slip">
@@ -304,6 +311,11 @@ details.more[open]{padding-bottom:10px}
     <div class="box">
       <h3><i>৪</i>নকশা বেছে নিন</h3>
       <fieldset><legend>স্লিপের নকশা <small>(আপনার ছবি, নাম ও প্রতীক দিয়ে দেখানো হচ্ছে)</small></legend><div class="designs" id="dsx"></div></fieldset>
+      <fieldset><legend>মার্কায় সিলের ছাপ <small>(ইচ্ছা হলে — ভোটার মনে রাখবেন কোথায় সিল দিতে হবে)</small></legend><div class="chips">
+        <label><input type="radio" name="st" value="" checked><span>না</span></label>
+        <label><input type="radio" name="st" value="seal"><span>মার্কার ওপর সিলের ছাপ</span></label>
+        <label><input type="radio" name="st" value="box"><span>ব্যালটে যেভাবে — “এখানে সিল দিন” ঘর</span></label>
+      </div><p class="hint" style="margin:6px 0 0">এটি আমাদের নিজের আঁকা ছাপ — নির্বাচন কমিশনের আসল সিলের নকল নয়।</p></fieldset>
       <div class="two">
         <label class="f">ওয়ার্ড নং <small>(তালিকায় না থাকলে)</small><input type="text" id="ow" placeholder="যেমন: ৯"></label>
         <label class="f">ভোটকেন্দ্র <small>(তালিকায় না থাকলে)</small><input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
@@ -429,7 +441,7 @@ try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"), cd = VP.ca
   if (sv.cp) setPost(sv.cp); fillSyms(sv.cs || "");
   KEEP.forEach(k => { if (k !== "cp" && k !== "cs" && sv[k] && !$(k).value) $(k).value = sv[k]; });
   if (sv.ds) { const x = document.querySelector('input[name="ds"][value="' + sv.ds + '"]'); if (x) x.checked = true; } } catch (e) {}
-const save = () => { try { const o = { ds: pick("ds") }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {}
+const save = () => { try { const o = { ds: pick("ds"), st: pick("st") }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {}
   VP.cand.set({ n: $("cn").value.trim(), p: $("cp").value, s: $("cs").value, u: $("cu").value.trim() }); };
 $("cp").addEventListener("change", () => { fillSyms(); drawSample(); save(); });
 $("cs").addEventListener("change", () => { if (!$("cp").value) { const k = VP.postKey("", $("cs").value); if (k) $("cp").value = VP.POSTS[k].label; } fillSyms(); drawSample(); save(); });
@@ -597,6 +609,14 @@ function keep(info, max) {
   return info.filter(x => on.has(x));
 }
 const ROOM = { classic: { sm: 7, lg: 9, mn: 3 }, card: { sm: 6, lg: 8, mn: 3 }, big: { sm: 6, lg: 8, mn: 4 } };
+// our own stamp drawing — a round rubber-stamp mark with a tick (not the Election Commission's seal)
+const STAMP = '<svg class="stp" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 50 50)" fill="none" stroke="#000"><circle cx="50" cy="50" r="44" stroke-width="7"/><circle cx="50" cy="50" r="34" stroke-width="3" stroke-dasharray="5 4"/><path d="M30 52l13 13 27-30" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+function symWrap(inner) {
+  const st = pick("st");
+  if (st === "seal") return '<span class="symw">' + inner + STAMP + '</span>';
+  if (st === "box") return '<span class="symw bx">' + inner + '<span class="sbox">' + STAMP + '<small>এখানে সিল</small></span></span>';
+  return inner;
+}
 function slipHTML(r, dsOver, szOver) {
   const sh = picks("sh").split(", "), ds = dsOver || pick("ds");
   let sz = szOver || pick("sz"); if (sz === "mn" && NEWD.includes(ds)) sz = "sm";   // new designs need the normal size
@@ -620,7 +640,7 @@ function slipHTML(r, dsOver, szOver) {
     '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
     (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span></div>' : '') +
     '<div class="b"><div class="i">' + info.map(x => '<div><b>' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join("") + '</div></div>' + qr +
-    '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + (sImg ? '<img alt="" src="' + short(sImg) + '">' : '') +
+    '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + (sImg ? symWrap('<img alt="" src="' + short(sImg) + '">') : '') +
       '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div></div>' +
     '<div class="p">' + printer + '</div>' +
   '</div>';
@@ -631,7 +651,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
   const uni = $("cu").value.trim(), top = esc($("ct").value.trim()), slogan = esc($("cl").value.trim());
   const elec = esc("আসন্ন " + (uni ? uni + (/পরিষদ/.test(uni) ? "" : " পরিষদ") : "ইউনিয়ন পরিষদ") + " নির্বাচন");
   const ph = cls => photo ? '<img class="pho ' + (cls || "") + '" alt="" src="' + short(photo) + '">' : '<div class="pho ' + (cls || "") + '">ছবি</div>';
-  const sy = () => sImg ? '<img class="sym" alt="" src="' + short(sImg) + '">' : '<div class="nsym">' + esc(sym) + '</div>';
+  const sy = () => symWrap(sImg ? '<img class="sym" alt="" src="' + short(sImg) + '">' : '<div class="nsym">' + esc(sym) + '</div>');
   const qq = qrImg ? '<div class="qq"><img alt="" src="' + short(qrImg) + '"></div>' : '';
   const sn = esc(s ? bn(s) : "—");
   const dl = (k, v) => '<div class="dl"><b>' + k + ':</b><span>' + esc(v) + '</span></div>';
@@ -713,7 +733,7 @@ function fitSheet() {
   fitSlips(sh); sh.style.cssText = "";
 }
 const SAMPLE = { s: "১", n: "মোঃ করিম মিয়া", f: "আব্দুল হক", m: "জমিলা খাতুন", v: "১২৩৪৫৬৭৮৯০১২", d: "১৫/০৪/১৯৭০", o: "কৃষক", a: "চাঁনপুর", ar: "চাঁনপুর" };
-let savedDs = "classic"; try { savedDs = (JSON.parse(localStorage.getItem("vp-slip") || "{}").ds) || "classic"; } catch (e) {}
+let savedDs = "classic"; try { const sv0 = JSON.parse(localStorage.getItem("vp-slip") || "{}"); savedDs = sv0.ds || "classic"; if (sv0.st) { const r0 = document.querySelector('input[name="st"][value="' + sv0.st + '"]'); if (r0) r0.checked = true; } } catch (e) {}
 $("dsx").innerHTML = DESIGNS.map(d => '<label><input type="radio" name="ds" value="' + d[0] + '"' + (d[0] === savedDs ? " checked" : "") + '><span><b>' + d[1] + '</b><small>' + d[2] + '</small><div class="th" aria-hidden="true"></div></span></label>').join("");
 if (!document.querySelector('input[name="ds"]:checked')) document.querySelector('input[name="ds"]').checked = true;
 let thT;
@@ -726,7 +746,7 @@ function drawSample() {
   drawThumbs();
 }
 document.querySelectorAll(".form input").forEach(i => i.addEventListener("input", () => { drawSample(); save(); }));
-document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"]').forEach(i => i.addEventListener("change", () => { drawSample(); save(); }));
+document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"],input[name="st"]').forEach(i => i.addEventListener("change", () => { drawSample(); save(); }));
 
 // ---- find one voter ----
 const norm = s => VL.toEn(String(s || "").normalize("NFC")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
