@@ -89,12 +89,12 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
 
 (function () {
   var PAGES = [
-    ["index.html", "home", "film", "নমুনা ও অর্ডার"],
-    ["poster.html", "poster", "image", "পোস্টার ও লিফলেট"],
+    ["index.html", "home", "home", "হোম"],
     ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
     ["hisab.html", "hisab", "users", "ভোটার হিসাব"],
-    ["tools.html", "tools", "grid", "ফ্রি টুলস"],
-    ["khujun.html", "khujun", "search", "ইউনিয়ন ও ভোটের তারিখ"],
+    ["poster.html", "poster", "image", "পোস্টার ও লিফলেট"],
+    ["tools.html", "tools", "grid", "সব ফ্রি টুল"],
+    ["khujun.html", "khujun", "calendar", "ভোট কবে"],
     ["niyom.html", "niyom", "pen", "মনোনয়ন ও নিয়ম"],
     ["protik.html", "protik", "tag", "প্রতীক"],
     ["koushol.html", "koushol", "target", "জয়ের কৌশল"]
@@ -104,7 +104,8 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   var top = document.createElement("div");
   top.className = "vp-bar";
   top.innerHTML = '<div class="wrap"><a class="vp-brand" href="index.html">' + LOGO + 'ভোট প্রচার</a>' +
-    (VP.WHATSAPP ? '<a class="vp-wa" href="https://wa.me/' + VP.WHATSAPP + '">' + icon('chat') + '<span>হোয়াটসঅ্যাপ</span></a>' : '') + '</div>';
+    (VP.WHATSAPP ? '<a class="vp-wa" href="https://wa.me/' + VP.WHATSAPP + '">' + icon('chat') + '<span>হোয়াটসঅ্যাপ</span></a>' : '') +
+    '<button type="button" class="vp-menu" aria-haspopup="dialog" aria-controls="vp-sheet"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>মেনু</span></button></div>';
   var nav = document.createElement("nav");
   nav.className = "vp-nav"; nav.setAttribute("aria-label", "পাতাগুলো");
   nav.innerHTML = "<ul>" + PAGES.map(function (p) {
@@ -123,10 +124,28 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
     (VP.PHONE ? '<p>মোবাইল / হোয়াটসঅ্যাপ: <a href="tel:' + VP.PHONE + '">' + bn(VP.PHONE) + '</a></p>' : '') +
     '<p style="font-size:15px;opacity:.85">এই সাইটের নির্বাচনী তথ্য সংবাদমাধ্যমে প্রকাশিত নির্বাচন কমিশনের সিদ্ধান্ত থেকে নেওয়া। চূড়ান্ত তথ্যের জন্য রিটার্নিং অফিসার বা <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">নির্বাচন কমিশন</a> দেখুন।</p>' +
     '<p style="font-size:15px;opacity:.85"><b>ভোট প্রচার একটি বেসরকারি সেবা — নির্বাচন কমিশন বা কোনো সরকারি প্রতিষ্ঠানের সাথে যুক্ত নয়।</b> সরকারি তথ্যের উৎস: <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">ecs.gov.bd</a> · <a href="privacy.html">গোপনীয়তা নীতি / Privacy policy</a></p>';
-  var dock = document.createElement("nav");
-  dock.className = "dock"; dock.setAttribute("aria-label", "দ্রুত লিংক");
   var home = cur === "home" ? "" : "index.html";
-  dock.innerHTML = '<a class="d1" href="' + home + '#demo">নমুনা দেখুন</a><a class="d2" href="' + home + '#order">অর্ডার করুন</a>';
+  var dock = document.createElement("nav");
+  dock.className = "tabbar"; dock.setAttribute("aria-label", "প্রধান কাজ");
+  var TABS = [["index.html", "home", "home", "হোম"], ["slip.html", "slip", "receipt", "স্লিপ"], ["hisab.html", "hisab", "users", "ভোটার হিসাব"], ["tools.html", "tools", "grid", "সব টুল"], [home + "#order", "order", "video", "ভিডিও অর্ডার"]];
+  dock.innerHTML = TABS.map(function (t) { return '<a href="' + t[0] + '" class="t-' + t[1] + '"' + (t[1] === cur ? ' aria-current="page"' : '') + '>' + icon(t[2]) + '<span>' + t[3] + '</span></a>'; }).join("");
+  // one menu with every page, grouped the way a candidate thinks
+  var G = [
+    ["প্রচারের কাজ", [["slip.html", "receipt", "ভোটার স্লিপ", "তালিকা দিন, স্লিপ প্রিন্ট বা শেয়ার"], ["hisab.html", "users", "ভোটার হিসাব", "বাড়ি ধরে ভোটার, জয়ের হিসাব"], ["poster.html", "image", "পোস্টার ও লিফলেট", "ডিজিটাল পোস্টার, সাদা-কালো লিফলেট"], ["tools.html", "grid", "সব ফ্রি টুল", "খরচ, মাইক, ব্যানার, লেখা, QR"]]],
+    ["তথ্য ও নিয়ম", [["khujun.html", "calendar", "ভোট কবে", "আপনার ইউনিয়নের ধাপ ও তারিখ"], ["niyom.html", "pen", "মনোনয়ন ও নিয়ম", "ফরম, কাগজপত্র, আচরণবিধি"], ["protik.html", "tag", "প্রতীক", "৪২টি প্রতীক"], ["koushol.html", "target", "জয়ের কৌশল", "দিনভিত্তিক প্রচার পরিকল্পনা"]]],
+    ["প্রচারের ভিডিও", [[home + "#demo", "play", "নমুনা ভিডিও", "আগে দেখে নিন"], [home + "#pack", "wallet", "প্যাকেজ ও দাম", ""], [home + "#order", "video", "ভিডিও অর্ডার করুন", "ছবি ও মার্কা পাঠান"]]]
+  ];
+  var sheet = document.createElement("div");
+  sheet.id = "vp-sheet"; sheet.className = "vp-sheet"; sheet.hidden = true; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "সব পাতা");
+  sheet.innerHTML = '<div class="sh-in"><div class="sh-h"><b>ভোট প্রচার — সব পাতা</b><button type="button" class="sh-x" aria-label="বন্ধ করুন">✕</button></div>' +
+    G.map(function (g) { return '<h4>' + g[0] + '</h4><div class="sh-g">' + g[1].map(function (p) { var on = p[0].split("#")[0] === location.pathname.split("/").pop() && !p[0].includes("#"); return '<a href="' + p[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + icon(p[1]) + '<span><b>' + p[2] + '</b>' + (p[3] ? '<small>' + p[3] + '</small>' : '') + '</span></a>'; }).join("") + '</div>'; }).join("") +
+    '<div class="sh-f">' + (VP.WHATSAPP ? '<a href="https://wa.me/' + VP.WHATSAPP + '">' + icon("chat") + ' হোয়াটসঅ্যাপে কথা বলুন</a>' : '') + '<a href="privacy.html">গোপনীয়তা নীতি</a></div></div>';
+  var openSheet = function () { sheet.hidden = false; document.documentElement.classList.add("sh-open"); setTimeout(function () { sheet.querySelector(".sh-x").focus(); }, 30); };
+  var closeSheet = function () { sheet.hidden = true; document.documentElement.classList.remove("sh-open"); };
+  top.querySelector(".vp-menu").addEventListener("click", openSheet);
+  sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest(".sh-x") || e.target.closest("a")) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
+  document.body.append(sheet);
   var anchor = document.getElementById("vp-end");
   if (anchor) anchor.before(foot, dock); else document.body.append(foot, dock);
   hydrateIcons();
