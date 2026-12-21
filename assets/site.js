@@ -121,7 +121,8 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   foot.innerHTML = '<div class="brand">' + LOGO.replace('<svg', '<svg width="40" height="40"') + 'ভোট প্রচার</div>' +
     '<p>প্রার্থীদের জন্য ফেসবুক প্রচার ভিডিও ও ফ্রি নির্বাচনী তথ্য</p>' +
     (VP.PHONE ? '<p>মোবাইল / হোয়াটসঅ্যাপ: <a href="tel:' + VP.PHONE + '">' + bn(VP.PHONE) + '</a></p>' : '') +
-    '<p style="font-size:15px;opacity:.85">এই সাইটের নির্বাচনী তথ্য সংবাদমাধ্যমে প্রকাশিত নির্বাচন কমিশনের সিদ্ধান্ত থেকে নেওয়া। চূড়ান্ত তথ্যের জন্য রিটার্নিং অফিসার বা <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">নির্বাচন কমিশন</a> দেখুন।</p>';
+    '<p style="font-size:15px;opacity:.85">এই সাইটের নির্বাচনী তথ্য সংবাদমাধ্যমে প্রকাশিত নির্বাচন কমিশনের সিদ্ধান্ত থেকে নেওয়া। চূড়ান্ত তথ্যের জন্য রিটার্নিং অফিসার বা <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">নির্বাচন কমিশন</a> দেখুন।</p>' +
+    '<p style="font-size:15px;opacity:.85"><b>ভোট প্রচার একটি বেসরকারি সেবা — নির্বাচন কমিশন বা কোনো সরকারি প্রতিষ্ঠানের সাথে যুক্ত নয়।</b> সরকারি তথ্যের উৎস: <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">ecs.gov.bd</a> · <a href="privacy.html">গোপনীয়তা নীতি / Privacy policy</a></p>';
   var dock = document.createElement("nav");
   dock.className = "dock"; dock.setAttribute("aria-label", "দ্রুত লিংক");
   var home = cur === "home" ? "" : "index.html";
