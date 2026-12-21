@@ -373,7 +373,7 @@
 </main>
 <div id="vp-end"></div>
 <div id="sheet"></div>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/site.js?v=19"></script>
 <script src="assets/voterlist.js?v=6"></script>
 <script src="assets/voterrel.js?v=7"></script>
 <script>
@@ -395,6 +395,7 @@ async function init() {
   marks = m || {};
   if (s && s.rows && s.rows.length) {
     rows = s.rows; cand = s.cand || {};
+    { const cd = VP.cand.get(); ["n", "p", "s", "u"].forEach(k => { if (cd[k]) cand[k] = cd[k]; }); }   // the newest candidate details from any page
     const fx = VL.repair(rows);
     if (fx.changed) {   // list saved before the text fix: repair it and keep the marks already given
       fx.rows.forEach((r, i) => { const o = VL.key(rows[i]), n = VL.key(r); if (o !== n && marks[o] && !marks[n]) { marks[n] = marks[o]; delete marks[o]; } });

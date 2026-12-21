@@ -311,7 +311,7 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/site.js?v=19"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script>
@@ -620,6 +620,11 @@ anyqr();
 // prefill from links like tools.html?sym=আনারস#post
 const q = new URLSearchParams(location.search);
 [["sym","t3s"],["name","t3n"],["post","t3p"],["union","t3u"]].forEach(([k,id]) => { if (q.get(k)) $(id).value = q.get(k); });
+// the shared candidate profile fills empty boxes, and boxes typed here update it
+{ const cd = VP.cand.get(), fill = (id, v) => { if ($(id) && !$(id).value && v) $(id).value = v; };
+  [["t3n", cd.n], ["t3p", cd.p], ["t3u", cd.u], ["t3s", cd.s], ["cmn", cd.n], ["cmp", cd.p], ["cmu", cd.u], ["cms", cd.s]].forEach(x => fill(x[0], x[1]));
+  [["t3n", "n"], ["t3p", "p"], ["t3u", "u"], ["t3s", "s"], ["cmn", "n"], ["cmp", "p"], ["cmu", "u"], ["cms", "s"]].forEach(([id, k]) => { if ($(id)) $(id).addEventListener("change", () => VP.cand.set({ [k]: $(id).value.trim() })); });
+  if (window.post) try { post(); } catch (e) {} }
 post();
 if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === "DETAILS") d.open = true; }
 }

@@ -213,6 +213,8 @@ details.more[open]{padding-bottom:10px}
   #sheet .pg.one{grid-template-columns:max-content}
   #sheet .pg:last-child{break-after:auto}
 }
+.sel2{width:100%;min-height:50px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
+.pnote{display:block;color:#b00020;font-weight:600;margin-top:4px}
 </style>
 </head>
 <body data-page="slip">
@@ -272,9 +274,9 @@ details.more[open]{padding-bottom:10px}
       <h3><i>২</i>প্রার্থীর তথ্য</h3>
       <div class="two">
         <label class="f">প্রার্থীর নাম <span class="req">*</span><input type="text" id="cn" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
-        <label class="f">পদ<input type="text" id="cp" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী"></label>
+        <label class="f">পদ <span class="req">*</span><select class="sel2" id="cp"><option value="">— পদ বেছে নিন —</option><option value="চেয়ারম্যান পদপ্রার্থী">চেয়ারম্যান</option><option value="মেম্বার পদপ্রার্থী">সাধারণ সদস্য (মেম্বার)</option><option value="সংরক্ষিত নারী সদস্য পদপ্রার্থী">সংরক্ষিত নারী সদস্য</option></select></label>
         <label class="f">ইউনিয়ন<input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
-        <label class="f">প্রতীক (মার্কা) <span class="req">*</span><input type="text" id="cs" placeholder="যেমন: টেবিল ঘড়ি" list="symlist"><datalist id="symlist"></datalist></label>
+        <label class="f">প্রতীক (মার্কা) <span class="req">*</span><select class="sel2" id="cs"></select><small class="pnote" id="csn"></small></label>
         <div class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে)</small><label class="pickf"><input type="file" id="cph" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cphs"></em></label></div>
       </div>
       <details class="more"><summary>আরও (ইচ্ছা হলে): ভোটের তারিখ, স্লোগান, প্রতীকের ছবি</summary><div class="two">
@@ -375,7 +377,7 @@ details.more[open]{padding-bottom:10px}
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/symbols.js?v=9"></script>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/site.js?v=19"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=6"></script>
@@ -387,14 +389,34 @@ try { photo = localStorage.getItem("vp-photo") || ""; } catch (e) {}
 $("pd").value = (() => { const d = new Date(bdToday()); return bn(d.getUTCDate()) + "/" + bn(d.getUTCMonth()+1) + "/" + bn(d.getUTCFullYear()); })();
 const q = new URLSearchParams(location.search);
 if (q.get("sym")) $("cs").value = q.get("sym");
-if (q.get("post")) $("cp").value = q.get("post");
-if (window.VPSYM) $("symlist").innerHTML = Object.keys(VPSYM.list).map(k => '<option value="' + k + '">').join("");
+if (q.get("post")) setPost(q.get("post"));
+// symbols follow the post: only that post's official symbols are offered
+function fillSyms(keep) {
+  const k = VP.postKey($("cp").value), cur = keep != null ? keep : $("cs").value;
+  const opt = n => '<option value="' + esc(n) + '">' + esc(n) + '</option>';
+  $("cs").innerHTML = '<option value="">— মার্কা বেছে নিন —</option>' + (k ? VP.POSTS[k].syms.map(opt).join("") :
+    Object.keys(VP.POSTS).map(p => '<optgroup label="' + VP.POSTS[p].name + '">' + VP.POSTS[p].syms.map(opt).join("") + '</optgroup>').join(""));
+  if (cur && ![...$("cs").options].some(o => o.value === cur)) $("cs").insertAdjacentHTML("beforeend", '<option value="' + esc(cur) + '">' + esc(cur) + '</option>');
+  $("cs").value = cur || "";
+  const sk = VP.postKey("", cur);
+  $("csn").textContent = k && cur && sk && sk !== k ? "⚠ “" + cur + "” " + VP.POSTS[sk].name + " পদের প্রতীক — " + VP.POSTS[k].name + " পদের নয়।" : "";
+}
+// a written post from before ("মেম্বার পদপ্রার্থী", "চেয়ারম্যান প্রার্থী") becomes the matching choice
+function setPost(v) { const k = VP.postKey(v); if (k) $("cp").value = VP.POSTS[k].label; else if (v) { $("cp").insertAdjacentHTML("beforeend", '<option>' + esc(v) + '</option>'); $("cp").value = v; } }
 $("cs").addEventListener("input", () => drawSample());
 // remember candidate + printer fields on this device only
 const KEEP = ["cn","cp","cu","cs","cd","ct","cl","pn","pa","pm","ow","oc"];
-try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"); KEEP.forEach(k => { if (sv[k] && !$(k).value) $(k).value = sv[k]; });
+try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"), cd = VP.cand.get();
+  // the shared candidate profile fills what this page has not saved yet
+  ["n:cn", "u:cu", "s:cs", "p:cp"].forEach(x => { const [a, b] = x.split(":"); if (!sv[b] && cd[a]) sv[b] = cd[a]; });
+  if (!sv.cp && sv.cs) { const k = VP.postKey("", sv.cs); if (k) sv.cp = VP.POSTS[k].label; }
+  if (sv.cp) setPost(sv.cp); fillSyms(sv.cs || "");
+  KEEP.forEach(k => { if (k !== "cp" && k !== "cs" && sv[k] && !$(k).value) $(k).value = sv[k]; });
   if (sv.ds) { const x = document.querySelector('input[name="ds"][value="' + sv.ds + '"]'); if (x) x.checked = true; } } catch (e) {}
-const save = () => { try { const o = { ds: pick("ds") }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {} };
+const save = () => { try { const o = { ds: pick("ds") }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {}
+  VP.cand.set({ n: $("cn").value.trim(), p: $("cp").value, s: $("cs").value, u: $("cu").value.trim() }); };
+$("cp").addEventListener("change", () => { fillSyms(); drawSample(); save(); });
+$("cs").addEventListener("change", () => { if (!$("cp").value) { const k = VP.postKey("", $("cs").value); if (k) $("cp").value = VP.POSTS[k].label; } fillSyms(); drawSample(); save(); });
 
 function status(t, good) { $("st").textContent = t; $("st").className = "stat " + (good ? "ok" : "bad"); }
 const num = s => parseInt(VL.toEn(s || ""), 10);
@@ -532,7 +554,7 @@ function updateQR() {
 document.querySelectorAll('input[name="qm"]').forEach(r => r.addEventListener("change", updateQR));
 $("qlink").addEventListener("input", updateQR);
 document.querySelectorAll('input[name="sz"]').forEach(r => r.addEventListener("change", updateQR));
-try { const si = localStorage.getItem("vp-symimg"), sn = localStorage.getItem("vp-sym"); if (si && (!$("cs").value || $("cs").value === sn)) { symImg = si; if (!$("cs").value) $("cs").value = sn; setTimeout(drawSample, 0); } } catch (e) {}
+try { const si = localStorage.getItem("vp-symimg"), sn = localStorage.getItem("vp-sym"); if (si && (!$("cs").value || $("cs").value === sn)) { symImg = si; if (!$("cs").value) fillSyms(sn); setTimeout(drawSample, 0); } } catch (e) {}
 $("ci").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { symImg = r.result; drawSample(); }; r.readAsDataURL(f); });
 
 // ---- slip ----
@@ -701,7 +723,7 @@ function find() {
 $("q").addEventListener("input", find); VP.voice($("q"));
 $("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); drawSample(); });
 function needInfo() {
-  const need = [["cn", "প্রার্থীর নাম"], ["cs", "প্রতীক (মার্কা)"], ["pn", "ছাপাখানার নাম"], ["pa", "ছাপাখানার ঠিকানা"], ["pm", "ছাপাখানার মোবাইল নম্বর"]];
+  const need = [["cn", "প্রার্থীর নাম"], ["cp", "পদ"], ["cs", "প্রতীক (মার্কা)"], ["pn", "ছাপাখানার নাম"], ["pa", "ছাপাখানার ঠিকানা"], ["pm", "ছাপাখানার মোবাইল নম্বর"]];
   document.querySelectorAll(".missing").forEach(x => x.classList.remove("missing"));
   const miss = need.filter(([id]) => !$(id).value.trim());
   if (!miss.length) return "";

@@ -252,3 +252,23 @@ VP.voice = function (input) {
     try { rec.start(); } catch (e) { rec.onend(); }
   };
 };
+
+/* ---------- one candidate profile for the whole site: write it once, every page fills itself ---------- */
+VP.POSTS = {
+  c: { name: "চেয়ারম্যান", label: "চেয়ারম্যান পদপ্রার্থী", syms: ["কম্পিউটার","কলার ছড়ি","ঘণ্টা","ঘোড়া","চিংড়ি","জগ","টেবিল","টেবিল ঘড়ি","টেলিফোন","দালান","দোতলা বাস","পাগড়ি","বেবী টেক্সি","ময়ূর","মোবাইল ফোন","মোটর সাইকেল","মোড়া","রেল ইঞ্জিন","সোফা","হাঁস"] },
+  m: { name: "সাধারণ সদস্য", label: "মেম্বার পদপ্রার্থী", syms: ["উট","কাপ-পিরিচ","ঘুড়ি","জাহাজ","টর্চ লাইট","টিউবওয়েল","ট্রাক্টর","তালা","ফুটবল","বৈদ্যুতিক পাখা","বৈদ্যুতিক বাল্ব","মোরগ"] },
+  w: { name: "সংরক্ষিত নারী সদস্য", label: "সংরক্ষিত নারী সদস্য পদপ্রার্থী", syms: ["আলমিরা","কলস","ড্রেসিং টেবিল","পালকি","ফলের ঝুড়ি","মাইক","সেলাই মেশিন","সূর্যমুখী ফুল","হরিণ","হেলিকপ্টার"] }
+};
+// which post a written post or a symbol belongs to
+VP.postKey = function (txt, sym) {
+  var t = String(txt || "");
+  if (/চেয়ারম্যান|চেয়ারম্যান|chair/i.test(t)) return "c";
+  if (/নারী|মহিলা|সংরক্ষিত/.test(t)) return "w";
+  if (/মেম্বার|সদস্য|member/i.test(t)) return "m";
+  if (sym) for (var k in VP.POSTS) if (VP.POSTS[k].syms.indexOf(sym) >= 0) return k;
+  return "";
+};
+VP.cand = {
+  get: function () { try { return JSON.parse(localStorage.getItem("vp-cand") || "{}"); } catch (e) { return {}; } },
+  set: function (patch) { try { var o = VP.cand.get(); for (var k in patch) if (patch[k] != null) o[k] = patch[k]; o.t = Date.now(); localStorage.setItem("vp-cand", JSON.stringify(o)); } catch (e) {} }
+};

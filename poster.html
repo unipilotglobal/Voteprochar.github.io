@@ -170,7 +170,7 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/site.js?v=19"></script>
 <script src="assets/bdpath.js?v=5"></script>
 <script src="assets/symbols.js?v=9"></script>
 <script src="assets/posterkit.js?v=11"></script>
@@ -209,6 +209,9 @@ function fillSym() {
 }
 // restore saved
 let saved = {}; try { saved = JSON.parse(get("vp-poster") || "{}"); } catch (e) {}
+// the shared candidate profile (from ভোটার স্লিপ or elsewhere) fills what this page has not saved yet
+{ const cd = VP.cand.get(); if (!saved.name && cd.n) saved.name = cd.n; if (!saved.union && cd.u) saved.union = cd.u; if (!saved.ward && cd.w) saved.ward = cd.w;
+  if (!saved.sym && cd.s) saved.sym = cd.s; if (!saved.post && cd.p) { const k = VP.postKey(cd.p, cd.s); if (k) saved.post = VP.POSTS[k].name; } }
 TXT.forEach(k => { if (saved[k]) $(k).value = saved[k]; });
 if (saved.font) document.querySelectorAll('input[name=font]').forEach(r => r.checked = r.value === saved.font);
 if (saved.post) document.querySelectorAll('input[name=post]').forEach(r => r.checked = r.value === saved.post);
@@ -240,7 +243,8 @@ function collect() {
   o.commits = o.commits ? o.commits.split(/\n+/).map(s => s.trim()).filter(Boolean) : [];
   return o;
 }
-function persist(o) { const s = Object.assign({}, o); s.commits = $("commits").value; put("vp-poster", JSON.stringify(s)); }
+function persist(o) { const s = Object.assign({}, o); s.commits = $("commits").value; put("vp-poster", JSON.stringify(s));
+  const k = VP.postKey(o.post, o.sym); VP.cand.set({ n: o.name, p: k ? VP.POSTS[k].label : o.post, s: o.sym, u: o.union, w: o.ward }); }
 
 // gallery
 function buildGallery() {
