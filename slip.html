@@ -387,6 +387,7 @@ details.more[open]{padding-bottom:10px}
       <p class="err" id="er" role="alert"></p>
       <div class="parts" id="parts" hidden></div>
       <button class="send" type="button" id="go"><i data-i="print"></i> স্লিপ প্রিন্ট করুন / PDF সেভ করুন</button>
+      <p class="stat ok" id="payleft" hidden></p>
       <ol class="psteps">
         <li>লাল বোতামে চাপ দিন — প্রিন্টের পাতা খুলবে।</li>
         <li>উপরে <b>“Save as PDF”</b> বা <b>“PDF হিসেবে সেভ”</b> বেছে নিন।</li>
@@ -405,6 +406,7 @@ details.more[open]{padding-bottom:10px}
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=6"></script>
+<script src="assets/pay.js?v=1"></script>
 <script>
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
@@ -849,22 +851,34 @@ $("go").addEventListener("click", () => {
   const list = rows.filter(r => { const s = num(r.s); return (!fa || r.ar === fa) && (!fg || r.g === fg) && (isNaN(a) || isNaN(s) || s >= a) && (isNaN(b) || isNaN(s) || s <= b); });
   if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
   $("er").textContent = "";
+  const c = payCand();
+  if (VPPAY.on() && !VPPAY.ready(c)) { $("cu").classList.add("missing"); $("cu").scrollIntoView({ behavior: "smooth", block: "center" }); $("er").textContent = "ডাউনলোডের জন্য ইউনিয়নের নাম লিখুন।"; return; }
+  VPPAY.gate(c, () => { showLeft(); runPrint(list, false); });
+});
+function payCand() { return { name: $("cn").value.trim(), post: $("cp").value, union: $("cu").value.trim(), sym: $("cs").value }; }
+function showLeft() {
+  const el = $("payleft"); if (!VPPAY.on()) { el.hidden = true; return; }
+  const n = VPPAY.left(payCand()); el.hidden = false;
+  el.textContent = n ? "এই প্রার্থীর বাকি ডাউনলোড: " + VPPAY.bn(n) + " বার" : "পুরো তালিকা ডাউনলোড করতে একবার টাকা দিতে হবে — একটি স্লিপ প্রিন্ট ফ্রি।";
+}
+["cp", "cs", "cu"].forEach(id => $(id).addEventListener("change", showLeft)); showLeft();
+function runPrint(list, all) {
   const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
   const PART = per * 50;   // 50 pages at a time: fast even on a cheap phone
-  if (list.length > PART && !window.__allAtOnce) {
+  if (list.length > PART && !all) {
     const parts = []; for (let i = 0; i < list.length; i += PART) parts.push([i, Math.min(list.length, i + PART)]);
     $("parts").hidden = false;
     $("parts").innerHTML = '<b>' + bn(list.length) + 'টি স্লিপ — মোবাইলে দ্রুত করতে ভাগে ভাগে প্রিন্ট / PDF করুন:</b><div class="pbtn">' +
       parts.map(([a, b], i) => '<button type="button" class="btn" data-pa="' + a + '" data-pb="' + b + '">অংশ ' + bn(i + 1) + ': ' + bn(a + 1) + '–' + bn(b) + ' <small>(' + bn(Math.ceil((b - a) / per)) + ' পাতা)</small></button>').join("") +
       '</div><button type="button" class="lnk" data-pall="1">না, সব একসাথে (কম্পিউটারে)</button>';
     $("parts").onclick = e => { const b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.pall) { window.__allAtOnce = true; $("go").click(); window.__allAtOnce = false; return; }
+      if (b.dataset.pall) { runPrint(list, true); return; }
       b.classList.add("done"); printList(list.slice(+b.dataset.pa, +b.dataset.pb), per); };
     $("parts").scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
   printList(list, per);
-});
+}
 function printList(list, per) {
   let h = "";
   for (let i = 0; i < list.length; i += per) h += '<div class="pg">' + list.slice(i, i + per).map(r => slipHTML(r)).join("") + "</div>";

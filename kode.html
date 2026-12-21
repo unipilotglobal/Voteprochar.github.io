@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ডাউনলোড কোড বানান — ভোট প্রচার</title>
+<link rel="stylesheet" href="assets/fonts.css?v=13">
+<style>
+body{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;background:#f4f6f5;margin:0;padding:16px;color:#111;font-size:17px}
+main{max-width:460px;margin:0 auto;background:#fff;border-radius:16px;padding:18px;display:grid;gap:12px}
+h1{font-size:22px;margin:0}label{display:grid;gap:4px;font-weight:600}
+input,select{font:inherit;padding:10px;border:2px solid #bbb;border-radius:10px;width:100%;box-sizing:border-box}
+button,.wa{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px;background:#0a7c3e;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.wa{background:#25d366;display:block}
+.code{font-size:30px;font-weight:700;letter-spacing:2px;text-align:center;background:#f1f7f3;border-radius:12px;padding:14px;user-select:all}
+small{color:#555;font-weight:400}
+</style>
+</head>
+<body>
+<main>
+  <h1>ডাউনলোড কোড বানান</h1>
+  <small>শুধু আপনার জন্য — এই পাতার লিংক কাউকে দেবেন না। বিকাশে টাকা এসেছে দেখে তারপর কোড দিন।</small>
+  <label>পদ<select id="p"><option value="চেয়ারম্যান পদপ্রার্থী">চেয়ারম্যান</option><option value="মেম্বার পদপ্রার্থী">সাধারণ সদস্য (মেম্বার)</option><option value="সংরক্ষিত নারী সদস্য পদপ্রার্থী">সংরক্ষিত নারী সদস্য</option></select></label>
+  <label>ইউনিয়ন<input id="u" placeholder="গ্রাহক যা লিখেছেন, যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
+  <label>প্রতীক<select id="s"></select></label>
+  <label>কততম কেনা <small>(একই প্রার্থী আবার কিনলে ২, ৩ …)</small><input id="b" type="number" min="1" max="99" value="1"></label>
+  <label>গ্রাহকের হোয়াটসঅ্যাপ নম্বর <small>(ঐচ্ছিক)</small><input id="w" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+  <button type="button" id="go">কোড বানান</button>
+  <div id="out" hidden><div class="code" id="c"></div><p id="t"></p><a class="wa" id="send" target="_blank" rel="noopener" hidden>হোয়াটসঅ্যাপে কোড পাঠান</a></div>
+</main>
+<script src="assets/symbols.js?v=9"></script>
+<script src="assets/site.js?v=20"></script>
+<script src="assets/pay.js?v=1"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+function fill() {
+  const k = VP.postKey($("p").value);
+  $("s").innerHTML = (k ? VP.POSTS[k].syms : []).map(n => '<option>' + n + '</option>').join("");
+}
+$("p").addEventListener("change", fill); fill();
+$("go").addEventListener("click", () => {
+  const c = { post: $("p").value, union: $("u").value.trim(), sym: $("s").value };
+  if (!VPPAY.ready(c)) { alert("ইউনিয়ন ও প্রতীক দিন।"); return; }
+  const code = VPPAY.make(c, +$("b").value || 1);
+  $("out").hidden = false; $("c").textContent = code;
+  $("t").textContent = "কাজ করবে শুধু: " + c.post + " · " + c.union + " · প্রতীক " + c.sym + " — " + VPPAY.bn(VPPAY.cfg.uses) + " বার ডাউনলোড।";
+  const msg = "ধন্যবাদ! আপনার ভোটার স্লিপ ডাউনলোড কোড: " + code + "\nস্লিপ পাতায় 'প্রিন্ট করুন' চাপলে কোডটি লিখুন। " + VPPAY.bn(VPPAY.cfg.uses) + " বার পুরো তালিকা ডাউনলোড করতে পারবেন।\nপদ, ইউনিয়ন ও প্রতীক যেন এভাবেই থাকে: " + c.post + ", " + c.union + ", " + c.sym;
+  let w = $("w").value.replace(/\D/g, ""); if (w.startsWith("0")) w = "88" + w;
+  $("send").hidden = !w; if (w) $("send").href = "https://wa.me/" + w + "?text=" + encodeURIComponent(msg);
+});
+})();
+</script>
+</body>
+</html>
