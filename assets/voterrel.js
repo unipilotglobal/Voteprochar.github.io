@@ -21,6 +21,21 @@
     return { key: (r.ar || "") + "|" + key, name: name, para: para };
   }
 
+  // gender: the list's own column first, then the father/husband label, then the name
+  var FNAME = /^(?:মোছাঃ|মোছা\.|মোছা|মোসাঃ|মোসাম্মৎ|মোসাম্মাৎ|মোসাম্মত|মিসেস|শ্রীমতী|শ্রীমতি)|(?:বেগম|খাতুন|খানম|আক্তার|আকতার|আখতার|নেছা|নেসা|বিবি|রানী|রাণী|বালা|দাসী|সুলতানা|পারভীন|ইয়াসমিন|জাহান)$/;
+  function isWoman(r) { return r.g ? r.g === "নারী" : (r.fl === "স্বামী" || FNAME.test(String(r.n || "").normalize("NFC").trim())); }
+  function clean(n) { return String(n || "").replace(/^\s*(?:মৃত|মরহুম|মৃতঃ|মৃত্যু)\s*/, "").trim(); }
+  // the family's (or house's) head is always a man: the oldest man on the list,
+  // or, when only women are on it, the husband (or father) written on the oldest woman's entry
+  function head(idx, rows, A) {
+    var by = idx.slice().sort(function (a, b) { return (A[b] || 0) - (A[a] || 0); });
+    var men = by.filter(function (i) { return !isWoman(rows[i]); });
+    var adult = men.filter(function (i) { return A[i] == null || A[i] >= 25; });
+    if (adult.length || men.length) { var i = (adult.length ? adult : men)[0]; return { i: i, name: rows[i].n }; }
+    var w = by.filter(function (i) { return rows[i].fl === "স্বামী"; })[0]; if (w == null) w = by[0];
+    var r = rows[w]; return { i: -1, name: clean(r.f) || r.n, of: w, how: r.fl === "স্বামী" ? "স্বামী" : r.fl === "পিতা" ? "পিতা" : "" };
+  }
+
   function build(rows, age, K) {
     var n = rows.length, A = rows.map(function (r) { return age(r); });
     var rel = rows.map(function () { return { par: [], kids: [], sp: [], sib: [] }; });
@@ -73,9 +88,9 @@
     var hl = Object.keys(houses).map(function (k) { return houses[k]; });
     hl.forEach(function (h) {
       var el = h.list.slice().sort(function (a, b) { return (A[b] || 0) - (A[a] || 0); });
-      h.elder = el[0];
-      var men = el.filter(function (i) { return rows[i].g !== "নারী" && (A[i] || 0) >= 35; });
-      h.head = men.length ? men[0] : el[0];
+      var men = el.filter(function (i) { return !isWoman(rows[i]); });
+      h.elder = men.length ? men[0] : el[0];       // মুরুব্বি: the oldest man, if any man is on the list
+      var hd = head(h.list, rows, A); h.head = hd.i >= 0 ? hd.i : h.elder; h.headName = hd.name; h.headMan = hd.i >= 0;
     });
     var score = rows.map(function (_, i) {
       var l = rel[i], fam = famOf[i] != null ? fams[famOf[i]].length - 1 : 0;
@@ -83,7 +98,8 @@
       return { fam: fam, house: house, kids: l.kids.length, v: fam + house * 0.6 + l.kids.length + ((A[i] || 0) >= 55 ? 1 : 0) };
     });
     hl.sort(function (a, b) { return b.list.length - a.list.length; });
-    return { houses: hl, houseMap: houses, houseOf: hOf, rel: rel, fams: fams, famOf: famOf, score: score, age: A };
+    var famHead = fams.map(function (m) { return head(m, rows, A); });
+    return { houses: hl, houseMap: houses, houseOf: hOf, rel: rel, fams: fams, famOf: famOf, famHead: famHead, score: score, age: A };
   }
-  window.VR = { nn: nn, houseOf: houseOf, build: build };
+  window.VR = { nn: nn, houseOf: houseOf, build: build, head: head, isWoman: isWoman };
 })();

@@ -100,7 +100,7 @@
 .strat li .btn{flex:none;min-height:40px;padding:0 14px}
 .vr.flash{outline:3px solid var(--g)}
 #sheet{display:none}
-@media print{
+@media print{html,body{padding:0!important;margin:0!important;min-height:0!important;background:#fff!important}
   @page{size:A4;margin:10mm}
   body>*:not(#sheet){display:none!important}
   #sheet{display:block!important;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#000}
@@ -110,6 +110,18 @@
   #sheet td,#sheet th{border:1px solid #000;padding:3px 5px;text-align:left}
   #sheet tr{break-inside:avoid}
 }
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:720px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.menu button{display:grid;gap:2px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px;cursor:pointer;font:inherit;color:inherit;min-height:96px;align-content:start}
+.menu button span{font-size:26px;line-height:1}
+.menu button b{font-size:16.5px;line-height:1.25}
+.menu button small{color:var(--mut);font-size:13px;line-height:1.3}
+.menu button:active{background:var(--gl);border-color:var(--g)}
+.box.fold>h3{cursor:pointer}
+.box.fold>h3::after{content:"−";margin-left:auto;font-size:26px;color:var(--g);font-weight:700}
+.box.fold.closed>h3::after{content:"＋"}
+.box.fold.closed>*:not(h3){display:none!important}
+.box.fold.closed>h3{font-size:19px}
 </style>
 </head>
 <body data-page="hisab">
@@ -137,6 +149,18 @@
       <p class="stat" id="st" role="status"></p>
     </div>
 
+    <div class="box" id="menubox" hidden>
+      <h3 style="font-size:20px">কী করতে চান?</h3>
+      <div class="menu">
+        <button type="button" data-go="fambox"><span>🏠</span><b>বাড়ি ধরে ভোটার</b><small>কোন বাড়িতে কতজন, কে প্রধান</small></button>
+        <button type="button" data-go="listbox"><span>🔍</span><b>ভোটার খুঁজে চিহ্ন দিন</b><small>সবুজ · হলুদ · লাল</small></button>
+        <button type="button" data-go="stratbox"><span>📋</span><b>আজ কী করবেন</b><small>কোথায় আগে যাবেন</small></button>
+        <button type="button" data-go="sumbox"><span>🎯</span><b>জিততে কত ভোট</b><small>লক্ষ্য ও অগ্রগতি</small></button>
+        <button type="button" data-go="daybox"><span>🗳️</span><b>ভোটের দিন</b><small>কে ভোট দিলেন</small></button>
+        <button type="button" data-go="sharebox"><span>👥</span><b>কর্মীদের দিন</b><small>তালিকা ভাগ করুন</small></button>
+      </div>
+    </div>
+
     <div class="box" id="sumbox" hidden>
       <h3><i>২</i>আসল ভোটার ও জয়ের লক্ষ্য</h3>
       <div class="kpis" id="kpis"></div>
@@ -153,13 +177,13 @@
       <p class="tiny">“আসল ভোটার” = তালিকার মোট ভোটার থেকে যাঁরা বিদেশে, অন্য জায়গায় থাকেন বা মারা গেছেন, তাঁদের বাদ দিয়ে। কর্মীরা নিচের তালিকায় যত চিহ্ন দেবেন, হিসাব তত সঠিক হবে।</p>
     </div>
 
-    <div class="box" id="areabox" hidden>
+    <div class="box fold closed" id="areabox" hidden>
       <h3><i>৩</i>এলাকাভিত্তিক অগ্রগতি</h3>
       <div class="areas"><table id="areas"></table></div>
       <div class="legend" style="margin-top:8px"><span>🟢 নিশ্চিত সমর্থক</span><span>🟡 ঠিক করেননি</span><span>🔴 অন্যের সমর্থক</span></div>
     </div>
 
-    <div class="box" id="segbox" hidden>
+    <div class="box fold closed" id="segbox" hidden>
       <h3><i>৪</i>কোথায় সমর্থন কম — কাকে কী বলবেন</h3>
       <p class="hint" style="margin-top:0">বয়স, নারী-পুরুষ আর পেশা ধরে হিসাব। “সবুজ” ভাগ = যাঁদের বাড়িতে যাওয়া হয়েছে, তাঁদের মধ্যে কতজন নিশ্চিত সমর্থক।</p>
       <ul class="tips" id="tips"></ul>
@@ -226,7 +250,7 @@
       <button type="button" class="btn light more" id="more" hidden>আরও দেখুন</button>
     </div>
 
-    <div class="box" id="daybox" hidden>
+    <div class="box fold closed" id="daybox" hidden>
       <h3><i>৮</i>ভোটের দিন</h3>
       <p class="hint" style="margin-top:0">কেন্দ্রের বাইরের ক্যাম্পে বসে ক্রমিক নং লিখুন — কে ভোট দিয়ে এলেন চিহ্ন দিন। সবুজ ভোটারদের মধ্যে কে এখনো আসেননি, সাথে সাথে দেখা যাবে।</p>
       <div class="pad">
@@ -240,7 +264,7 @@
       <div class="bulk"><button type="button" class="btn" id="dcall"><i data-i="phone"></i> যে সবুজরা এখনো আসেননি — তালিকা দেখুন</button></div>
     </div>
 
-    <div class="box" id="sharebox" hidden>
+    <div class="box fold closed" id="sharebox" hidden>
       <h3><i>৯</i>কর্মীদের সাথে ভাগ করুন</h3>
       <p class="hint" style="margin-top:0">প্রতিটি পাড়ার কর্মী নিজের মোবাইলে চিহ্ন দেবেন, তারপর ফাইল পাঠাবেন। আপনি ফাইলগুলো “যোগ করুন” দিলে সবার কাজ এক হিসাবে মিলে যাবে — যার চিহ্ন পরে দেওয়া, সেটি থাকবে।</p>
       <div class="two">
@@ -259,7 +283,7 @@
       <p class="stat" id="xst"></p>
     </div>
 
-    <div class="box" id="endbox" hidden>
+    <div class="box fold closed" id="endbox" hidden>
       <h3><i>১০</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
       <ul style="margin:0;padding-left:20px;font-size:17px;display:grid;gap:6px">
         <li>ভোটার তালিকা বা কারো রং-চিহ্ন ফেসবুক বা কোনো গ্রুপে প্রকাশ করবেন না।</li>
@@ -275,11 +299,11 @@
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/site.js?v=15"></script>
-<script src="assets/voterlist.js?v=5"></script>
-<script src="assets/voterrel.js?v=1"></script>
+<script src="assets/voterlist.js?v=6"></script>
+<script src="assets/voterrel.js?v=3"></script>
 <script>
 {
-let rows = [], marks = {}, cand = {}, shown = 40;
+let rows = [], marks = {}, cand = {}, shown = 15;
 const K = r => r.__k || (r.__k = VL.key(r));
 const num = s => parseInt(VL.toEn(s || ""), 10);
 const fmt = n => bn(Math.round(n).toLocaleString("en-IN"));
@@ -310,7 +334,7 @@ async function init() {
 function render() {
   G = null;
   const has = rows.length > 0;
-  ["sumbox","areabox","segbox","stratbox","fambox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
+  ["menubox","sumbox","areabox","segbox","stratbox","fambox","listbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
   $("whobox").hidden = !has;
   $("dropb").textContent = has ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
   VL.fileBox($("vfiles"), rows,
@@ -422,7 +446,7 @@ function rowHTML(r) {
 }
 let cur = [];
 function list(keep) {
-  if (!keep) shown = 40;
+  if (!keep) shown = 15;
   cur = filtered();
   $("cnt").textContent = bn(cur.length) + " জন" + (cur.length > shown ? " — প্রথম " + bn(shown) + " জন দেখানো হচ্ছে" : "");
   $("vlist").innerHTML = cur.length ? cur.slice(0, shown).map(rowHTML).join("") : '<div class="empty">এই বাছাইয়ে কেউ নেই।</div>';
@@ -519,10 +543,10 @@ function famLines(list, gr) {
   const by = {}, solo = [];
   list.forEach(r => { const f = gr.famOf[r.__i]; if (f == null) solo.push(r); else (by[f] = by[f] || []).push(r); });
   const out = Object.values(by).sort((a, b) => b.length - a.length).map(m => {
-    const head = m.slice().sort((a, b) => (age(b) || 0) - (age(a) || 0))[0], hl = gr.rel[head.__i];
+    const hd = VR.head(m.map(r => r.__i), rows, gr.age), head = hd.i >= 0 ? rows[hd.i] : rows[hd.of], hl = gr.rel[head.__i];
     const role = r => {
-      const i = r.__i, F = r.g === "নারী";
-      if (r === head) return "প্রধান";
+      const i = r.__i, F = VR.isWoman(r);
+      if (r === head) return hd.i >= 0 ? "প্রধান" : (head.fl === "স্বামী" ? "স্ত্রী" : "");
       if (hl.sp.includes(i)) return F ? "স্ত্রী" : "স্বামী";
       if (hl.kids.includes(i)) return F ? "মেয়ে" : "ছেলে";
       if (hl.par.includes(i)) return F ? "মা" : "বাবা";
@@ -539,14 +563,14 @@ function famLines(list, gr) {
 }
 function bar(o) { const w = x => o.real ? x * 100 / o.real : 0; return '<div class="bar2" role="img" aria-label="সবুজ ' + bn(o.g) + ', হলুদ ' + bn(o.y) + ', লাল ' + bn(o.r) + '"><i style="width:' + w(o.g) + '%;background:#1f9d55"></i><i style="width:' + w(o.y) + '%;background:#f2b632"></i><i style="width:' + w(o.r) + '%;background:#e8243a"></i></div>'; }
 const markBtns = (attr, val) => '<div class="vb" role="group" aria-label="সবাইকে চিহ্ন দিন"><button type="button" data-' + attr + '="g" data-id="' + esc(val) + '">🟢 সবাই সবুজ</button><button type="button" data-' + attr + '="y" data-id="' + esc(val) + '">🟡 সবাই হলুদ</button><button type="button" data-' + attr + '="r" data-id="' + esc(val) + '">🔴 সবাই লাল</button>';
-let fshown = 20;
+let fshown = 6;
 function passes(o, key) {
   const fl = $("ffl").value;
   return fl === "all" || (fl === "left" && o.u === o.real && o.real > 0) || (fl === "meet" && key && !hm(key).met && o.real > 0) || (fl === "swing" && isSwing(o)) || (fl === "y" && o.y > 0);
 }
 function fams(keep) {
   if (!rows.length) return;
-  if (!keep) fshown = 20;
+  if (!keep) fshown = 6;
   const gr = graph(), fa = $("ffa").value, fv = $("fv").value, q = VR.nn($("ffq").value);
   $("ffl").querySelector('[value=meet]').disabled = fv !== "house";
   if (fv !== "house" && $("ffl").value === "meet") $("ffl").value = "left";
@@ -560,7 +584,7 @@ function fams(keep) {
       const hmk = hm(h.key), elder = rows[h.elder], head = rows[h.head];
       return '<div class="fam" data-h="' + esc(h.key) + '"><div class="fh"><b>🏠 ' + esc(h.name) + '</b><span>' + bn(o.real) + ' ভোট</span></div>' +
         '<div class="meta">' + [h.para, h.ar, o.men && "পুরুষ " + bn(o.men), o.women && "নারী " + bn(o.women), o.young && "<b>নতুন ভোটার " + bn(o.young) + "</b>", o.away && "এলাকায় নেই " + bn(o.away), hmk.met && "<b>✓ বৈঠক হয়েছে " + ago(hmk.met) + "</b>", hmk.w && "কর্মী: " + esc(hmk.w)].filter(Boolean).map(x => '<span>' + x + '</span>').join("") + '</div>' + bar(o) +
-        '<div class="who2">মুরুব্বি: ' + jb(elder) + (head !== elder ? ' · বাড়ির প্রধান: ' + jb(head) : '') + '</div>' +
+        '<div class="who2">' + (h.headMan ? 'বাড়ির প্রধান: ' + jb(head) + (elder !== head ? ' · মুরুব্বি: ' + jb(elder) : '') : 'বাড়ির প্রধান: <b>' + esc(h.headName) + '</b> <small style="color:var(--mut)">(পুরুষদের তালিকা দিলে আরও ঠিক হবে)</small>') + '</div>' +
         '<div class="hl">' + famLines(m, gr) + '</div>' + markBtns("ha", h.key) +
         '<button type="button" class="cm" data-hm="' + esc(h.key) + '" aria-pressed="' + (hmk.met ? "true" : "false") + '">' + (hmk.met ? "✓ বৈঠক হয়েছে" : "বৈঠক হয়েছে?") + '</button>' +
         '<input type="text" list="wlist" data-hw="' + esc(h.key) + '" value="' + esc(hmk.w || "") + '" placeholder="কর্মী" aria-label="এই বাড়ির দায়িত্বে কর্মী"></div></div>';
@@ -573,8 +597,8 @@ function fams(keep) {
       .map(m => ({ m, o: hstat(m) })).filter(x => passes(x.o) && (!q || x.m.some(r => VR.nn(r.n).includes(q)))).sort((a, b) => b.m.length - a.m.length);
     votes = list.reduce((a, x) => a + x.o.real, 0);
     cards = list.slice(0, fshown).map(({ m, o }) => {
-      const head = m.slice().sort((a, b) => (age(b) || 0) - (age(a) || 0))[0], hk = gr.houseOf[head.__i];
-      return '<div class="fam" data-f="' + esc(K(head)) + '"><div class="fh"><b>👪 ' + esc(head.n) + '-এর পরিবার</b><span>' + bn(o.real) + ' ভোট</span></div>' +
+      const hd = VR.head(m.map(r => r.__i), rows, gr.age), head = hd.i >= 0 ? rows[hd.i] : rows[hd.of], hk = gr.houseOf[head.__i];
+      return '<div class="fam" data-f="' + esc(K(head)) + '"><div class="fh"><b>👪 ' + esc(hd.name) + '-এর পরিবার</b><span>' + bn(o.real) + ' ভোট</span></div>' +
         '<div class="meta">' + [hk && "🏠 " + esc(gr.houseMap[hk].name), head.ar, o.young && "<b>নতুন ভোটার " + bn(o.young) + "</b>", o.away && "এলাকায় নেই " + bn(o.away)].filter(Boolean).map(x => '<span>' + x + '</span>').join("") + '</div>' + bar(o) +
         '<div class="hl">' + famLines(m, gr) + '</div>' + markBtns("fa", K(head)) + '</div></div>';
     });
@@ -607,7 +631,7 @@ $("fams").addEventListener("click", e => {
 $("fams").addEventListener("change", e => { const i = e.target.closest("[data-hw]"); if (i) { setH(i.dataset.hw, { w: i.value.trim() }); workers(); } });
 ["fv","ffa","ffl"].forEach(id => $(id).addEventListener("change", () => fams()));
 $("ffq").addEventListener("input", () => fams());
-$("fmore").addEventListener("click", () => { fshown += 30; fams(true); });
+$("fmore").addEventListener("click", () => { fshown += 10; fams(true); });
 
 // jump from any name to that voter in the list
 document.addEventListener("click", e => {
@@ -623,7 +647,7 @@ function relHTML(r) {
   const gr = graph(); if (r.__i == null || !gr.rel[r.__i]) return "";
   const l = gr.rel[r.__i], hk = gr.houseOf[r.__i], out = [];
   const names = ix => ix.map(i => dot(rows[i]) + jb(rows[i])).join(" ");
-  if (hk) { const h = gr.houseMap[hk]; out.push('<div><em>বাড়ি:</em><span>🏠 ' + esc(h.name) + ' — ' + bn(h.list.length) + ' জন ভোটার' + (h.elder !== r.__i ? ', মুরুব্বি ' + jb(rows[h.elder]) : ' (ইনিই মুরুব্বি)') + '</span></div>'); }
+  if (hk) { const h = gr.houseMap[hk]; out.push('<div><em>বাড়ি:</em><span>🏠 ' + esc(h.name) + ' — ' + bn(h.list.length) + ' জন ভোটার' + (!(h.headMan && h.head === r.__i) ? ', প্রধান ' + (h.headMan ? jb(rows[h.head]) : esc(h.headName)) : ' (ইনিই প্রধান)') + '</span></div>'); }
   if (l.par.length) out.push('<div><em>বাবা-মা:</em>' + names(l.par) + '</div>');
   if (l.sp.length) out.push('<div><em>স্বামী/স্ত্রী:</em>' + names(l.sp) + '</div>');
   if (l.kids.length) out.push('<div><em>সন্তান:</em>' + names(l.kids) + '</div>');
@@ -672,7 +696,7 @@ $("fprint").addEventListener("click", () => {
   if (!hs.length) { $("fcnt").textContent = "এই বাছাইয়ে কোনো বাড়ি নেই।"; return; }
   const byPara = {}; hs.forEach(x => (byPara[x.h.para || x.h.ar || "—"] = byPara[x.h.para || x.h.ar || "—"] || []).push(x));
   $("sheet").innerHTML = '<h2>বাড়ি ধরে হাঁটার তালিকা' + (cand.n ? " · " + esc(cand.n) : "") + (fa ? " · " + esc(fa) : "") + '</h2>' +
-    Object.entries(byPara).map(([p, list]) => '<h3>' + esc(p) + '</h3>' + list.map(({ h, m }) => '<h3 style="font-size:11pt;margin:6px 0 2px">🏠 ' + esc(h.name) + ' — ' + bn(m.length) + ' জন · মুরুব্বি: ' + esc(rows[h.elder].n) + '</h3><table><tr><th>ক্রমিক</th><th>নাম</th><th>পিতা/স্বামী</th><th>বয়স</th><th>নারী/পুরুষ</th><th>দেখা হয়েছে</th><th>সবুজ / হলুদ / লাল</th></tr>' +
+    Object.entries(byPara).map(([p, list]) => '<h3>' + esc(p) + '</h3>' + list.map(({ h, m }) => '<h3 style="font-size:11pt;margin:6px 0 2px">🏠 ' + esc(h.name) + ' — ' + bn(m.length) + ' জন · প্রধান: ' + esc(h.headName) + '</h3><table><tr><th>ক্রমিক</th><th>নাম</th><th>পিতা/স্বামী</th><th>বয়স</th><th>নারী/পুরুষ</th><th>দেখা হয়েছে</th><th>সবুজ / হলুদ / লাল</th></tr>' +
       m.map(r => '<tr><td>' + esc(bn(r.s || "")) + '</td><td>' + esc(r.n) + '</td><td>' + esc(r.f || "") + '</td><td>' + (age(r) != null ? bn(age(r)) : "") + '</td><td>' + esc(r.g || "") + '</td><td>☐</td><td>☐ ☐ ☐</td></tr>').join("") + '</table>').join("")).join("") +
     '<p style="font-size:9pt;margin-top:8px">দলের ভেতরের কাজের জন্য — প্রকাশ করবেন না। কাজ শেষে নষ্ট করে ফেলুন।</p>';
   setTimeout(() => window.print(), 200);
@@ -709,7 +733,7 @@ $("dcall").addEventListener("click", () => { $("fl").value = "gnv"; $("fa").valu
 $("q").addEventListener("input", () => list());
 $("fa").addEventListener("change", () => list());
 $("fl").addEventListener("change", () => list());
-$("more").addEventListener("click", () => { shown += 60; list(true); });
+$("more").addEventListener("click", () => { shown += 30; list(true); });
 $("nc").addEventListener("input", summary);
 document.querySelectorAll('input[name="to"]').forEach(x => x.addEventListener("change", summary));
 
@@ -785,6 +809,16 @@ $("wipe").addEventListener("click", async () => {
 });
 init();
 }
+
+// ---- simple menu and folding sections (less-used parts stay closed until tapped) ----
+document.querySelectorAll(".box.fold>h3").forEach(h => {
+  h.setAttribute("role", "button"); h.tabIndex = 0;
+  const go = () => { h.parentNode.classList.toggle("closed"); };
+  h.addEventListener("click", go); h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+});
+document.querySelectorAll("#menubox [data-go]").forEach(b => b.addEventListener("click", () => {
+  const box = $(b.dataset.go); box.classList.remove("closed"); box.scrollIntoView({ behavior: "smooth", block: "start" });
+}));
 </script>
 </body>
 </html>

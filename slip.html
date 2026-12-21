@@ -50,7 +50,7 @@
 .slip.mn{width:3.6in;height:1.5in;font-size:8.3pt;padding:.06in .08in}
 .slip .h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #000;padding-bottom:2px;font-weight:700}
 .slip .h span:last-child{border:1.5px solid #000;border-radius:4px;padding:0 5px}
-.slip .b{padding-top:3px;overflow:hidden;min-width:0}
+.slip .b{padding-top:3px;overflow:hidden;min-width:0;min-height:0}
 .slip .b .i{overflow:hidden;min-width:0}
 .slip .b .i div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slip .b b{font-weight:700}
@@ -91,7 +91,22 @@
 .slip.mn.sc-big .nb{min-width:.7in}
 .slip.mn.sc-big .nb strong{font-size:2em}
 /* design picker thumbnails */
-.designs{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.designs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:720px){.designs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.designs label>span{padding:8px}
+.designs .th{width:100%!important;max-width:151px}
+details.more{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
+details.more>summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--gd);list-style:none}
+details.more>summary::before{content:"＋ ";font-weight:700}
+details.more[open]>summary::before{content:"－ "}
+details.more>*:not(summary){margin-left:12px;margin-right:12px}
+details.more[open]{padding-bottom:10px}
+.pickf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;cursor:pointer}
+.pickf input{position:absolute;opacity:0;width:1px;height:1px}
+.pickf em{font-style:normal;color:var(--g);font-weight:600}
+.psteps{margin:10px 0 0;padding-left:22px;font-size:15px;line-height:1.6}
+.psteps li{margin:2px 0}
+.missing{outline:3px solid #e8243a!important;outline-offset:2px}
 .designs .th{width:151px;height:91px;overflow:hidden;margin-top:6px;border-radius:4px;background:#fff;pointer-events:none}
 .designs .th .slip{transform:scale(.45);transform-origin:0 0}
 .designs label>span>small{color:var(--mut);font-size:13px}
@@ -190,7 +205,8 @@
 .sd-banner .pp{grid-column:1/-1;border-top:1px solid #000;padding:0 6px}
 #sheet{display:none}
 @media print{
-  @page{size:A4;margin:8mm}
+  @page{size:A4;margin:5mm}
+  html,body{padding:0!important;margin:0!important;min-height:0!important;background:#fff!important}
   body>*:not(#sheet){display:none!important}
   #sheet{display:block!important}
   #sheet .pg{display:grid;grid-template-columns:repeat(2,max-content);gap:0;justify-content:center;break-after:page}
@@ -210,34 +226,8 @@
 
   <div class="form" style="margin-top:16px">
     <div class="box">
-      <h3><i>১</i>প্রার্থীর তথ্য</h3>
-      <div class="two">
-        <label class="f">প্রার্থীর নাম <span class="req">*</span><input type="text" id="cn" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
-        <label class="f">পদ<input type="text" id="cp" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী"></label>
-        <label class="f">ইউনিয়ন<input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
-        <label class="f">প্রতীক (মার্কা) <span class="req">*</span><input type="text" id="cs" placeholder="যেমন: টেবিল ঘড়ি" list="symlist"><datalist id="symlist"></datalist></label>
-        <label class="f">ভোটের তারিখ<input type="text" id="cd" value="২১ জানুয়ারি ২০২৭"></label>
-        <label class="f">উপরের ছোট লেখা <small>(ইচ্ছা হলে)</small><input type="text" id="ct" placeholder="যেমন: বিসমিল্লাহির রাহমানির রাহিম"></label>
-        <label class="f">স্লোগান <small>(নতুন নকশাগুলোতে)</small><input type="text" id="cl" value="আপনার মূল্যবান ভোট দিয়ে সেবা করার সুযোগ দিন"></label>
-        <label class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে — সাদা-কালো ছাপা হবে)</small><input type="file" id="cph" accept="image/*"></label>
-        <label class="f">প্রতীকের আসল ছবি <small>(রিটার্নিং অফিসারের দেওয়া — প্রতীক পাতায় একবার দিলে এখানে নিজে বসে যায়)</small><input type="file" id="ci" accept="image/*"></label>
-      </div>
-    </div>
-
-    <div class="box">
-      <h3><i>২</i>ছাপাখানার তথ্য <small>(নিয়মে বাধ্যতামূলক)</small></h3>
-      <p class="hint">আচরণবিধি অনুযায়ী ভোটার স্লিপে ছাপাখানার নাম, ঠিকানা, নম্বর ও ছাপার তারিখ থাকতে হয়। স্লিপ সর্বোচ্চ ৫×৩ ইঞ্চি, আর ভোটকেন্দ্রের ৪০০ গজের মধ্যে বিতরণ করা যাবে না।</p>
-      <div class="two">
-        <label class="f">ছাপাখানার নাম <span class="req">*</span><input type="text" id="pn" placeholder="যেমন: মা প্রিন্টার্স"></label>
-        <label class="f">ঠিকানা <span class="req">*</span><input type="text" id="pa" placeholder="যেমন: বাজার রোড, চান্দিনা"></label>
-        <label class="f">মোবাইল নম্বর <span class="req">*</span><input type="text" id="pm" inputmode="tel"></label>
-        <label class="f">ছাপার তারিখ<input type="text" id="pd"></label>
-      </div>
-    </div>
-
-    <div class="box">
-      <h3><i>৩</i>ভোটার তালিকা দিন</h3>
-      <p class="hint" style="margin-top:0"><b>সবচেয়ে নির্ভুল:</b> নির্বাচন অফিস থেকে পাওয়া <b>ইসির PDF ফাইলটি সরাসরি দিন</b> (একসাথে কয়েকটি এলাকার ফাইল দেওয়া যায়)। পুরোনো বিজয়/সুতন্নী ফন্টের PDF-ও নিজে থেকে ঠিক হয়ে যায়। তালিকার ছবি থেকে পড়লে কিছু নাম ভুল হতে পারে — মিলিয়ে নিন।</p>
+      <h3><i>১</i>ভোটার তালিকা দিন</h3>
+      <p class="hint" style="margin-top:0">নির্বাচন অফিস থেকে পাওয়া <b>ইসির PDF ফাইলটি</b> দিন — সবচেয়ে নির্ভুল।</p>
       <label class="drop" id="drop">
         <span style="font-size:40px"><i data-i="folder"></i></span>
         <b id="dropb">এখানে চাপ দিয়ে ফাইল বেছে নিন</b>
@@ -245,11 +235,13 @@
         <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
       </label>
       <div class="vfiles" id="vfiles" hidden></div>
+      <details class="more"><summary>PDF নেই? অন্যভাবে তালিকা দিন</summary>
       <div class="or">
         <button type="button" class="btn light" id="bpaste"><i data-i="copy"></i> লেখা পেস্ট করুন</button>
         <button type="button" class="btn light" id="bman"><i data-i="pen"></i> হাতে লিখে যোগ করুন</button>
         <button type="button" class="btn light" id="bsample"><i data-i="download"></i> নমুনা Excel ফাইল</button>
       </div>
+      <p class="hint">তালিকার ছবি দিলেও চলে (উপরের বাক্সে) — তবে ছবি থেকে কিছু নাম ভুল পড়া হতে পারে, মিলিয়ে নিন।</p>
       <div id="pastebox" hidden>
         <label class="f">Excel থেকে কপি করা সারি, অথবা PDF থেকে কপি করা লেখা এখানে পেস্ট করুন
           <textarea id="paste" rows="6" placeholder="ক্রমিক	নাম	পিতা/স্বামী	ভোটার নং	ঠিকানা
@@ -265,6 +257,7 @@
         <label class="f">ভোটকেন্দ্র<input type="text" id="m6"></label>
         <button type="button" class="btn" id="badd">+ যোগ করুন</button>
       </div>
+      </details>
       <p class="stat" id="st" role="status"></p>
       <ul class="vchk" id="chk"></ul>
       <div id="mapw" hidden>
@@ -276,20 +269,41 @@
     </div>
 
     <div class="box">
-      <h3><i>৪</i>QR কোড <small>(ভোটার স্ক্যান করে আপনার প্রতিশ্রুতি দেখবেন)</small></h3>
-      <fieldset><div class="chips">
-        <label><input type="radio" name="qm" value="commit" checked><span><i data-i="handshake"></i> আমার প্রতিশ্রুতি পাতা</span></label>
-        <label><input type="radio" name="qm" value="link"><span><i data-i="share"></i> ফেসবুক / ভিডিও লিংক</span></label>
-        <label><input type="radio" name="qm" value="none"><span>QR চাই না</span></label>
-      </div></fieldset>
-      <div id="qcommit"><p class="hint" id="qch" style="margin:0"></p><a class="btn light" href="tools.html#commit" style="margin-top:8px"><i data-i="handshake"></i> প্রতিশ্রুতি পাতা বানান / বদলান</a></div>
-      <label class="f" id="qlinkw" hidden>লিংক<input type="text" id="qlink" placeholder="https://facebook.com/..."></label>
-      <p class="stat" id="qst"></p>
+      <h3><i>২</i>প্রার্থীর তথ্য</h3>
+      <div class="two">
+        <label class="f">প্রার্থীর নাম <span class="req">*</span><input type="text" id="cn" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
+        <label class="f">পদ<input type="text" id="cp" placeholder="যেমন: চেয়ারম্যান পদপ্রার্থী"></label>
+        <label class="f">ইউনিয়ন<input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
+        <label class="f">প্রতীক (মার্কা) <span class="req">*</span><input type="text" id="cs" placeholder="যেমন: টেবিল ঘড়ি" list="symlist"><datalist id="symlist"></datalist></label>
+        <div class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে)</small><label class="pickf"><input type="file" id="cph" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cphs"></em></label></div>
+      </div>
+      <details class="more"><summary>আরও (ইচ্ছা হলে): ভোটের তারিখ, স্লোগান, প্রতীকের ছবি</summary><div class="two">
+        <label class="f">ভোটের তারিখ<input type="text" id="cd" value="২১ জানুয়ারি ২০২৭"></label>
+        <label class="f">উপরের ছোট লেখা<input type="text" id="ct" placeholder="যেমন: বিসমিল্লাহির রাহমানির রাহিম"></label>
+        <label class="f">স্লোগান<input type="text" id="cl" value="আপনার মূল্যবান ভোট দিয়ে সেবা করার সুযোগ দিন"></label>
+        <div class="f">প্রতীকের আসল ছবি <small>(রিটার্নিং অফিসারের দেওয়া)</small><label class="pickf"><input type="file" id="ci" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cis"></em></label></div>
+      </div></details>
     </div>
 
     <div class="box">
-      <h3><i>৫</i>নকশা বেছে নিন</h3>
+      <h3><i>৩</i>ছাপাখানার তথ্য <small>(নিয়মে বাধ্যতামূলক)</small></h3>
+      <p class="hint">আচরণবিধি অনুযায়ী ভোটার স্লিপে ছাপাখানার নাম, ঠিকানা, নম্বর ও ছাপার তারিখ থাকতে হয়। স্লিপ সর্বোচ্চ ৫×৩ ইঞ্চি, আর ভোটকেন্দ্রের ৪০০ গজের মধ্যে বিতরণ করা যাবে না।</p>
+      <div class="two">
+        <label class="f">ছাপাখানার নাম <span class="req">*</span><input type="text" id="pn" placeholder="যেমন: মা প্রিন্টার্স"></label>
+        <label class="f">ঠিকানা <span class="req">*</span><input type="text" id="pa" placeholder="যেমন: বাজার রোড, চান্দিনা"></label>
+        <label class="f">মোবাইল নম্বর <span class="req">*</span><input type="text" id="pm" inputmode="tel"></label>
+        <label class="f">ছাপার তারিখ<input type="text" id="pd"></label>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3><i>৪</i>নকশা বেছে নিন</h3>
       <fieldset><legend>স্লিপের নকশা <small>(আপনার ছবি, নাম ও প্রতীক দিয়ে দেখানো হচ্ছে)</small></legend><div class="designs" id="dsx"></div></fieldset>
+      <div class="two">
+        <label class="f">ওয়ার্ড নং <small>(তালিকায় না থাকলে)</small><input type="text" id="ow" placeholder="যেমন: ৯"></label>
+        <label class="f">ভোটকেন্দ্র <small>(তালিকায় না থাকলে)</small><input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
+      </div>
+      <details class="more"><summary>আরও অপশন: স্লিপের মাপ, কোন তথ্য থাকবে, QR কোড</summary>
       <fieldset><legend>স্লিপের মাপ</legend><div class="chips">
         <label><input type="radio" name="sz" value="sm" checked><span>৩.৫×২.১ ইঞ্চি — এক পাতায় ১০টি</span></label>
         <label><input type="radio" name="sz" value="lg"><span>৩.৭৫×২.৬ ইঞ্চি — এক পাতায় ৮টি</span></label>
@@ -304,16 +318,24 @@
         <label><input type="checkbox" name="sh" value="a" checked><span>ঠিকানা</span></label>
         <label><input type="checkbox" name="sh" value="ar" checked><span>ভোটার এলাকা</span></label>
       </div></fieldset>
-      <div class="two">
-        <label class="f">ওয়ার্ড নং <small>(তালিকায় না থাকলে)</small><input type="text" id="ow" placeholder="যেমন: ৯"></label>
-        <label class="f">ভোটকেন্দ্র <small>(তালিকায় না থাকলে)</small><input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
-      </div>
+      <fieldset><legend>QR কোড <small>(ভোটার স্ক্যান করে আপনার প্রতিশ্রুতি দেখবেন)</small></legend>
+      <fieldset><div class="chips">
+        <label><input type="radio" name="qm" value="commit" checked><span><i data-i="handshake"></i> আমার প্রতিশ্রুতি পাতা</span></label>
+        <label><input type="radio" name="qm" value="link"><span><i data-i="share"></i> ফেসবুক / ভিডিও লিংক</span></label>
+        <label><input type="radio" name="qm" value="none"><span>QR চাই না</span></label>
+      </div></fieldset>
+      <div id="qcommit"><p class="hint" id="qch" style="margin:0"></p><a class="btn light" href="tools.html#commit" style="margin-top:8px"><i data-i="handshake"></i> প্রতিশ্রুতি পাতা বানান / বদলান</a></div>
+      <label class="f" id="qlinkw" hidden>লিংক<input type="text" id="qlink" placeholder="https://facebook.com/..."></label>
+      <p class="stat" id="qst"></p>
+</fieldset>
+      </details>
+      <p class="hint" id="dropnote" hidden style="margin:0 0 6px;color:#9a5b00"></p>
       <p class="hint" style="margin:0">নমুনা:</p>
       <div id="pv"></div>
     </div>
 
     <div class="box">
-      <h3><i>৬</i>একজন ভোটার খুঁজুন <small>(নাম, পিতা/মাতার নাম, ক্রমিক বা ভোটার নং)</small></h3>
+      <h3><i>৫</i>একজন ভোটার খুঁজুন <small>(নাম, পিতা/মাতার নাম, ক্রমিক বা ভোটার নং)</small></h3>
       <div class="find">
         <input type="search" id="q" placeholder="যেমন: করিম, বা ১২৩" autocomplete="off" aria-describedby="qn">
         <p class="hint" id="qn" style="margin:0">আগে উপরে তালিকা দিন।</p>
@@ -328,16 +350,23 @@
     </div>
 
     <div class="box">
-      <h3><i>৭</i>সব স্লিপ প্রিন্ট করুন</h3>
+      <h3><i>৬</i>সব স্লিপ প্রিন্ট করুন</h3>
+      <p class="hint" style="margin-top:0" id="prtsum"></p>
+      <details class="more"><summary>সব না, কিছু স্লিপ প্রিন্ট করতে চাইলে (এলাকা, নারী/পুরুষ, নম্বর)</summary>
       <div class="two">
         <label class="f">ভোটার এলাকা<select class="sel" id="fa"><option value="">সব এলাকা</option></select></label>
         <label class="f">নারী / পুরুষ<select class="sel" id="fg"><option value="">সবাই</option><option>পুরুষ</option><option>নারী</option></select></label>
         <label class="f">কোন নম্বর থেকে<input type="text" id="r1" inputmode="numeric" placeholder="প্রথম থেকে"></label>
         <label class="f">কোন নম্বর পর্যন্ত<input type="text" id="r2" inputmode="numeric" placeholder="শেষ পর্যন্ত"></label>
-      </div>
+      </div></details>
       <p class="err" id="er" role="alert"></p>
       <button class="send" type="button" id="go"><i data-i="print"></i> স্লিপ প্রিন্ট করুন / PDF সেভ করুন</button>
-      <p class="tiny">প্রিন্টের পাতায় “Save as PDF” বেছে নিলে ফাইল হিসেবে সেভ হবে — দোকানে নিয়ে ছাপাতে পারবেন। মোবাইলে প্রিন্টের জন্য Chrome-এ মেনু ⋮ → শেয়ার → প্রিন্ট।</p>
+      <ol class="psteps">
+        <li>লাল বোতামে চাপ দিন — প্রিন্টের পাতা খুলবে।</li>
+        <li>উপরে <b>“Save as PDF”</b> বা <b>“PDF হিসেবে সেভ”</b> বেছে নিন।</li>
+        <li><b>Paper size</b>-এ <b>A4</b> বেছে নিন।</li>
+        <li><b>Save / ডাউনলোড</b> চাপুন। ফাইলটি দোকানে দিয়ে ছাপান, অথবা প্রিন্টার থাকলে সরাসরি ছাপান।</li>
+      </ol>
     </div>
   </div>
 
@@ -349,7 +378,7 @@
 <script src="assets/site.js?v=15"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
-<script src="assets/voterlist.js?v=5"></script>
+<script src="assets/voterlist.js?v=6"></script>
 <script>
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
@@ -519,6 +548,17 @@ const DESIGNS = [
   ["banner", "ব্যানার", "উপরে কালো পট্টি, পাশে প্রতীক"]
 ];
 const NEWD = ["poster", "table", "split", "ticket", "banner"];
+// a slip has room for only so many lines: keep the most useful ones (in their normal order)
+const PRI = ["নাম", "পিতা/স্বামী", "কেন্দ্র", "ভোটের তারিখ", "ভোটার নং", "ওয়ার্ড", "ঠিকানা", "মাতা", "এলাকা", "জন্ম তারিখ", "পেশা"];
+let dropped = [];
+function keep(info, max) {
+  if (info.length <= max) return info;
+  const pr = x => { const i = PRI.indexOf(x[0]); return i < 0 ? 99 : i; };
+  const on = new Set(info.slice().sort((a, b) => pr(a) - pr(b)).slice(0, max));
+  info.forEach(x => { if (!on.has(x) && !dropped.includes(x[0])) dropped.push(x[0]); });
+  return info.filter(x => on.has(x));
+}
+const ROOM = { classic: { sm: 7, lg: 9, mn: 3 }, card: { sm: 6, lg: 8, mn: 3 }, big: { sm: 6, lg: 8, mn: 4 } };
 function slipHTML(r, dsOver, szOver) {
   const sh = picks("sh").split(", "), ds = dsOver || pick("ds");
   let sz = szOver || pick("sz"); if (sz === "mn" && NEWD.includes(ds)) sz = "sm";   // new designs need the normal size
@@ -535,7 +575,7 @@ function slipHTML(r, dsOver, szOver) {
   const printer = 'মুদ্রণে: ' + esc([$("pn").value.trim(), $("pa").value.trim(), $("pm").value.trim() && bn($("pm").value.trim())].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value);
   const qr = qrImg ? '<div class="q"><img alt="" src="' + qrImg + '">স্ক্যান করুন</div>' : '';
   if (NEWD.includes(ds)) return newSlip(ds, sz, r, s, info, sym, sImg, printer);
-  if (mini) info = info.filter(x => ["নাম","পিতা/স্বামী","কেন্দ্র","ভোটের তারিখ","এলাকা"].includes(x[0])).slice(0, ds === "big" ? 4 : 3);
+  info = keep(info, (ROOM[ds] || ROOM.classic)[sz] || 7);
   const cls = "slip " + (sz === "lg" ? "lg " : mini ? "mn " : "") + (ds === "card" ? "sc-card" : ds === "big" ? "sc-big" : "");
   const who = esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (($("cp").value.trim() || $("cu").value.trim()) && !mini ? ', ' + esc([$("cp").value.trim(), $("cu").value.trim()].filter(Boolean).join(", ")) : '');
   return '<div class="' + cls + '">' +
@@ -560,7 +600,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
   const cls = "slip sd sd-" + ds + (sz === "lg" ? " lg" : "");
   const rest = info.filter(x => x[0] !== "নাম");
   if (ds === "poster") {
-    const lines = [["ক্রমিক নং", sn ? bn(s || "—") : "—"]].concat(info).slice(0, sz === "lg" ? 10 : 8);
+    const lines = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info, sz === "lg" ? 9 : 7));
     return '<div class="' + cls + '">' +
       '<div class="tp">' + (top ? '<small>' + top + '</small>' : '') + elec + '</div>' +
       '<div class="phw">' + ph() + '</div>' +
@@ -570,7 +610,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
       '<div class="ft bk pp"><span class="one">' + printer + '</span><span>স্লিপটি সাথে রাখুন</span></div></div>';
   }
   if (ds === "table") {
-    const tb = [["ক্রমিক নং", bn(s || "—")]].concat(info).slice(0, sz === "lg" ? 8 : 6);
+    const tb = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info, sz === "lg" ? 7 : 5));
     return '<div class="' + cls + '">' + ph() +
       '<div class="hd">' + (top ? '<div class="t1 one">' + top + '</div>' : '') + '<div class="t2 one">' + elec + '</div><div class="po one">' + post + '</div></div>' + sy() +
       '<div class="nm bk one">' + name + '-কে</div>' +
@@ -581,7 +621,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
   }
   if (ds === "split") {
     const cen = info.find(x => x[0] === "কেন্দ্র");
-    const lines = [["ক্রমিক", bn(s || "—")]].concat(info.filter(x => x[0] !== "কেন্দ্র")).slice(0, sz === "lg" ? 9 : 7);
+    const lines = [["ক্রমিক", bn(s || "—")]].concat(keep(info.filter(x => x[0] !== "কেন্দ্র"), sz === "lg" ? 8 : 6));
     return '<div class="' + cls + '"><div class="l">' +
       '<div class="t1 one">' + (top || elec) + '</div><div class="po one">' + post + '</div>' +
       ph() + sy() + '<div class="nm bk one">' + name + '-কে</div><div class="vd one">' + esc(sym) + ' মার্কায় ভোট দিন</div></div>' +
@@ -590,7 +630,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
       '<div class="pp">' + printer + '</div></div>';
   }
   if (ds === "ticket") {
-    const lines = info.slice(0, sz === "lg" ? 8 : 6);
+    const lines = keep(info, sz === "lg" ? 8 : 6);
     return '<div class="' + cls + '"><span class="sc" aria-hidden="true">✂</span>' +
       '<div class="hh">' + sy() + '<div style="min-width:0"><b class="one">' + esc(sym) + ' মার্কায় ভোট দিন</b><i class="one" style="display:block">' + name + ' · ' + post + '</i></div></div>' +
       '<div class="ii">' + lines.map(x => dl(x[0], x[1])).join("") + '</div>' +
@@ -599,20 +639,42 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
       '<div class="st"><div class="t bk">ভোটার স্লিপ</div><div><small>ক্রমিক নং</small><br><strong>' + sn + '</strong></div>' + (qq || ph()) + '<small>কেন্দ্রে দেখান</small></div></div>';
   }
   // banner
-  const lines = [["ক্রমিক নং", bn(s || "—")]].concat(info).slice(0, sz === "lg" ? 9 : 7);
+  const lines = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info, sz === "lg" ? 8 : 6));
   return '<div class="' + cls + '"><div class="bn bk"><b>' + name + '-কে</b><i>' + post + '</i></div>' +
     '<div class="ii">' + lines.map(x => dl(x[0], x[1])).join("") + (slogan ? '<div class="sl one">' + slogan + '</div>' : '') + '</div>' +
     '<div class="rc' + (qq ? ' hq' : '') + '">' + ph() + sy() + '<b>' + esc(sym) + '<br>মার্কায় ভোট দিন</b>' + qq + '</div>' +
     '<div class="pp">' + printer + '</div></div>';
+}
+// Make every slip's text fit inside its fixed box: shrink the font step by step (read all, then write all, so it stays quick).
+function over(el) {
+  if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) return true;
+  for (const x of el.querySelectorAll(".b,.i,.ii,.ln,.tb,.r,.l,.hd")) if (x.scrollHeight > x.clientHeight + 1) return true;
+  return false;
+}
+function fitSlips(root) {
+  let list = [...root.querySelectorAll(".slip")];
+  list.forEach(el => { el.style.fontSize = ""; });
+  let fs = list.map(el => parseFloat(getComputedStyle(el).fontSize));
+  for (let step = 0; step < 14 && list.length; step++) {
+    const bad = list.map(over), nl = [], nf = [];
+    list.forEach((el, k) => { if (bad[k] && fs[k] * 0.93 >= 8) { fs[k] *= 0.93; el.style.fontSize = fs[k] + "px"; nl.push(el); nf.push(fs[k]); } });
+    list = nl; fs = nf;
+  }
+}
+function fitSheet() {
+  const sh = $("sheet"); sh.style.cssText = "display:block;position:absolute;left:-10000px;top:0";
+  fitSlips(sh); sh.style.cssText = "";
 }
 const SAMPLE = { s: "১", n: "মোঃ করিম মিয়া", f: "আব্দুল হক", m: "জমিলা খাতুন", v: "১২৩৪৫৬৭৮৯০১২", d: "১৫/০৪/১৯৭০", o: "কৃষক", a: "চাঁনপুর", ar: "চাঁনপুর" };
 let savedDs = "classic"; try { savedDs = (JSON.parse(localStorage.getItem("vp-slip") || "{}").ds) || "classic"; } catch (e) {}
 $("dsx").innerHTML = DESIGNS.map(d => '<label><input type="radio" name="ds" value="' + d[0] + '"' + (d[0] === savedDs ? " checked" : "") + '><span><b>' + d[1] + '</b><small>' + d[2] + '</small><div class="th" aria-hidden="true"></div></span></label>').join("");
 if (!document.querySelector('input[name="ds"]:checked')) document.querySelector('input[name="ds"]').checked = true;
 let thT;
-function drawThumbs() { clearTimeout(thT); thT = setTimeout(() => { const r = one || rows[0] || SAMPLE; document.querySelectorAll("#dsx label").forEach(l => { l.querySelector(".th").innerHTML = slipHTML(r, l.querySelector("input").value, "sm"); }); }, 150); }
+function drawThumbs() { clearTimeout(thT); thT = setTimeout(() => { const r = one || rows[0] || SAMPLE; document.querySelectorAll("#dsx label").forEach(l => { l.querySelector(".th").innerHTML = slipHTML(r, l.querySelector("input").value, "sm"); fitSlips(l.querySelector(".th")); }); }, 150); }
 function drawSample() {
-  $("pv").innerHTML = slipHTML(one || rows[0] || SAMPLE);
+  prtSum(); dropped = []; $("pv").innerHTML = slipHTML(one || rows[0] || SAMPLE); fitSlips($("pv"));
+  $("dropnote").hidden = !dropped.length;
+  $("dropnote").textContent = "জায়গা কম — এই নকশায় " + dropped.join(", ") + " আঁটছে না, তাই বাদ দেওয়া হয়েছে। বড় মাপ বেছে নিলে আরও তথ্য আঁটবে।";
   const ds = pick("ds"); $("sznote").hidden = !(NEWD.includes(ds) && pick("sz") === "mn");
   drawThumbs();
 }
@@ -639,12 +701,27 @@ function find() {
 $("q").addEventListener("input", find);
 $("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); drawSample(); });
 function needInfo() {
-  const miss = [!$("cn").value.trim() && "প্রার্থীর নাম", !$("cs").value.trim() && "প্রতীক", !$("pn").value.trim() && "ছাপাখানার নাম", !$("pa").value.trim() && "ছাপাখানার ঠিকানা", !$("pm").value.trim() && "ছাপাখানার নম্বর"].filter(Boolean);
-  return miss.length ? miss.join(", ") + " দিন।" : "";
+  const need = [["cn", "প্রার্থীর নাম"], ["cs", "প্রতীক (মার্কা)"], ["pn", "ছাপাখানার নাম"], ["pa", "ছাপাখানার ঠিকানা"], ["pm", "ছাপাখানার মোবাইল নম্বর"]];
+  document.querySelectorAll(".missing").forEach(x => x.classList.remove("missing"));
+  const miss = need.filter(([id]) => !$(id).value.trim());
+  if (!miss.length) return "";
+  miss.forEach(([id]) => $(id).classList.add("missing"));
+  // take the person straight to the first empty box
+  setTimeout(() => { $(miss[0][0]).scrollIntoView({ behavior: "smooth", block: "center" }); $(miss[0][0]).focus({ preventScroll: true }); }, 50);
+  return "আগে লাল দাগ দেওয়া ঘরগুলো পূরণ করুন: " + miss.map(x => x[1]).join(", ") + "।";
+}
+document.addEventListener("input", e => { if (e.target.classList && e.target.classList.contains("missing") && e.target.value.trim()) e.target.classList.remove("missing"); });
+function picked(inp, out) { $(inp).addEventListener("change", e => { $(out).textContent = e.target.files[0] ? "✓ ছবি দেওয়া হয়েছে" : ""; }); }
+picked("cph", "cphs"); picked("ci", "cis");
+function prtSum() {
+  const el = $("prtsum"); if (!el) return;
+  if (!rows.length) { el.textContent = "আগে ১ নম্বর ধাপে ভোটার তালিকা দিন।"; return; }
+  const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
+  el.innerHTML = "<b>" + bn(rows.length) + "টি স্লিপ</b> ছাপা হবে — এক পাতায় " + bn(per) + "টি করে, মোট " + bn(Math.ceil(rows.length / per)) + " পাতা।";
 }
 $("oneprint").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; return; }
-  $("sheet").innerHTML = '<div class="pg one">' + slipHTML(one) + '</div>';
+  $("sheet").innerHTML = '<div class="pg one">' + slipHTML(one) + '</div>'; fitSheet();
   setTimeout(() => window.print(), 200);
 });
 $("oneshare").addEventListener("click", async () => {
@@ -683,8 +760,8 @@ $("go").addEventListener("click", () => {
   $("er").textContent = "";
   const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
   let h = "";
-  for (let i = 0; i < list.length; i += per) h += '<div class="pg">' + list.slice(i, i + per).map(slipHTML).join("") + "</div>";
-  $("sheet").innerHTML = h;
+  for (let i = 0; i < list.length; i += per) h += '<div class="pg">' + list.slice(i, i + per).map(r => slipHTML(r)).join("") + "</div>";
+  $("sheet").innerHTML = h; fitSheet();
   status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা — প্রিন্টের পাতা খুলছে", true);
   setTimeout(() => window.print(), 300);
 });

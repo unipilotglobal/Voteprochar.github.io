@@ -155,17 +155,28 @@
       r.fl = /(?:^|[\s,.।])স্বামী\s*[:ঃ]/.test(ch) ? "স্বামী" : /(?:^|[\s,.।])পিতা\s*[:ঃ]/.test(ch) ? "পিতা" : "";
       r.v = toBn(r.v.replace(/\s/g, "")); r.d = toBn(r.d);
       // footer text (page numbers, printing dates) leaks into the last address on a page
-      r.a = r.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ|চূড়ান্ত ভোটার তালিকা|[০-৯0-9]{1,5}\s*[.।]\s*মাইগ্রে).*$/i, "").trim();
+      tidy(r);
       for (var b in base) if (!r[b]) r[b] = base[b];
       return r;
     }).filter(function (r) { return r.n; }).concat(mig.map(function (x) { var r = { s: x, mig: 1 }; for (var b in base) r[b] = base[b]; return r; }));
+  }
+
+  // page headers and footers of the EC PDF can leak into the last field read on a page
+  var FOOT = /\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ|চূড়ান্ত ভোটার তালিকা|খসড়া ভোটার তালিকা|হালনাগাদ|ছবি ছাড়া|ছবিসহ|[০-৯0-9]{1,5}\s*[.।]\s*মাইগ্রে).*$/i;
+  function tidy(r) {
+    var ch = 0;
+    ["n", "f", "m", "o", "a", "d"].forEach(function (k) { if (r[k]) { var v = String(r[k]).replace(FOOT, "").trim(); if (v !== r[k]) { r[k] = v; ch = 1; } } });
+    if (r.d) { var dm = toBn(r.d).match(/[০-৯]{1,2}\s*[\/.-]\s*[০-৯]{1,2}\s*[\/.-]\s*[০-৯]{4}/); if (dm && dm[0].replace(/\s/g, "") !== r.d) { r.d = dm[0].replace(/\s/g, ""); ch = 1; } }
+    return ch;
   }
 
   /* ---------- repair a list read before the visual-order fix ---------- */
   var LTXT = { n: "নাম", v: "ভোটার নং", f: "পিতা", m: "মাতা", o: "পেশা", d: "জন্ম তারিখ", a: "ঠিকানা" };
   function repair(rows) {
     var joined = rows.slice(0, 50).map(function (r) { return [r.n, r.f, r.m, r.a].join(" "); }).join(" ");
-    if (!looksVisual(joined) && !rows.some(function (r) { return /ভোটার নং|পিতা\s*[:ঃ]|ঠিকানা\s*[:ঃ]/.test(r.n || ""); })) return { rows: rows, changed: 0 };
+    if (!looksVisual(joined) && !rows.some(function (r) { return /ভোটার নং|পিতা\s*[:ঃ]|ঠিকানা\s*[:ঃ]/.test(r.n || ""); })) {
+      var t = 0; rows.forEach(function (r) { t += tidy(r); }); return { rows: rows, changed: t };
+    }
     // raw: vowel signs never moved (first version); otherwise "half": moved everywhere except before ড় ঢ় য়
     var raw = (joined.match(/(?:^|[\s:,.।()ঃ\u0985-\u0994\u09BE-\u09CC])[িেৈ]\s?(?![\u09DC\u09DD\u09DF]|[ডঢয]\u09BC)[\u0995-\u09B9]/g) || []).length >= 3;
     var mode = raw ? false : "half", changed = 0;
@@ -180,6 +191,7 @@
       if (JSON.stringify(x) !== JSON.stringify(r)) changed++;
       return x;
     });
+    out.forEach(function (r) { changed += tidy(r); });
     return { rows: out, changed: changed };
   }
 
@@ -423,5 +435,5 @@
   function key(r) { var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
 
   window.VL = { repair: repair, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
-    headerInfo: headerInfo, readFiles: readFiles, merge: merge, files: files, fileBox: fileBox, readText: readText, tableRows: tableRows, check: check, toBn: toBn, toEn: toEn };
+    headerInfo: headerInfo, readFiles: readFiles, merge: merge, files: files, fileBox: fileBox, readText: readText, tableRows: tableRows, check: check, tidy: tidy, toBn: toBn, toEn: toEn };
 })();
