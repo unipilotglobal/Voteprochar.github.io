@@ -22,7 +22,8 @@
   var BN = "০১২৩৪৫৬৭৮৯";
   var toEn = function (s) { return String(s).replace(/[০-৯]/g, function (d) { return BN.indexOf(d); }); };
   var toBn = function (s) { return String(s).replace(/\d/g, function (d) { return BN[d]; }); };
-  var clean = function (s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); };
+  // NFC: one form for ড় ঢ় য় (PDFs and phone keyboards use both)
+  var clean = function (s) { return String(s == null ? "" : s).normalize("NFC").replace(/\s+/g, " ").trim(); };
 
   /* ---------- Bijoy (SutonnyMJ) to Unicode ---------- */
   var BJ = [
@@ -50,7 +51,7 @@
     ["0","০"],["1","১"],["2","২"],["3","৩"],["4","৪"],["5","৫"],["6","৬"],["7","৭"],["8","৮"],["9","৯"]
   ].sort(function (x, y) { return y[0].length - x[0].length; });
   var BJ1 = {}; BJ.forEach(function (p) { (BJ1[p[0][0]] = BJ1[p[0][0]] || []).push(p); });
-  var CONS = "[ক-হড়ঢ়য়]", CLUSTER = CONS + "(?:্" + CONS + ")*";
+  var CONS = "[\u0995-\u09B9\u09DC\u09DD\u09DF]\u09BC?", CLUSTER = CONS + "(?:্" + CONS + ")*";
   function bijoy(t) {
     t = String(t || "");
     var out = "", i = 0;
@@ -74,23 +75,52 @@
   /* ---------- EC PDFs in "visual order" ----------
      Many EC PDFs store ি ে ৈ before the letter (as they are drawn), so the text reads "িপতা", "েভাটার".
      Some joined letters have no Unicode in the font and come out as other symbols. */
-  var GLYPH = [["Ň", "ম্ম"], ["Ş", "স্ট"], ["B", "রু"], ["b", "ছু"]];
+  // EC "Bangla" font: symbols for joined letters, read off the printed pages of a real EC list
+  var GLYPH = {
+    "\u00CE": "\uE000",                         // Î reph (র্), comes after its letter
+    "\u00CF": "\uE001", "\u00D0": "\uE002",     // Ï = ে, Ð = ৈ (drawn before the letter)
+    "\u00CB": "্য", "\u00EA": "ঙ্গ", "\u0125": "ন্ম", "\u0154": "শ্চ", "\u0117": "দ্দ", "\u00D7": "ক্ত",
+    "\u0183": "দু", "\u017F": "নু", "\u0114": "ত্র", "\u0181": "রু", "\u0180": "সু", "\u0147": "ম্ম",
+    "\u0122": "ন্ত", "\u01A3": "কু", "\u0128": "ন্ন", "\u0144": "ম্ব", "\u0169": "স্ত", "\u0186": "হু",
+    "\u00F5": "জ্জ", "\u0127": "ন্দ্র", "\u013A": "ব্দ", "\u00D9": "ক্ষ", "\u014C": "ল্ল", "\u015B": "শ্ব",
+    "\u008C": "ন্", "\u016E": "স্ব", "\u015E": "ষ্ট", "\u012F": "ন্য", "\u0158": "শ্র", "\u013D": "ব্র",
+    "\u0133": "প্ন", "\u018E": "স্ত্র", "\u0134": "প্র", "\u013C": "ব্ব", "\u0129": "ন্স", "\u00FD": "ঞ্জ",
+    "\u0142": "ম্প", "\u016B": "স্ন", "\u0168": "স্ট", "\u00E5": "গ্র", "\u0171": "স্ত্র", "\u015D": "ষ্ণ",
+    "\u0150": "ল্প", "\u0110": "ত্ন", "\u0124": "ন্দ", "\u011C": "দ্ধ", "\u011B": "দ্ধ", "\u0184": "শু",
+    "\u0161": "ষ্প", "\u00D4": "ক্স", "\u00D8": "ক্র", "\u008E": "ফ্", "\u0113": "ত্ত", "\u00D1": "ক্ক",
+    "\u00FB": "ঞ্চ", "\u0119": "দ্র", "\u00EF": "চ্ছ", "\u0091": "শ্", "\u0096": "শ্", "\u0137": "ফ্র",
+    "\u00A2": "ন্", "\u0173": "স্য", "\u018F": "ন্দু", "\u0126": "ন্ধ", "\u0166": "স্ক", "\u016F": "স্ম",
+    "\u007F": "ছ্", "\u008F": "ব্", "\u017D": "গু", "\u017E": "ন্তু", "\u0182": "রূ", "\u017C": "হ্য",
+    "\u018C": "শ্রু", "\u0140": "ভ্র", "\u0131": "প্ল", "\u0103": "ড্র", "\u012E": "ন্ত্র", "\u016C": "স্প",
+    "\u0159": "শ্য", "\u0162": "স্ট্র", "\u25CC": "", "\u0000": ""
+  };
+  var GLYPH_RE = new RegExp("[" + Object.keys(GLYPH).map(function (c) { return "\\u" + ("000" + c.charCodeAt(0).toString(16)).slice(-4); }).join("") + "]", "g");
+  var REAL_VISUAL = /(?:^|[\s:,.।()ঃ\u0985-\u0994\u09BE-\u09CC])[িেৈ]\s?[\u0995-\u09B9\u09DC-\u09DF]/g;
   function looksVisual(t) {
-    var m = String(t).match(/(?:^|[\s:,.।()ঃ\u0985-\u0994\u09BE-\u09CC])[িেৈ]\s?[\u0995-\u09B9\u09DC-\u09DFA-Za-z\u00C0-\u024F]/g);
-    return !!m && m.length >= 3;
-  }
-  function fixVisual(t) {
     t = String(t);
-    GLYPH.forEach(function (g) {   // only inside Bangla words
-      t = t.replace(new RegExp("([\u0980-\u09FF])" + g[0] + "|" + g[0] + "(?=[\u0980-\u09FF])", "g"), function (x, pre) { return (pre || "") + g[1]; });
-    });
-    var C = "(?:[ক-হড়ঢ়য়]|[\u00C0-\u024F])(?:্[ক-হড়ঢ়য়])*";
-    t = t.replace(new RegExp("([িেৈ])\\s?(" + C + ")", "g"), "$2$1");
-    return t.replace(/ে([া])/g, "ো").replace(/ৌ/g, "ৌ");
+    var m = t.match(REAL_VISUAL), p = t.match(/[\u00CE\u00CF\u00D0]/g);
+    return (!!m && m.length >= 3) || (!!p && p.length >= 3);
+  }
+  // onlyPrivate: the real ি ে ৈ are already in typed order (list read by an earlier version of this file)
+  function fixVisual(t, onlyPrivate) {
+    t = String(t).replace(/\u25CC\u09CD?/g, "").replace(GLYPH_RE, function (c) { return GLYPH[c]; });
+    t = t.replace(/([\u0980-\u09FF])\}|\}(?=[\u0980-\u09FF])/g, function (x, pre) { return (pre || "") + "ঙ্গ"; });
+    var C = "[\u0995-\u09B9\u09DC\u09DD\u09DF]\u09BC?(?:\u09CD[\u0995-\u09B9\u09DC\u09DD\u09DF]\u09BC?)*";
+    var PRE = onlyPrivate ? "[\uE001\uE002]" : "[িেৈ\uE001\uE002]";
+    t = t.replace(new RegExp("(" + PRE + ")\\s?(" + C + ")(\uE000?)", "g"), "$2$3$1");
+    if (onlyPrivate === "half") {
+      // list read by the version before this one: only vowel signs left in front of ড় ঢ় য় are still out of place
+      t = t.replace(/(^|[\s:,.।()ঃ\u0985-\u0994\u09BE-\u09CC\uE001\uE002])([িেৈ])([\u09DC\u09DD\u09DF]|[ডঢয]\u09BC)/g, "$1$3$2");
+    }
+    t = t.replace(/ঁ([াীূৗ])/g, "$1ঁ");   // ঁ is drawn before া but typed after it
+    t = t.replace(/\uE001/g, "ে").replace(/\uE002/g, "ৈ");
+    t = t.replace(/ে([া])/g, "ো").replace(/ৌ/g, "ৌ");
+    t = t.replace(new RegExp("(" + C + ")\uE000", "g"), "র্$1").replace(/\uE000/g, "র্");
+    return t;
   }
   // Bangla words that still hold stray symbols: joined letters the font did not map
   var ODD = /[\u0980-\u09FF][^\s\u0980-\u09FF\d.,:;।()\/'"-]|[^\s\u0980-\u09FF\d.,:;।()\/'"-][\u0980-\u09FF]/;
-  function normText(t) { t = String(t || ""); if (looksBijoy(t)) t = bijoy(t); if (looksVisual(t)) t = fixVisual(t); return t; }
+  function normText(t, mode) { t = String(t || ""); if (looksBijoy(t)) t = bijoy(t); if (mode === "half" || looksVisual(t)) t = fixVisual(t, mode); return t.normalize("NFC"); }
 
   /* ---------- EC voter list text ---------- */
   var LABELS = { n: "নাম", v: "ভোটার (?:নং|নম্বর|নাম্বার)", f: "(?:পিতা|স্বামী)", m: "মাতা", o: "পেশা", d: "জ\\S{0,4} ?তারিখ", a: "ঠিকানা" };
@@ -104,7 +134,7 @@
     h = clean(normText(h)); var o = {};
     var ar = h.match(/ভোটার এলাকার নাম\s*[:ঃ]\s*(.+?)(?=\s+(?:ভোটার এলাকার নম্বর|এলাকার নম্বর|পুরুষ|মহিলা|নারী|হিজড়া|ইউনিয়ন|ওয়ার্ড|উপজেলা|জেলা|পোস্ট|ডাকঘর|উপজেলা|সিটি|পৌরসভা|ছবি)|$)/);
     if (ar) o.ar = ar[1].replace(/[,;]+$/, "").trim();
-    var w = h.match(/ওয়ার্ড\s*(?:নং|নম্বর)?\s*[:ঃ]?\s*([০-৯0-9]{1,2})/); if (w) o.w = toBn(w[1]);
+    var w = h.match(/ওয়ার্ড\s*(?:নং|নম্বর)?\s*(?:\([^)]*\))?\s*[:ঃ]?\s*([০-৯0-9]{1,2})(?![০-৯0-9])/); if (w) o.w = toBn(w[1]);
     if (/মহিলা|নারী/.test(h)) o.g = "নারী"; else if (/পুরুষ/.test(h)) o.g = "পুরুষ"; else if (/হিজড়া|তৃতীয়/.test(h)) o.g = "হিজড়া";
     return o;
   }
@@ -113,7 +143,9 @@
     var idx = [], m;
     START.lastIndex = 0;
     while ((m = START.exec(t))) idx.push({ at: m.index, s: m[1] });
-    if (!idx.length) return [];
+    var mig = [], mm, MIG = /(?:^|\s)([০-৯0-9]{1,5})\s*[.।)]?\s*মাইগ্রেট/g;
+    while ((mm = MIG.exec(t))) mig.push(toBn(mm[1]));
+    if (!idx.length) return mig.map(function (x) { return { s: x, mig: 1 }; });
     var head = headerInfo(t.slice(0, idx[0].at));
     var base = {}; [head, meta || {}].forEach(function (o) { for (var k in o) if (o[k]) base[k] = o[k]; });
     return idx.map(function (o, i) {
@@ -122,10 +154,10 @@
       for (var k in LABELS) r[k] = field(ch, LABELS[k]);
       r.v = toBn(r.v.replace(/\s/g, "")); r.d = toBn(r.d);
       // footer text (page numbers, printing dates) leaks into the last address on a page
-      r.a = r.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ).*$/i, "").trim();
+      r.a = r.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ|চূড়ান্ত ভোটার তালিকা|[০-৯0-9]{1,5}\s*[.।]\s*মাইগ্রে).*$/i, "").trim();
       for (var b in base) if (!r[b]) r[b] = base[b];
       return r;
-    }).filter(function (r) { return r.n; });
+    }).filter(function (r) { return r.n; }).concat(mig.map(function (x) { var r = { s: x, mig: 1 }; for (var b in base) r[b] = base[b]; return r; }));
   }
 
   /* ---------- repair a list read before the visual-order fix ---------- */
@@ -133,15 +165,17 @@
   function repair(rows) {
     var joined = rows.slice(0, 50).map(function (r) { return [r.n, r.f, r.m, r.a].join(" "); }).join(" ");
     if (!looksVisual(joined) && !rows.some(function (r) { return /ভোটার নং|পিতা\s*[:ঃ]|ঠিকানা\s*[:ঃ]/.test(r.n || ""); })) return { rows: rows, changed: 0 };
-    var changed = 0;
+    // raw: vowel signs never moved (first version); otherwise "half": moved everywhere except before ড় ঢ় য়
+    var raw = (joined.match(/(?:^|[\s:,.।()ঃ\u0985-\u0994\u09BE-\u09CC])[িেৈ]\s?(?![\u09DC\u09DD\u09DF]|[ডঢয]\u09BC)[\u0995-\u09B9]/g) || []).length >= 3;
+    var mode = raw ? false : "half", changed = 0;
     var out = rows.map(function (r) {
-      var chunk = clean(normText(["n", "v", "f", "m", "o", "d", "a"].filter(function (k) { return r[k]; }).map(function (k) { return LTXT[k] + ": " + r[k]; }).join(" ")));
+      var chunk = clean(normText(["n", "v", "f", "m", "o", "d", "a"].filter(function (k) { return r[k]; }).map(function (k) { return LTXT[k] + ": " + r[k]; }).join(" "), mode));
       var x = { s: r.s };
       for (var k in LABELS) x[k] = field(chunk, LABELS[k]);
       if (!x.n) return r;
       x.v = toBn(x.v.replace(/\s/g, "")); x.d = toBn(x.d);
-      x.a = x.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ).*$/i, "").trim();
-      ["ar", "w", "g", "c"].forEach(function (k) { if (r[k]) x[k] = clean(normText(r[k])); });
+      x.a = x.a.replace(/\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ|চূড়ান্ত ভোটার তালিকা|[০-৯0-9]{1,5}\s*[.।]\s*মাইগ্র).*$/i, "").trim();
+      ["ar", "w", "g", "c"].forEach(function (k) { if (r[k]) x[k] = clean(fixVisual(r[k], mode)); });
       if (JSON.stringify(x) !== JSON.stringify(r)) changed++;
       return x;
     });
@@ -224,8 +258,9 @@
   }
 
   /* ---------- checks ---------- */
-  function check(rows) {
-    var groups = {}, dupV = {}, seenV = {}, badV = [], gaps = [], dups = [];
+  function check(rows, migrated) {
+    var groups = {}, dupV = {}, seenV = {}, badV = [], gaps = [], dups = [], migKey = {};
+    (migrated || []).forEach(function (r) { migKey[(r.ar || "") + "|" + (r.g || "") + "|" + parseInt(toEn(r.s), 10)] = 1; });
     rows.forEach(function (r) {
       var key = (r.ar || "") + "|" + (r.g || "");
       (groups[key] = groups[key] || []).push(r);
@@ -236,7 +271,7 @@
       var nums = groups[k].map(function (r) { return parseInt(toEn(r.s), 10); }).filter(function (n) { return !isNaN(n); }).sort(function (a, b) { return a - b; });
       var seen = {};
       nums.forEach(function (n) { if (seen[n]) dups.push(toBn(n)); seen[n] = 1; });
-      if (nums.length) for (var n = nums[0]; n <= nums[nums.length - 1] && gaps.length < 400; n++) if (!seen[n]) gaps.push({ area: k.split("|")[0], s: toBn(n) });
+      if (nums.length) for (var n = nums[0]; n <= nums[nums.length - 1] && gaps.length < 400; n++) if (!seen[n] && !migKey[k + "|" + n]) gaps.push({ area: k.split("|")[0], s: toBn(n) });
     });
     return { gaps: gaps, dups: dups, badV: badV, dupV: Object.keys(dupV).map(toBn), noFather: rows.filter(function (r) { return !r.f; }).length,
       odd: rows.filter(function (r) { return ODD.test([r.n, r.f, r.m].join(" ")); }) };
@@ -266,7 +301,7 @@
       text += "\n" + t;
       rows = rows.concat(parseText(t));
     }
-    return { rows: rows, text: text.replace(/[ \t]+/g, " ").trim(), ocr: true };
+    return { rows: rows.filter(function (r) { return !r.mig; }), text: text.replace(/[ \t]+/g, " ").trim(), ocr: true };
   }
   async function readPdf(file, say) {
     if (!window.pdfjsLib) {
@@ -318,11 +353,13 @@
         if (pr.length) rows = rows.concat(pr); else tab = readDelimited(text);
       }
     }
+    out.migrated = rows.filter(function (r) { return r.mig; });
+    rows = rows.filter(function (r) { return !r.mig; });
     if (tab) { out.table = tab; out.rows = rows.concat(tableRows(tab)); } else out.rows = rows;
     return out;
   }
   function readText(text) {
-    var r = parseText(text); if (r.length) return { rows: r };
+    var r = parseText(text).filter(function (x) { return !x.mig; }); if (r.length) return { rows: r };
     var tab = readDelimited(text); return tab ? { table: tab, rows: tableRows(tab) } : { rows: [] };
   }
 

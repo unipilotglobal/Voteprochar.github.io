@@ -252,11 +252,11 @@
 <script src="assets/site.js?v=15"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
-<script src="assets/voterlist.js?v=2"></script>
+<script src="assets/voterlist.js?v=3"></script>
 <script>
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
-let tab = null, rows = [], symImg = "", photo = "", qrImg = "", one = null;
+let tab = null, rows = [], migrated = [], symImg = "", photo = "", qrImg = "", one = null;
 try { photo = localStorage.getItem("vp-photo") || ""; } catch (e) {}
 $("pd").value = (() => { const d = new Date(bdToday()); return bn(d.getUTCDate()) + "/" + bn(d.getUTCMonth()+1) + "/" + bn(d.getUTCFullYear()); })();
 const q = new URLSearchParams(location.search);
@@ -275,7 +275,7 @@ const num = s => parseInt(VL.toEn(s || ""), 10);
 const sortRows = () => rows.sort((a, b) => (a.ar || "").localeCompare(b.ar || "") || (a.g || "").localeCompare(b.g || "") || (num(a.s) || 0) - (num(b.s) || 0));
 
 function setRows(r, t, info) {
-  tab = t || null; rows = r; one = null; sortRows();
+  tab = t || null; rows = r; one = null; migrated = (info && info.migrated) || []; sortRows();
   $("mapw").hidden = !rows.length && !tab;
   drawMap(); preview(); report(info || {}); fillAreas(); find();
   const areas = new Set(rows.map(x => x.ar).filter(Boolean)).size;
@@ -302,13 +302,14 @@ function preview() {
 function report(info) {
   const out = [], li = (cls, t) => out.push('<li class="' + cls + '">' + t + '</li>');
   if (!rows.length) { $("chk").innerHTML = ""; return; }
-  const c = VL.check(rows), few = (a, n) => a.slice(0, n || 12).join(", ") + (a.length > (n || 12) ? " …" : "");
+  const c = VL.check(rows, migrated), few = (a, n) => a.slice(0, n || 12).join(", ") + (a.length > (n || 12) ? " …" : "");
   if (info.bijoy) li("", "✓ পুরোনো বিজয়/সুতন্নী ফন্টের লেখা ইউনিকোডে বদলানো হয়েছে।");
   if (info.ocr) li("w", "ছবি থেকে পড়া হয়েছে — নিচের নামগুলো তালিকার সাথে মিলিয়ে নিন। ভুল থাকলে “লেখা পেস্ট করুন” বাক্সে ঠিক করে আবার পড়ুন।");
   if (c.gaps.length) {
     const by = {}; c.gaps.forEach(g => (by[g.area || "—"] = by[g.area || "—"] || []).push(g.s));
     li("x", "<b>" + bn(c.gaps.length) + "টি ক্রমিক নং পাওয়া যায়নি</b> — " + Object.entries(by).map(([a, s]) => (a !== "—" ? esc(a) + ": " : "") + few(s)).join("; ") + "। PDF-এর ওই পাতা দেখে “হাতে লিখে যোগ করুন”।");
   }
+  if (migrated.length) li("", bn(migrated.length) + " জন ভোটার তালিকায় “মাইগ্রেট হয়েছে” লেখা (অন্য এলাকায় চলে গেছেন) — ক্রমিক " + few(migrated.map(r => bn(r.s))) + "। তাঁদের স্লিপ লাগবে না।");
   if (c.odd.length) li("w", "<b>" + bn(c.odd.length) + " জনের নামে কিছু যুক্তাক্ষর ঠিকভাবে পড়া যায়নি</b> (যেমন: ক্রমিক " + few(c.odd.map(r => bn(r.s)), 6) + ")। নিচের তালিকায় মিলিয়ে নিন।");
   if (c.dups.length) li("w", "একই ক্রমিক নং দুইবার: " + few(c.dups) + " — একই ফাইল দুইবার দিলেন কি না দেখুন।");
   if (c.badV.length) li("w", "ভোটার নং ঠিক মনে হচ্ছে না (সাধারণত ১২ সংখ্যা) — ক্রমিক " + few(c.badV) + "।");
@@ -422,7 +423,7 @@ document.querySelectorAll(".form input").forEach(i => i.addEventListener("input"
 document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"]').forEach(i => i.addEventListener("change", () => { drawSample(); save(); }));
 
 // ---- find one voter ----
-const norm = s => VL.toEn(String(s || "")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
+const norm = s => VL.toEn(String(s || "").normalize("NFC")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
 function find() {
   const t = norm($("q").value.trim());
   if (!rows.length) { $("qn").textContent = "আগে উপরে তালিকা দিন।"; $("hits").innerHTML = ""; return; }

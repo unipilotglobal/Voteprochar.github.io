@@ -239,7 +239,7 @@
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/site.js?v=15"></script>
-<script src="assets/voterlist.js?v=2"></script>
+<script src="assets/voterlist.js?v=3"></script>
 <script>
 {
 let rows = [], marks = {}, cand = {}, shown = 40;
@@ -344,7 +344,7 @@ function areaTable() {
 }
 
 // ---- voter list ----
-const norm = s => VL.toEn(String(s || "")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
+const norm = s => VL.toEn(String(s || "").normalize("NFC")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
 function filtered() {
   const t = norm($("q").value.trim()), fa = $("fa").value, fl = $("fl").value, fw = $("fw").value, isNum = /^\d+$/.test(t);
   return rows.filter(r => {
@@ -453,7 +453,7 @@ function segments() {
 }
 
 // ---- families ----
-const nn = s => String(s || "").replace(/^(মোঃ|মোছাঃ|মোসাম্মৎ|মোসাঃ|মো\.|মোছা\.|মোহাম্মদ|মুহাম্মদ|md\.?)\s*/i, "").replace(/[\s.ঃ:]+/g, "");
+const nn = s => String(s || "").normalize("NFC").replace(/^(মোঃ|মোছাঃ|মোসাম্মৎ|মোসাঃ|মো\.|মোছা\.|মোহাম্মদ|মুহাম্মদ|md\.?)\s*/i, "").replace(/[\s.ঃ:]+/g, "");
 let famCache = null, famAt = -1;
 function famList(list) {
   if (list === rows && famCache && famAt === rows.length) return famCache;
