@@ -204,7 +204,7 @@ details.more[open]{padding-bottom:10px}
 .sd-banner .rc .pho{width:.62in;height:.62in;border-radius:50%;border:1.5px solid #000}
 .sd-banner .rc .sym,.sd-banner .rc .nsym{width:.5in;height:.42in}
 .sd-banner .rc b{font-size:1em;line-height:1.1}
-.sd-banner .rc.hq .pho{display:none}
+
 .sd-banner .pp{grid-column:1/-1;border-top:1px solid #000;padding:0 6px}
 /* long names and addresses use the free space of the slip instead of being cut */
 .slip{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -241,6 +241,37 @@ details.more[open]{padding-bottom:10px}
 .sd-banner.tight .rc .pho{width:.5in;height:.5in}.sd-banner.tight .rc .sym,.sd-banner.tight .rc .nsym{width:.36in;height:.34in}
 .sd-banner.tight .rc .symw.bx,.sd-banner .rc.hq .symw.bx{flex-direction:row}.sd-banner .rc.hq .symw.bx .sym,.sd-banner .rc.hq .symw.bx .nsym,.sd-banner .rc.hq .symw.bx .sbox{width:.36in;height:.36in}
 .sbox small{display:block}.sd-banner .rc .sbox small,.tight .symw.bx .sbox small{font-size:4.6pt}
+/* the symbol is what a voter looks for on the ballot: always the biggest picture; the photo is small */
+.sd{--sy:.8in;--ph:.42in}
+.sd .sy{display:flex;align-items:center;justify-content:center;min-width:0}
+.sd .sy .sym,.sd .sy .nsym{width:var(--sy)!important;height:var(--sy)!important;box-sizing:border-box}
+.sd .pho{width:var(--ph)!important;height:calc(var(--ph)*1.12)!important;border:1px solid #000!important;border-radius:4px!important;box-shadow:none!important;box-sizing:border-box}
+.pb{display:flex;align-items:center;justify-content:center;gap:4px}
+.sd .sbox{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;flex:none;width:calc(var(--ph)*.98);height:calc(var(--ph)*1.12);border:1.5px solid #000!important;border-radius:3px!important;background:#fff!important;padding:0!important;line-height:1}
+.sd .sbox .stp{position:static;width:66%;height:auto;opacity:1}.sd .sbox small{font-size:4.6pt;font-weight:700;white-space:nowrap;margin-top:1px}
+.sd-split .pb{flex-direction:column}.sd-banner .bt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}.slip:not(.lg).sd-banner .rc.hq .pho{display:none!important}.slip:not(.lg).sd-banner .rc.hq .bt{flex-wrap:nowrap;gap:2px;--ph:.35in}.slip:not(.lg).sd-banner .rc.hq .qq img{width:.52in;height:.52in}.sd-table>.pb{grid-row:1;grid-column:1}
+.sd-table .sr{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 1px}.sd-table .sr>b{font-size:1.2em}.sd-table .sr .pill{margin:0}
+.sd-poster{--sy:.94in;--ph:.4in}.sd-poster .sy .sym,.sd-poster .sy .nsym{border:2.5px solid #000;border-radius:50%;padding:.1in;background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #000}
+
+.sd-table{--sy:.82in;--ph:.46in}.sd-table>.sy{grid-row:1;grid-column:3}.sd-table>.pho{align-self:center}.sd-table .sy .sym,.sd-table .sy .nsym{border:2px solid #000;border-radius:8px;padding:3px}
+
+.sd-split{--sy:1in;--ph:.42in}.sd-split .l>.sy{grid-column:2}.sd-split .l.np>.sy{grid-column:1/-1}.sd-split .l .vd{font-size:1.1em}
+
+.sd-ticket{--sy:.62in;--ph:.42in}
+.sd-banner{--sy:.8in;--ph:.42in}
+.sd-poster .nm{margin-left:-14px!important;padding-left:19px!important}
+.sd-poster .sy .sym,.sd-poster .sy .nsym{position:relative}.sd-poster .phw{position:relative;z-index:1}
+.lg.sd-split{--sy:1.15in}.lg.sd-table,.lg.sd-banner{--sy:.92in}.lg.sd-ticket{--sy:.7in}
+.tight.sd-poster{--sy:.76in;--ph:.34in}.tight.sd-table{--sy:.56in;--ph:.38in}.tight.sd-split{--sy:.78in;--ph:.36in}.tight.sd-ticket{--sy:.46in;--ph:.36in}.tight.sd-banner{--sy:.66in;--ph:.36in}
+.sd-poster .mk{grid-template-columns:auto minmax(0,1fr) auto}.sd-poster .mk.np{grid-template-columns:minmax(0,1fr) auto}
+/* the three simple designs */
+.slip .c>.symw img,.slip .c>img:not(.ph){width:.58in!important;height:.58in!important}
+.slip .c .ph{width:.34in!important;height:.4in!important}
+.slip.lg .c>.symw img,.slip.lg .c>img:not(.ph){width:.7in!important;height:.7in!important}.slip.lg .c .ph{width:.42in!important;height:.48in!important}
+.slip.mn .c>.symw img,.slip.mn .c>img:not(.ph){width:.4in!important;height:.4in!important}.slip.mn .c .ph{width:.26in!important;height:.3in!important}
+.slip.tight .c>.symw img,.slip.tight .c>img:not(.ph){width:.44in!important;height:.44in!important}.slip.tight .c .ph{width:.28in!important;height:.32in!important}
+.slip.mn.tight .c>.symw img,.slip.mn.tight .c>img:not(.ph){width:.34in!important;height:.34in!important}
+.slip .c img{margin:0!important}.slip .sy .sym,.slip .c img:not(.ph){filter:none!important}.slip .c>div{flex:1}.slip .c .m{font-size:1.2em}
 #sheet{display:none}
 @media print{
   @page{size:A4;margin:5mm}
@@ -670,7 +701,7 @@ const DESIGNS = [
   ["classic", "সাধারণ", "ডট-লাইনের ঘর, কম কালি"],
   ["card", "কার্ড", "কালো শিরোনাম, ফ্রেমে বাঁধা"],
   ["big", "বড় ক্রমিক নং", "কেন্দ্রে দেখানো সহজ"],
-  ["poster", "পোস্টার", "গোল ছবি, নামের ফিতা, বড় প্রতীক"],
+  ["poster", "পোস্টার", "গোল ঘেরে বড় প্রতীক, নামের ফিতা"],
   ["table", "টেবিল", "কালো ঘরে ভোটারের তথ্য"],
   ["split", "দুই ভাগ", "বাঁয়ে প্রার্থী, ডানে ভোটার"],
   ["ticket", "টিকিট", "ছিঁড়ে রাখার অংশে ক্রমিক নং"],
@@ -698,6 +729,30 @@ function symWrap(inner) {
   if (st === "box") return '<span class="symw bx">' + inner + '<span class="sbox">' + STAMP + '<small>এখানে সিল</small></span></span>';
   return inner;
 }
+// cut away the empty margin around a symbol picture, so it fills its place on the slip
+const TRIM = new Map();
+function trimSym(src) {
+  if (!src) return ""; const have = TRIM.get(src); if (have) return have;
+  if (have === undefined) {
+    TRIM.set(src, null); const im = new Image();
+    im.onload = () => {
+      let out = src;
+      try {
+        const w0 = im.naturalWidth || 100, h0 = im.naturalHeight || 100, k = 640 / Math.max(w0, h0), W = Math.round(w0 * k), H = Math.round(h0 * k), c = document.createElement("canvas"); c.width = W; c.height = H;
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.drawImage(im, 0, 0, W, H);
+        const all = x.getImageData(0, 0, W, H), d = all.data;
+        for (let i = 0; i < d.length; i += 4) { let v = d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114; v = (v - 128) * 1.3 + 128; v = v > 246 ? 255 : v < 0 ? 0 : v; d[i] = d[i + 1] = d[i + 2] = v; }
+        x.putImageData(all, 0, 0);   // black and white here, so no filter is needed when printing
+        let l = W, t = H, r = 0, b = 0;
+        for (let i = 0, n = 0; i < d.length; i += 4, n++) if (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235) { const px = n % W, py = (n / W) | 0; if (px < l) l = px; if (px > r) r = px; if (py < t) t = py; if (py > b) b = py; }
+        if (r - l > 20 && b - t > 20) { const o = document.createElement("canvas"); o.width = r - l + 9; o.height = b - t + 9; const y = o.getContext("2d"); y.fillStyle = "#fff"; y.fillRect(0, 0, o.width, o.height); y.drawImage(c, l - 4, t - 4, o.width, o.height, 0, 0, o.width, o.height); out = o.toDataURL("image/png"); }
+      } catch (e) {}
+      TRIM.set(src, out); drawSample();
+    };
+    im.onerror = () => TRIM.set(src, src); im.src = src;
+  }
+  return src;
+}
 function slipHTML(r, dsOver, szOver) {
   const sh = picks("sh").split(", "), ds = dsOver || pick("ds");
   let sz = szOver || pick("sz"); if (sz === "mn" && NEWD.includes(ds)) sz = "sm";   // new designs need the normal size
@@ -705,7 +760,7 @@ function slipHTML(r, dsOver, szOver) {
   const s = r.s || "", c = r.c || $("oc").value.trim(), w = r.w || $("ow").value.trim();
   const sym = $("cs").value.trim() || "[প্রতীক]";
   const sk = window.VPSYM && Object.keys(VPSYM.list).find(k => k.replace(/\s|-/g, "") === sym.replace(/\s|-/g, ""));
-  const sImg = symImg || (sk ? VPSYM.url(sk) : "");
+  const sImg = trimSym(symImg || (sk ? VPSYM.url(sk) : ""));
   let info = [["নাম", r.n]];
   ["f","m","v","d","o","a","ar"].forEach(k => { if (sh.includes(k) && r[k] && !(k === "ar" && sh.includes("a") && r.a && r.a.indexOf(r.ar) === 0)) info.push([SHORT[k], k === "v" || k === "d" ? bn(r[k]) : r[k]]); });
   if (w) info.push(["ওয়ার্ড", bn(w)]);
@@ -721,8 +776,8 @@ function slipHTML(r, dsOver, szOver) {
     '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
     (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span></div>' : '') +
     '<div class="b"><div class="i">' + info.map(x => '<div' + prA(x[0]) + (info.length > 5 && ds !== "big" && SHORTK.includes(x[0]) && (x[0] + x[1]).replace(/[\u0981-\u0983\u09BC-\u09CD\u09D7]/g, "").length < (qr ? 18 : 24) ? ' class="s"' : '') + '><b>' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join("") + '</div></div>' + qr +
-    '<div class="c">' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + (sImg ? symWrap('<img alt="" src="' + short(sImg) + '">') : '') +
-      '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div></div>' +
+    '<div class="c">' + (sImg ? symWrap('<img alt="" src="' + short(sImg) + '">') : '') +
+      '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div>' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + '</div>' +
     '<div class="p">' + printer + '</div>' +
   '</div>';
 }
@@ -731,8 +786,10 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
   const name = esc($("cn").value.trim() || "[প্রার্থীর নাম]"), nameK = name.replace(/(\S+)$/, '<span class="nb1">$1-কে</span>'), post = esc($("cp").value.trim() || "পদপ্রার্থী");
   const uni = $("cu").value.trim(), top = esc($("ct").value.trim()), slogan = esc($("cl").value.trim());
   const elec = esc("আসন্ন " + (uni ? uni + (/পরিষদ/.test(uni) ? "" : " পরিষদ") : "ইউনিয়ন পরিষদ") + " নির্বাচন");
-  const ph = cls => photo ? '<img class="pho ' + (cls || "") + '" alt="" src="' + short(photo) + '">' : '<div class="pho ' + (cls || "") + '">ছবি</div>';
-  const sy = () => symWrap(sImg ? '<img class="sym" alt="" src="' + short(sImg) + '">' : '<div class="nsym">' + esc(sym) + '</div>');
+  const ph = cls => photo ? '<img class="pho ' + (cls || "") + '" alt="" src="' + short(photo) + '">' : '';
+  const box = pick("st") === "box" ? '<span class="sbox">' + STAMP + '<small>এখানে সিল</small></span>' : '', np = photo || box ? '' : ' np';
+  const pb = () => np ? '' : '<div class="pb">' + ph() + box + '</div>', wrapS = x => pick("st") === "seal" ? symWrap(x) : x;
+  const sy = () => '<div class="sy">' + wrapS(sImg ? '<img class="sym" alt="" src="' + short(sImg) + '">' : '<div class="nsym">' + esc(sym) + '</div>') + '</div>';
   const qq = qrImg ? '<div class="qq"><img alt="" src="' + short(qrImg) + '"></div>' : '';
   const sn = esc(s ? bn(s) : "—");
   const vis = v => String(v).replace(/[\u0981-\u0983\u09BC-\u09CD\u09D7]/g, "").length, wide = (v, k) => ds === "split" ? vis(v) > 5 : ds === "table" ? vis(v) > 13 : vis(v) + vis(k) > (ds === "poster" ? 21 : 15);
@@ -743,28 +800,27 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
     const lines = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info));
     return '<div class="' + cls + '">' +
       '<div class="tp">' + (top ? '<small>' + top + '</small>' : '') + elec + '</div>' +
-      '<div class="phw">' + ph() + '</div>' +
+      '<div class="phw">' + sy() + '</div>' +
       '<div class="nm bk one">' + nameK + '</div>' +
-      '<div class="mk">' + sy() + '<div style="min-width:0"><b>' + esc(sym) + ' মার্কায়</b><i class="xt">' + slogan + '</i></div><div class="badge">' + post + '</div></div>' +
+      '<div class="mk' + np + '">' + pb() + '<div style="min-width:0"><b>' + esc(sym) + ' মার্কায়</b><i class="xt">' + slogan + '</i></div><div class="badge">' + post + '</div></div>' +
       '<div class="lw"><div class="ln">' + lines.map(x => dl(x[0], x[1])).join("") + '</div>' + qq + '</div>' +
       '<div class="ft bk pp"><span class="one">' + printer + '</span><span class="xt" style="flex:none">স্লিপটি সাথে রাখুন</span></div></div>';
   }
   if (ds === "table") {
     const tb = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info));
-    return '<div class="' + cls + '">' + ph() +
+    return '<div class="' + cls + '">' + pb() +
       '<div class="hd">' + (top ? '<div class="t1 one">' + top + '</div>' : '') + '<div class="t2 one">' + elec + '</div><div class="po one">' + post + '</div></div>' + sy() +
       '<div class="nm bk one">' + nameK + '</div>' +
-      '<div class="sl one"><b>' + esc(sym) + ' মার্কায় ভোট দিন</b></div>' +
-      '<div class="pill bk">ভোটার স্লিপ</div>' +
+      '<div class="sr"><b>' + esc(sym) + ' মার্কায় ভোট দিন</b><span class="pill bk">ভোটার স্লিপ</span></div>' +
       '<div class="tw"><div class="tb">' + tb.filter(x => wide(x[1]) || x[0] === "নাম").map(x => '<b class="lw1"' + prA(x[0]) + '>' + x[0] + '</b><span class="w"' + prA(x[0]) + '>' + esc(x[1]) + '</span>').join("") + tb.filter(x => !(wide(x[1]) || x[0] === "নাম")).map(x => '<b' + prA(x[0]) + '>' + x[0] + '</b><span' + prA(x[0]) + '>' + esc(x[1]) + '</span>').join("") + '</div>' + qq + '</div>' +
       '<div class="pp">' + printer + '</div></div>';
   }
   if (ds === "split") {
     const cen = info.find(x => x[0] === "কেন্দ্র");
     const lines = [["ক্রমিক", bn(s || "—")]].concat(keep(info.filter(x => x[0] !== "কেন্দ্র")));
-    return '<div class="' + cls + '"><div class="l">' +
+    return '<div class="' + cls + '"><div class="l' + np + '">' +
       '<div class="t1 one">' + (top || elec) + '</div><div class="po one">' + post + '</div>' +
-      ph() + sy() + '<div class="nm bk one">' + nameK + '</div><div class="vd one">' + esc(sym) + ' মার্কায় ভোট দিন</div></div>' +
+      pb() + sy() + '<div class="nm bk one">' + nameK + '</div><div class="vd one">' + esc(sym) + ' মার্কায় ভোট দিন</div></div>' +
       '<div class="r"><div class="kc one">' + (cen ? 'কেন্দ্র: ' + esc(cen[1]) : 'ভোটার স্লিপ') + '</div>' +
       lines.map(x => dl(x[0], x[1])).join("") + qq + '</div>' +
       '<div class="pp">' + printer + '</div></div>';
@@ -772,7 +828,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
   if (ds === "ticket") {
     const lines = keep(info);
     return '<div class="' + cls + '"><span class="sc" aria-hidden="true">✂</span>' +
-      '<div class="hh">' + sy() + '<div style="min-width:0"><b class="one">' + esc(sym) + ' মার্কায় ভোট দিন</b><i class="one" style="display:block">' + name + ' · ' + post + '</i></div></div>' +
+      '<div class="hh">' + sy() + box + '<div style="min-width:0"><b class="one">' + esc(sym) + ' মার্কায় ভোট দিন</b><i class="one" style="display:block">' + name + ' · ' + post + '</i></div></div>' +
       '<div class="ii">' + lines.map(x => dl(x[0], x[1])).join("") + '</div>' +
       '<div class="ws one xt">' + (slogan || elec) + '</div>' +
       '<div class="pp">' + printer + '</div>' +
@@ -782,7 +838,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer) {
   const lines = [["ক্রমিক নং", bn(s || "—")]].concat(keep(info));
   return '<div class="' + cls + '"><div class="bn bk"><b>' + nameK + '</b><i>' + post + '</i></div>' +
     '<div class="ii">' + lines.map(x => dl(x[0], x[1])).join("") + (slogan ? '<div class="sl one xt">' + slogan + '</div>' : '') + '</div>' +
-    '<div class="rc' + (qq ? ' hq' : '') + '">' + ph() + sy() + '<b>' + esc(sym) + '<br>মার্কায় ভোট দিন</b>' + qq + '</div>' +
+    '<div class="rc' + (qq ? ' hq' : '') + '">' + sy() + '<b>' + esc(sym) + '<br>মার্কায় ভোট দিন</b>' + '<div class="bt">' + pb() + qq + '</div></div>' +
     '<div class="pp">' + printer + '</div></div>';
 }
 // Make every slip's text fit inside its fixed box: shrink the font step by step (read all, then write all, so it stays quick).
@@ -796,7 +852,7 @@ function over(el) {
   for (const x of el.querySelectorAll(".i>.s,.dl:not(.w) span")) if (x.scrollWidth > x.clientWidth) return true;
   // rows of the slip must not run into each other or over the edge
   const R = el.getBoundingClientRect(), k = R.width / el.offsetWidth || 1;
-  for (const x of el.children) if (!x.classList.contains("sc")) { const r = x.getBoundingClientRect(); if (r.width && (r.bottom > R.bottom + k || r.right > R.right + k)) return true; }
+  for (const x of el.children) if (!x.classList.contains("sc")) { const r = x.getBoundingClientRect(); if (r.width && (r.bottom > R.bottom - k || r.right > R.right + k)) return true; }
   return false;
 }
 const MINPX = 8.4;   // about 6.3 pt — smaller is hard to read on paper
