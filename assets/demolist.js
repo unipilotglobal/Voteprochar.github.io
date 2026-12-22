@@ -15,6 +15,9 @@ window.VPDEMO = (function () {
       if (q < .05) { m[k] = { st: q < .03 ? "abroad" : "moved", w: x.w, t: now }; return; }
       var at = now - x.d * 864e5; m[k] = { c: q < .75 ? x.c : (R() < .5 ? "y" : "g"), w: x.w, t: at, seen: at, nv: 1 };
     });
+    // a few problems, as people tell them at the door
+    var P = [["রাস্তা", "বৃষ্টিতে কাদা হয়", "w"], ["খাবার পানি / টিউবওয়েল", "টিউবওয়েল নষ্ট", "d"], ["বিদ্যুৎ", "রাস্তার বাতি নেই", "n"], ["ড্রেন / জলাবদ্ধতা", "উঠানে পানি জমে", "w"], ["রাস্তা", "কালভার্ট ভাঙা", "n"], ["স্কুল / শিক্ষা", "স্কুলের পথ ভাঙা", "d"]], n = 0;
+    rows.forEach(function (r, i) { var x = m[key(r)]; if (n < P.length && i % 23 === 5 && x.c) { var p = P[n++], q = { k: p[0], x: p[1], s: p[2], at: now - 4 * 864e5 }; if (p[2] === "d") q.dn = now - 864e5; x.pb = [q]; x.iss = [p[0]]; } });
     return m;
   }
   return { rows: rows, marks: marks, cand: { n: "মোঃ কাশেম আলী", p: "মেম্বার পদপ্রার্থী", s: "", u: "নমুনাপুর" } };
