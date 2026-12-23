@@ -587,24 +587,32 @@ $("cs").addEventListener("change", () => { if (!$("cp").value) { const k = VP.po
 function status(t, good) { $("st").textContent = t; $("st").className = "stat " + (good ? "ok" : "bad"); }
 const num = s => parseInt(VL.toEn(s || ""), 10);
 // ---------- house matching ----------
-// One spelling for everything that is written many ways in voter lists:
-// বাড়ী/বাড়ি, দক্ষিন/দক্ষিণ, মাষ্টার/মাস্টার, চেংগা/চেঙ্গা, দঃ/দক্ষিণ, spaces and punctuation.
-const ABBR = [[/(^|[\s,])দ[ঃ:]\s*/g, "$1দক্ষিণ "], [/(^|[\s,])প[ঃ:]\s*/g, "$1পশ্চিম "], [/(^|[\s,])উ[ঃ:]\s*/g, "$1উত্তর "], [/(^|[\s,])পূ[ঃ:]\s*/g, "$1পূর্ব "], [/(^|[\s,])মোঃ\s*/g, "$1মোহাম্মদ "]];
-function canon(x) {
+// In Bangladesh a house (বাড়ি) has a name, not a number: "<owner/title> বাড়ি, <para/village>, …". The census manual
+// writes the house name first and the para/mohalla second, and voter lists follow the same order. The same bari is spelled
+// many ways (phonetic Bangla spelling, old Bijoy fonts, abbreviations), so both parts are turned into a sound-alike key.
+const ABBR = [[/(^|[\s,(])দ[ঃ:.]\s*/g, "$1দক্ষিণ "], [/(^|[\s,(])প[ঃ:.]\s*/g, "$1পশ্চিম "], [/(^|[\s,(])উ[ঃ:.]\s*/g, "$1উত্তর "], [/(^|[\s,(])পূ[ঃ:.]\s*/g, "$1পূর্ব "],
+  [/(^|[\s,(])আঃ\s*/g, "$1আব্দুল "], [/(^|[\s,(])ডাঃ\s*/g, "$1ডাক্তার "], [/(^|[\s,(])মৌঃ\s*/g, "$1মৌলভী "], [/(^|[\s,(])মোঃ\s*/g, "$1মোহাম্মদ "], [/(^|[\s,(])মোছাঃ\s*/g, "$1মোসাম্মত "]];
+// letters that sound the same in names: ি/ী, ু/ূ, স/শ/ষ/ছ, জ/য, ন/ণ, ড়/ঢ়/ড, ং/ঙ, ৎ/ত, ঞ/য়; hasanta and doubled letters are dropped
+function phon(x) {
+  return x.replace(/\u09BC/g, "").replace(/ঢ/g, "ড").replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ঈ/g, "ই").replace(/ঊ/g, "উ").replace(/ঁ/g, "")
+    .replace(/ৃ/g, "রি").replace(/ঋ/g, "রি").replace(/ণ/g, "ন").replace(/[ষশছ]/g, "স").replace(/য(?!\u09CD)/g, "জ").replace(/ঞ/g, "জ").replace(/ঙ/g, "ং").replace(/ৎ/g, "ত")
+    .replace(/ৈ/g, "ই").replace(/ৌ/g, "উ").replace(/ঃ/g, "").replace(/\u09CDজ/g, "").replace(/\u09CD/g, "").replace(/([ক-হড])\1+/g, "$1").replace(/াহ$/, "া");
+}
+// common words that say nothing about which bari it is
+const NOISE = /^(বাডি|বাডির|বারি|বাডিঘর|সাহেব|সাহেবের|সাব|সাবের|এর|ের|র|ও|গ্রাম|গ্রামের|সাং|মৌজা|ঠিকানা|জনাব)$/;
+function toks(x) {
   let t = " " + VL.toEn(String(x || "")).normalize("NFC") + " ";
   ABBR.forEach(([re, to]) => { t = t.replace(re, to); });
-  return t.toLowerCase()
-    .replace(/\u09BC/g, "").replace(/ঢ/g, "ড").replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ঁ/g, "")
-    .replace(/ণ/g, "ন").replace(/[ষশ]/g, "স").replace(/ঙ/g, "ং").replace(/ৎ/g, "ত").replace(/ৈ/g, "ই").replace(/ৌ/g, "উ")
-    .replace(/\u09CD/g, "").replace(/[^\u0980-\u09FFa-z0-9]/g, "");
+  return t.toLowerCase().split(/[^\u0980-\u09FFa-z0-9]+/).filter(Boolean).map(w => phon(w)).filter(w => w && !NOISE.test(w)).map(w => w.length > 3 ? w.replace(/(ের|এর)$/, "").replace(/([\u09BE-\u09CC])র$/, "$1") : w).filter(w => w && !NOISE.test(w));
 }
-// house part = first part of the address, place = second part (village/para); the rest (union, upazila, district) is the same for everybody
+const canon = x => toks(x).sort().join("");
 function addrParts(a) {
   const p = String(a || "").split(/[,;।]+/).map(x => x.trim()).filter(Boolean);
   return { h: canon(p[0] || ""), p: canon(p[1] || "") };
 }
 const hkey = r => { if (!r._ak) { const x = addrParts(r.a); r._ak = (r.ar || "") + "|" + x.h + "|" + x.p; } return r._ak; };
-const nameKey = n => canon(String(n || "").replace(/^(মৃত|মরহুম|মোঃ|মো\.|মোহাম্মদ|মুহাম্মদ|md\.?)\s*/i, "").replace(/^(মৃত|মরহুম|মোঃ|মো\.|মোহাম্মদ)\s*/, ""));
+const TITLE = /^(মৃত|মরহুম|মোহামমদ|মুহামমদ|মোহামদ|মোসামমত|মোসামত|মোসা|মো|মোস|আলহাজ|আলহাজজ|হাজি|ডাকতার|মাওলানা|মৌলভি|শেখ|md|mohammad|mohammed|mst|late)$/;
+const nameKey = n => toks(n).filter(w => !TITLE.test(w)).join(" ");
 function lev(a, b) {
   if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return Math.max(m, n);
   let prev = Array.from({ length: n + 1 }, (_, j) => j), cur = new Array(n + 1);
@@ -613,7 +621,7 @@ function lev(a, b) {
 }
 const digits = t => (t.match(/[0-9]+/g) || []).join(",");
 // consonant skeleton: drop vowel signs, independent vowels and the common word "বাড়ি/বাড়ির", so only real spelling of the name is compared
-const skel = t => t.replace(/বাড(ির|ি|ী|ে)?|বাডি/g, "").replace(/[\u0981-\u0983\u09BE-\u09CC\u09D7\u0985-\u0994য]/g, "");
+const skel = t => t.replace(/[\u0981-\u0983\u09BE-\u09CC\u09D7\u0985-\u0994জ ]/g, "");
 const BIG = 25;   // more people than this under one address = the address has no house name (e.g. "বেড়িবাঁধ")
 let HM = null;    // {groups, pairs, rows}: computed once per list
 const UF = {};
@@ -622,7 +630,7 @@ function hmCompute() {
   if (HM && HM.rows === rows) return HM;
   Object.keys(UF).forEach(k => delete UF[k]);
   const g = new Map();
-  rows.forEach(r => { if (!r.a) return; const k = hkey(r); if (!g.has(k)) g.set(k, { k: k, a: r.a, ar: r.ar || "", m: [] }); g.get(k).m.push(r); });
+  rows.forEach(r => { if (!r.a) return; const k = hkey(r); if (!g.has(k)) g.set(k, { k: k, a: r.a, ar: r.ar || "", m: [], sp: new Set() }); const G = g.get(k); G.m.push(r); G.sp.add(r.a.split(/[,;।]/)[0].trim()); });
   const groups = [...g.values()], pairs = [], seen = new Set();
   // 1) almost the same spelling: compare house names inside the same voter area, using shared 2-letter pieces to find candidates fast
   const byArea = {};
@@ -1223,7 +1231,7 @@ function runPrint(list, all) {
 function houseSheet(list) {
   const hs = [], seen = new Map();
   list.forEach(r => { const k = (r.ar || "") + "#" + r._hs; if (!seen.has(k)) { const o = { no: r._hs, a: r.a || "", ar: r.ar || "", m: [] }; seen.set(k, o); hs.push(o); } seen.get(k).m.push(r); });
-  const rowsH = hs.map(h => '<tr><td class="n">' + bn(h.no) + '</td><td>' + esc(h.a || "—") + (h.m.length > BIG ? '<br><small><b>বাড়ির নাম নেই — অনেক পরিবার, ক্রমিক অনুযায়ী</b></small>' : '') + (h.ar && h.a.indexOf(h.ar) < 0 ? '<br><small>' + esc(h.ar) + '</small>' : '') + '</td><td>' +
+  const rowsH = hs.map(h => '<tr><td class="n">' + bn(h.no) + '</td><td>' + esc(h.a || "—") + (h.m.length > BIG ? '<br><small><b>বাড়ির নাম নেই — অনেক পরিবার, ক্রমিক অনুযায়ী</b></small>' : '') + (() => { const sp = [...new Set(h.m.map(r => String(r.a || "").split(/[,;।]/).slice(0, 2).map(x => x.trim()).join(", ")))]; return sp.length > 1 ? '<br><small>তালিকায় অন্য বানানেও আছে: ' + sp.filter(x => x !== h.a.split(/[,;।]/).slice(0, 2).map(y => y.trim()).join(", ")).map(esc).join(" · ") + '</small>' : ''; })() + (h.ar && h.a.indexOf(h.ar) < 0 ? '<br><small>' + esc(h.ar) + '</small>' : '') + '</td><td>' +
     h.m.map(r => bn(r.s || "") + ". " + esc(r.n || "") + (r.g ? ' <small>(' + esc(r.g) + ')</small>' : "")).join("<br>") + '</td><td class="n">' + bn(h.m.length) + '</td><td class="k">' + h.m.map(() => '<span class="bx"></span>').join("") + '</td></tr>').join("");
   return '<div class="pg hsheet"><h2>বাড়ির তালিকা — ' + esc($("cn").value.trim()) + '</h2><p>' + bn(hs.length) + 'টি বাড়ি, ' + bn(list.length) + ' জন ভোটার। প্রতিটি স্লিপের নিচের লাইনে একই বাড়ি নম্বর আছে। স্লিপ দেওয়া হলে ঘরে টিক দিন।</p>' +
     '<table><tr><th>বাড়ি</th><th>ঠিকানা</th><th>ভোটার (ক্রমিক · নাম)</th><th>জন</th><th>দেওয়া হয়েছে</th></tr>' + rowsH + '</table></div>';
