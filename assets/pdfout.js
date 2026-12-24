@@ -116,10 +116,10 @@
     if (!document.getElementById("vpf-css")) { var st = document.createElement("style"); st.id = "vpf-css"; st.textContent = CSS; document.head.append(st); }
     box.className = "vpf"; box.hidden = !files.length; if (!files.length) { box.innerHTML = ""; return; }
     var send = canSend([files[0]]), nw = files.filter(function (f) { return fresh[f.id]; });
-    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আপনার ফাইল") + "</h3><p>ফাইল এই পেজেই থাকে। পরে খুঁজে না পেলে এখানে এসে আবার নিন।</p>" +
+    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আপনার ফাইল") + "</h3><p>ফাইল এই পেজেই থাকে। তৈরি করা ফাইল আবার সেভ করলে বা পাঠালে ডাউনলোড কমে না।</p>" +
       (nw.length > 1 && canSend(nw) ? '<button type="button" class="go" data-all="1">নতুন ' + bn(nw.length) + "টি ফাইল একসাথে পাঠান</button>" : "") +
       files.map(function (f) {
-        return '<div class="one' + (fresh[f.id] ? " new" : "") + '" data-id="' + f.id + '"><img alt="" src="' + f.pic + '"><div><b>' + esc(f.label) + "</b><small>" + bn(f.n) + " পাতা · " + bn(Math.max(.1, f.blob.size / 1048576).toFixed(1)) + " MB · " + when(f.id) + "</small><small>" + esc(f.name) + '</small></div><div class="bt">' +
+        return '<div class="one' + (fresh[f.id] ? " new" : "") + '" data-id="' + f.id + '"><img alt="" src="' + f.pic + '"><div><b>' + esc(f.label) + "</b><small>" + bn(f.n) + " পাতা · " + bn(Math.max(.1, f.blob.size / 1048576).toFixed(1)) + " MB · " + when(f.id) + "</small>" + (f.sub ? "<small>" + esc(f.sub) + "</small>" : "") + "<small>" + esc(f.name) + '</small></div><div class="bt">' +
           (send ? '<button type="button" class="go" data-send="1">WhatsApp-এ পাঠান</button>' : "") + '<button type="button"' + (send ? "" : ' class="go"') + ' data-save="1">ফোনে সেভ করুন</button></div><div class="ok" aria-live="polite">' + (note && note.id === f.id ? note.t : "") + '</div><button type="button" class="rm" data-rm="1">তালিকা থেকে মুছুন</button></div>';
       }).join("") + "<p><b>দোকানে ছাপাতে:</b> দোকানের WhatsApp নম্বরে ফাইলটি পাঠান। A4 কাগজে, ১০০% মাপে (Actual size) ছাপাতে বলুন।</p>";
   }
@@ -145,8 +145,8 @@
     var lock = null; try { lock = await navigator.wakeLock.request("screen"); } catch (e) {}
     try {
       var pic = "", blob = await make(pages, { css: o.css, fonts: o.fonts, say: o.say, thumb: function (cv) { var t = document.createElement("canvas"); t.width = 124; t.height = 175; var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, 124, 175); pic = t.toDataURL("image/jpeg", .8); } });
-      var f = { id: Date.now(), name: o.name, label: o.label, n: pages.length, blob: blob, pic: pic };
-      files = files.filter(function (x) { return x.name !== f.name || x.label !== f.label ? true : (tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}), delete fresh[x.id], false); });
+      var f = { id: Date.now(), name: o.name, label: o.label, key: o.key || "", sub: o.sub || "", n: pages.length, blob: blob, pic: pic };
+      files = files.filter(function (x) { return x.name !== f.name || x.label !== f.label || (x.key || "") !== f.key ? true : (tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}), delete fresh[x.id], false); });
       files.unshift(f); fresh[f.id] = 1;
       files.filter(function (x, i) { return i >= KEEP && !fresh[x.id]; }).forEach(function (x) { files.splice(files.indexOf(x), 1); tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}); });
       tx("readwrite", function (s) { return s.put(f); }).catch(function () {});   // storage full: the file still works until the page is closed

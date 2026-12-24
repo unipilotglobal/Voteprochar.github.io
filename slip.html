@@ -539,7 +539,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=10"></script>
 <script src="assets/pay.js?v=4"></script>
-<script src="assets/pdfout.js?v=1"></script>
+<script src="assets/pdfout.js?v=2"></script>
 <script>
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
@@ -1219,7 +1219,7 @@ $("onehouse").addEventListener("click", () => {
   if (VPPDF.blocked() || busy) return;
   rows.forEach(r => delete r._hs);
   const list = houses(houseMates(one))[0].m.slice();
-  const job = ["house", list.length, list[0].s, list[0].ar || "", pick("ds"), pick("sz")].join("|");
+  const job = ["house", list.length, list[0].s, list[0].ar || "", listSum(list), lookOf()].join("|");
   VPPAY.gate(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")], { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
 });
 $("oneprint").addEventListener("click", () => {
@@ -1264,7 +1264,11 @@ function ordered(list) {
   if (ordH()) { const hs = houses(list); list.length = 0; hs.forEach(h => h.m.forEach(r => { r._hs = h.no; list.push(r); })); }
   return list;
 }
-const jobOf = list => [list.length, list[0].s, list[list.length - 1].s, list[0].ar || "", pick("ds"), pick("sz")].join("|");
+// What one paid download covers: this list of voters, for this post and symbol, in this design and size.
+// A corrected name, photo or date is the same download; another candidate, list or design is a new one.
+const listSum = list => { let h = 0; list.forEach(r => { const t = (r.s || "") + (r.n || "") + (r.v || ""); let k = 7; for (let i = 0; i < t.length; i++) k = Math.imul(k, 31) + t.charCodeAt(i) | 0; h = h + k | 0; }); return (h >>> 0).toString(36); };
+const lookOf = () => [$("cp").value.trim(), $("cs").value.trim(), pick("ds"), pick("sz")].join("|");
+const jobOf = list => [list.length, list[0].s, list[list.length - 1].s, list[0].ar || "", listSum(list), lookOf()].join("|");
 $("go").addEventListener("click", () => {
   const m = needInfo() || (!rows.length ? "ভোটার তালিকা দিন।" : "");
   if (m) { $("er").textContent = m; return; }
@@ -1292,6 +1296,8 @@ function showLeft() {
   el.textContent = n ? "বাকি ডাউনলোড: " + VPPAY.bn(n) + " বার" : "পুরো তালিকা ডাউনলোড: ৳" + VPPAY.bn(VPPAY.cfg.price) + "-এ " + VPPAY.bn(VPPAY.cfg.uses) + " বার। একটি স্লিপ প্রিন্ট ফ্রি।";
 }
 showLeft();
+let paid = "";
+const perNow = () => ({ sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")]);
 function runPrint(list, all) {
   const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
   const PART = per * 50;   // 50 pages at a time: fast even on a cheap phone
@@ -1302,14 +1308,21 @@ function runPrint(list, all) {
     $("parts").innerHTML = '<b>' + bn(list.length) + '' + (phone ? "টি স্লিপ — " + bn(parts.length) + "টি ফাইলে ভাগ হবে:" : "টি স্লিপ — মোবাইলে দ্রুত করতে ভাগে ভাগে প্রিন্ট / PDF করুন:") + '</b>' + (phone ? '<button type="button" class="btn" style="background:var(--g);color:#fff" data-each="1">সব ' + bn(parts.length) + 'টি ফাইল একবারে বানান</button><small>বানানোর সময় এই পেজ খোলা রাখুন। অথবা একটি একটি করে নিন:</small>' : '') + '<div class="pbtn">' +
       parts.map(([a, b], i) => '<button type="button" class="btn" data-pa="' + a + '" data-pb="' + b + '">অংশ ' + bn(i + 1) + ': ' + bn(a + 1) + '–' + bn(b) + ' <small>(' + bn(Math.ceil((b - a) / per)) + ' পাতা)</small></button>').join("") +
       '</div>' + (phone ? '' : '<button type="button" class="lnk" data-pall="1">না, সব একসাথে (কম্পিউটারে)</button>');
-    $("parts").onclick = async e => { const b = e.target.closest("button"); if (!b || making) return;
+    // the parts belong to the download that was just counted; with another design or candidate they are a new one
+    paid = lookOf();
+    $("parts").onclick = e => { const b = e.target.closest("button"); if (!b || making || busy || VPPDF.blocked()) return;
+      const m = needInfo(); if (m) { $("er").textContent = m; return; } $("er").textContent = "";
+      if (lookOf() === paid) return makePart(b);
+      VPPAY.gate(() => { paid = lookOf(); $("parts").querySelectorAll(".done").forEach(x => x.classList.remove("done")); showLeft(); adOnce(() => makePart(b)); }, jobOf(list));
+    };
+    const makePart = async b => {
       if (phone) VPPDF.old();
       if (b.dataset.each) {
-        for (const x of $("parts").querySelectorAll("[data-pa]")) { const u = +x.dataset.pa, v = +x.dataset.pb; await printList(list.slice(u, v), per, Object.assign(info(u, v), { more: v < list.length })); x.classList.add("done"); }
+        for (const x of $("parts").querySelectorAll("[data-pa]")) { const u = +x.dataset.pa, v = +x.dataset.pb; await printList(list.slice(u, v), perNow(), Object.assign(info(u, v), { more: v < list.length })); x.classList.add("done"); }
         return;
       }
       if (b.dataset.pall) { runPrint(list, true); return; }
-      b.classList.add("done"); printList(list.slice(+b.dataset.pa, +b.dataset.pb), per, info(+b.dataset.pa, +b.dataset.pb)); };
+      b.classList.add("done"); printList(list.slice(+b.dataset.pa, +b.dataset.pb), perNow(), info(+b.dataset.pa, +b.dataset.pb)); };
     $("parts").scrollIntoView({ behavior: "smooth", block: "center" });
     setBusy(false);
     return;
@@ -1349,7 +1362,7 @@ async function output(kind, name, label, el, more) {
   const say = (a, b) => { const t = "⏳ PDF তৈরি হচ্ছে… " + bn(a) + "/" + bn(b) + " পাতা"; if (el) { el.className = "stat ok"; el.textContent = t; } else status(t, true); $("go").textContent = t; };
   try {
     setBusy(true); clearTimeout(busyT); say(0, $("sheet").querySelectorAll(".pg").length);
-    await VPPDF.file([...$("sheet").querySelectorAll(".pg")], Object.assign({ name: name, label: label, say: say }, kind));
+    await VPPDF.file([...$("sheet").querySelectorAll(".pg")], Object.assign({ name: name, label: label, key: lookOf(), sub: [$("cn").value.trim(), $("cs").value.trim()].filter(Boolean).join(" · "), say: say }, kind));
     const t = "✓ ফাইল তৈরি হয়েছে — “ফোনে সেভ করুন” বা “WhatsApp-এ পাঠান” চাপুন"; if (el) el.textContent = t; else status(t, true);
     if (!more) { $("sheet").innerHTML = ""; VPPDF.view(); }
   } catch (e) { setTimeout(() => window.print(), 100); }   // an old phone that cannot draw the file still gets the print page
@@ -1395,7 +1408,10 @@ async function printList(list, per, meta) {
     await Promise.race([Promise.all([...pics.values()].map(x => x.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]);
   } catch (e) { setBusy(false); $("er").textContent = "স্লিপ তৈরি করা গেল না। আবার চাপুন।"; return; } finally { making = false; }
   const out = [...$("sheet").querySelectorAll(".slip")].filter(x => x.querySelector("[data-p][hidden]")).length;
-  if (out && pick("sz") !== "lg" && confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।")) { bigSize(); await printList(list, 8, meta); return; }
+  if (out && pick("sz") !== "lg" && confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।")) {
+    const was = "|" + lookOf(); bigSize(); paid = lookOf();
+    try { const l = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); if (l && l.k && l.k.endsWith(was)) { l.k = l.k.slice(0, -was.length) + "|" + paid; localStorage.setItem("vp-pay-last", JSON.stringify(l)); } } catch (e) {}
+    await printList(list, 8, meta); return; }
   status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা" + (VPPDF.phone ? "" : " — প্রিন্টের পাতা খুলছে"), true);
   await output(SLIPF, meta.name || "Voter-Slip-1-" + list.length + ".pdf", meta.label || "ভোটার স্লিপ — " + bn(list.length) + "টি", meta.el, meta.more);
 }
