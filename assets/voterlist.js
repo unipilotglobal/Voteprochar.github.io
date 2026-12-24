@@ -122,7 +122,11 @@
   var ODD = /[\u0980-\u09FF][^\s\u0980-\u09FF\d.,:;।()\/'"-]|[^\s\u0980-\u09FF\d.,:;।()\/'"-][\u0980-\u09FF]/;
   function normText(t, mode) {
     t = String(t || ""); if (looksBijoy(t)) t = bijoy(t); if (mode === "half" || looksVisual(t)) t = fixVisual(t, mode);
-    return joinSplit(t.normalize("NFC"));
+    return lakshmi(joinSplit(t.normalize("NFC")));
+  }
+  // লক্ষ্মীপুর: many EC fonts have no Unicode for the joined letter ক্ষ্ম, so it comes out as "লÙীপুর", "লÚীপুর", "লক্ষীপুর"
+  function lakshmi(t) {
+    return String(t || "").replace(/ল[^\s\u0980-\u09FF0-9A-Za-z.,:;()\/'"-]{1,3}[\s\u25CC]*ী/g, "লক্ষ্মী").replace(/লক্ষী(?=\s?পুর)/g, "লক্ষ্মী");
   }
   // PDFs cut words into pieces: "আব্দু ল", "মো হা ম্মদ". A vowel sign, hasanta or nukta never starts a word,
   // so a space in front of one is a cut; stray zero-width marks and odd colons are tidied too.
@@ -194,7 +198,7 @@
   var FOOT = /\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ|চূড়ান্ত ভোটার তালিকা|খসড়া ভোটার তালিকা|হালনাগাদ|ছবি ছাড়া|ছবিসহ|[০-৯0-9]{1,5}\s*[.।]\s*মাইগ্রে).*$/i;
   function tidy(r) {
     var ch = 0;
-    ["n", "f", "m", "o", "a", "d"].forEach(function (k) { if (r[k]) { var v = String(r[k]).replace(FOOT, "").trim(); if (v !== r[k]) { r[k] = v; ch = 1; } } });
+    ["n", "f", "m", "o", "a", "d"].forEach(function (k) { if (r[k]) { var v = lakshmi(String(r[k]).replace(FOOT, "").trim()); if (v !== r[k]) { r[k] = v; ch = 1; } } });
     if (r.d) { var dm = toBn(r.d).match(/[০-৯]{1,2}\s*[\/.-]\s*[০-৯]{1,2}\s*[\/.-]\s*[০-৯]{4}/); if (dm && dm[0].replace(/\s/g, "") !== r.d) { r.d = dm[0].replace(/\s/g, ""); ch = 1; } }
     return ch;
   }
@@ -483,6 +487,6 @@
 
   function key(r) { if (r.hid) return "h" + r.hid; var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
 
-  window.VL = { repair: repair, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
+  window.VL = { repair: repair, lakshmi: lakshmi, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
     headerInfo: headerInfo, readFiles: readFiles, merge: merge, files: files, fileBox: fileBox, readText: readText, tableRows: tableRows, check: check, tidy: tidy, toBn: toBn, toEn: toEn };
 })();
