@@ -344,7 +344,9 @@ label:has(>#cph){min-width:0;overflow:hidden}
 .drop.sm{padding:12px}.drop.sm>span:first-child{display:none}.drop.sm b{font-size:18px}
 .wzb .err:empty,.wzb .stat:empty,.wzb .vchk:empty{display:none}
 #st{font-size:21px;line-height:1.4}#st:empty{display:none}
-#cp,#cs{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;pointer-events:none}
+#cs{margin-top:8px;min-height:60px;font-size:20px;font-weight:600;border:2px solid var(--g)!important}.mkh{margin:14px 0 0;font-weight:600;font-size:18px}.mk h4{grid-column:1/-1;margin:8px 0 0;font-size:19px}
+#mkx{margin:14px 0 0}#mkx .f{margin-top:12px}
+#cp{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;pointer-events:none}
 .box .f{position:relative}.box div.f{font-weight:600;font-size:19px}.wide{grid-column:1/-1}
 .pk{display:grid;gap:8px;margin-top:8px}.pk button{min-height:58px;border:2px solid #b9c3be;border-radius:8px;background:#fff;font:inherit;font-size:20px;font-weight:600;color:var(--ink);text-align:left;padding:8px 16px;cursor:pointer}
 .pk button[aria-pressed=true]{border-color:var(--g);background:var(--g);color:#fff}.pk button[aria-pressed=true]::before{content:"✓ "}
@@ -353,7 +355,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 .mk button[aria-pressed=true]{border:3px solid var(--g);background:var(--gl)}
 .mk.one{grid-template-columns:130px 1fr;align-items:center}.mk.one button:not([aria-pressed=true]):not(.ch){display:none}.mk .ch{display:none}.mk.one .ch{display:block;min-height:52px;border-color:var(--g);color:var(--gd);font-size:18px}
 .mk p{grid-column:1/-1;margin:0;font-weight:400;font-size:17px;color:var(--mut)}
-#cp.missing~.pk,#cs.missing~.mk{outline:3px solid #e8243a;outline-offset:4px;border-radius:8px}
+#cp.missing~.pk{outline:3px solid #e8243a;outline-offset:4px;border-radius:8px}
 .designs label>span>small{display:none}.designs label>span>b{font-size:18px}
 .pvt{margin:0 0 6px;font-weight:700;font-size:18px}
 .plan{background:var(--gl);border-radius:8px;padding:14px;font-size:18px;line-height:1.5;display:grid;gap:4px}.plan b.big{font-size:24px;line-height:1.35}.plan .no{color:#9a1c22;font-weight:700}
@@ -438,15 +440,19 @@ label:has(>#cph){min-width:0;overflow:hidden}
       <div class="two">
         <label class="f">প্রার্থীর নাম <span class="req">*</span><input type="text" id="cn" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
         <div class="f">কোন পদে? <span class="req">*</span><select class="sel2" id="cp"><option value="">— পদ বেছে নিন —</option><option value="চেয়ারম্যান পদপ্রার্থী">চেয়ারম্যান</option><option value="মেম্বার পদপ্রার্থী">সাধারণ সদস্য (মেম্বার)</option><option value="সংরক্ষিত নারী সদস্য পদপ্রার্থী">সংরক্ষিত নারী সদস্য</option></select><div class="pk" id="cpk" role="group" aria-label="পদ"></div></div>
-        <div class="f wide">মার্কা (প্রতীক) <span class="req">*</span><select class="sel2" id="cs"></select><div class="mk" id="csk" role="group" aria-label="মার্কা"></div><small class="pnote" id="csn"></small></div>
+        <div class="f wide">মার্কা (প্রতীক) <span class="req">*</span><select class="sel2" id="cs"></select><p class="mkh" id="mkh">অথবা নিচের ছবিতে চাপ দিন:</p><div class="mk" id="csk" role="group" aria-label="মার্কা"></div><small class="pnote" id="csn"></small>
+          <details class="more" id="mkx"><summary>আমার মার্কা এখানে নেই</summary>
+            <label class="f">মার্কার নাম লিখুন<input type="text" id="cso" placeholder="যেমন: আনারস"></label>
+            <div class="f">মার্কার ছবি দিন<label class="pickf"><input type="file" id="ci" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cis"></em></label></div>
+            <button type="button" class="btn" id="csob" style="width:100%;min-height:54px">এই মার্কা নিন</button></details></div>
         <div class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে)</small><label class="pickf"><input type="file" id="cph" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cphs"></em></label></div>
         <label class="f">ইউনিয়ন <small>(ইচ্ছা হলে)</small><input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
       </div>
-      <details class="more"><summary>আরও (ইচ্ছা হলে): ভোটের তারিখ, স্লোগান, প্রতীকের ছবি</summary><div class="two">
+      <details class="more"><summary>আরও (ইচ্ছা হলে): ভোটের তারিখ, স্লোগান</summary><div class="two">
         <label class="f">ভোটের তারিখ<input type="text" id="cd" value="২১ জানুয়ারি ২০২৭"></label>
         <label class="f">উপরের ছোট লেখা<input type="text" id="ct" placeholder="যেমন: বিসমিল্লাহির রাহমানির রাহিম"></label>
         <label class="f">স্লোগান<input type="text" id="cl" value="আপনার মূল্যবান ভোট দিয়ে সেবা করার সুযোগ দিন"></label>
-        <div class="f">প্রতীকের আসল ছবি <small>(রিটার্নিং অফিসারের দেওয়া)</small><label class="pickf"><input type="file" id="ci" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cis"></em></label></div>
+        
       </div></details>
     </div>
 
@@ -640,9 +646,12 @@ function fillSyms(keep) {
 // big buttons for the post and pictures for the symbol
 function drawPick() {
   $("cpk").innerHTML = Object.values(VP.POSTS).map(p => '<button type="button" data-v="' + esc(p.label) + '" aria-pressed="' + ($("cp").value === p.label) + '">' + esc(p.name === "সাধারণ সদস্য" ? "মেম্বার (সাধারণ সদস্য)" : p.name) + "</button>").join("");
-  const k = VP.postKey($("cp").value), cur = $("cs").value, box = $("csk"), L = k ? VP.POSTS[k].syms.slice() : []; if (cur && !L.includes(cur)) L.unshift(cur);
-  box.classList.toggle("one", !!cur && !mkOpen);
-  box.innerHTML = L.length ? L.map(n => '<button type="button" data-v="' + esc(n) + '" aria-pressed="' + (n === cur) + '">' + (VPSYM.has(n) ? '<img alt="" src="' + esc(VPSYM.url(n)) + '">' : "") + esc(n) + "</button>").join("") + '<button type="button" class="ch">মার্কা বদলান</button>' : "<p>আগে উপরে পদ চাপুন, তারপর মার্কার ছবি আসবে।</p>";
+  const k = VP.postKey($("cp").value), cur = $("cs").value, box = $("csk"), one1 = !!cur && !mkOpen;
+  const tile = n => '<button type="button" data-v="' + esc(n) + '" aria-pressed="' + (n === cur) + '">' + (VPSYM.has(n) ? '<img alt="" src="' + esc(VPSYM.url(n)) + '">' : "") + esc(n) + "</button>";
+  // no post chosen yet: every symbol is shown, and tapping one also fills the post
+  const G = k ? [[null, VP.POSTS[k].syms]] : Object.values(VP.POSTS).map(p => [p.name, p.syms]);
+  box.classList.toggle("one", one1); $("mkh").hidden = one1;
+  box.innerHTML = one1 ? tile(cur) + '<button type="button" class="ch">মার্কা বদলান</button>' : G.map(([t, L]) => (t ? "<h4>" + esc(t) + "</h4>" : "") + L.map(tile).join("")).join("");
 }
 // a written post from before ("মেম্বার পদপ্রার্থী", "চেয়ারম্যান প্রার্থী") becomes the matching choice
 function setPost(v) { const k = VP.postKey(v); if (k) $("cp").value = VP.POSTS[k].label; else if (v) { $("cp").insertAdjacentHTML("beforeend", '<option>' + esc(v) + '</option>'); $("cp").value = v; } }
@@ -659,8 +668,12 @@ try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"), cd = VP.ca
 if (q.get("sym")) { const k = VP.postKey("", q.get("sym")); if (k) $("cp").value = VP.POSTS[k].label; fillSyms(q.get("sym")); }   // a symbol chosen on the symbols page
 const save = () => { try { const o = { ds: pick("ds"), st: pick("st") }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {}
   VP.cand.set({ n: $("cn").value.trim(), p: $("cp").value, s: $("cs").value, u: $("cu").value.trim() }); };
-$("cp").addEventListener("change", () => { fillSyms(); drawSample(); save(); });
-$("cs").addEventListener("change", () => { if (!$("cp").value) { const k = VP.postKey("", $("cs").value); if (k) $("cp").value = VP.POSTS[k].label; } fillSyms(); drawSample(); save(); });
+$("cp").addEventListener("change", () => {
+  // a symbol of another post does not belong here: clear it, so this post's symbols are shown
+  const a = VP.postKey("", $("cs").value), b = VP.postKey($("cp").value); if (a && b && a !== b) mkOpen = false;
+  if (a && b && a !== b) noImg(); fillSyms(a && b && a !== b ? "" : null); drawSample(); save(); });
+let ownImg = false; const noImg = () => { symImg = ""; $("cis").textContent = ""; $("ci").value = ""; };   // an uploaded picture belongs to one symbol only
+$("cs").addEventListener("change", () => { mkOpen = false; if (!ownImg) noImg(); if (!$("cp").value) { const k = VP.postKey("", $("cs").value); if (k) $("cp").value = VP.POSTS[k].label; } fillSyms(); drawSample(); save(); });
 
 function status(t, good) { $("st").textContent = t; $("st").className = "stat " + (good ? "ok" : "bad"); }
 const num = s => parseInt(VL.toEn(s || ""), 10);
@@ -1459,7 +1472,10 @@ $("go").textContent = "ফাইল তৈরি করুন";
 // ---- choices with pictures (they fill the two lists behind them) ----
 function setSel(id, v) { const e = $(id); e.value = v; e.classList.remove("missing"); e.dispatchEvent(new Event("change", { bubbles: true })); }
 $("cpk").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSel("cp", b.dataset.v); });
-$("csk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v == null) { mkOpen = true; drawPick(); return; } mkOpen = false; setSel("cs", b.dataset.v); $("csk").scrollIntoView({ block: "center" }); });
+$("csk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v == null) { mkOpen = true; drawPick(); return; } setSel("cs", b.dataset.v); $("cs").scrollIntoView({ block: "center" }); });
+$("csob").addEventListener("click", () => { const v = $("cso").value.trim(); if (!v) { $("cso").classList.add("missing"); $("cso").focus(); return; } fillSyms(v); ownImg = true; setSel("cs", v); ownImg = false;
+  try { if (symImg) { localStorage.setItem("vp-symimg", symImg); localStorage.setItem("vp-sym", v); } } catch (e) {}
+  $("mkx").open = false; $("cs").scrollIntoView({ block: "center" }); });
 // ---- the five steps ----
 let STEP = 1, sound = null;
 function placePv() { const at5 = STEP === 5; $(at5 ? "pvs5" : "pvs4").append($("pvw")); $("pvw").hidden = at5 && !one; }
