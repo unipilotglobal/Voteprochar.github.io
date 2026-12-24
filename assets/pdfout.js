@@ -110,7 +110,7 @@
     '.vpf p{margin:0;font-size:16px;line-height:1.5}.vpf .one{border:1px solid #cfd8d3;border-radius:8px;padding:10px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px 12px;align-items:center}.vpf .one.new{border:2px solid #006a4e;background:#eef7f2}' +
     '.vpf .one img{width:62px;border:1px solid #999;display:block;background:#fff}.vpf .one b{display:block;font-size:18px;line-height:1.35}.vpf .one small{display:block;font-size:14px;line-height:1.45;color:#46534d;overflow-wrap:anywhere}' +
     '.vpf .bt{grid-column:1/-1;display:grid;gap:8px}.vpf button{font:inherit;font-size:18px;font-weight:700;min-height:52px;border-radius:8px;border:2px solid #006a4e;background:#fff;color:#00513c;cursor:pointer;padding:6px 10px}' +
-    '.vpf button i{display:block;font-style:normal;font-weight:400;font-size:14px;line-height:1.3;opacity:.92}.vpf button.go{background:#0b7d3e;border-color:#0b7d3e;color:#fff}.vpf .one .ok b{display:inline;font-size:inherit;line-height:inherit}.vpf button.rm{grid-column:1/-1;background:none;border:0;min-height:40px;font-weight:400;font-size:15px;color:#8a1c22;text-decoration:underline;justify-self:start;padding:0 4px}.vpf .ok{grid-column:1/-1;background:#fff7dd;border-radius:6px;padding:8px 10px;font-size:16px;line-height:1.5}.vpf .ok:empty{display:none}';
+    '.vpf button i{display:block;font-style:normal;font-weight:400;font-size:14px;line-height:1.3;opacity:.92}.vpf button.go{background:#0b7d3e;border-color:#0b7d3e;color:#fff}.vpf .one .ok b{display:inline;font-size:inherit;line-height:inherit}.vpf .oldf{border-top:1px solid #cfd8d3;padding-top:8px}.vpf .oldf summary{font-size:17px;font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:#46534d}.vpf .oldf .one{margin-top:10px}.vpf button.rm{grid-column:1/-1;background:none;border:0;min-height:40px;font-weight:400;font-size:15px;color:#8a1c22;text-decoration:underline;justify-self:start;padding:0 4px}.vpf .ok{grid-column:1/-1;background:#fff7dd;border-radius:6px;padding:8px 10px;font-size:16px;line-height:1.5}.vpf .ok:empty{display:none}';
   var free = function (f) { return /^Voter-Slip-No-/.test(f.name); };   // one voter's slip is always free
   var pay = function () { return !!(window.VPPAY && VPPAY.on()); };
   var cost = function (f, n) { return !pay() ? "" : free(f) ? "<i>ফ্রি</i>" : "<i>" + bn(n || 1) + "টি ডাউনলোড কমবে</i>"; };
@@ -126,12 +126,16 @@
     if (!document.getElementById("vpf-css")) { var st = document.createElement("style"); st.id = "vpf-css"; st.textContent = CSS; document.head.append(st); }
     box.className = "vpf"; box.hidden = !files.length; if (!files.length) { box.innerHTML = ""; return; }
     var send = canSend([files[0]]), nw = files.filter(function (f) { return fresh[f.id]; });
-    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আপনার ফাইল") + "</h3><p>ফাইল এই পেজেই থাকবে।" + (pay() ? " <b>১টি ফাইল সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে।</b> " + (VPPAY.left() ? "বাকি আছে " + bn(VPPAY.left()) + "টি।" : "৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড।") : "") + "</p>" +
-      groups().map(function (g, i, all) { return '<button type="button" class="go" data-all="' + i + '">' + (all.length > 1 ? esc(bn(g.length)) + "টি ফাইল একসাথে পাঠান (" + bn(i + 1) + "/" + bn(all.length) + ")" : "সব " + bn(g.length) + "টি ফাইল একসাথে পাঠান") + cost(g[0], g.length) + "</button>"; }).join("") +
-      files.slice().sort(function (a, b) { return (b.batch || b.id) - (a.batch || a.id) || a.id - b.id; }).map(function (f) {
+    var sorted = files.slice().sort(function (a, b) { return (b.batch || b.id) - (a.batch || a.id) || a.id - b.id; });
+    var card = function (f) {
         return '<div class="one' + (fresh[f.id] ? " new" : "") + '" data-id="' + f.id + '"><img alt="" src="' + f.pic + '"><div><b>' + esc(f.label) + "</b><small>" + bn(f.n) + " পাতা · " + bn(Math.max(.1, f.blob.size / 1048576).toFixed(1)) + " MB · " + when(f.id) + "</small>" + (f.sub ? "<small>" + esc(f.sub) + "</small>" : "") + "<small>" + esc(f.name) + '</small></div><div class="bt">' +
           (send ? '<button type="button" class="go" data-send="1">WhatsApp-এ পাঠান' + cost(f) + "</button>" : "") + '<button type="button"' + (send ? "" : ' class="go"') + ' data-save="1">ফোনে সেভ করুন' + cost(f) + '</button></div><div class="ok" aria-live="polite">' + (note && note.id === f.id ? note.t : "") + '</div><button type="button" class="rm" data-rm="1">তালিকা থেকে মুছুন</button></div>';
-      }).join("") + "<p><b>দোকানে ছাপাতে:</b> দোকানের WhatsApp নম্বরে ফাইলটি পাঠান। A4 কাগজে, ১০০% মাপে (Actual size) ছাপাতে বলুন।</p>";
+      };
+    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আগে তৈরি করা ফাইল") + "</h3><p>ফাইল এই পেজেই থাকবে।" + (nw.length ? "" : " ছবি, মার্কা বা তালিকা বদলালে নতুন করে ফাইল তৈরি করুন।") + (pay() ? " <b>১টি ফাইল সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে।</b> " + (VPPAY.left() ? "বাকি আছে " + bn(VPPAY.left()) + "টি।" : "৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড।") : "") + "</p>" +
+      groups().map(function (g, i, all) { return '<button type="button" class="go" data-all="' + i + '">' + (all.length > 1 ? esc(bn(g.length)) + "টি ফাইল একসাথে পাঠান (" + bn(i + 1) + "/" + bn(all.length) + ")" : "সব " + bn(g.length) + "টি ফাইল একসাথে পাঠান") + cost(g[0], g.length) + "</button>"; }).join("") +
+      sorted.filter(function (f) { return !nw.length || fresh[f.id]; }).map(card).join("") +
+      (nw.length && nw.length < files.length ? '<details class="oldf"' + (note && !fresh[note.id] ? " open" : "") + "><summary>আগে তৈরি করা " + bn(files.length - nw.length) + "টি ফাইল</summary>" + sorted.filter(function (f) { return !fresh[f.id]; }).map(card).join("") + "</details>" : "") +
+      "<p><b>দোকানে ছাপাতে:</b> দোকানের WhatsApp নম্বরে ফাইলটি পাঠান। A4 কাগজে, ১০০% মাপে (Actual size) ছাপাতে বলুন।</p>";
   }
   var wait = false;
   function got(l, k) { l.forEach(function (f) { f[k] = (f[k] || 0) + 1; tx("readwrite", function (o) { return o.put(f); }).catch(function () {}); }); }
@@ -172,13 +176,15 @@
     box = el; el.addEventListener("click", onTap); window.addEventListener("vp-left", function () { show(); });
     if (PHONE) tx("readonly", function (o) { return o.getAll(); }).then(function (l) { files = files.concat((l || []).filter(function (x) { return x.blob && !files.some(function (y) { return y.id === x.id; }); })).sort(function (a, b) { return b.id - a.id; }); show(); }).catch(function () {});
   }
+  // every file gets its own name (day, month and time), so the right one is found in Downloads
+  function stamp(n) { var d = new Date(), z = function (x) { return String(x).padStart(2, "0"); }; return n.replace(/\.pdf$/, "_" + z(d.getDate()) + "-" + z(d.getMonth() + 1) + "_" + z(d.getHours()) + z(d.getMinutes()) + ".pdf"); }
   /* o: { name, label, fonts, css, say } */
   async function file(pages, o) {
     var lock = null; try { lock = await navigator.wakeLock.request("screen"); } catch (e) {}
     try {
       var pic = "", blob = await make(pages, { css: o.css, fonts: o.fonts, say: o.say, thumb: function (cv) { var t = document.createElement("canvas"); t.width = 124; t.height = 175; var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, 124, 175); pic = t.toDataURL("image/jpeg", .8); } });
-      var f = { id: Date.now(), batch: batch, name: o.name, label: o.label, key: o.key || "", sub: o.sub || "", n: pages.length, blob: blob, pic: pic };
-      files = files.filter(function (x) { return x.name !== f.name || x.label !== f.label || (x.key || "") !== f.key ? true : (tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}), delete fresh[x.id], false); });
+      var f = { id: Date.now(), batch: batch, name: stamp(o.name), base: o.name, label: o.label, key: o.key || "", sub: o.sub || "", n: pages.length, blob: blob, pic: pic };
+      files = files.filter(function (x) { return (x.base || x.name) !== f.base || x.label !== f.label || (x.key || "") !== f.key ? true : (tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}), delete fresh[x.id], false); });
       files.unshift(f); fresh[f.id] = 1;
       files.filter(function (x, i) { return i >= KEEP && !fresh[x.id]; }).forEach(function (x) { files.splice(files.indexOf(x), 1); tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}); });
       tx("readwrite", function (s) { return s.put(f); }).catch(function () {});   // storage full: the file still works until the page is closed
@@ -191,5 +197,5 @@
     if (confirm("আপনি ফেসবুকের ভেতর থেকে পেজটি দেখছেন। এখান থেকে ফাইল সেভ হয় না।\n\nChrome-এ খুলবেন?")) location.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href.split("#")[0]) + ";end";
     return true;
   }
-  window.VPPDF = { phone: PHONE, make: make, file: file, mount: mount, blocked: blocked, clear: function () { files = []; fresh = {}; return tx("readwrite", function (o) { return o.clear(); }).then(function () { show(); }); }, old: function () { fresh = {}; batch = Date.now(); show(); }, view: function () { if (box) box.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+  window.VPPDF = { phone: PHONE, make: make, file: file, mount: mount, blocked: blocked, stamp: stamp, clear: function () { files = []; fresh = {}; return tx("readwrite", function (o) { return o.clear(); }).then(function () { show(); }); }, old: function () { fresh = {}; batch = Date.now(); show(); }, view: function () { if (box) box.scrollIntoView({ behavior: "smooth", block: "start" }); } };
 })();
