@@ -310,7 +310,7 @@ details.more[open]{padding-bottom:10px}
 .sel2{width:100%;min-height:50px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
 .pnote{display:block;color:#b00020;font-weight:600;margin-top:4px}
 .parts{border:2px solid var(--g);border-radius:14px;padding:12px;background:var(--gl);display:grid;gap:10px;margin:10px 0}
-.parts .pbtn{display:grid;gap:8px}.parts .btn{justify-content:flex-start}.parts .btn.done{opacity:.6}.parts .btn.done::after{content:" ✓"}
+.parts .pbtn{display:grid;gap:8px}.parts .btn small{color:inherit;opacity:.9;font-size:.85em}.parts .btn{justify-content:flex-start}.parts .btn.done{opacity:.6}.parts .btn.done::after{content:" ✓"}
 .parts .lnk{border:0;background:none;color:var(--g);text-decoration:underline;font:inherit;cursor:pointer;justify-self:start}
 .symw{position:relative;display:inline-flex;align-items:center;flex:none;line-height:0}
 .symw .stp{position:absolute;right:-6%;bottom:-8%;width:64%;height:64%;opacity:.9;pointer-events:none}
@@ -517,9 +517,10 @@ label:has(>#cph){min-width:0;overflow:hidden}
       </div></details>
       <p class="err" id="er" role="alert"></p>
       <div class="parts" id="parts" hidden></div>
+      <div id="files" hidden></div>
       <button class="send" type="button" id="go"><i data-i="print"></i> স্লিপ প্রিন্ট করুন / PDF সেভ করুন</button>
       <p class="stat ok" id="payleft" hidden></p>
-      <ol class="psteps">
+      <ol class="psteps" id="psteps">
         <li>লাল বোতামে চাপ দিন — প্রিন্টের পাতা খুলবে।</li>
         <li>উপরে <b>“Save as PDF”</b> বা <b>“PDF হিসেবে সেভ”</b> বেছে নিন।</li>
         <li><b>Paper size</b>-এ <b>A4</b> বেছে নিন।</li>
@@ -538,6 +539,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=10"></script>
 <script src="assets/pay.js?v=4"></script>
+<script src="assets/pdfout.js?v=1"></script>
 <script>
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
@@ -1214,15 +1216,17 @@ function houseMates(r) { return r && r.a ? (hmCompute(), rows.filter(x => x.a &&
 function houseBtn() { const n = houseMates(one).length, b = $("onehouse"), ok = n > 1 && hasAddr(); b.hidden = !ok; if (ok) b.innerHTML = '<i data-i="print"></i> এই বাড়ির সবার স্লিপ (' + bn(n) + ' জন)'; }
 $("onehouse").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; return; }
+  if (VPPDF.blocked() || busy) return;
   rows.forEach(r => delete r._hs);
   const list = houses(houseMates(one))[0].m.slice();
   const job = ["house", list.length, list[0].s, list[0].ar || "", pick("ds"), pick("sz")].join("|");
-  VPPAY.gate(() => { showLeft(); printList(list, { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")]); }, job);
+  VPPAY.gate(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")], { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
 });
 $("oneprint").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; return; }
+  if (VPPDF.blocked() || busy) return;
   $("sheet").innerHTML = '<div class="pg one">' + slipHTML(one) + '</div>'; fitSheet();
-  setTimeout(() => window.print(), 200);
+  adOnce(() => { VPPDF.old(); output(SLIPF, "Voter-Slip-No-" + (en(one.s || "") || "1") + ".pdf", "স্লিপ: " + (one.n || "") + " (ক্রমিক " + bn(one.s || "—") + ")", $("onest")); });
 });
 $("oneshare").addEventListener("click", async () => {
   const st = $("onest"); st.className = "stat ok"; st.textContent = "ছবি তৈরি হচ্ছে…";
@@ -1267,10 +1271,11 @@ $("go").addEventListener("click", () => {
   const list = chosen();
   if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
   $("er").textContent = "";
+  if (VPPDF.blocked()) return;
   ordered(list);
   if (busy) return;                        // a second tap while the slips are being made
   const job = jobOf(list);
-  VPPAY.gate(() => { showLeft(); setBusy(true); runPrint(list, false); }, job);
+  VPPAY.gate(() => { showLeft(); adOnce(() => { VPPDF.old(); setBusy(true); runPrint(list, false); }); }, job);
 });
 function bigSize() { const x = document.querySelector('input[name="sz"][value="lg"]'); x.checked = true; x.dispatchEvent(new Event("change")); }
 let busy = false, busyT;
@@ -1290,20 +1295,26 @@ showLeft();
 function runPrint(list, all) {
   const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
   const PART = per * 50;   // 50 pages at a time: fast even on a cheap phone
+  const phone = VPPDF.phone, info = (a, b) => ({ name: "Voter-Slip-" + (a + 1) + "-" + b + ".pdf", label: "ভোটার স্লিপ " + bn(a + 1) + "–" + bn(b) });
   if (list.length > PART && !all) {
     const parts = []; for (let i = 0; i < list.length; i += PART) parts.push([i, Math.min(list.length, i + PART)]);
     $("parts").hidden = false;
-    $("parts").innerHTML = '<b>' + bn(list.length) + 'টি স্লিপ — মোবাইলে দ্রুত করতে ভাগে ভাগে প্রিন্ট / PDF করুন:</b><div class="pbtn">' +
+    $("parts").innerHTML = '<b>' + bn(list.length) + '' + (phone ? "টি স্লিপ — " + bn(parts.length) + "টি ফাইলে ভাগ হবে:" : "টি স্লিপ — মোবাইলে দ্রুত করতে ভাগে ভাগে প্রিন্ট / PDF করুন:") + '</b>' + (phone ? '<button type="button" class="btn" style="background:var(--g);color:#fff" data-each="1">সব ' + bn(parts.length) + 'টি ফাইল একবারে বানান</button><small>বানানোর সময় এই পেজ খোলা রাখুন। অথবা একটি একটি করে নিন:</small>' : '') + '<div class="pbtn">' +
       parts.map(([a, b], i) => '<button type="button" class="btn" data-pa="' + a + '" data-pb="' + b + '">অংশ ' + bn(i + 1) + ': ' + bn(a + 1) + '–' + bn(b) + ' <small>(' + bn(Math.ceil((b - a) / per)) + ' পাতা)</small></button>').join("") +
-      '</div><button type="button" class="lnk" data-pall="1">না, সব একসাথে (কম্পিউটারে)</button>';
-    $("parts").onclick = e => { const b = e.target.closest("button"); if (!b) return;
+      '</div>' + (phone ? '' : '<button type="button" class="lnk" data-pall="1">না, সব একসাথে (কম্পিউটারে)</button>');
+    $("parts").onclick = async e => { const b = e.target.closest("button"); if (!b || making) return;
+      if (phone) VPPDF.old();
+      if (b.dataset.each) {
+        for (const x of $("parts").querySelectorAll("[data-pa]")) { const u = +x.dataset.pa, v = +x.dataset.pb; await printList(list.slice(u, v), per, Object.assign(info(u, v), { more: v < list.length })); x.classList.add("done"); }
+        return;
+      }
       if (b.dataset.pall) { runPrint(list, true); return; }
-      b.classList.add("done"); printList(list.slice(+b.dataset.pa, +b.dataset.pb), per); };
+      b.classList.add("done"); printList(list.slice(+b.dataset.pa, +b.dataset.pb), per, info(+b.dataset.pa, +b.dataset.pb)); };
     $("parts").scrollIntoView({ behavior: "smooth", block: "center" });
     setBusy(false);
     return;
   }
-  printList(list, per);
+  printList(list, per, phone ? info(0, list.length) : null);
 }
 const place = a => String(a || "").split(/[,;।]/).slice(0, 2).map(x => x.trim()).filter(Boolean).join(", ");
 const areaName = x => { x = String(x || "").trim(); return x.split("(").length > x.split(")").length ? x.slice(0, x.lastIndexOf("(")).trim() : x; };
@@ -1323,13 +1334,54 @@ function houseSheet(list) {
 $("hlgo").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("er").textContent = m; return; }
   const c = chosen(); if (!c.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
-  $("er").textContent = ""; if (busy) return;
+  $("er").textContent = ""; if (busy || VPPDF.blocked()) return;
   // same job name as the slips: the list and its slips together use one download
   const o = ordered(c.slice()), job = jobOf(o);
-  VPPAY.gate(() => { showLeft(); $("sheet").innerHTML = houseSheet(c); status("✓ বাড়ির তালিকা — প্রিন্টের পাতা খুলছে (এতে স্লিপ নেই)", true); setTimeout(() => window.print(), 300); }, job);
+  VPPAY.gate(() => { showLeft(); $("sheet").innerHTML = houseSheet(c); 
+    if (VPPDF.phone) { adOnce(async () => { VPPDF.old(); setBusy(true); await housePages(); output(HOUSEF, "House-List.pdf", "বাড়ির তালিকা (এতে স্লিপ নেই)"); }); return; }
+    status("✓ বাড়ির তালিকা — প্রিন্টের পাতা খুলছে (এতে স্লিপ নেই)", true); setTimeout(() => window.print(), 300); }, job);
 });
+// ---- output: the print page on a computer; on a phone a ready PDF file with "send" and "save" buttons, so nobody has to look for it ----
+const SLIPF = { fonts: { Kalpurush: [400] }, css: ".vpg>.pg{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center}.vpg>.pg.one{grid-template-columns:max-content}" };
+const HOUSEF = { fonts: { "Hind Siliguri": [400, 700], "Noto Sans Bengali": [400, 700], Kalpurush: [400] }, css: ".vpg>.hsheet{display:block;width:756px;text-rendering:geometricPrecision}.vpg .hsheet table{table-layout:fixed}" };
+async function output(kind, name, label, el, more) {
+  if (!VPPDF.phone) { setTimeout(() => window.print(), 300); return; }
+  const say = (a, b) => { const t = "⏳ PDF তৈরি হচ্ছে… " + bn(a) + "/" + bn(b) + " পাতা"; if (el) { el.className = "stat ok"; el.textContent = t; } else status(t, true); $("go").textContent = t; };
+  try {
+    setBusy(true); clearTimeout(busyT); say(0, $("sheet").querySelectorAll(".pg").length);
+    await VPPDF.file([...$("sheet").querySelectorAll(".pg")], Object.assign({ name: name, label: label, say: say }, kind));
+    const t = "✓ ফাইল তৈরি হয়েছে — “ফোনে সেভ করুন” বা “WhatsApp-এ পাঠান” চাপুন"; if (el) el.textContent = t; else status(t, true);
+    if (!more) { $("sheet").innerHTML = ""; VPPDF.view(); }
+  } catch (e) { setTimeout(() => window.print(), 100); }   // an old phone that cannot draw the file still gets the print page
+  finally { setBusy(false); }
+}
+const adOnce = go => VPPDF.phone ? VP.adGate(go) : go();
+// the house list as separate A4 pages (a computer's print page cuts pages by itself, a PDF file does not)
+async function housePages() {
+  const sh = $("sheet"), one = sh.querySelector(".hsheet"), body = one.querySelector("tbody"), MAX = 1035;
+  // a very long house (more than 40 names) continues in the next row
+  [...body.rows].forEach(tr => { const v = [...tr.querySelectorAll(".vs>span")]; if (v.length <= 40) return; let at = tr;
+    for (let i = 40; i < v.length; i += 40) { const c = tr.cloneNode(true); c.querySelector(".vs").innerHTML = ""; v.slice(i, i + 40).forEach(x => c.querySelector(".vs").append(x)); c.querySelector(".ad").insertAdjacentHTML("beforeend", "<small>(আগের পাতার পর)</small>"); at.after(c); at = c; } });
+  sh.style.cssText = "display:block;position:absolute;left:-10000px;top:0"; one.style.cssText = "display:block;width:756px;text-rendering:geometricPrecision"; one.querySelector("table").style.tableLayout = "fixed";
+  const cols = '<colgroup><col style="width:58px"><col style="width:212px"><col></colgroup>'; one.querySelector("table").insertAdjacentHTML("afterbegin", cols);
+  // measure only when the list's fonts are here, otherwise the rows turn out taller in the file
+  const txt = one.textContent.slice(0, 3000); one.offsetHeight;
+  await Promise.race([Promise.all(['400 13px "Hind Siliguri"', '700 13px "Hind Siliguri"', '400 13px "Noto Sans Bengali"', '700 13px "Noto Sans Bengali"', '400 13px Kalpurush'].map(f => document.fonts.load(f, txt))).then(() => document.fonts.ready), new Promise(r => setTimeout(r, 6000))]).catch(() => {});
+  const top = one.querySelector("tbody").getBoundingClientRect().top - one.getBoundingClientRect().top, headH = one.querySelector("thead").offsetHeight, rows = [...body.rows], hs = rows.map(r => r.getBoundingClientRect().height);
+  const pages = [[]]; let used = top;
+  rows.forEach((r, i) => { const need = hs[i] + (r.className === "ar" ? hs[i + 1] || 0 : 0); if (used + need > MAX && pages[pages.length - 1].length) { pages.push([]); used = headH; } pages[pages.length - 1].push(r); used += hs[i]; });
+  const head = one.querySelector("h2").outerHTML + one.querySelector("p").outerHTML, th = one.querySelector("thead").outerHTML;
+  sh.style.cssText = ""; sh.innerHTML = "";
+  pages.forEach((p, i) => { const d = document.createElement("div"); d.className = "pg hsheet"; d.innerHTML = (i ? "" : head) + "<table>" + cols + th + "<tbody></tbody></table>" + '<div style="text-align:right;font-size:8pt;margin-top:3px">পাতা ' + bn(i + 1) + "/" + bn(pages.length) + "</div>"; d.querySelector("tbody").append(...p); sh.append(d); });
+}
+if (VPPDF.phone) {
+  $("go").innerHTML = '<i data-i="print"></i> স্লিপের PDF ফাইল বানান'; $("oneprint").innerHTML = '<i data-i="print"></i> এই স্লিপের PDF'; $("hlgo").innerHTML = '<i data-i="print"></i> বাড়ির তালিকার PDF বানান';
+  $("psteps").innerHTML = "<li>লাল বোতামে চাপ দিন। একটু অপেক্ষা করুন, ফাইল এই পেজেই তৈরি হবে।</li><li><b>WhatsApp-এ পাঠান</b> চেপে দোকানে বা নিজের কাছে পাঠান।</li><li>অথবা <b>ফোনে সেভ করুন</b> চাপুন। ফাইল থাকবে ফোনের <b>Downloads</b> ফোল্ডারে।</li><li>ফাইল এই পেজেও থাকবে। হারালে এখানে এসে আবার নিন।</li>";
+}
+VPPDF.mount($("files"));
 let making = false;
-async function printList(list, per) {
+async function printList(list, per, meta) {
+  meta = meta || {};
   if (making) return; making = true; setBusy(true); status("⏳ স্লিপ তৈরি হচ্ছে…", true); await breathe();
   try {
     $("sheet").innerHTML = "";
@@ -1343,9 +1395,9 @@ async function printList(list, per) {
     await Promise.race([Promise.all([...pics.values()].map(x => x.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]);
   } catch (e) { setBusy(false); $("er").textContent = "স্লিপ তৈরি করা গেল না। আবার চাপুন।"; return; } finally { making = false; }
   const out = [...$("sheet").querySelectorAll(".slip")].filter(x => x.querySelector("[data-p][hidden]")).length;
-  if (out && pick("sz") !== "lg" && confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।")) { bigSize(); printList(list, 8); return; }
-  status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা — প্রিন্টের পাতা খুলছে", true);
-  setTimeout(() => window.print(), 300);
+  if (out && pick("sz") !== "lg" && confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।")) { bigSize(); await printList(list, 8, meta); return; }
+  status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা" + (VPPDF.phone ? "" : " — প্রিন্টের পাতা খুলছে"), true);
+  await output(SLIPF, meta.name || "Voter-Slip-1-" + list.length + ".pdf", meta.label || "ভোটার স্লিপ — " + bn(list.length) + "টি", meta.el, meta.more);
 }
 if (q.get("qr") === "link") document.querySelector('input[name="qm"][value="link"]').checked = true;
 updateQR(); find();
