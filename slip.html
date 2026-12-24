@@ -364,6 +364,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 .parts .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid #cfd8d3;border-radius:8px;padding:10px 12px}.parts .row b{font-size:19px;display:block}.parts .row small{color:var(--mut)}.parts .row .btn{min-height:54px;font-size:18px;display:grid;line-height:1.25;text-align:center;justify-items:center;padding:6px 18px}.parts .row .btn small{color:inherit}
 .wzn{position:sticky;bottom:0;z-index:15;background:var(--paper);border-top:2px solid var(--g);margin:0 -4px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;flex-wrap:wrap}
 .wzn button{font:inherit;font-weight:700;border-radius:8px;min-height:62px;cursor:pointer}.wzn .n{flex:1;border:0;background:var(--g);color:#fff;font-size:23px}.wzn .b{border:2px solid #7c8a83;background:#fff;color:var(--ink);font-size:18px;padding:0 14px}.wzn [hidden]{display:none}.wzn .err{flex:0 0 100%;margin:0;font-size:18px}.wzn .err:empty{display:none}
+.onebox{border:2px solid var(--g);border-radius:8px;padding:14px;display:grid;gap:12px;background:#fff;scroll-margin-top:90px}.onebox[hidden]{display:none}.onebox h4{margin:0;font-size:22px}.onebox #q{min-height:60px;font-size:20px}.onebox .hits{max-height:none}.onebar{display:grid;gap:8px}.onebar[hidden]{display:none}.onebar .btn small,.ord .btn small{color:inherit;opacity:.95}
 .wzback{border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:8px;min-height:56px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.wzback[hidden]{display:none}
 .tabbar,.dock{display:none!important}body[data-page=slip]{padding-bottom:0!important}
 @media(min-width:900px){main .form,.wzs{max-width:820px;margin-left:auto!important;margin-right:auto!important}}
@@ -379,12 +380,30 @@ label:has(>#cph){min-width:0;overflow:hidden}
 
   <ol class="wzs" id="wzs"><li><button type="button" data-go="1" class="on"><i>১</i>তালিকা</button></li><li><button type="button" data-go="2" disabled><i>২</i>প্রার্থী</button></li><li><button type="button" data-go="3" disabled><i>৩</i>ছাপাখানা</button></li><li><button type="button" data-go="4" disabled><i>৪</i>নকশা</button></li><li><button type="button" data-go="5" disabled><i>৫</i>ফাইল</button></li></ol>
   <div class="form" style="margin-top:12px">
+    <button type="button" class="wzback" id="wzfind" hidden>🔍 ভোটার খুঁজুন</button>
     <button type="button" class="wzback" id="wzfiles" hidden></button>
     <div class="box wzb on" data-s="1">
       <h3><i>১</i>ভোটার তালিকা দিন</h3>
       <button type="button" class="lis" data-v="1">🔊 শুনুন</button>
       
       <p class="stat" id="st" role="status"></p>
+      <div id="fs1"><div class="onebox" id="onebox" hidden>
+        <h4>🔍 ভোটার খুঁজুন</h4>
+        <div class="find">
+          <input type="search" id="q" placeholder="নাম বা নম্বর লিখুন" autocomplete="off" aria-label="ভোটারের নাম, পিতা, মাতা বা নম্বর" aria-describedby="qn">
+          <p class="hint" id="qn" style="margin:0"></p>
+          <div class="hits" id="hits"></div>
+          <button type="button" class="btn light" id="qmore" hidden></button>
+        </div>
+        <div id="pvs5"></div>
+        <div class="onebar" id="onebar" hidden>
+          <button type="button" class="btn" id="oneprint"></button>
+          <button type="button" class="btn" id="onehouse" hidden></button>
+          <button type="button" class="btn" id="oneshare"></button>
+          <button type="button" class="btn light" id="oneclr">অন্য ভোটার খুঁজুন</button>
+        </div>
+        <p class="stat" id="onest"></p>
+      </div></div>
       <label class="drop" id="drop">
         <span style="font-size:40px"><i data-i="folder"></i></span>
         <b id="dropb">এখানে চাপ দিয়ে ফাইল বেছে নিন</b>
@@ -545,21 +564,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
         <label class="f">কোন নম্বর থেকে<input type="text" id="r1" inputmode="numeric" placeholder="প্রথম থেকে"></label>
         <label class="f">কোন নম্বর পর্যন্ত<input type="text" id="r2" inputmode="numeric" placeholder="শেষ পর্যন্ত"></label>
       </div></details>
-      <details class="more" id="onebox"><summary>শুধু একজনের স্লিপ চাই (ফ্রি)</summary>
-      <div class="find">
-        <input type="search" id="q" placeholder="যেমন: করিম, বা ১২৩" autocomplete="off" aria-describedby="qn">
-        <p class="hint" id="qn" style="margin:0">আগে উপরে তালিকা দিন।</p>
-        <div class="hits" id="hits"></div>
-      </div>
-      <div id="pvs5"></div>
-      <div class="onebar" id="onebar" hidden>
-        <button type="button" class="btn" id="oneprint"><i data-i="print"></i> শুধু এই স্লিপ প্রিন্ট</button>
-        <button type="button" class="btn" id="onehouse" hidden><i data-i="print"></i> এই বাড়ির সবার স্লিপ</button>
-        <button type="button" class="btn" id="oneshare"><i data-i="share"></i> ছবি হিসেবে শেয়ার / সেভ</button>
-        <button type="button" class="btn light" id="oneclr">খোঁজা বন্ধ করুন</button>
-      </div>
-      <p class="stat" id="onest"></p>
-      </details>
+      <div id="fs5"></div>
     </div>
     <div class="wzn" id="wzn"><p class="err" id="wzer" role="alert"></p><button type="button" class="b" id="wzprev" hidden>← আগের ধাপ</button><button type="button" class="n" id="wznext">পরের ধাপ →</button></div>
   </div>
@@ -844,7 +849,7 @@ document.querySelectorAll('input[name="ord"]').forEach(x => x.addEventListener("
 const sortRows = () => rows.sort((a, b) => (a.ar || "").localeCompare(b.ar || "") || (a.g || "").localeCompare(b.g || "") || (num(a.s) || 0) - (num(b.s) || 0));
 
 function setRows(r, t, info) {
-  tab = t || null; rows = r; one = null; rows.forEach(x => ["n", "f", "m", "a"].forEach(k => { if (x[k]) x[k] = VL.lakshmi(x[k]); })); migrated = (info && info.migrated) || []; sortRows(); showFiles();
+  tab = t || null; rows = r; one = null; $("onebar").hidden = true; placePv(); rows.forEach(x => ["n", "f", "m", "a"].forEach(k => { if (x[k]) x[k] = VL.lakshmi(x[k]); })); migrated = (info && info.migrated) || []; one = null; $("onebar").hidden = true; sortRows(); showFiles();
   $("mapw").hidden = !rows.length && !tab;
   drawMap(); preview(); report(info || {}); fillAreas(); find(); houseSum();
   const areas = new Set(rows.map(x => x.ar).filter(Boolean)).size;
@@ -942,7 +947,7 @@ $("badd").addEventListener("click", () => {
   const add = { src: "হাতে লেখা", s: $("m1").value.trim(), n: $("m2").value.trim(), f: $("m3").value.trim(), v: $("m4").value.trim(), a: $("m5").value.trim(), c: $("m6").value.trim() };
   rows.push(add); tab = null; sortRows(); showFiles();
   ["m1","m2","m3","m4","m5"].forEach(id => $(id).value = ""); $("m1").value = bn((num(add.s) || rows.length) + 1); $("m2").focus();
-  $("mapw").hidden = false; drawMap(); preview(); report({}); fillAreas(); status("✓ " + bn(rows.length) + " জন ভোটার", true);
+  $("mapw").hidden = false; drawMap(); preview(); report({}); fillAreas(); find(); status("✓ " + bn(rows.length) + " জন ভোটার", true);
 });
 $("bsample").addEventListener("click", () => {
   const csv = "\ufeffক্রমিক নং,ভোটারের নাম,পিতা/স্বামী,মাতা,ভোটার নং,জন্ম তারিখ,পেশা,ঠিকানা,ভোটার এলাকা,ভোটকেন্দ্র\n১,মোঃ করিম মিয়া,আব্দুল হক,জমিলা খাতুন,,১৫/০৪/১৯৭০,কৃষক,চাঁনপুর,চাঁনপুর,চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়\n২,রহিমা বেগম,মোঃ করিম মিয়া,আমেনা বেগম,,০২/০১/১৯৭৮,গৃহিণী,চাঁনপুর,চাঁনপুর,চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়\n";
@@ -1245,23 +1250,31 @@ document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"],in
 // ---- find one voter ----
 const norm = s => VL.toEn(String(s || "").normalize("NFC")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
 const NK = new WeakMap(), srch = r => { let k = NK.get(r); if (!k) NK.set(r, k = [r.n, r.f, r.m, r.ar].map(norm)); return k; };
-function find() {
-  const t = norm($("q").value.trim());
-  if (!rows.length) { $("qn").textContent = "আগে উপরে তালিকা দিন।"; $("hits").innerHTML = ""; return; }
-  if (!t) { $("qn").textContent = bn(rows.length) + " জনের মধ্যে খুঁজুন।"; $("hits").innerHTML = ""; return; }
-  const isNum = /^\d+$/.test(t);
-  const hit = rows.filter(r => isNum ? (num(r.s) === +t || VL.toEn(r.v || "").includes(t)) : srch(r).some(x => x.includes(t)));
-  $("qn").textContent = hit.length ? bn(hit.length) + " জন পাওয়া গেছে" + (hit.length > 30 ? " — প্রথম ৩০ জন দেখানো হচ্ছে" : "") : "কাউকে পাওয়া যায়নি — বানান একটু বদলে দেখুন।";
-  $("hits").innerHTML = "";
-  hit.slice(0, 30).forEach(r => {
+// names are spelled in many ways, so names that sound the same (ছালাম/সালাম, করীম/করিম) are shown after the exact ones
+const SK = new WeakMap(), sounds = r => { let k = SK.get(r); if (!k) SK.set(r, k = srch(r).slice(0, 3).map(x => x.split(" ").map(phon).join(" "))); return k; };
+let shown = 30;
+function find(more) {
+  if (more !== true) shown = 30;
+  const t = norm($("q").value.trim()); $("onebox").hidden = !rows.length; $("hits").innerHTML = ""; $("qmore").hidden = true;
+  if (!rows.length) { $("qn").textContent = ""; return; }
+  if (!t) { $("qn").textContent = "নাম, পিতা বা স্বামীর নাম, মাতার নাম, ক্রমিক বা ভোটার নম্বর। মোট " + bn(rows.length) + " জন।"; return; }
+  let hit; if (/^\d+$/.test(t)) hit = rows.filter(r => num(r.s) === +t).concat(t.length > 3 ? rows.filter(r => num(r.s) !== +t && VL.toEn(r.v || "").includes(t)) : []);   // the serial number first; a voter number needs at least 4 digits
+  else {
+    const at = r => { const k = srch(r); return k[0].startsWith(t) ? 0 : k[0].includes(t) ? 1 : k.some(x => x.includes(t)) ? 2 : 9; }, ph = t.split(" ").map(phon).join(" ");
+    hit = rows.map(r => [at(r), r]).map(x => x[0] === 9 && ph.length > 1 && sounds(x[1]).some(y => y.includes(ph)) ? [3, x[1]] : x).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  }
+  $("qn").textContent = hit.length ? bn(hit.length) + " জন পাওয়া গেছে" + (hit.length > shown ? " — প্রথম " + bn(shown) + " জন দেখানো হচ্ছে" : "") : "কাউকে পাওয়া যায়নি। নামের একটি অংশ লিখে দেখুন, যেমন শুধু “করিম”।";
+  hit.slice(0, shown).forEach(r => {
     const b = document.createElement("button"); b.type = "button";
-    b.innerHTML = "<b>" + esc(bn(r.s || "—")) + " · " + esc(r.n) + "</b><small>" + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar].filter(Boolean).join(" · ")) + "</small>";
-    b.addEventListener("click", () => { one = r; drawSample(); $("onebar").hidden = false; houseBtn(); $("onest").textContent = ""; placePv(); $("pvw").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    b.innerHTML = "<b>" + esc(bn(r.s || "—")) + " · " + esc(r.n) + "</b><small>" + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.a && place(r.a), r.ar].filter(Boolean).join(" · ")) + "</small>";
+    b.addEventListener("click", () => { one = r; $("onebar").hidden = false; houseBtn(); $("onest").textContent = ""; placePv(); drawSample(); $("pvw").scrollIntoView({ behavior: "smooth", block: "center" }); });
     $("hits").append(b);
   });
+  if (hit.length > shown) { $("qmore").hidden = false; $("qmore").textContent = "আরও দেখুন (বাকি " + bn(hit.length - shown) + " জন)"; }
 }
-let fT; $("q").addEventListener("input", () => { clearTimeout(fT); fT = setTimeout(find, 180); }); VP.voice($("q"));
-$("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); drawSample(); placePv(); });
+$("qmore").addEventListener("click", () => { shown += 50; find(true); });
+let fT; $("q").addEventListener("input", () => { clearTimeout(fT); fT = setTimeout(() => find(), 180); }); VP.voice($("q"));
+$("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); placePv(); drawSample(); $("q").focus(); });
 function needInfo(only) {
   const need = [["cn", "প্রার্থীর নাম", 2], ["cp", "পদ", 2], ["cs", "মার্কা", 2], ["pn", "ছাপাখানার নাম", 3], ["pa", "ছাপাখানার ঠিকানা", 3], ["pm", "ছাপাখানার মোবাইল নম্বর", 3]].filter(x => !only || x[2] === only);
   document.querySelectorAll(".missing").forEach(x => x.classList.remove("missing"));
@@ -1286,16 +1299,16 @@ function prtSum() {
 function houseMates(r) { return r && r.a ? (hmCompute(), rows.filter(x => x.a && root(hkey(x)) === root(hkey(r)))) : []; }
 function houseBtn() { const n = houseMates(one).length, b = $("onehouse"), ok = n > 1 && hasAddr(); b.hidden = !ok; if (ok) b.innerHTML = 'এই বাড়ির সবার স্লিপ (' + bn(n) + ' জন)' + (VPPAY.on() ? '<small> · ১টি ডাউনলোড</small>' : ''); }
 $("onehouse").addEventListener("click", () => {
-  const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; return; }
-  if (VPPDF.blocked() || busy) return;
+  const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; $("wzer").textContent = "এই স্লিপ নিতে " + m; return; }
+  $("onest").textContent = ""; if (VPPDF.blocked() || busy) return;
   rows.forEach(r => delete r._hs);
   const list = houses(houseMates(one))[0].m.slice();
   const job = ["house", list.length, list[0].s, list[0].ar || "", listSum(list), lookOf()].join("|");
   countMake(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")], { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
 });
 $("oneprint").addEventListener("click", () => {
-  const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; return; }
-  if (VPPDF.blocked() || busy) return;
+  const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; $("wzer").textContent = "এই স্লিপ নিতে " + m; return; }
+  $("onest").textContent = ""; if (VPPDF.blocked() || busy) return;
   $("sheet").innerHTML = '<div class="pg one">' + slipHTML(one) + '</div>'; fitSheet();
   adOnce(() => { VPPDF.old(); output(SLIPF, "Voter-Slip-No-" + (en(one.s || "") || "1") + ".pdf", "স্লিপ: " + (one.n || "") + " (ক্রমিক " + bn(one.s || "—") + ")", $("onest")); });
 });
@@ -1478,7 +1491,10 @@ $("csob").addEventListener("click", () => { const v = $("cso").value.trim(); if 
   $("mkx").open = false; $("cs").scrollIntoView({ block: "center" }); });
 // ---- the five steps ----
 let STEP = 1, sound = null;
-function placePv() { const at5 = STEP === 5; $(at5 ? "pvs5" : "pvs4").append($("pvw")); $("pvw").hidden = at5 && !one; }
+function placePv() {   // the search box and the sample slip go where they are needed
+  const f = STEP === 1 || STEP === 5; if (f) $(STEP === 1 ? "fs1" : "fs5").append($("onebox"));
+  $(f ? "pvs5" : "pvs4").append($("pvw")); $("pvw").hidden = f && !one; $("wzfind").hidden = !rows.length || f;
+}
 function quiet() { if (sound) { sound.pause(); sound = null; } document.querySelectorAll(".lis.on").forEach(b => { b.classList.remove("on"); b.textContent = "🔊 শুনুন"; }); }
 document.querySelectorAll(".lis").forEach(b => b.addEventListener("click", () => {
   if (b.classList.contains("on")) return quiet(); quiet();
@@ -1489,7 +1505,7 @@ window.vpStep = function (n, back) {
   document.querySelectorAll(".wzb").forEach(b => b.classList.toggle("on", +b.dataset.s === n));
   document.querySelectorAll("#wzs button").forEach((b, i) => { b.className = i + 1 === n ? "on" : i + 1 < n ? "ok" : ""; b.disabled = i + 1 > n; });
   $("wzprev").hidden = n === 1; $("wznext").hidden = n === 5; $("wznext").textContent = n === 4 ? "শেষ ধাপ →" : "পরের ধাপ →"; seeFiles();
-  placePv(); if (n >= 4) drawSample(); if (n === 5) { houseSum(); plan(); }
+  placePv(); if (n >= 4 || one) drawSample(); if (n === 5) { houseSum(); plan(); }
   if (!same) { if (!back) history.pushState({ wz: n }, ""); $("wzs").scrollIntoView({ block: "start" }); }
 };
 // the phone's own Back button goes one step back, not out of the page
@@ -1503,6 +1519,7 @@ $("wzprev").addEventListener("click", () => vpStep(STEP - 1));
 $("wzs").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) vpStep(+b.dataset.go); });
 ["input", "change"].forEach(t => document.querySelector(".form").addEventListener(t, e => { if (e.target.value && e.target.classList) e.target.classList.remove("missing"); $("wzer").textContent = ""; }));
 let have = 0; function seeFiles() { $("wzfiles").hidden = !have || STEP === 5; $("wzfiles").textContent = "📄 আপনার তৈরি করা " + bn(have) + "টি ফাইল দেখুন"; }
+$("wzfind").addEventListener("click", () => { vpStep(1); $("onebox").scrollIntoView({ block: "start" }); $("q").focus({ preventScroll: true }); });
 $("wzfiles").addEventListener("click", () => { vpStep(5); VPPDF.view(); });
 addEventListener("vp-files", e => { have = e.detail; seeFiles(); });
 ["fa", "fg", "r1", "r2"].forEach(id => $(id).addEventListener("input", plan)); document.querySelectorAll('input[name="ord"],input[name="sz"],input[name="ds"]').forEach(x => x.addEventListener("change", () => { DONE.clear(); plan(); }));
