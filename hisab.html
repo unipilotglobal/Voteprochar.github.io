@@ -1303,7 +1303,7 @@ $("pr").addEventListener("click", () => {
 });
 $("wipe").addEventListener("click", async () => {
   if (!confirm("এই মোবাইল থেকে ভোটার তালিকা আর সব চিহ্ন মুছে যাবে, আর ফেরত আনা যাবে না। মুছবেন?")) return;
-  await Promise.all([VL.store.del("list"), VL.store.del("marks")]);
+  await Promise.all([VL.store.del("list"), VL.store.del("sliplist"), VL.store.del("marks")]);
   rows = []; marks = {}; cand = {}; render(); status("st", "✓ সব মুছে ফেলা হয়েছে", true);
 });
 

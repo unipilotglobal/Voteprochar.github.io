@@ -365,6 +365,8 @@ label:has(>#cph){min-width:0;overflow:hidden}
 .wzn{position:sticky;bottom:0;z-index:15;background:var(--paper);border-top:2px solid var(--g);margin:0 -4px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;flex-wrap:wrap}
 .wzn button{font:inherit;font-weight:700;border-radius:8px;min-height:62px;cursor:pointer}.wzn .n{flex:1;border:0;background:var(--g);color:#fff;font-size:23px}.wzn .b{border:2px solid #7c8a83;background:#fff;color:var(--ink);font-size:18px;padding:0 14px}.wzn [hidden]{display:none}.wzn .err{flex:0 0 100%;margin:0;font-size:18px}.wzn .err:empty{display:none}
 .onebox{border:2px solid var(--g);border-radius:8px;padding:14px;display:grid;gap:12px;background:#fff;scroll-margin-top:90px}.onebox[hidden]{display:none}.onebox h4{margin:0;font-size:22px}.onebox #q{min-height:60px;font-size:20px}.onebox .hits{max-height:none}.onebar{display:grid;gap:8px}.onebar[hidden]{display:none}.onebar .btn small,.ord .btn small{color:inherit;opacity:.95}
+.kept{background:#fff7dd;border-radius:8px;padding:12px 14px;display:grid;gap:6px;font-size:17px;line-height:1.45}.kept[hidden]{display:none}.kept p{margin:0}.lnk2{justify-self:start;border:0;background:none;color:#8a1c22;text-decoration:underline;font:inherit;font-size:17px;min-height:44px;padding:0 4px;cursor:pointer}.lnk2[hidden]{display:none}
+.askb{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}.askb>div{background:#fff;border-radius:12px;padding:20px 18px;display:grid;gap:12px;max-width:440px;width:100%}.askb h3{margin:0;font-size:23px;line-height:1.35}.askb p{margin:0;font-size:19px}.askb .btn{display:grid;justify-items:center;min-height:66px;font-size:20px;line-height:1.3;padding:8px 12px}.askb .btn small{color:inherit;font-weight:400;font-size:15px}
 .wzback{border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:8px;min-height:56px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.wzback[hidden]{display:none}
 .tabbar,.dock{display:none!important}body[data-page=slip]{padding-bottom:0!important}
 @media(min-width:900px){main .form,.wzs{max-width:820px;margin-left:auto!important;margin-right:auto!important}}
@@ -422,6 +424,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
       </div>
 </details>
       <p class="hint" style="margin:0">🔒 তালিকা আপনার কাছেই থাকে। আমাদের কাছে আসে না।</p>
+      <div class="kept" id="kept" hidden><p><b>তালিকা এই ফোন বা কম্পিউটারে সেভ আছে।</b> পেজ বন্ধ করে আবার খুললেও থাকবে, আবার দিতে হবে না।</p><p>দোকানের বা অন্যের কম্পিউটার হলে কাজ শেষে মুছে দিন:</p><button type="button" class="lnk2" id="wipeall">এখান থেকে আমার সব তথ্য মুছুন</button></div>
       <details class="more" style="margin:0 0 12px"><summary>📄 তালিকা নেই? সরকারি তালিকা এভাবে নিন</summary>
         <ol style="margin:8px 0;padding-left:22px;font-size:16px;display:grid;gap:4px"><li><b>উপজেলা নির্বাচন অফিসে</b> যান, ছবি ছাড়া ভোটার তালিকার সিডি বা ইলেকট্রনিক কপি চান।</li><li>দাম <b>৫০০ টাকা</b>, চালান বা পে-অর্ডারে। ওয়ার্ড অনুযায়ী দাম আলাদা হতে পারে — আগে জেনে নিন।</li><li>পাওয়া PDF ফাইলটি নিচের বাক্সে দিন।</li></ol>
         <p style="font-size:15.5px;margin:0 0 6px">⚠️ টেলিগ্রাম বা অচেনা সাইট থেকে তালিকা বা “সার্ভার কপি” কিনবেন না। তালিকা পুরোনো বা ভুল হতে পারে, আর ভোটারের গোপন তথ্য কেনাবেচা আপনাকে বিপদে ফেলতে পারে।</p>
@@ -464,7 +467,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
             <label class="f">মার্কার নাম লিখুন<input type="text" id="cso" placeholder="যেমন: আনারস"></label>
             <div class="f">মার্কার ছবি দিন<label class="pickf"><input type="file" id="ci" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cis"></em></label></div>
             <button type="button" class="btn" id="csob" style="width:100%;min-height:54px">এই মার্কা নিন</button></details></div>
-        <div class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে)</small><label class="pickf"><input type="file" id="cph" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cphs"></em></label></div>
+        <div class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে)</small><label class="pickf"><input type="file" id="cph" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cphs"></em></label><button type="button" class="lnk2" id="cphx" hidden>ছবি বাদ দিন</button></div>
         <label class="f">ইউনিয়ন <small>(ইচ্ছা হলে)</small><input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
       </div>
       <details class="more"><summary>আরও (ইচ্ছা হলে): ভোটের তারিখ, স্লোগান</summary><div class="two">
@@ -596,7 +599,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=10"></script>
 <script src="assets/pay.js?v=6"></script>
-<script src="assets/pdfout.js?v=4"></script>
+<script src="assets/pdfout.js?v=5"></script>
 <script>
 {
 var mkOpen = false;
@@ -906,9 +909,21 @@ function fillAreas() {
 }
 
 // ---- reading (several files join one list) ----
+// The list stays on this phone or computer, apart from the tracker's list, so the page can be opened again and searched at once.
+let keepT, keepOn = false;   // nothing is written until the saved list has been looked for
+const bare = x => { const o = Object.assign({}, x); ["__k", "_hs", "_h", "_ak"].forEach(k => delete o[k]); return o; };
+function keepList() {
+  if (!keepOn) return; clearTimeout(keepT);
+  keepT = setTimeout(() => {
+    if (synced) return;
+    if (!rows.length) { VL.store.del("sliplist"); return; }
+    VL.store.set("sliplist", { rows: rows.map(bare), at: Date.now() }).then(() => { try { navigator.storage.persist(); } catch (e) {} $("kept").hidden = false; }).catch(() => { $("kept").hidden = true; });
+  }, 400);
+}
 let synced = false;   // true once this list is the one the tracker page uses
 function syncStore() {
-  if (!synced || tab) return;
+  if (!synced) return keepList();
+  if (tab) return;
   VL.store.get("list").then(s => VL.store.set("list", Object.assign({}, s || {}, { rows: rows.map(x => { const o = Object.assign({}, x); delete o.__k; return o; }), at: Date.now() }))).catch(() => {});
 }
 function showFiles() {
@@ -920,8 +935,19 @@ function showFiles() {
   $("chkd").hidden = !rows.length && !tab; if (tab) $("chkd").open = true; $("dropn").hidden = rows.length > 0; $("drop").classList.toggle("sm", rows.length > 0); if (rows.length) $("wzer").textContent = "";
   $("dropb").textContent = rows.length ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "এখানে চাপ দিয়ে ফাইল বেছে নিন";
 }
+// A saved list from last time is on the page: a new file must not be mixed into it without asking.
+let restored = false;
+async function oldList() {
+  if (!restored || !rows.length) return;
+  const add = await new Promise(ok => {
+    const m = document.createElement("div"); m.className = "askb"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = "<div><h3>আগের তালিকা আছে (" + bn(rows.length) + " জন)</h3><p>নতুন ফাইলটি কি আলাদা তালিকা?</p><button type='button' class='btn' data-a='0'>হ্যাঁ, নতুন তালিকা<small>আগেরটা বাদ যাবে</small></button><button type='button' class='btn light' data-a='1'>না, আগের সাথে যোগ করুন<small>যেমন মহিলা বা অন্য এলাকার ফাইল</small></button></div>";
+    m.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { m.remove(); ok(b.dataset.a === "1"); } }); document.body.append(m); m.querySelector("button").focus();
+  });
+  restored = false; if (!add) { synced = false; setRows([], null, {}); status("", true); }   // the tracker's own list is left as it is
+}
 async function load(files) {
-  if (!files.length) return;
+  if (!files.length) return; await oldList();
   try {
     const r = await VL.readFiles(files, t => status(t, true));
     if (r.ocr) { $("paste").value = r.text || ""; $("pastebox").hidden = false; $("manbox").hidden = true; }
@@ -941,7 +967,7 @@ $("file").addEventListener("click", () => VL.warm(), { once: true });
 $("drop").addEventListener("drop", e => { e.preventDefault(); load([...e.dataTransfer.files]); });
 $("bpaste").addEventListener("click", () => { $("pastebox").hidden = !$("pastebox").hidden; $("manbox").hidden = true; });
 $("bman").addEventListener("click", () => { $("manbox").hidden = !$("manbox").hidden; $("pastebox").hidden = true; });
-$("bparse").addEventListener("click", () => { const r = VL.readText($("paste").value); r.rows.forEach(x => x.src = "পেস্ট করা লেখা"); if (r.table) r.table.src = "পেস্ট করা লেখা"; if (r.rows.length) setRows(VL.merge(rows, r.rows).rows, r.table); else status("লেখা থেকে ভোটার পাওয়া যায়নি। প্রতিটি সারিতে ট্যাব বা কমা দিয়ে কলাম আলাদা করুন।", false); });
+$("bparse").addEventListener("click", async () => { await oldList(); const r = VL.readText($("paste").value); r.rows.forEach(x => x.src = "পেস্ট করা লেখা"); if (r.table) r.table.src = "পেস্ট করা লেখা"; if (r.rows.length) setRows(VL.merge(rows, r.rows).rows, r.table); else status("লেখা থেকে ভোটার পাওয়া যায়নি। প্রতিটি সারিতে ট্যাব বা কমা দিয়ে কলাম আলাদা করুন।", false); });
 $("badd").addEventListener("click", () => {
   if (!$("m2").value.trim()) { $("m2").focus(); return; }
   const add = { src: "হাতে লেখা", s: $("m1").value.trim(), n: $("m2").value.trim(), f: $("m3").value.trim(), v: $("m4").value.trim(), a: $("m5").value.trim(), c: $("m6").value.trim() };
@@ -957,21 +983,35 @@ $("totrack").addEventListener("click", async () => {
   if (!rows.length) return;
   try {
     await VL.store.set("list", { rows, at: Date.now(), cand: { n: $("cn").value.trim(), p: $("cp").value.trim(), s: $("cs").value.trim(), u: $("cu").value.trim() } });
-    synced = true; location.href = "hisab.html";
+    synced = true; clearTimeout(keepT); VL.store.del("sliplist").catch(() => {}).then(() => location.href = "hisab.html");
   } catch (e) { status("এই ব্রাউজারে তালিকা রাখা গেল না। Chrome দিয়ে চেষ্টা করুন।", false); }
 });
-// a list saved from the tracker page comes back here too
-if (!rows.length) VL.store.get("list").then(s => {
-  if (!(s && s.rows && s.rows.length) || rows.length) return;
-  const fx = VL.repair(s.rows); synced = true;
-  if (fx.changed) VL.store.set("list", Object.assign({}, s, { rows: fx.rows, at: Date.now() })).catch(() => {});
-  setRows(fx.rows);
-  status("✓ আগে দেওয়া তালিকা: " + bn(fx.rows.length) + " জন ভোটার" + (fx.changed ? " — লেখা ঠিক করা হয়েছে; এলাকার নামসহ পুরো ঠিক পেতে PDF আবার দিন" : " — আরও ফাইল দিলে এর সাথে যোগ হবে"), true);
+// the list from last time comes back: the one kept here, or the tracker's, whichever is newer
+Promise.all([VL.store.get("list"), VL.store.get("sliplist")].map(x => Promise.resolve(x).catch(() => null))).then(([a, b]) => {
+  keepOn = true; if (rows.length) return keepList();
+  const ok = x => x && x.rows && x.rows.length, mine = ok(b) && (!ok(a) || (b.at || 0) >= (a.at || 0)), s = mine ? b : a;
+  if (!ok(s)) return;
+  const fx = VL.repair(s.rows); synced = !mine;
+  if (fx.changed && !mine) VL.store.set("list", Object.assign({}, s, { rows: fx.rows, at: Date.now() })).catch(() => {});
+  setRows(fx.rows); restored = true; $("kept").hidden = false;
+  status("✓ আপনার আগের তালিকা: " + bn(fx.rows.length) + " জন ভোটার" + (fx.changed ? " — লেখা ঠিক করা হয়েছে; এলাকার নামসহ পুরো ঠিক পেতে PDF আবার দিন" : ""), true);
+}).catch(() => { keepOn = true; });
+$("wipeall").addEventListener("click", async () => {
+  if (!confirm("এই ফোন বা কম্পিউটার থেকে ভোটার তালিকা, প্রার্থীর তথ্য ও ছবি, আর তৈরি করা সব ফাইল মুছে যাবে।" + (synced ? " ভোটার হিসাব পাতার তালিকাও মুছবে।" : "") + "\n\nকেনা ডাউনলোড মুছবে না।\n\nমুছবেন?")) return;
+  removeEventListener("pagehide", save); keepOn = false; clearTimeout(keepT);
+  await Promise.all([VL.store.del("sliplist"), VPPDF.clear(), synced ? VL.store.get("list").then(l => VL.store.set("list", Object.assign({}, l || {}, { rows: [], at: Date.now() }))) : null].map(x => Promise.resolve(x).catch(() => {})));
+  try { ["vp-slip", "vp-slip-photo", "vp-slip-photo-t", "vp-photo", "vp-photo-cut", "vp-symimg", "vp-sym", "vp-cand"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.href = location.pathname;
 });
 
 // ---- photo, symbol, QR ----
-$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); usePhoto(u).then(() => { if (photo !== u) URL.revokeObjectURL(u); }); });
-try { const p0 = localStorage.getItem("vp-photo"); if (p0) usePhoto(p0); } catch (e) {}
+$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); usePhoto(u).then(() => { if (photo !== u) { URL.revokeObjectURL(u); keepPh(photo); } showPh(); }); });
+// a photo prepared later with the poster or background tool is newer than the one kept here
+const toolPh = () => { try { const p = localStorage.getItem("vp-photo") || ""; return p.length + p.slice(-24); } catch (e) { return ""; } };
+const keepPh = v => { try { localStorage.setItem("vp-slip-photo", v); localStorage.setItem("vp-slip-photo-t", toolPh()); } catch (e) {} };
+function showPh() { $("cphs").textContent = photo ? "✓ ছবি দেওয়া হয়েছে" : ""; $("cphx").hidden = !photo; }
+$("cphx").addEventListener("click", () => { photo = ""; $("cph").value = ""; keepPh("none"); showPh(); drawSample(); });
+try { const p1 = localStorage.getItem("vp-slip-photo-t") === toolPh() && localStorage.getItem("vp-slip-photo"), p0 = localStorage.getItem("vp-photo"); if (p1 && p1 !== "none") { photo = p1; showPh(); } else if (p0 && !p1) usePhoto(p0).then(showPh); } catch (e) {}
 function qrText() { const m = pick("qm"); if (m === "commit") { try { return JSON.parse(localStorage.getItem("vp-commit-link")) || ""; } catch (e) { return ""; } } if (m === "link") return $("qlink").value.trim(); return ""; }
 function updateQR() {
   const m = pick("qm"); $("qcommit").hidden = m !== "commit"; $("qlinkw").hidden = m !== "link";
@@ -1288,7 +1328,7 @@ function needInfo(only) {
 }
 document.addEventListener("input", e => { if (e.target.classList && e.target.classList.contains("missing") && e.target.value.trim()) e.target.classList.remove("missing"); });
 function picked(inp, out) { $(inp).addEventListener("change", e => { $(out).textContent = e.target.files[0] ? "✓ ছবি দেওয়া হয়েছে" : ""; }); }
-picked("cph", "cphs"); picked("ci", "cis");
+picked("ci", "cis");
 function prtSum() {
   if (window.vpStep) plan(); return;
   const el = $("prtsum");

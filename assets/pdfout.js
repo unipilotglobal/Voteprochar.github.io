@@ -191,5 +191,5 @@
     if (confirm("আপনি ফেসবুকের ভেতর থেকে পেজটি দেখছেন। এখান থেকে ফাইল সেভ হয় না।\n\nChrome-এ খুলবেন?")) location.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href.split("#")[0]) + ";end";
     return true;
   }
-  window.VPPDF = { phone: PHONE, make: make, file: file, mount: mount, blocked: blocked, old: function () { fresh = {}; batch = Date.now(); show(); }, view: function () { if (box) box.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+  window.VPPDF = { phone: PHONE, make: make, file: file, mount: mount, blocked: blocked, clear: function () { files = []; fresh = {}; return tx("readwrite", function (o) { return o.clear(); }).then(function () { show(); }); }, old: function () { fresh = {}; batch = Date.now(); show(); }, view: function () { if (box) box.scrollIntoView({ behavior: "smooth", block: "start" }); } };
 })();
