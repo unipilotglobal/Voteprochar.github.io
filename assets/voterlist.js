@@ -370,16 +370,26 @@
     }
     return { rows: rows.filter(function (r) { return !r.mig; }), text: text.replace(/[ \t]+/g, " ").trim(), ocr: true };
   }
-  async function readPdf(file, say) {
-    if (!window.pdfjsLib) {
-      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  // the PDF reader is about 1.4 MB: warm() fetches it while the person is still choosing the file
+  var libP = null;
+  function pdfLib() {
+    if (window.pdfjsLib) return Promise.resolve();
+    return libP = libP || loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function () {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
+    }).catch(function (e) { libP = null; throw e; });
+  }
+  function warm() { pdfLib().then(function () { fetch(pdfjsLib.GlobalWorkerOptions.workerSrc).catch(function () {}); }).catch(function () {}); }
+  async function readPdf(file, say) {
+    await pdfLib();
     var pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
     var rows = [], all = "", bij = null, meta = {};
+    // a few pages are asked for ahead of time, so the reader never waits; used pages are dropped from the phone's memory
+    var ahead = [], AHEAD = 4, said = 0;
+    var ask = function (n) { var j = pdf.getPage(n).then(function (g) { return g.getTextContent().then(function (c) { try { g.cleanup(); } catch (e) {} return c; }); }); j.catch(function () {}); return j; };
     for (var p = 1; p <= pdf.numPages; p++) {
-      say("PDF পড়া হচ্ছে… পাতা " + toBn(p) + "/" + toBn(pdf.numPages));
-      var page = await pdf.getPage(p), c = await page.getTextContent();
+      if (p === 1 || p === pdf.numPages || Date.now() - said > 250) { said = Date.now(); say("PDF পড়া হচ্ছে… পাতা " + toBn(p) + "/" + toBn(pdf.numPages)); }
+      for (var w = p; w < p + AHEAD && w <= pdf.numPages; w++) if (!ahead[w]) ahead[w] = ask(w);
+      var c = await ahead[p]; ahead[p] = 1;
       var items = c.items.filter(function (i) { return i.str && i.str.trim(); }).map(function (i) { return { s: i.str, x: i.transform[4], y: -i.transform[5], w: i.width, h: Math.abs(i.transform[3]) || i.height }; });
       if (bij === null) bij = looksBijoy(items.map(function (i) { return i.s; }).join(" "));
       if (bij) items.forEach(function (i) { i.s = bijoy(i.s); });
@@ -488,5 +498,5 @@
   function key(r) { if (r.hid) return "h" + r.hid; var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
 
   window.VL = { repair: repair, lakshmi: lakshmi, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
-    headerInfo: headerInfo, readFiles: readFiles, merge: merge, files: files, fileBox: fileBox, readText: readText, tableRows: tableRows, check: check, tidy: tidy, toBn: toBn, toEn: toEn };
+    headerInfo: headerInfo, readFiles: readFiles, warm: warm, merge: merge, files: files, fileBox: fileBox, readText: readText, tableRows: tableRows, check: check, tidy: tidy, toBn: toBn, toEn: toEn };
 })();

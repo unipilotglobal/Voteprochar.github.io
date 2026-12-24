@@ -712,7 +712,11 @@ function sheets(fill) {
 function fit(root) {
   root.querySelectorAll(".bx").forEach(b => { let s = 13; while (s > 7 && (b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1 || b.offsetHeight > (b.classList.contains("t") ? 56 : 36))) { s -= .5; b.style.fontSize = s + "pt"; } });
 }
-VP.formPreview = () => preview(true);
+// the filled form (several A4 pages) is drawn only when it is near the screen, so typing stays quick on a phone
+let pvOn = !("IntersectionObserver" in window), pvDue = false;
+const lazy = () => { if (pvOn) { pvDue = false; preview(true); } else pvDue = true; };
+if (!pvOn) new IntersectionObserver(e => { pvOn = e[e.length - 1].isIntersecting; if (pvOn && pvDue) lazy(); }, { rootMargin: "500px 0px" }).observe($("pv"));
+VP.formPreview = lazy;
 function preview(fill) {
   if (!$("pv").clientWidth && fill) return;
   const pv = $("pv"); pv.innerHTML = sheets(fill);
@@ -738,7 +742,7 @@ function upd() {
     $("res").innerHTML = (E.length ? "" : '<p class="okbox">✓ সব ঘর পূরণ হয়েছে। এনআইডি ও ভোটার তালিকার সঙ্গে আরেকবার মিলিয়ে নিন।</p>') +
       (hard.length ? '<b>ঠিক করতে হবে:</b><ul class="miss">' + hard.map(e => b(e, "")).join("") + "</ul>" : "") +
       (soft.length ? "<details" + (soft.length < 6 ? " open" : "") + '><summary style="font-weight:700;cursor:pointer;min-height:44px">' + bn(soft.length) + 'টি ঘর এখনো ফাঁকা — দেখুন</summary><ul class="miss">' + soft.map(e => b(e, "lo")).join("") + "</ul></details>" : "");
-    preview(true); store();
+    lazy(); store();
   }, 250);
 }
 $("res").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; const t = $(b.dataset.go); t.scrollIntoView({ block: "center", behavior: "smooth" }); (t.matches("input,select,textarea") ? t : t.querySelector("input")).focus({ preventScroll: true }); });
@@ -757,8 +761,8 @@ try {
     $("keep").checked = true;
   }
 } catch (e) {}
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => preview(true));
-let lw = innerWidth; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; preview(true); } });
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(lazy);
+let lw = innerWidth; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; lazy(); } });
 upd();
 }
 </script>

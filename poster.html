@@ -286,9 +286,12 @@ function buildGallery() {
   $("pr").hidden = !(KIND === "leaflet" || KIND === "festoon");
   $("dl").classList.toggle("full", $("pr").hidden);
 }
+let thRun = 0;
 function thumbs() {
   const k = PK.KINDS[KIND], s = 320 / Math.max(k.W, k.H);
-  document.querySelectorAll("#gal canvas").forEach((cv, i) => PK.draw(cv, KIND, i, data, s));
+  // one design at a time, so the page answers taps and scrolls while the pictures fill in
+  const me = ++thRun, kind = KIND, q = [...document.querySelectorAll("#gal canvas")]; let i = 0;
+  (function next() { if (me !== thRun || kind !== KIND || i >= q.length) return; PK.draw(q[i], kind, i, data, s); i++; setTimeout(next, 0); })();
 }
 function render() {
   const k = PK.KINDS[KIND];

@@ -64,7 +64,7 @@
 .slip .c{grid-column:1/-1;display:flex;align-items:center;gap:6px;border-top:1px solid #000;padding-top:3px;min-width:0}
 .slip .q~.c{grid-column:1}
 .slip .c img{width:.42in;height:.42in;object-fit:contain;filter:grayscale(1) contrast(1.3)}
-.slip .c .ph{width:.5in;height:.5in;object-fit:cover;border:1px solid #000;filter:grayscale(1) contrast(1.1)}
+.slip .c .ph{width:.5in;height:.5in;object-fit:fill;border:1px solid #000;filter:none!important}
 .slip.lg .c .ph{width:.6in;height:.6in}
 .slip.mn .c img,.slip.mn .c .ph{width:.3in;height:.3in}
 .slip .c>div{min-width:0}
@@ -118,7 +118,7 @@ details.more[open]{padding-bottom:10px}
 .slip.lg.sd{font-size:8.6pt}
 .sd .bk{background:#000;color:#fff}
 .sd .one{overflow-wrap:anywhere}
-.sd .pho{object-fit:cover;filter:grayscale(1) contrast(1.1);background:#ddd;display:flex;align-items:center;justify-content:center;font-size:.8em;color:#555}
+.sd .pho{object-fit:fill;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:.8em;color:#555}
 .sd .sym{object-fit:contain;filter:grayscale(1) contrast(1.3)}
 .sd .nsym{display:flex;align-items:center;justify-content:center;border:1px dashed #000;font-size:.75em;text-align:center}
 .sd .pp{font-size:.62em;overflow-wrap:anywhere}
@@ -535,7 +535,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/site.js?v=25"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
-<script src="assets/voterlist.js?v=9"></script>
+<script src="assets/voterlist.js?v=10"></script>
 <script src="assets/pay.js?v=4"></script>
 <script>
 {
@@ -553,7 +553,25 @@ function short(u) {
     const b = URL.createObjectURL(new Blob([a], { type: mime })); PICS.set(u, b); return b;
   } catch (e) { return u; }
 }
-try { photo = localStorage.getItem("vp-photo") || ""; } catch (e) {}
+// A camera photo is 12 megapixels; a slip needs a thumb-size one. Make it small (and black-and-white, once) before anything is drawn.
+function shrink(src, max, gray) {
+  return new Promise((ok, no) => {
+    const im = new Image(); im.onerror = no;
+    im.onload = () => { try {
+      let w0 = im.naturalWidth || max, h0 = im.naturalHeight || max, sx = 0, sy = 0;
+      // the slip photo is cut to its box here, once: cutting it again on each of 500 slips made the print file very slow
+      if (gray) { const r = .875, w = Math.min(w0, h0 * r), h = w / r; sx = (w0 - w) / 2; sy = (h0 - h) / 2; w0 = w; h0 = h; }
+      const k = Math.min(1, max / Math.max(w0, h0)), W = Math.max(1, Math.round(w0 * k)), H = Math.max(1, Math.round(h0 * k));
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, sx, sy, w0, h0, 0, 0, W, H);
+      const a = x.getImageData(0, 0, W, H), d = a.data; let clear = false;
+      for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 250) clear = true; if (gray) d[i] = d[i + 1] = d[i + 2] = ((d[i] * .2126 + d[i + 1] * .7152 + d[i + 2] * .0722) - 127.5) * 1.1 + 127.5; }
+      if (gray) x.putImageData(a, 0, 0);
+      ok(clear ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", .88));
+    } catch (e) { no(e); } };
+    im.src = src;
+  });
+}
+function usePhoto(src) { return shrink(src, 400, true).catch(() => src).then(u => { photo = u; drawSample(); }); }
 $("pd").value = (() => { const d = new Date(bdToday()); return bn(d.getUTCDate()) + "/" + bn(d.getUTCMonth()+1) + "/" + bn(d.getUTCFullYear()); })();
 const q = new URLSearchParams(location.search);
 if (q.get("sym")) $("cs").value = q.get("sym");
@@ -595,7 +613,9 @@ const num = s => parseInt(VL.toEn(s || ""), 10);
 const ABBR = [[/(^|[\s,(])দ[ঃ:.]\s*/g, "$1দক্ষিণ "], [/(^|[\s,(])প[ঃ:.]\s*/g, "$1পশ্চিম "], [/(^|[\s,(])উ[ঃ:.]\s*/g, "$1উত্তর "], [/(^|[\s,(])পূ[ঃ:.]\s*/g, "$1পূর্ব "],
   [/(^|[\s,(])আঃ\s*/g, "$1আব্দুল "], [/(^|[\s,(])ডাঃ\s*/g, "$1ডাক্তার "], [/(^|[\s,(])মৌঃ\s*/g, "$1মৌলভী "], [/(^|[\s,(])মোঃ\s*/g, "$1মোহাম্মদ "], [/(^|[\s,(])মোছাঃ\s*/g, "$1মোসাম্মত "]];
 // letters that sound the same in names: ি/ী, ু/ূ, স/শ/ষ/ছ, জ/য, ন/ণ, ড়/ঢ়/ড, ং/ঙ, ৎ/ত, ঞ/য়; hasanta and doubled letters are dropped
-function phon(x) {
+const PH = new Map();
+function phon(x) { let k = PH.get(x); if (k === undefined) PH.set(x, k = phon0(x)); return k; }
+function phon0(x) {
   return x.replace(/ঞ(?=\u09CD[জঝ])/g, "ন").replace(/ঞ(?=\u09CD[চছ])/g, "ন").replace(/য\u09BC|\u09DF|ঞ/g, "y").replace(/\u09BC/g, "").replace(/ঢ/g, "ড").replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ঈ/g, "ই").replace(/ঊ/g, "উ").replace(/ঁ/g, "")
     .replace(/ৃ/g, "রি").replace(/ঋ/g, "রি").replace(/ণ/g, "ন").replace(/[ষশছ]/g, "স").replace(/\u09CDয/g, "").replace(/য/g, "জ").replace(/ঙ/g, "ং").replace(/ৎ/g, "ত")
     .replace(/ৈ/g, "ই").replace(/ৌ/g, "উ").replace(/ঃ/g, "").replace(/\u09CD/g, "").replace(/([ক-হড])\1+/g, "$1").replace(/াহ$/, "া");
@@ -607,12 +627,13 @@ function toks(x) {
   ABBR.forEach(([re, to]) => { t = t.replace(re, to); });
   return t.toLowerCase().split(/[^\u0980-\u09FFa-z0-9]+/).filter(Boolean).map(w => phon(w)).filter(w => w && !NOISE.test(w)).map(w => w.length > 3 ? w.replace(/(ের|এর)$/, "").replace(/([\u09BE-\u09CC])র$/, "$1") : w).filter(w => w && !NOISE.test(w));
 }
-const canon = x => toks(x).sort().join("");
+const CN = new Map(), canon = x => { let k = CN.get(x); if (k === undefined) CN.set(x, k = toks(x).sort().join("")); return k; };
 function addrParts(a) {
   const p = String(a || "").split(/[,;।]+/).map(x => x.trim()).filter(Boolean);
   return { h: canon(p[0] || ""), p: canon(p[1] || "") };
 }
-const hkey = r => { if (!r._ak) { const x = addrParts(r.a); r._ak = (r.ar || "") + "|" + x.h + "|" + x.p; } return r._ak; };
+const HK = new WeakMap();   // kept beside the row, never saved with it
+const hkey = r => { let k = HK.get(r); if (k === undefined) { const x = addrParts(r.a); HK.set(r, k = (r.ar || "") + "|" + x.h + "|" + x.p); } return k; };
 const TITLE = /^(মৃত|মরহুম|মোহামমদ|মুহামমদ|মোহামদ|মোসামমত|মোসামত|মোসা|মো|মোস|আলহাজ|আলহাজজ|হাজি|ডাকতার|মাওলানা|মৌলভি|শেখ|md|mohammad|mohammed|mst|late)$/;
 const nameKey = n => toks(n).filter(w => !TITLE.test(w)).join(" ");
 function lev(a, b) {
@@ -720,7 +741,7 @@ function houseSum() {
   const box = $("hsum"); if (!box) return;
   const hs = pick("ord") === "hs";
   $("hlw").hidden = !hs; $("hmw").hidden = true;
-  if (!rows.length) { box.textContent = ""; return; }
+  if (!rows.length || !hs) { box.textContent = ""; return; }   // serial order: no house work at all
   const hi = houseInfo();
   if (!hi.ok) {
     box.className = "hint bad";
@@ -837,6 +858,7 @@ async function load(files) {
   $("file").value = "";
 }
 $("file").addEventListener("change", e => load([...e.target.files]));
+$("file").addEventListener("click", () => VL.warm(), { once: true });
 ["dragover","dragenter"].forEach(t => $("drop").addEventListener(t, e => { e.preventDefault(); $("drop").classList.add("on"); }));
 ["dragleave","drop"].forEach(t => $("drop").addEventListener(t, () => $("drop").classList.remove("on")));
 $("drop").addEventListener("drop", e => { e.preventDefault(); load([...e.dataTransfer.files]); });
@@ -871,7 +893,8 @@ if (!rows.length) VL.store.get("list").then(s => {
 });
 
 // ---- photo, symbol, QR ----
-$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { photo = r.result; drawSample(); }; r.readAsDataURL(f); });
+$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); usePhoto(u).then(() => { if (photo !== u) URL.revokeObjectURL(u); }); });
+try { const p0 = localStorage.getItem("vp-photo"); if (p0) usePhoto(p0); } catch (e) {}
 function qrText() { const m = pick("qm"); if (m === "commit") { try { return JSON.parse(localStorage.getItem("vp-commit-link")) || ""; } catch (e) { return ""; } } if (m === "link") return $("qlink").value.trim(); return ""; }
 function updateQR() {
   const m = pick("qm"); $("qcommit").hidden = m !== "commit"; $("qlinkw").hidden = m !== "link";
@@ -890,7 +913,7 @@ document.querySelectorAll('input[name="qm"]').forEach(r => r.addEventListener("c
 $("qlink").addEventListener("input", updateQR);
 document.querySelectorAll('input[name="sz"]').forEach(r => r.addEventListener("change", updateQR));
 try { const si = localStorage.getItem("vp-symimg"), sn = localStorage.getItem("vp-sym"); if (si && (!$("cs").value || $("cs").value === sn)) { symImg = si; if (!$("cs").value) fillSyms(sn); setTimeout(drawSample, 0); } } catch (e) {}
-$("ci").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { symImg = r.result; drawSample(); }; r.readAsDataURL(f); });
+$("ci").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); shrink(u, 900, false).catch(() => u).then(x => { symImg = x; drawSample(); if (x !== u) URL.revokeObjectURL(u); }); });
 
 // ---- slip ----
 const SHORT = { f: "পিতা/স্বামী", m: "মাতা", v: "ভোটার নং", d: "জন্ম তারিখ", o: "পেশা", a: "ঠিকানা", ar: "এলাকা" };
@@ -1093,12 +1116,45 @@ function fitSheet() {
   const sh = $("sheet"); sh.style.cssText = "display:block;position:absolute;left:-10000px;top:0";
   fitSlips(sh); sh.style.cssText = "";
 }
+// The same sizing as fitSlips, but only a few pages are laid out at a time and the screen can move in between.
+const breathe = () => new Promise(r => setTimeout(r, 0));
+async function fitPages(sh, say) {
+  const pages = [...sh.querySelectorAll(".pg")], all = [...sh.querySelectorAll(".slip")];
+  if (all.length < 30) return fitSheet();
+  const groups = new Map(), len = new Map();
+  all.forEach(el => { const n = el.textContent.length; len.set(el, n); const k = el.className + "|" + Math.round(n / 12); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(el); });
+  groups.forEach(g => g.sort((a, b) => len.get(b) - len.get(a)));
+  pages.forEach(p => p.style.display = "none");
+  sh.style.cssText = "display:block;position:absolute;left:-10000px;top:0";
+  try {
+    for (const g of groups.values()) {
+      const p = g[0].closest(".pg"); p.style.display = ""; fitEl(g[0]); p.style.display = "none";
+      const f = g[0].style.fontSize, t = g[0].classList.contains("tight"); g.forEach((el, i) => { if (i) { el.style.fontSize = f; el.classList.toggle("tight", t); } });
+    }
+    const first = new Set([...groups.values()].map(g => g[0]));
+    for (let i = 0; i < pages.length; i += 4) {
+      const now = pages.slice(i, i + 4); now.forEach(p => p.style.display = "");
+      now.flatMap(p => [...p.querySelectorAll(".slip")]).filter(el => !first.has(el)).filter(over).forEach(fitEl);
+      now.forEach(p => p.style.display = "none");
+      say(Math.min(pages.length, i + 4), pages.length); await breathe();
+    }
+  } finally { pages.forEach(p => p.removeAttribute("style")); sh.style.cssText = ""; }
+}
 const SAMPLE = { s: "১", n: "মোঃ করিম মিয়া", f: "আব্দুল হক", m: "জমিলা খাতুন", v: "১২৩৪৫৬৭৮৯০১২", d: "১৫/০৪/১৯৭০", o: "কৃষক", a: "চাঁনপুর", ar: "চাঁনপুর" };
 let savedDs = "classic"; try { const sv0 = JSON.parse(localStorage.getItem("vp-slip") || "{}"); savedDs = sv0.ds || "classic"; if (sv0.st) { const r0 = document.querySelector('input[name="st"][value="' + sv0.st + '"]'); if (r0) r0.checked = true; } } catch (e) {}
 $("dsx").innerHTML = DESIGNS.map(d => '<label><input type="radio" name="ds" value="' + d[0] + '"' + (d[0] === savedDs ? " checked" : "") + '><span><b>' + d[1] + '</b><small>' + d[2] + '</small><div class="th" aria-hidden="true"></div></span></label>').join("");
 if (!document.querySelector('input[name="ds"]:checked')) document.querySelector('input[name="ds"]').checked = true;
 let thT;
-function drawThumbs() { clearTimeout(thT); thT = setTimeout(() => { const r = one || rows[0] || SAMPLE; document.querySelectorAll("#dsx label").forEach(l => { l.querySelector(".th").innerHTML = slipHTML(r, l.querySelector("input").value, "sm"); fitSlips(l.querySelector(".th")); }); }, 150); }
+let thOn = !("IntersectionObserver" in window), thDue = false;
+if (!thOn) new IntersectionObserver(e => { thOn = e[e.length - 1].isIntersecting; if (thOn && thDue) drawThumbs(); }, { rootMargin: "700px 0px" }).observe($("dsx"));
+function drawThumbs() {
+  clearTimeout(thT); if (!thOn) { thDue = true; return; }
+  thT = setTimeout(() => {
+    thDue = false; const r = one || rows[0] || SAMPLE, q = [...document.querySelectorAll("#dsx label")];
+    // one design at a time, so scrolling stays smooth
+    (function next() { const l = q.shift(); if (!l) return; const t = l.querySelector(".th"); t.innerHTML = slipHTML(r, l.querySelector("input").value, "sm"); fitSlips(t); thT = setTimeout(next, 0); })();
+  }, 200);
+}
 function drawSample() {
   prtSum(); $("pv").innerHTML = slipHTML(one || rows[0] || SAMPLE); fitSlips($("pv"));
   dropped = [...new Set([...$("pv").querySelectorAll("[data-p][hidden]")].filter(x => x.tagName === "B" || x.querySelector("b")).map(x => (x.tagName === "B" ? x : x.querySelector("b")).textContent.replace(/[:：]\s*$/, "").trim()).filter(Boolean))];
@@ -1109,17 +1165,20 @@ function drawSample() {
   const ds = pick("ds"); $("sznote").hidden = !(NEWD.includes(ds) && pick("sz") === "mn");
   drawThumbs();
 }
-document.querySelectorAll(".form input").forEach(i => i.addEventListener("input", () => { drawSample(); save(); }));
+let tyT;
+addEventListener("pagehide", save);
+document.querySelectorAll(".form input").forEach(i => i.addEventListener("input", () => { clearTimeout(tyT); tyT = setTimeout(() => { drawSample(); save(); }, 220); }));
 document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"],input[name="st"]').forEach(i => i.addEventListener("change", () => { drawSample(); save(); }));
 
 // ---- find one voter ----
 const norm = s => VL.toEn(String(s || "").normalize("NFC")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
+const NK = new WeakMap(), srch = r => { let k = NK.get(r); if (!k) NK.set(r, k = [r.n, r.f, r.m, r.ar].map(norm)); return k; };
 function find() {
   const t = norm($("q").value.trim());
   if (!rows.length) { $("qn").textContent = "আগে উপরে তালিকা দিন।"; $("hits").innerHTML = ""; return; }
   if (!t) { $("qn").textContent = bn(rows.length) + " জনের মধ্যে খুঁজুন।"; $("hits").innerHTML = ""; return; }
   const isNum = /^\d+$/.test(t);
-  const hit = rows.filter(r => isNum ? (num(r.s) === +t || VL.toEn(r.v || "").includes(t)) : [r.n, r.f, r.m, r.ar].some(x => norm(x).includes(t)));
+  const hit = rows.filter(r => isNum ? (num(r.s) === +t || VL.toEn(r.v || "").includes(t)) : srch(r).some(x => x.includes(t)));
   $("qn").textContent = hit.length ? bn(hit.length) + " জন পাওয়া গেছে" + (hit.length > 30 ? " — প্রথম ৩০ জন দেখানো হচ্ছে" : "") : "কাউকে পাওয়া যায়নি — বানান একটু বদলে দেখুন।";
   $("hits").innerHTML = "";
   hit.slice(0, 30).forEach(r => {
@@ -1129,7 +1188,7 @@ function find() {
     $("hits").append(b);
   });
 }
-$("q").addEventListener("input", find); VP.voice($("q"));
+let fT; $("q").addEventListener("input", () => { clearTimeout(fT); fT = setTimeout(find, 180); }); VP.voice($("q"));
 $("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); drawSample(); });
 function needInfo() {
   const need = [["cn", "প্রার্থীর নাম"], ["cp", "পদ"], ["cs", "প্রতীক (মার্কা)"], ["pn", "ছাপাখানার নাম"], ["pa", "ছাপাখানার ঠিকানা"], ["pm", "ছাপাখানার মোবাইল নম্বর"]];
@@ -1215,7 +1274,7 @@ $("go").addEventListener("click", () => {
 function bigSize() { const x = document.querySelector('input[name="sz"][value="lg"]'); x.checked = true; x.dispatchEvent(new Event("change")); }
 let busy = false, busyT;
 function setBusy(on) {
-  busy = on; clearTimeout(busyT); const b = $("go");
+  busy = on; clearTimeout(busyT); const b = $("go"); $("parts").querySelectorAll("button").forEach(x => x.disabled = on);
   if (!b.dataset.t) b.dataset.t = b.innerHTML;
   b.disabled = on; b.innerHTML = on ? "⏳ স্লিপ তৈরি হচ্ছে… একটু অপেক্ষা করুন" : b.dataset.t;
   if (on) busyT = setTimeout(() => setBusy(false), 20000);
@@ -1268,10 +1327,20 @@ $("hlgo").addEventListener("click", () => {
   const o = ordered(c.slice()), job = jobOf(o);
   VPPAY.gate(() => { showLeft(); $("sheet").innerHTML = houseSheet(c); status("✓ বাড়ির তালিকা — প্রিন্টের পাতা খুলছে (এতে স্লিপ নেই)", true); setTimeout(() => window.print(), 300); }, job);
 });
-function printList(list, per) {
-  let h = "";
-  for (let i = 0; i < list.length; i += per) h += '<div class="pg">' + list.slice(i, i + per).map(r => slipHTML(r)).join("") + "</div>";
-  $("sheet").innerHTML = h; fitSheet();
+let making = false;
+async function printList(list, per) {
+  if (making) return; making = true; setBusy(true); status("⏳ স্লিপ তৈরি হচ্ছে…", true); await breathe();
+  try {
+    $("sheet").innerHTML = "";
+    for (let i = 0; i < list.length; i += per * 6) {
+      let h = ""; for (let j = i; j < Math.min(list.length, i + per * 6); j += per) h += '<div class="pg">' + list.slice(j, j + per).map(r => slipHTML(r)).join("") + "</div>";
+      $("sheet").insertAdjacentHTML("beforeend", h); await breathe();
+    }
+    await fitPages($("sheet"), (a, b) => { const t = "⏳ স্লিপ তৈরি হচ্ছে… " + bn(a) + "/" + bn(b) + " পাতা"; status(t, true); $("go").textContent = t; });
+    // the pictures must be ready before the print page opens
+    const pics = new Map(); $("sheet").querySelectorAll("img").forEach(x => pics.set(x.src, x));
+    await Promise.race([Promise.all([...pics.values()].map(x => x.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]);
+  } catch (e) { setBusy(false); $("er").textContent = "স্লিপ তৈরি করা গেল না। আবার চাপুন।"; return; } finally { making = false; }
   const out = [...$("sheet").querySelectorAll(".slip")].filter(x => x.querySelector("[data-p][hidden]")).length;
   if (out && pick("sz") !== "lg" && confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।")) { bigSize(); printList(list, 8); return; }
   status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা — প্রিন্টের পাতা খুলছে", true);
