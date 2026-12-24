@@ -64,7 +64,7 @@
     var m = document.createElement("div"); m.className = "vppay"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
     m.innerHTML = '<div class="vppay-box"><button type="button" class="x" aria-label="বন্ধ করুন">×</button>' +
       '<h3>পুরো তালিকার স্লিপ ডাউনলোড</h3>' +
-      '<div>একবার <b>৳' + bn(CFG.price) + '</b> দিলে <b>' + bn(CFG.uses) + ' বার</b> পুরো তালিকা প্রিন্ট / PDF করতে পারবেন।</div>' +
+      '<div>একবার <b>৳' + bn(CFG.price) + '</b> দিলে <b>' + bn(CFG.uses) + ' বার</b> ' + (window.VPPDF && VPPDF.phone ? 'ফাইল সেভ করতে বা WhatsApp-এ পাঠাতে পারবেন।' : 'পুরো তালিকা প্রিন্ট / PDF করতে পারবেন।') + '</div>' +
             '<ol><li>বিকাশ অ্যাপে <b>Send Money</b> করুন এই নম্বরে:<br><span class="bkn">' + bn(CFG.bkash) + '</span></li>' +
       '<li>নিচের সবুজ বোতাম চেপে হোয়াটসঅ্যাপে TrxID পাঠান।</li>' +
       '<li>আমরা একটি কোড পাঠাব — সেটি এখানে লিখুন।</li></ol>' +
@@ -81,7 +81,7 @@
       if (!check(inp.value)) { msg.className = "msg bad"; msg.textContent = "কোডটি মিলছে না — আবার দেখে লিখুন।"; return; }
       if (!add(inp.value)) { msg.className = "msg bad"; msg.textContent = "এই কোড এই ফোনে আগেই ব্যবহার হয়েছে। নতুন ডাউনলোডের জন্য নতুন কোড নিন।"; return; }
       msg.className = "msg ok"; msg.textContent = "✓ চালু হয়েছে — " + bn(CFG.uses) + " বার ডাউনলোড করতে পারবেন।";
-      setTimeout(function () { close(); go(); }, 900);
+      setTimeout(function () { close(); window.dispatchEvent(new Event("vp-left")); go(); }, 900);
     };
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") m.querySelector(".go").click(); });
     setTimeout(function () { inp.focus(); }, 50);
@@ -90,6 +90,9 @@
 
   window.VPPAY = {
     on: function () { return !!CFG.bkash; },
+    // phones: a file is made first; each save and each send takes one download
+    need: function (go) { if (!CFG.bkash || left() > 0) return go(); if (!document.querySelector(".vppay")) popup(go); },
+    spend: function () { var ok = !CFG.bkash || spend(); window.dispatchEvent(new Event("vp-left")); return ok; },
     cfg: CFG, make: make, check: check, left: left, bn: bn,
     // run go() if a download is allowed (and count it); otherwise show the payment box
     // job: what is being downloaded. The same job again within 30 minutes (a second tap, a cancelled

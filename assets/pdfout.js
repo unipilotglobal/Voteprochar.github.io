@@ -110,34 +110,65 @@
     '.vpf p{margin:0;font-size:16px;line-height:1.5}.vpf .one{border:1px solid #cfd8d3;border-radius:8px;padding:10px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px 12px;align-items:center}.vpf .one.new{border:2px solid #006a4e;background:#eef7f2}' +
     '.vpf .one img{width:62px;border:1px solid #999;display:block;background:#fff}.vpf .one b{display:block;font-size:18px;line-height:1.35}.vpf .one small{display:block;font-size:14px;line-height:1.45;color:#46534d;overflow-wrap:anywhere}' +
     '.vpf .bt{grid-column:1/-1;display:grid;gap:8px}.vpf button{font:inherit;font-size:18px;font-weight:700;min-height:52px;border-radius:8px;border:2px solid #006a4e;background:#fff;color:#00513c;cursor:pointer;padding:6px 10px}' +
-    '.vpf button.go{background:#0b7d3e;border-color:#0b7d3e;color:#fff}.vpf .one .ok b{display:inline;font-size:inherit;line-height:inherit}.vpf button.rm{grid-column:1/-1;background:none;border:0;min-height:40px;font-weight:400;font-size:15px;color:#8a1c22;text-decoration:underline;justify-self:start;padding:0 4px}.vpf .ok{grid-column:1/-1;background:#fff7dd;border-radius:6px;padding:8px 10px;font-size:16px;line-height:1.5}.vpf .ok:empty{display:none}';
+    '.vpf button i{display:block;font-style:normal;font-weight:400;font-size:14px;line-height:1.3;opacity:.92}.vpf button.go{background:#0b7d3e;border-color:#0b7d3e;color:#fff}.vpf .one .ok b{display:inline;font-size:inherit;line-height:inherit}.vpf button.rm{grid-column:1/-1;background:none;border:0;min-height:40px;font-weight:400;font-size:15px;color:#8a1c22;text-decoration:underline;justify-self:start;padding:0 4px}.vpf .ok{grid-column:1/-1;background:#fff7dd;border-radius:6px;padding:8px 10px;font-size:16px;line-height:1.5}.vpf .ok:empty{display:none}';
+  var free = function (f) { return /^Voter-Slip-No-/.test(f.name); };   // one voter's slip is always free
+  var pay = function () { return !!(window.VPPAY && VPPAY.on()); };
+  var cost = function (f) { return !pay() ? "" : free(f) ? "<i>ফ্রি</i>" : "<i>১টি ডাউনলোড কমবে</i>"; };
+  // files made just now, in sets a phone can send in one go (Chrome: at most 10 files and 50 MB)
+  function groups() {
+    var out = [], g = [], mb = 0;
+    files.filter(function (f) { return fresh[f.id] && !free(f); }).reverse().forEach(function (f) { if (g.length && (g.length === 10 || mb + f.blob.size > 47e6)) { out.push(g); g = []; mb = 0; } g.push(f); mb += f.blob.size; });
+    if (g.length) out.push(g); return out.filter(function (x) { return x.length > 1 && canSend(x); });
+  }
   function show(note) {
     if (!box) return;
     if (!document.getElementById("vpf-css")) { var st = document.createElement("style"); st.id = "vpf-css"; st.textContent = CSS; document.head.append(st); }
     box.className = "vpf"; box.hidden = !files.length; if (!files.length) { box.innerHTML = ""; return; }
     var send = canSend([files[0]]), nw = files.filter(function (f) { return fresh[f.id]; });
-    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আপনার ফাইল") + "</h3><p>ফাইল এই পেজেই থাকে। তৈরি করা ফাইল আবার সেভ করলে বা পাঠালে ডাউনলোড কমে না।</p>" +
-      (nw.length > 1 && canSend(nw) ? '<button type="button" class="go" data-all="1">নতুন ' + bn(nw.length) + "টি ফাইল একসাথে পাঠান</button>" : "") +
+    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আপনার ফাইল") + "</h3><p>ফাইল এই পেজেই থাকে।" + (pay() ? " <b>প্রতিবার সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে।</b> " + (VPPAY.left() ? "বাকি আছে " + bn(VPPAY.left()) + " বার।" : "৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + " বার।") : "") + "</p>" +
+      groups().map(function (g, i, all) { return '<button type="button" class="go" data-all="' + i + '">' + (all.length > 1 ? esc(bn(g.length)) + "টি ফাইল একসাথে পাঠান (" + bn(i + 1) + "/" + bn(all.length) + ")" : "নতুন " + bn(g.length) + "টি ফাইল একসাথে পাঠান") + cost(g[0]) + "</button>"; }).join("") +
       files.map(function (f) {
         return '<div class="one' + (fresh[f.id] ? " new" : "") + '" data-id="' + f.id + '"><img alt="" src="' + f.pic + '"><div><b>' + esc(f.label) + "</b><small>" + bn(f.n) + " পাতা · " + bn(Math.max(.1, f.blob.size / 1048576).toFixed(1)) + " MB · " + when(f.id) + "</small>" + (f.sub ? "<small>" + esc(f.sub) + "</small>" : "") + "<small>" + esc(f.name) + '</small></div><div class="bt">' +
-          (send ? '<button type="button" class="go" data-send="1">WhatsApp-এ পাঠান</button>' : "") + '<button type="button"' + (send ? "" : ' class="go"') + ' data-save="1">ফোনে সেভ করুন</button></div><div class="ok" aria-live="polite">' + (note && note.id === f.id ? note.t : "") + '</div><button type="button" class="rm" data-rm="1">তালিকা থেকে মুছুন</button></div>';
+          (send ? '<button type="button" class="go" data-send="1">WhatsApp-এ পাঠান' + cost(f) + "</button>" : "") + '<button type="button"' + (send ? "" : ' class="go"') + ' data-save="1">ফোনে সেভ করুন' + cost(f) + '</button></div><div class="ok" aria-live="polite">' + (note && note.id === f.id ? note.t : "") + '</div><button type="button" class="rm" data-rm="1">তালিকা থেকে মুছুন</button></div>';
       }).join("") + "<p><b>দোকানে ছাপাতে:</b> দোকানের WhatsApp নম্বরে ফাইলটি পাঠান। A4 কাগজে, ১০০% মাপে (Actual size) ছাপাতে বলুন।</p>";
   }
-  function send(l) { return navigator.share({ files: l.map(asFile) }).catch(function (e) { if (e && e.name === "AbortError") return; l.forEach(save); }); }
+  var wait = false;
+  function got(l, k) { l.forEach(function (f) { f[k] = (f[k] || 0) + 1; tx("readwrite", function (o) { return o.put(f); }).catch(function () {}); }); }
+  // counted only when the file really left: closing the share menu costs nothing
+  function send(l) {
+    if (wait) return;
+    var go = function () {
+      wait = true;
+      navigator.share({ files: l.map(asFile) }).then(function () { if (!free(l[0]) && pay()) VPPAY.spend(); got(l, "sent"); show({ id: l[0].id, t: "✓ পাঠানো হয়েছে।" }); })
+        .catch(function (e) { if (!e || e.name !== "AbortError") show({ id: l[0].id, t: "পাঠানো যায়নি, ডাউনলোড কমেনি। আবার চাপুন, অথবা “ফোনে সেভ করুন” চাপুন।" }); })
+        .then(function () { wait = false; });
+    };
+    if (free(l[0]) || !pay()) go(); else VPPAY.need(go);
+  }
   function save(f) {
-    var a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); setTimeout(function () { a.remove(); }, 60000);
-    show({ id: f.id, t: IOS ? "সেভ হচ্ছে। পরে পাবেন: <b>Files</b> অ্যাপ → <b>Downloads</b> → " + esc(f.name) : "সেভ হচ্ছে। পরে পাবেন: ফোনের <b>Files / My Files</b> (ফাইল) অ্যাপ → <b>Downloads</b> → " + esc(f.name) });
+    if (wait) return;
+    var paid = !free(f) && pay(), go = function () {
+      if (paid && f.saved && !confirm("এই ফাইল আগেও সেভ করেছেন। ফোনের Downloads ফোল্ডারে " + f.name + " খুঁজে দেখুন।\n\nআবার সেভ করলে আরও ১টি ডাউনলোড কমবে। আবার সেভ করবেন?")) return;
+      VP.adGate(function () {
+        if (paid && !VPPAY.spend()) return;
+        wait = true; setTimeout(function () { wait = false; }, 2500);   // a double tap is one save
+        var a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); setTimeout(function () { a.remove(); }, 60000);
+        got([f], "saved");
+        show({ id: f.id, t: "সেভ হচ্ছে। পরে পাবেন: " + (IOS ? "<b>Files</b> অ্যাপ" : "ফোনের <b>Files / My Files</b> (ফাইল) অ্যাপ") + " → <b>Downloads</b> → " + esc(f.name) });
+      });
+    };
+    if (paid) VPPAY.need(go); else go();
   }
   function onTap(e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.all) return send(files.filter(function (f) { return fresh[f.id]; }).reverse());
+    if (b.dataset.all) { var g = groups()[+b.dataset.all]; return g && send(g); }
     var id = +b.closest(".one").dataset.id, f = files.filter(function (x) { return x.id === id; })[0]; if (!f) return;
     if (b.dataset.send) send([f]);
     else if (b.dataset.save) save(f);
     else if (b.dataset.rm && confirm("“" + f.label + "” ফাইলটি এই পেজ থেকে মুছবেন?")) { files = files.filter(function (x) { return x !== f; }); delete fresh[id]; tx("readwrite", function (o) { return o.delete(id); }).catch(function () {}); show(); }
   }
   function mount(el) {
-    box = el; el.addEventListener("click", onTap);
+    box = el; el.addEventListener("click", onTap); window.addEventListener("vp-left", function () { show(); });
     if (PHONE) tx("readonly", function (o) { return o.getAll(); }).then(function (l) { files = files.concat((l || []).filter(function (x) { return x.blob && !files.some(function (y) { return y.id === x.id; }); })).sort(function (a, b) { return b.id - a.id; }); show(); }).catch(function () {});
   }
   /* o: { name, label, fonts, css, say } */

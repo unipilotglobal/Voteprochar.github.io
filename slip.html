@@ -302,6 +302,7 @@ details.more[open]{padding-bottom:10px}
   html,body{padding:0!important;margin:0!important;min-height:0!important;background:#fff!important}
   body>*:not(#sheet){display:none!important}
   #sheet{display:block!important}
+  html.nopr #sheet{display:none!important}
   #sheet .pg{display:grid;grid-template-columns:repeat(2,max-content);gap:0;justify-content:center;break-after:page}
   #sheet .pg.one{grid-template-columns:max-content}
   #sheet .pg:last-child{break-after:auto}
@@ -538,8 +539,8 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=10"></script>
-<script src="assets/pay.js?v=4"></script>
-<script src="assets/pdfout.js?v=2"></script>
+<script src="assets/pay.js?v=5"></script>
+<script src="assets/pdfout.js?v=3"></script>
 <script>
 {
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
@@ -1220,7 +1221,7 @@ $("onehouse").addEventListener("click", () => {
   rows.forEach(r => delete r._hs);
   const list = houses(houseMates(one))[0].m.slice();
   const job = ["house", list.length, list[0].s, list[0].ar || "", listSum(list), lookOf()].join("|");
-  VPPAY.gate(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")], { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
+  countMake(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")], { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
 });
 $("oneprint").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; return; }
@@ -1279,7 +1280,7 @@ $("go").addEventListener("click", () => {
   ordered(list);
   if (busy) return;                        // a second tap while the slips are being made
   const job = jobOf(list);
-  VPPAY.gate(() => { showLeft(); adOnce(() => { VPPDF.old(); setBusy(true); runPrint(list, false); }); }, job);
+  countMake(() => { showLeft(); adOnce(() => { VPPDF.old(); setBusy(true); runPrint(list, false); }); }, job);
 });
 function bigSize() { const x = document.querySelector('input[name="sz"][value="lg"]'); x.checked = true; x.dispatchEvent(new Event("change")); }
 let busy = false, busyT;
@@ -1293,7 +1294,7 @@ window.addEventListener("afterprint", () => setTimeout(() => setBusy(false), 500
 function showLeft() {
   const el = $("payleft"); if (!VPPAY.on()) { el.hidden = true; return; }
   const n = VPPAY.left(); el.hidden = false;
-  el.textContent = n ? "বাকি ডাউনলোড: " + VPPAY.bn(n) + " বার" : "পুরো তালিকা ডাউনলোড: ৳" + VPPAY.bn(VPPAY.cfg.price) + "-এ " + VPPAY.bn(VPPAY.cfg.uses) + " বার। একটি স্লিপ প্রিন্ট ফ্রি।";
+  el.textContent = n ? "বাকি ডাউনলোড: " + VPPAY.bn(n) + " বার" : VPPDF.phone ? "ফাইল সেভ বা পাঠানো: ৳" + VPPAY.bn(VPPAY.cfg.price) + "-এ " + VPPAY.bn(VPPAY.cfg.uses) + " বার। একটি স্লিপ ফ্রি।" : "পুরো তালিকা ডাউনলোড: ৳" + VPPAY.bn(VPPAY.cfg.price) + "-এ " + VPPAY.bn(VPPAY.cfg.uses) + " বার। একটি স্লিপ প্রিন্ট ফ্রি।";
 }
 showLeft();
 let paid = "";
@@ -1312,8 +1313,8 @@ function runPrint(list, all) {
     paid = lookOf();
     $("parts").onclick = e => { const b = e.target.closest("button"); if (!b || making || busy || VPPDF.blocked()) return;
       const m = needInfo(); if (m) { $("er").textContent = m; return; } $("er").textContent = "";
-      if (lookOf() === paid) return makePart(b);
-      VPPAY.gate(() => { paid = lookOf(); $("parts").querySelectorAll(".done").forEach(x => x.classList.remove("done")); showLeft(); adOnce(() => makePart(b)); }, jobOf(list));
+      if (phone || lookOf() === paid) return makePart(b);
+      countMake(() => { paid = lookOf(); $("parts").querySelectorAll(".done").forEach(x => x.classList.remove("done")); showLeft(); adOnce(() => makePart(b)); }, jobOf(list));
     };
     const makePart = async b => {
       if (phone) VPPDF.old();
@@ -1350,7 +1351,7 @@ $("hlgo").addEventListener("click", () => {
   $("er").textContent = ""; if (busy || VPPDF.blocked()) return;
   // same job name as the slips: the list and its slips together use one download
   const o = ordered(c.slice()), job = jobOf(o);
-  VPPAY.gate(() => { showLeft(); $("sheet").innerHTML = houseSheet(c); 
+  countMake(() => { showLeft(); $("sheet").innerHTML = houseSheet(c); 
     if (VPPDF.phone) { adOnce(async () => { VPPDF.old(); setBusy(true); await housePages(); output(HOUSEF, "House-List.pdf", "বাড়ির তালিকা (এতে স্লিপ নেই)"); }); return; }
     status("✓ বাড়ির তালিকা — প্রিন্টের পাতা খুলছে (এতে স্লিপ নেই)", true); setTimeout(() => window.print(), 300); }, job);
 });
@@ -1365,10 +1366,14 @@ async function output(kind, name, label, el, more) {
     await VPPDF.file([...$("sheet").querySelectorAll(".pg")], Object.assign({ name: name, label: label, key: lookOf(), sub: [$("cn").value.trim(), $("cs").value.trim()].filter(Boolean).join(" · "), say: say }, kind));
     const t = "✓ ফাইল তৈরি হয়েছে — “ফোনে সেভ করুন” বা “WhatsApp-এ পাঠান” চাপুন"; if (el) el.textContent = t; else status(t, true);
     if (!more) { $("sheet").innerHTML = ""; VPPDF.view(); }
-  } catch (e) { setTimeout(() => window.print(), 100); }   // an old phone that cannot draw the file still gets the print page
+  } catch (e) { const pr = () => { document.documentElement.classList.remove("nopr"); window.print(); setTimeout(() => { document.documentElement.classList.add("nopr"); $("sheet").innerHTML = ""; }, 90000); }; if (/^Voter-Slip-No-/.test(name)) pr(); else VPPAY.gate(pr, name + lookOf()); }   // an old phone that cannot draw the file still gets the print page
   finally { setBusy(false); }
 }
-const adOnce = go => VPPDF.phone ? VP.adGate(go) : go();
+// A computer counts when the print page opens. A phone counts each save and each send of a finished file, so making it is not counted.
+const countMake = (go, job) => VPPDF.phone ? go() : VPPAY.gate(go, job);
+const adOnce = go => go();
+window.addEventListener("vp-left", showLeft);
+if (VPPDF.phone) document.documentElement.classList.add("nopr");   // the browser's own Print must not give the uncounted slips
 // the house list as separate A4 pages (a computer's print page cuts pages by itself, a PDF file does not)
 async function housePages() {
   const sh = $("sheet"), one = sh.querySelector(".hsheet"), body = one.querySelector("tbody"), MAX = 1035;
@@ -1389,7 +1394,7 @@ async function housePages() {
 }
 if (VPPDF.phone) {
   $("go").innerHTML = '<i data-i="print"></i> স্লিপের PDF ফাইল বানান'; $("oneprint").innerHTML = '<i data-i="print"></i> এই স্লিপের PDF'; $("hlgo").innerHTML = '<i data-i="print"></i> বাড়ির তালিকার PDF বানান';
-  $("psteps").innerHTML = "<li>লাল বোতামে চাপ দিন। একটু অপেক্ষা করুন, ফাইল এই পেজেই তৈরি হবে।</li><li><b>WhatsApp-এ পাঠান</b> চেপে দোকানে বা নিজের কাছে পাঠান।</li><li>অথবা <b>ফোনে সেভ করুন</b> চাপুন। ফাইল থাকবে ফোনের <b>Downloads</b> ফোল্ডারে।</li><li>ফাইল এই পেজেও থাকবে। হারালে এখানে এসে আবার নিন।</li>";
+  $("psteps").innerHTML = "<li>লাল বোতামে চাপ দিন। একটু অপেক্ষা করুন, ফাইল এই পেজেই তৈরি হবে।</li><li><b>WhatsApp-এ পাঠান</b> চেপে দোকানে বা নিজের কাছে পাঠান।</li><li>অথবা <b>ফোনে সেভ করুন</b> চাপুন। ফাইল থাকবে ফোনের <b>Downloads</b> ফোল্ডারে।</li><li>প্রতিবার সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে। ফাইল এই পেজেও থাকবে।</li>";
 }
 VPPDF.mount($("files"));
 let making = false;

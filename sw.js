@@ -1,9 +1,9 @@
 /* ভোট প্রচার — works without internet, and opens at once on a weak connection.
    Voter lists are never sent anywhere: they stay in the phone's own storage (IndexedDB), not in this cache.
-   Pages: the phone's copy is shown at once; the newest one is fetched behind it for the next visit.
+   Pages: the newest one is shown when the internet answers within 3 seconds; otherwise the phone's own copy.
    Scripts and styles carry a version (?v=), so a kept copy is always the right one. V and PRE are written by build-sw.py. */
-const V = "vp-0748c3d3a0";
-const PRE = ["./", "hisab.html", "index.html", "khujun.html", "koushol.html", "monoyon.html", "niyom.html", "p.html", "poster.html", "privacy.html", "protik.html", "slip.html", "tools.html", "votedin.html", "assets/fonts.css?v=14", "assets/site.css?v=19", "assets/site.js?v=25", "assets/voterlist.js?v=10", "assets/voterrel.js?v=9", "assets/bdmap.js?v=5", "assets/dho.js?v=1", "assets/vpqr.js?v=3", "assets/bdpath.js?v=5", "assets/symbols.js?v=9", "assets/posterkit.js?v=13", "assets/qrcode.js", "assets/pay.js?v=4", "assets/pdfout.js?v=2", "assets/demolist.js?v=2", "assets/fonts/kalpurush.woff2", "assets/fonts/hind-siliguri-bengali-400-normal.woff2", "assets/fonts/hind-siliguri-bengali-600-normal.woff2", "assets/fonts/vp-digits-400.woff2", "assets/fonts/vp-digits-500.woff2", "assets/fonts/vp-digits-600.woff2", "assets/fonts/vp-digits-700.woff2", "assets/icons/icon-192.png", "manifest.webmanifest"];
+const V = "vp-d219e77498";
+const PRE = ["./", "hisab.html", "index.html", "khujun.html", "koushol.html", "monoyon.html", "niyom.html", "p.html", "poster.html", "privacy.html", "protik.html", "slip.html", "tools.html", "votedin.html", "assets/fonts.css?v=14", "assets/site.css?v=19", "assets/site.js?v=25", "assets/voterlist.js?v=10", "assets/voterrel.js?v=9", "assets/bdmap.js?v=5", "assets/dho.js?v=1", "assets/vpqr.js?v=3", "assets/bdpath.js?v=5", "assets/symbols.js?v=9", "assets/posterkit.js?v=13", "assets/qrcode.js", "assets/pay.js?v=5", "assets/pdfout.js?v=3", "assets/demolist.js?v=2", "assets/fonts/kalpurush.woff2", "assets/fonts/hind-siliguri-bengali-400-normal.woff2", "assets/fonts/hind-siliguri-bengali-600-normal.woff2", "assets/fonts/vp-digits-400.woff2", "assets/fonts/vp-digits-500.woff2", "assets/fonts/vp-digits-600.woff2", "assets/fonts/vp-digits-700.woff2", "assets/icons/icon-192.png", "manifest.webmanifest"];
 // libraries the tools load from public CDNs (PDF reader, Excel, picture-to-text, slip image): kept after first use
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\//;
 const LIB = "vp-lib";
@@ -39,10 +39,14 @@ self.addEventListener("fetch", e => {
   if (u.origin === location.origin) {
     if (/\.mp4$/.test(u.pathname) || r.headers.has("range")) return;   // videos play straight from the internet
     if (r.mode === "navigate") {
-      e.respondWith(saved(u).catch(() => undefined).then(m => {
-        if (m) { e.waitUntil(fetch(names(u)[0], { cache: "no-cache" }).then(n => keep(names(u)[0], n)).catch(() => {})); return m; }
-        return fetch(r).catch(() => saved(new URL("index.html", location)).then(x => x || new Response("ইন্টারনেট নেই", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })));
-      }));
+      // the newest page first; the kept copy only when the internet is off or takes more than 3 seconds
+      const net = fetch(names(u)[0], { cache: "no-cache" }).then(async n => { if (!n.ok) throw n; n = await plain(n); keep(names(u)[0], n); return n; });
+      e.waitUntil(net.catch(() => {}));
+      e.respondWith((async () => {
+        const m = await saved(u).catch(() => undefined);
+        if (!m) return net.catch(() => fetch(r)).catch(() => saved(new URL("index.html", location)).then(x => x || new Response("ইন্টারনেট নেই", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })));
+        return Promise.race([net.catch(() => m), new Promise(ok => setTimeout(() => ok(m), 3000))]);
+      })());
       return;
     }
     const fresh = /\.json$/.test(u.pathname);   // union dates can change: show the copy, fetch the new one
