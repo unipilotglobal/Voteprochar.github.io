@@ -57,21 +57,22 @@
     '.vppay .wa{display:block;text-align:center;font-weight:700;border-radius:12px;padding:11px;background:#25d366;color:#fff;text-decoration:none}' +
     '.vppay .msg{min-height:1.3em;font-size:15px}.vppay .msg.bad{color:#c0262d}.vppay .msg.ok{color:#0a7c3e}' +
     '.vppay .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#555}';
-  function popup(go) {
+  function popup(go, n) {
     if (!document.getElementById("vppay-css")) { var st = document.createElement("style"); st.id = "vppay-css"; st.textContent = css; document.head.append(st); }
     var wa = CFG.wa || (window.VP && VP.WHATSAPP) || "";
     var text = "আসসালামু আলাইকুম, ভোটার স্লিপ ডাউনলোড চালু করতে চাই।\nনাম: \nউপজেলা: \nবিকাশ TrxID: ";
     var m = document.createElement("div"); m.className = "vppay"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
     m.innerHTML = '<div class="vppay-box"><button type="button" class="x" aria-label="বন্ধ করুন">×</button>' +
-      '<h3>পুরো তালিকার স্লিপ ডাউনলোড</h3>' +
-      '<div>একবার <b>৳' + bn(CFG.price) + '</b> দিলে <b>' + bn(CFG.uses) + ' বার</b> ' + (window.VPPDF && VPPDF.phone ? 'ফাইল সেভ করতে বা WhatsApp-এ পাঠাতে পারবেন।' : 'পুরো তালিকা প্রিন্ট / PDF করতে পারবেন।') + '</div>' +
-            '<ol><li>বিকাশ অ্যাপে <b>Send Money</b> করুন এই নম্বরে:<br><span class="bkn">' + bn(CFG.bkash) + '</span></li>' +
+      '<h3>ফাইল নিতে কোড লাগবে</h3>' +
+      (left() ? '<div class="who">এই কাজে ' + bn(n || 1) + 'টি ডাউনলোড লাগবে। আপনার আছে ' + bn(left()) + 'টি।</div>' : '') +
+      '<div><b>৳' + bn(CFG.price) + '</b> দিলে <b>' + bn(CFG.uses) + 'টি ডাউনলোড</b> পাবেন। ১টি ডাউনলোডে ১টি ফাইল, এক ফাইলে ৫০০টি স্লিপ।</div>' +
+      '<ol><li>বিকাশ অ্যাপে <b>Send Money</b> করুন এই নম্বরে:<br><span class="bkn">' + bn(CFG.bkash) + '</span></li>' +
       '<li>নিচের সবুজ বোতাম চেপে হোয়াটসঅ্যাপে TrxID পাঠান।</li>' +
       '<li>আমরা একটি কোড পাঠাব — সেটি এখানে লিখুন।</li></ol>' +
       (wa ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + wa.replace(/\D/g, "") + '?text=' + encodeURIComponent(text) + '">হোয়াটসঅ্যাপে TrxID পাঠান</a>' : "") +
       '<input type="text" class="code" placeholder="কোড, যেমন VP-AB23-CD45" autocomplete="off" autocapitalize="characters">' +
       '<button type="button" class="go">কোড দিয়ে চালু করুন</button><div class="msg" aria-live="polite"></div>' +
-      '<small>শুধু একটি স্লিপ প্রিন্ট বা ছবি হিসেবে শেয়ার সবসময় ফ্রি।</small></div>';
+      '<small>একজন ভোটারের স্লিপ সবসময় ফ্রি।</small></div>';
     document.body.append(m);
     var inp = m.querySelector(".code"), msg = m.querySelector(".msg");
     function close() { m.remove(); }
@@ -80,7 +81,7 @@
     m.querySelector(".go").onclick = function () {
       if (!check(inp.value)) { msg.className = "msg bad"; msg.textContent = "কোডটি মিলছে না — আবার দেখে লিখুন।"; return; }
       if (!add(inp.value)) { msg.className = "msg bad"; msg.textContent = "এই কোড এই ফোনে আগেই ব্যবহার হয়েছে। নতুন ডাউনলোডের জন্য নতুন কোড নিন।"; return; }
-      msg.className = "msg ok"; msg.textContent = "✓ চালু হয়েছে — " + bn(CFG.uses) + " বার ডাউনলোড করতে পারবেন।";
+      msg.className = "msg ok"; msg.textContent = "✓ চালু হয়েছে — " + bn(CFG.uses) + "টি ডাউনলোড পেয়েছেন।";
       setTimeout(function () { close(); window.dispatchEvent(new Event("vp-left")); go(); }, 900);
     };
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") m.querySelector(".go").click(); });
@@ -91,8 +92,8 @@
   window.VPPAY = {
     on: function () { return !!CFG.bkash; },
     // phones: a file is made first; each save and each send takes one download
-    need: function (go) { if (!CFG.bkash || left() > 0) return go(); if (!document.querySelector(".vppay")) popup(go); },
-    spend: function () { var ok = !CFG.bkash || spend(); window.dispatchEvent(new Event("vp-left")); return ok; },
+    need: function (go, n) { n = n || 1; if (!CFG.bkash || left() >= n) return go(); if (!document.querySelector(".vppay")) popup(function () { VPPAY.need(go, n); }, n); },
+    spend: function (n) { n = n || 1; var ok = !CFG.bkash || left() >= n; if (ok && CFG.bkash) while (n--) spend(); window.dispatchEvent(new Event("vp-left")); return ok; },
     cfg: CFG, make: make, check: check, left: left, bn: bn,
     // run go() if a download is allowed (and count it); otherwise show the payment box
     // job: what is being downloaded. The same job again within 30 minutes (a second tap, a cancelled

@@ -98,7 +98,7 @@
   var INAPP = /Android/i.test(ua) && /FBAN|FBAV|FB_IAB|Instagram/i.test(ua), KEEP = 14;
   var bn = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }); };
   var esc = function (t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var dbp = null, files = [], box = null, fresh = {};
+  var batch = Date.now(), dbp = null, files = [], box = null, fresh = {};
   function db() {
     return dbp = dbp || new Promise(function (ok, no) { var q = indexedDB.open("voteprochar-files", 1); q.onupgradeneeded = function () { q.result.createObjectStore("f", { keyPath: "id" }); }; q.onsuccess = function () { ok(q.result); }; q.onerror = no; });
   }
@@ -113,7 +113,7 @@
     '.vpf button i{display:block;font-style:normal;font-weight:400;font-size:14px;line-height:1.3;opacity:.92}.vpf button.go{background:#0b7d3e;border-color:#0b7d3e;color:#fff}.vpf .one .ok b{display:inline;font-size:inherit;line-height:inherit}.vpf button.rm{grid-column:1/-1;background:none;border:0;min-height:40px;font-weight:400;font-size:15px;color:#8a1c22;text-decoration:underline;justify-self:start;padding:0 4px}.vpf .ok{grid-column:1/-1;background:#fff7dd;border-radius:6px;padding:8px 10px;font-size:16px;line-height:1.5}.vpf .ok:empty{display:none}';
   var free = function (f) { return /^Voter-Slip-No-/.test(f.name); };   // one voter's slip is always free
   var pay = function () { return !!(window.VPPAY && VPPAY.on()); };
-  var cost = function (f) { return !pay() ? "" : free(f) ? "<i>ফ্রি</i>" : "<i>১টি ডাউনলোড কমবে</i>"; };
+  var cost = function (f, n) { return !pay() ? "" : free(f) ? "<i>ফ্রি</i>" : "<i>" + bn(n || 1) + "টি ডাউনলোড কমবে</i>"; };
   // files made just now, in sets a phone can send in one go (Chrome: at most 10 files and 50 MB)
   function groups() {
     var out = [], g = [], mb = 0;
@@ -121,13 +121,14 @@
     if (g.length) out.push(g); return out.filter(function (x) { return x.length > 1 && canSend(x); });
   }
   function show(note) {
+    window.dispatchEvent(new CustomEvent("vp-files", { detail: files.length }));
     if (!box) return;
     if (!document.getElementById("vpf-css")) { var st = document.createElement("style"); st.id = "vpf-css"; st.textContent = CSS; document.head.append(st); }
     box.className = "vpf"; box.hidden = !files.length; if (!files.length) { box.innerHTML = ""; return; }
     var send = canSend([files[0]]), nw = files.filter(function (f) { return fresh[f.id]; });
-    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আপনার ফাইল") + "</h3><p>ফাইল এই পেজেই থাকে।" + (pay() ? " <b>প্রতিবার সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে।</b> " + (VPPAY.left() ? "বাকি আছে " + bn(VPPAY.left()) + " বার।" : "৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + " বার।") : "") + "</p>" +
-      groups().map(function (g, i, all) { return '<button type="button" class="go" data-all="' + i + '">' + (all.length > 1 ? esc(bn(g.length)) + "টি ফাইল একসাথে পাঠান (" + bn(i + 1) + "/" + bn(all.length) + ")" : "নতুন " + bn(g.length) + "টি ফাইল একসাথে পাঠান") + cost(g[0]) + "</button>"; }).join("") +
-      files.map(function (f) {
+    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আপনার ফাইল") + "</h3><p>ফাইল এই পেজেই থাকবে।" + (pay() ? " <b>১টি ফাইল সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে।</b> " + (VPPAY.left() ? "বাকি আছে " + bn(VPPAY.left()) + "টি।" : "৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড।") : "") + "</p>" +
+      groups().map(function (g, i, all) { return '<button type="button" class="go" data-all="' + i + '">' + (all.length > 1 ? esc(bn(g.length)) + "টি ফাইল একসাথে পাঠান (" + bn(i + 1) + "/" + bn(all.length) + ")" : "সব " + bn(g.length) + "টি ফাইল একসাথে পাঠান") + cost(g[0], g.length) + "</button>"; }).join("") +
+      files.slice().sort(function (a, b) { return (b.batch || b.id) - (a.batch || a.id) || a.id - b.id; }).map(function (f) {
         return '<div class="one' + (fresh[f.id] ? " new" : "") + '" data-id="' + f.id + '"><img alt="" src="' + f.pic + '"><div><b>' + esc(f.label) + "</b><small>" + bn(f.n) + " পাতা · " + bn(Math.max(.1, f.blob.size / 1048576).toFixed(1)) + " MB · " + when(f.id) + "</small>" + (f.sub ? "<small>" + esc(f.sub) + "</small>" : "") + "<small>" + esc(f.name) + '</small></div><div class="bt">' +
           (send ? '<button type="button" class="go" data-send="1">WhatsApp-এ পাঠান' + cost(f) + "</button>" : "") + '<button type="button"' + (send ? "" : ' class="go"') + ' data-save="1">ফোনে সেভ করুন' + cost(f) + '</button></div><div class="ok" aria-live="polite">' + (note && note.id === f.id ? note.t : "") + '</div><button type="button" class="rm" data-rm="1">তালিকা থেকে মুছুন</button></div>';
       }).join("") + "<p><b>দোকানে ছাপাতে:</b> দোকানের WhatsApp নম্বরে ফাইলটি পাঠান। A4 কাগজে, ১০০% মাপে (Actual size) ছাপাতে বলুন।</p>";
@@ -139,11 +140,11 @@
     if (wait) return;
     var go = function () {
       wait = true;
-      navigator.share({ files: l.map(asFile) }).then(function () { if (!free(l[0]) && pay()) VPPAY.spend(); got(l, "sent"); show({ id: l[0].id, t: "✓ পাঠানো হয়েছে।" }); })
+      navigator.share({ files: l.map(asFile) }).then(function () { if (!free(l[0]) && pay()) VPPAY.spend(l.length); got(l, "sent"); show({ id: l[0].id, t: "✓ পাঠানো হয়েছে।" }); })
         .catch(function (e) { if (!e || e.name !== "AbortError") show({ id: l[0].id, t: "পাঠানো যায়নি, ডাউনলোড কমেনি। আবার চাপুন, অথবা “ফোনে সেভ করুন” চাপুন।" }); })
         .then(function () { wait = false; });
     };
-    if (free(l[0]) || !pay()) go(); else VPPAY.need(go);
+    if (free(l[0]) || !pay()) go(); else VPPAY.need(go, l.length);
   }
   function save(f) {
     if (wait) return;
@@ -176,7 +177,7 @@
     var lock = null; try { lock = await navigator.wakeLock.request("screen"); } catch (e) {}
     try {
       var pic = "", blob = await make(pages, { css: o.css, fonts: o.fonts, say: o.say, thumb: function (cv) { var t = document.createElement("canvas"); t.width = 124; t.height = 175; var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, 124, 175); pic = t.toDataURL("image/jpeg", .8); } });
-      var f = { id: Date.now(), name: o.name, label: o.label, key: o.key || "", sub: o.sub || "", n: pages.length, blob: blob, pic: pic };
+      var f = { id: Date.now(), batch: batch, name: o.name, label: o.label, key: o.key || "", sub: o.sub || "", n: pages.length, blob: blob, pic: pic };
       files = files.filter(function (x) { return x.name !== f.name || x.label !== f.label || (x.key || "") !== f.key ? true : (tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}), delete fresh[x.id], false); });
       files.unshift(f); fresh[f.id] = 1;
       files.filter(function (x, i) { return i >= KEEP && !fresh[x.id]; }).forEach(function (x) { files.splice(files.indexOf(x), 1); tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}); });
@@ -190,5 +191,5 @@
     if (confirm("আপনি ফেসবুকের ভেতর থেকে পেজটি দেখছেন। এখান থেকে ফাইল সেভ হয় না।\n\nChrome-এ খুলবেন?")) location.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href.split("#")[0]) + ";end";
     return true;
   }
-  window.VPPDF = { phone: PHONE, make: make, file: file, mount: mount, blocked: blocked, old: function () { fresh = {}; show(); }, view: function () { if (box) box.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+  window.VPPDF = { phone: PHONE, make: make, file: file, mount: mount, blocked: blocked, old: function () { fresh = {}; batch = Date.now(); show(); }, view: function () { if (box) box.scrollIntoView({ behavior: "smooth", block: "start" }); } };
 })();

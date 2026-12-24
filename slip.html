@@ -331,50 +331,80 @@ details.more[open]{padding-bottom:10px}
 #cph{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
 label:has(>#cph){min-width:0;overflow:hidden}
 .sork{border:2px solid var(--g);border-radius:14px;padding:14px;margin-top:16px;background:#fff}.sork h2{font-size:20px;margin:0 0 4px;border:0;padding:0}.sork p{margin:0 0 10px;font-size:16px}.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.sb .btn{padding:0 8px;font-size:16px;min-height:52px;text-align:center}.sork details{margin-top:10px}.sork summary{cursor:pointer;font-weight:600;color:var(--gd);min-height:36px}.sork ol{margin:6px 0 10px;padding-left:22px;font-size:16px}.sk2{text-align:center;font-weight:600;margin:16px 0 0}
+/* ---------- five steps, one on the screen at a time ---------- */
+.pagehead{padding:12px 0 14px!important}.pagehead h1{margin:2px 0 0!important;font-size:28px!important}
+.wzs{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 0;padding:0}
+.wzs button{width:100%;border:0;background:none;font:inherit;font-size:14px;line-height:1.3;color:var(--mut);display:grid;justify-items:center;gap:4px;padding:0;cursor:pointer}.wzs button:disabled{cursor:default}
+.wzs{scroll-margin-top:12px}@media(min-width:900px){.wzs{scroll-margin-top:84px}}
+.wzs i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:19px;background:#e4e9e6;color:#46534d}
+.wzs .on{color:var(--gd);font-weight:700}.wzs .on i{background:var(--r);color:#fff}.wzs .ok i{background:var(--g);color:#fff;font-size:0}.wzs .ok i::after{content:"✓";font-size:20px}
+.form>.wzb{display:none}.form>.wzb.on{display:grid}.form>.box{gap:18px}.box h3{font-size:25px}
+.lis{justify-self:start;display:inline-flex;align-items:center;min-height:48px;border:2px solid #c98a00;background:#fff7dd;color:#5b3f00;border-radius:24px;font:inherit;font-size:18px;font-weight:700;padding:4px 20px;cursor:pointer}.lis.on{background:#c98a00;color:#fff}
+.drop{padding:30px 14px}.drop b{font-size:23px;line-height:1.35}
+.drop.sm{padding:12px}.drop.sm>span:first-child{display:none}.drop.sm b{font-size:18px}
+.wzb .err:empty,.wzb .stat:empty,.wzb .vchk:empty{display:none}
+#st{font-size:21px;line-height:1.4}#st:empty{display:none}
+#cp,#cs{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;pointer-events:none}
+.box .f{position:relative}.box div.f{font-weight:600;font-size:19px}.wide{grid-column:1/-1}
+.pk{display:grid;gap:8px;margin-top:8px}.pk button{min-height:58px;border:2px solid #b9c3be;border-radius:8px;background:#fff;font:inherit;font-size:20px;font-weight:600;color:var(--ink);text-align:left;padding:8px 16px;cursor:pointer}
+.pk button[aria-pressed=true]{border-color:var(--g);background:var(--g);color:#fff}.pk button[aria-pressed=true]::before{content:"✓ "}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}@media(min-width:720px){.mk{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.mk button{border:2px solid #cfd8d3;border-radius:8px;background:#fff;font:inherit;font-size:16px;font-weight:600;line-height:1.25;color:var(--ink);display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;cursor:pointer;min-height:112px}.mk img{width:62px;height:62px;object-fit:contain}
+.mk button[aria-pressed=true]{border:3px solid var(--g);background:var(--gl)}
+.mk.one{grid-template-columns:130px 1fr;align-items:center}.mk.one button:not([aria-pressed=true]):not(.ch){display:none}.mk .ch{display:none}.mk.one .ch{display:block;min-height:52px;border-color:var(--g);color:var(--gd);font-size:18px}
+.mk p{grid-column:1/-1;margin:0;font-weight:400;font-size:17px;color:var(--mut)}
+#cp.missing~.pk,#cs.missing~.mk{outline:3px solid #e8243a;outline-offset:4px;border-radius:8px}
+.designs label>span>small{display:none}.designs label>span>b{font-size:18px}
+.pvt{margin:0 0 6px;font-weight:700;font-size:18px}
+.plan{background:var(--gl);border-radius:8px;padding:14px;font-size:18px;line-height:1.5;display:grid;gap:4px}.plan b.big{font-size:24px;line-height:1.35}.plan .no{color:#9a1c22;font-weight:700}
+.box .send{min-height:72px;font-size:23px}
+.wzp{border:2px solid #c98a00;background:#fff7dd;border-radius:8px;padding:14px;display:grid;gap:10px}.wzp[hidden]{display:none}.wzp b{font-size:20px;line-height:1.4}.wzp .pbar{height:16px;border-radius:8px;background:#ead9a6;overflow:hidden}.wzp .pbar span{display:block;height:100%;width:0;background:var(--g)}.wzp small{font-size:16px;color:#5b3f00}
+.parts .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid #cfd8d3;border-radius:8px;padding:10px 12px}.parts .row b{font-size:19px;display:block}.parts .row small{color:var(--mut)}.parts .row .btn{min-height:54px;font-size:18px;display:grid;line-height:1.25;text-align:center;justify-items:center;padding:6px 18px}.parts .row .btn small{color:inherit}
+.wzn{position:sticky;bottom:0;z-index:15;background:var(--paper);border-top:2px solid var(--g);margin:0 -4px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;flex-wrap:wrap}
+.wzn button{font:inherit;font-weight:700;border-radius:8px;min-height:62px;cursor:pointer}.wzn .n{flex:1;border:0;background:var(--g);color:#fff;font-size:23px}.wzn .b{border:2px solid #7c8a83;background:#fff;color:var(--ink);font-size:18px;padding:0 14px}.wzn [hidden]{display:none}.wzn .err{flex:0 0 100%;margin:0;font-size:18px}.wzn .err:empty{display:none}
+.wzback{border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:8px;min-height:56px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.wzback[hidden]{display:none}
+.tabbar,.dock{display:none!important}body[data-page=slip]{padding-bottom:0!important}
+@media(min-width:900px){main .form,.wzs{max-width:820px;margin-left:auto!important;margin-right:auto!important}}
 </style>
 </head>
 <body data-page="slip">
 <header class="pagehead"><div class="wrap">
-  <span class="eyebrow">একটি স্লিপ ফ্রি · পুরো তালিকা ৳১০০ · ছবি, মার্কা ও QR সহ · তথ্য আপনার মোবাইলেই</span>
+  <span class="eyebrow">৫টি সহজ ধাপ · এক ফাইলে ৫০০ স্লিপ · ৳১০০-এ ১০টি ফাইল</span>
   <h1>ভোটার স্লিপ <span class="acc">তৈরি</span></h1>
-  <p>ভোটার তালিকা দিন, নাম বা নম্বর দিয়ে খুঁজুন, স্লিপ প্রিন্ট বা শেয়ার করুন। ভোটার কেন্দ্রে গিয়ে ক্রমিক নম্বর দেখিয়ে দ্রুত ভোট দিতে পারবেন।</p>
 </div></header>
 <main class="wrap">
-  <div class="note" style="margin-top:16px"><i data-i="lock"></i> <b>আপনার তালিকা আমাদের কাছে আসে না।</b> সব কাজ আপনার মোবাইল বা কম্পিউটারের ব্রাউজারেই হয় — ইন্টারনেটে কোথাও পাঠানো হয় না।</div>
 
-  <div class="sork" id="sorkari">
-    <h2>🏛️ শুধু নিজের ভোটার তথ্য চাই? সরকারি লিংক</h2>
-    <p>ভোটার নম্বর, ক্রমিক নম্বর ও ভোটকেন্দ্র সরাসরি নির্বাচন কমিশন থেকে দেখুন — ফ্রি।</p>
-    <div class="sb">
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.electioncommissionsecretariat.sembd" target="_blank" rel="noopener">📲 ইসির অ্যাপ নামান</a>
-      <a class="btn light" href="tel:105">📞 ১০৫-এ কল</a>
-      <a class="btn light" href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">🌐 ইসির ওয়েবসাইট</a>
-      <a class="btn light" id="soshare" target="_blank" rel="noopener">💬 ভোটারদের পাঠান</a>
-    </div>
-    <details><summary>কীভাবে দেখবেন</summary>
-      <ol><li>“Smart Election Management BD” অ্যাপ নামান। প্রকাশক <b>Bangladesh Election Commission Secretariat</b> কি না মিলিয়ে নিন।</li>
-      <li>আপনার নির্বাচন বেছে নিয়ে “ভোট কেন্দ্র খুঁজুন” চাপুন, এনআইডি নম্বর ও জন্মতারিখ দিন।</li>
-      <li>তথ্য এলে স্ক্রিনশট রাখুন — সেটাই ভোটের দিন কাজে লাগবে।</li></ol>
-      <p><b>জেনে রাখুন:</b> আলাদা “ভোটার স্লিপ ডাউনলোড” বোতাম ইসির সাইটে আমরা পাইনি (২১ ডিসেম্বর ২০২৬ দেখা)। আগের সংসদ নির্বাচনে এই অ্যাপে তথ্য ছিল; আপনার ইউপি ভোটের তথ্য উঠেছে কি না ১০৫ নম্বরে জেনে নিন (রবি–বৃহস্পতি, সকাল ৯টা–বিকাল ৪টা)।</p>
-      <p>⚠️ এনআইডি নম্বর শুধু সরকারি অ্যাপে দিন। ভোট প্রচার কখনো এনআইডি নম্বর চায় না।</p></details>
-  </div>
-  <p class="sk2">⬇️ প্রার্থী? পুরো এলাকার স্লিপ বানান নিচে</p>
 
+  <ol class="wzs" id="wzs"><li><button type="button" data-go="1" class="on"><i>১</i>তালিকা</button></li><li><button type="button" data-go="2" disabled><i>২</i>প্রার্থী</button></li><li><button type="button" data-go="3" disabled><i>৩</i>ছাপাখানা</button></li><li><button type="button" data-go="4" disabled><i>৪</i>নকশা</button></li><li><button type="button" data-go="5" disabled><i>৫</i>ফাইল</button></li></ol>
   <div class="form" style="margin-top:12px">
-    <div class="box">
+    <button type="button" class="wzback" id="wzfiles" hidden></button>
+    <div class="box wzb on" data-s="1">
       <h3><i>১</i>ভোটার তালিকা দিন</h3>
-      <p class="hint" style="margin-top:0">নির্বাচন অফিস থেকে পাওয়া <b>ইসির PDF ফাইলটি</b> দিন — সবচেয়ে নির্ভুল।</p>
+      <button type="button" class="lis" data-v="1">🔊 শুনুন</button>
+      
+      <p class="stat" id="st" role="status"></p>
+      <label class="drop" id="drop">
+        <span style="font-size:40px"><i data-i="folder"></i></span>
+        <b id="dropb">এখানে চাপ দিয়ে ফাইল বেছে নিন</b>
+        <span id="dropn">নির্বাচন অফিসের PDF ফাইল। পুরুষ ও মহিলার ফাইল একসাথে দিতে পারেন।</span>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
+      </label>
+      <div class="vfiles" id="vfiles" hidden></div>
+      
+      <details class="more" id="chkd" hidden><summary>তালিকা ঠিক আছে কি না দেখুন</summary>
+      <ul class="vchk" id="chk"></ul>
+      <div id="mapw" hidden>
+        <div id="mapbox"><p class="hint" style="margin:10px 0 8px">কোন কলামে কী আছে, ঠিক আছে কি না দেখে নিন:</p>
+        <div class="map" id="map"></div></div>
+        <div class="tbl" style="margin-top:10px"><table id="prev"></table></div>
+        <div class="or" style="margin-top:10px"><button type="button" class="btn" id="totrack"><i data-i="chart"></i> এই তালিকা দিয়ে ভোটার হিসাব খুলুন</button></div>
+      </div>
+</details>
+      <p class="hint" style="margin:0">🔒 তালিকা আপনার কাছেই থাকে। আমাদের কাছে আসে না।</p>
       <details class="more" style="margin:0 0 12px"><summary>📄 তালিকা নেই? সরকারি তালিকা এভাবে নিন</summary>
         <ol style="margin:8px 0;padding-left:22px;font-size:16px;display:grid;gap:4px"><li><b>উপজেলা নির্বাচন অফিসে</b> যান, ছবি ছাড়া ভোটার তালিকার সিডি বা ইলেকট্রনিক কপি চান।</li><li>দাম <b>৫০০ টাকা</b>, চালান বা পে-অর্ডারে। ওয়ার্ড অনুযায়ী দাম আলাদা হতে পারে — আগে জেনে নিন।</li><li>পাওয়া PDF ফাইলটি নিচের বাক্সে দিন।</li></ol>
         <p style="font-size:15.5px;margin:0 0 6px">⚠️ টেলিগ্রাম বা অচেনা সাইট থেকে তালিকা বা “সার্ভার কপি” কিনবেন না। তালিকা পুরোনো বা ভুল হতে পারে, আর ভোটারের গোপন তথ্য কেনাবেচা আপনাকে বিপদে ফেলতে পারে।</p>
         <a href="niyom.html#voterlist">বিস্তারিত ও সূত্র</a></details>
-      <label class="drop" id="drop">
-        <span style="font-size:40px"><i data-i="folder"></i></span>
-        <b id="dropb">এখানে চাপ দিয়ে ফাইল বেছে নিন</b>
-        <span>ইসির PDF, Excel, CSV, <b>অথবা তালিকার ছবি</b>। <b>একসাথে কয়েকটি ফাইল</b> দিতে পারেন — পুরুষ, মহিলা, আলাদা এলাকা; পরে আরও যোগ করা যায়।</span>
-        <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
-      </label>
-      <div class="vfiles" id="vfiles" hidden></div>
       <details class="more"><summary>PDF নেই? অন্যভাবে তালিকা দিন</summary>
       <div class="or">
         <button type="button" class="btn light" id="bpaste"><i data-i="copy"></i> লেখা পেস্ট করুন</button>
@@ -398,24 +428,19 @@ label:has(>#cph){min-width:0;overflow:hidden}
         <button type="button" class="btn" id="badd">+ যোগ করুন</button>
       </div>
       </details>
-      <p class="stat" id="st" role="status"></p>
-      <ul class="vchk" id="chk"></ul>
-      <div id="mapw" hidden>
-        <div id="mapbox"><p class="hint" style="margin:10px 0 8px">কোন কলামে কী আছে, ঠিক আছে কি না দেখে নিন:</p>
-        <div class="map" id="map"></div></div>
-        <div class="tbl" style="margin-top:10px"><table id="prev"></table></div>
-        <div class="or" style="margin-top:10px"><button type="button" class="btn" id="totrack"><i data-i="chart"></i> এই তালিকা দিয়ে ভোটার হিসাব খুলুন</button></div>
-      </div>
-    </div>
+      
+      
+          </div>
 
-    <div class="box">
+    <div class="box wzb" data-s="2">
       <h3><i>২</i>প্রার্থীর তথ্য</h3>
+      <button type="button" class="lis" data-v="2">🔊 শুনুন</button>
       <div class="two">
         <label class="f">প্রার্থীর নাম <span class="req">*</span><input type="text" id="cn" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
-        <label class="f">পদ <span class="req">*</span><select class="sel2" id="cp"><option value="">— পদ বেছে নিন —</option><option value="চেয়ারম্যান পদপ্রার্থী">চেয়ারম্যান</option><option value="মেম্বার পদপ্রার্থী">সাধারণ সদস্য (মেম্বার)</option><option value="সংরক্ষিত নারী সদস্য পদপ্রার্থী">সংরক্ষিত নারী সদস্য</option></select></label>
-        <label class="f">ইউনিয়ন<input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
-        <label class="f">প্রতীক (মার্কা) <span class="req">*</span><select class="sel2" id="cs"></select><small class="pnote" id="csn"></small></label>
+        <div class="f">কোন পদে? <span class="req">*</span><select class="sel2" id="cp"><option value="">— পদ বেছে নিন —</option><option value="চেয়ারম্যান পদপ্রার্থী">চেয়ারম্যান</option><option value="মেম্বার পদপ্রার্থী">সাধারণ সদস্য (মেম্বার)</option><option value="সংরক্ষিত নারী সদস্য পদপ্রার্থী">সংরক্ষিত নারী সদস্য</option></select><div class="pk" id="cpk" role="group" aria-label="পদ"></div></div>
+        <div class="f wide">মার্কা (প্রতীক) <span class="req">*</span><select class="sel2" id="cs"></select><div class="mk" id="csk" role="group" aria-label="মার্কা"></div><small class="pnote" id="csn"></small></div>
         <div class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে)</small><label class="pickf"><input type="file" id="cph" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cphs"></em></label></div>
+        <label class="f">ইউনিয়ন <small>(ইচ্ছা হলে)</small><input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
       </div>
       <details class="more"><summary>আরও (ইচ্ছা হলে): ভোটের তারিখ, স্লোগান, প্রতীকের ছবি</summary><div class="two">
         <label class="f">ভোটের তারিখ<input type="text" id="cd" value="২১ জানুয়ারি ২০২৭"></label>
@@ -425,20 +450,25 @@ label:has(>#cph){min-width:0;overflow:hidden}
       </div></details>
     </div>
 
-    <div class="box">
-      <h3><i>৩</i>ছাপাখানার তথ্য <small>(নিয়মে বাধ্যতামূলক)</small></h3>
-      <p class="hint">আচরণবিধি অনুযায়ী ভোটার স্লিপে ছাপাখানার নাম, ঠিকানা, নম্বর ও ছাপার তারিখ থাকতে হয়। স্লিপ সর্বোচ্চ ৫×৩ ইঞ্চি, আর ভোটকেন্দ্রের ৪০০ গজের মধ্যে বিতরণ করা যাবে না।</p>
+    <div class="box wzb" data-s="3">
+      <h3><i>৩</i>কোথায় ছাপাবেন?</h3>
+      <button type="button" class="lis" data-v="3">🔊 শুনুন</button>
+      <p class="hint" style="margin:0">ছাপাখানার (দোকানের) নাম ও নম্বর স্লিপে থাকা নিয়মে বাধ্যতামূলক।</p>
       <div class="two">
         <label class="f">ছাপাখানার নাম <span class="req">*</span><input type="text" id="pn" placeholder="যেমন: মা প্রিন্টার্স"></label>
         <label class="f">ঠিকানা <span class="req">*</span><input type="text" id="pa" placeholder="যেমন: বাজার রোড, চান্দিনা"></label>
         <label class="f">মোবাইল নম্বর <span class="req">*</span><input type="text" id="pm" inputmode="tel"></label>
         <label class="f">ছাপার তারিখ<input type="text" id="pd"></label>
       </div>
+      <details class="more"><summary>স্লিপের নিয়ম জেনে নিন</summary><p class="hint">আচরণবিধি অনুযায়ী ভোটার স্লিপে ছাপাখানার নাম, ঠিকানা, নম্বর ও ছাপার তারিখ থাকতে হয়। স্লিপ সর্বোচ্চ ৫×৩ ইঞ্চি, আর ভোটকেন্দ্রের ৪০০ গজের মধ্যে বিতরণ করা যাবে না।</p></details>
     </div>
 
-    <div class="box">
+    <div class="box wzb" data-s="4">
       <h3><i>৪</i>নকশা বেছে নিন</h3>
-      <fieldset><legend>স্লিপের নকশা <small>(আপনার ছবি, নাম ও প্রতীক দিয়ে দেখানো হচ্ছে)</small></legend><div class="designs" id="dsx"></div></fieldset>
+      <button type="button" class="lis" data-v="4">🔊 শুনুন</button>
+      <div id="pvs4"><div id="pvw"><p class="pvt">আপনার স্লিপ এমন হবে:</p><div id="pv"></div><p class="hint" id="dropnote" hidden style="margin:0 0 6px;color:#9a5b00"></p></div></div>
+      <fieldset><legend>যেটা ভালো লাগে, চাপুন</legend><div class="designs" id="dsx"></div></fieldset>
+      <details class="more"><summary>আরও (ইচ্ছা হলে): মাপ, সিলের ছাপ, QR কোড</summary>
       <fieldset><legend>মার্কায় সিলের ছাপ <small>(ইচ্ছা হলে — ভোটার মনে রাখবেন কোথায় সিল দিতে হবে)</small></legend><div class="chips">
         <label><input type="radio" name="st" value="" checked><span>না</span></label>
         <label><input type="radio" name="st" value="seal"><span>মার্কার ওপর সিলের ছাপ</span></label>
@@ -448,7 +478,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
         <label class="f">ওয়ার্ড নং <small>(তালিকায় না থাকলে)</small><input type="text" id="ow" placeholder="যেমন: ৯"></label>
         <label class="f">ভোটকেন্দ্র <small>(তালিকায় না থাকলে)</small><input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
       </div>
-      <details class="more"><summary>আরও অপশন: স্লিপের মাপ, কোন তথ্য থাকবে, QR কোড</summary>
+      
       <fieldset><legend>স্লিপের মাপ</legend><div class="chips">
         <label><input type="radio" name="sz" value="sm" checked><span>৩.৫×২.১ ইঞ্চি — এক পাতায় ১০টি</span></label>
         <label><input type="radio" name="sz" value="lg"><span>৩.৭৫×২.৬ ইঞ্চি — এক পাতায় ৮টি</span></label>
@@ -474,34 +504,20 @@ label:has(>#cph){min-width:0;overflow:hidden}
       <p class="stat" id="qst"></p>
 </fieldset>
       </details>
-      <p class="hint" id="dropnote" hidden style="margin:0 0 6px;color:#9a5b00"></p>
-      <p class="hint" style="margin:0">নমুনা:</p>
-      <div id="pv"></div>
+      
+      
+      
     </div>
 
-    <div class="box">
-      <h3><i>৫</i>একজন ভোটার খুঁজুন <small>(নাম, পিতা/মাতার নাম, ক্রমিক বা ভোটার নং)</small></h3>
-      <div class="find">
-        <input type="search" id="q" placeholder="যেমন: করিম, বা ১২৩" autocomplete="off" aria-describedby="qn">
-        <p class="hint" id="qn" style="margin:0">আগে উপরে তালিকা দিন।</p>
-        <div class="hits" id="hits"></div>
-      </div>
-      <div class="onebar" id="onebar" hidden>
-        <button type="button" class="btn" id="oneprint"><i data-i="print"></i> শুধু এই স্লিপ প্রিন্ট</button>
-        <button type="button" class="btn" id="onehouse" hidden><i data-i="print"></i> এই বাড়ির সবার স্লিপ</button>
-        <button type="button" class="btn" id="oneshare"><i data-i="share"></i> ছবি হিসেবে শেয়ার / সেভ</button>
-        <button type="button" class="btn light" id="oneclr">খোঁজা বন্ধ করুন</button>
-      </div>
-      <p class="stat" id="onest"></p>
-    </div>
-
-    <div class="box">
-      <h3><i>৬</i>সব স্লিপ প্রিন্ট করুন</h3>
-      <p class="hint" style="margin-top:0" id="prtsum"></p>
+    <div class="box wzb" data-s="5">
+      <h3><i>৫</i>স্লিপের ফাইল নিন</h3>
+      <button type="button" class="lis" data-v="5">🔊 শুনুন</button>
+      <p id="prtsum" hidden></p>
+      <div class="plan" id="plan"></div>
       <fieldset class="ord" id="ordbox">
-        <legend>স্লিপ কোন ক্রমে সাজাবেন?</legend>
-        <label><input type="radio" name="ord" value="sl" checked><span><b>ক্রমিক নং অনুযায়ী</b><small>ভোটার তালিকার মতো — এলাকা, তারপর পুরুষ/নারী, তারপর ক্রমিক</small></span></label>
-        <label><input type="radio" name="ord" value="hs"><span><b>বাড়ি অনুযায়ী — বাড়ি বাড়ি গিয়ে দেওয়ার জন্য</b><small>একই বাড়ির (একই ঠিকানার) পুরুষ-নারী সবার স্লিপ পাশাপাশি, বাড়ির পর বাড়ি ক্রমিক অনুযায়ী</small></span></label>
+        <legend>স্লিপ কীভাবে সাজাবেন?</legend>
+        <label><input type="radio" name="ord" value="sl" checked><span><b>ক্রমিক নম্বর ধরে</b><small>ভোটার তালিকা যেভাবে আছে</small></span></label>
+        <label><input type="radio" name="ord" value="hs"><span><b>বাড়ি ধরে</b><small>এক বাড়ির সবার স্লিপ একসাথে</small></span></label>
         <div class="hl" id="hlw" hidden><button type="button" class="btn" id="hlgo"><i data-i="print"></i> বাড়ির তালিকা আলাদা প্রিন্ট করুন</button><small>কোন বাড়িতে কে কে, আর স্লিপ দেওয়া হলে টিক দেওয়ার ঘর। এতে স্লিপ থাকে না — ছবি, মার্কা সহ স্লিপের জন্য নিচের লাল বোতাম।</small></div>
         <p class="hint" id="hsum" style="margin:0"></p>
         <details class="hm" id="hmw" hidden><summary id="hmsum"></summary>
@@ -509,25 +525,54 @@ label:has(>#cph){min-width:0;overflow:hidden}
           <div id="hmlist"></div><p class="stat ok" id="hmn"></p>
         </details>
       </fieldset>
-      <details class="more"><summary>সব না, কিছু স্লিপ প্রিন্ট করতে চাইলে (এলাকা, নারী/পুরুষ, নম্বর)</summary>
+      
+      <p class="err" id="er" role="alert"></p>
+      <button class="send" type="button" id="go"></button>
+      <div class="wzp" id="wzp" hidden role="status"><b id="wzpt"></b><div class="pbar"><span id="wzpb"></span></div><small id="wzpn"></small><button type="button" class="btn light" id="wzstop" hidden>থামান</button></div>
+      <div class="parts" id="parts" hidden></div>
+      <div id="files" hidden></div>
+      <p class="stat ok" id="payleft" hidden></p>
+      <details class="more"><summary>সব না, কিছু স্লিপ চাই (এলাকা, নারী/পুরুষ)</summary>
       <div class="two">
         <label class="f">ভোটার এলাকা<select class="sel" id="fa"><option value="">সব এলাকা</option></select></label>
         <label class="f">নারী / পুরুষ<select class="sel" id="fg"><option value="">সবাই</option><option>পুরুষ</option><option>নারী</option></select></label>
         <label class="f">কোন নম্বর থেকে<input type="text" id="r1" inputmode="numeric" placeholder="প্রথম থেকে"></label>
         <label class="f">কোন নম্বর পর্যন্ত<input type="text" id="r2" inputmode="numeric" placeholder="শেষ পর্যন্ত"></label>
       </div></details>
-      <p class="err" id="er" role="alert"></p>
-      <div class="parts" id="parts" hidden></div>
-      <div id="files" hidden></div>
-      <button class="send" type="button" id="go"><i data-i="print"></i> স্লিপ প্রিন্ট করুন / PDF সেভ করুন</button>
-      <p class="stat ok" id="payleft" hidden></p>
-      <ol class="psteps" id="psteps">
-        <li>লাল বোতামে চাপ দিন — প্রিন্টের পাতা খুলবে।</li>
-        <li>উপরে <b>“Save as PDF”</b> বা <b>“PDF হিসেবে সেভ”</b> বেছে নিন।</li>
-        <li><b>Paper size</b>-এ <b>A4</b> বেছে নিন।</li>
-        <li><b>Save / ডাউনলোড</b> চাপুন। ফাইলটি দোকানে দিয়ে ছাপান, অথবা প্রিন্টার থাকলে সরাসরি ছাপান।</li>
-      </ol>
+      <details class="more" id="onebox"><summary>শুধু একজনের স্লিপ চাই (ফ্রি)</summary>
+      <div class="find">
+        <input type="search" id="q" placeholder="যেমন: করিম, বা ১২৩" autocomplete="off" aria-describedby="qn">
+        <p class="hint" id="qn" style="margin:0">আগে উপরে তালিকা দিন।</p>
+        <div class="hits" id="hits"></div>
+      </div>
+      <div id="pvs5"></div>
+      <div class="onebar" id="onebar" hidden>
+        <button type="button" class="btn" id="oneprint"><i data-i="print"></i> শুধু এই স্লিপ প্রিন্ট</button>
+        <button type="button" class="btn" id="onehouse" hidden><i data-i="print"></i> এই বাড়ির সবার স্লিপ</button>
+        <button type="button" class="btn" id="oneshare"><i data-i="share"></i> ছবি হিসেবে শেয়ার / সেভ</button>
+        <button type="button" class="btn light" id="oneclr">খোঁজা বন্ধ করুন</button>
+      </div>
+      <p class="stat" id="onest"></p>
+      </details>
     </div>
+    <div class="wzn" id="wzn"><p class="err" id="wzer" role="alert"></p><button type="button" class="b" id="wzprev" hidden>← আগের ধাপ</button><button type="button" class="n" id="wznext">পরের ধাপ →</button></div>
+  </div>
+
+<div class="sork" id="sorkari">
+    <h2>🏛️ শুধু নিজের ভোটার তথ্য চাই? সরকারি লিংক</h2>
+    <p>ভোটার নম্বর, ক্রমিক নম্বর ও ভোটকেন্দ্র সরাসরি নির্বাচন কমিশন থেকে দেখুন — ফ্রি।</p>
+    <div class="sb">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.electioncommissionsecretariat.sembd" target="_blank" rel="noopener">📲 ইসির অ্যাপ নামান</a>
+      <a class="btn light" href="tel:105">📞 ১০৫-এ কল</a>
+      <a class="btn light" href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">🌐 ইসির ওয়েবসাইট</a>
+      <a class="btn light" id="soshare" target="_blank" rel="noopener">💬 ভোটারদের পাঠান</a>
+    </div>
+    <details><summary>কীভাবে দেখবেন</summary>
+      <ol><li>“Smart Election Management BD” অ্যাপ নামান। প্রকাশক <b>Bangladesh Election Commission Secretariat</b> কি না মিলিয়ে নিন।</li>
+      <li>আপনার নির্বাচন বেছে নিয়ে “ভোট কেন্দ্র খুঁজুন” চাপুন, এনআইডি নম্বর ও জন্মতারিখ দিন।</li>
+      <li>তথ্য এলে স্ক্রিনশট রাখুন — সেটাই ভোটের দিন কাজে লাগবে।</li></ol>
+      <p><b>জেনে রাখুন:</b> আলাদা “ভোটার স্লিপ ডাউনলোড” বোতাম ইসির সাইটে আমরা পাইনি (২১ ডিসেম্বর ২০২৬ দেখা)। আগের সংসদ নির্বাচনে এই অ্যাপে তথ্য ছিল; আপনার ইউপি ভোটের তথ্য উঠেছে কি না ১০৫ নম্বরে জেনে নিন (রবি–বৃহস্পতি, সকাল ৯টা–বিকাল ৪টা)।</p>
+      <p>⚠️ এনআইডি নম্বর শুধু সরকারি অ্যাপে দিন। ভোট প্রচার কখনো এনআইডি নম্বর চায় না।</p></details>
   </div>
 
   <div class="big-cta"><b>স্লিপের সাথে ফেসবুক ভিডিও</b><span>স্লিপ দিয়ে আসার সময় পরিবারের হোয়াটসঅ্যাপে আপনার ভিডিও পাঠান — মনে থাকবে বেশি।</span><a class="btn red" href="index.html#demo">নমুনা ভিডিও দেখুন</a></div>
@@ -539,10 +584,11 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=10"></script>
-<script src="assets/pay.js?v=5"></script>
-<script src="assets/pdfout.js?v=3"></script>
+<script src="assets/pay.js?v=6"></script>
+<script src="assets/pdfout.js?v=4"></script>
 <script>
 {
+var mkOpen = false;
 const F = VL.FIELDS, LBL = Object.fromEntries(F);
 let tab = null, rows = [], migrated = [], symImg = "", photo = "", qrImg = "", one = null;
 // A picture written as text (data:…) inside 2,000 slips makes 2,000 copies and a very slow print.
@@ -587,9 +633,16 @@ function fillSyms(keep) {
   $("cs").innerHTML = '<option value="">— মার্কা বেছে নিন —</option>' + (k ? VP.POSTS[k].syms.map(opt).join("") :
     Object.keys(VP.POSTS).map(p => '<optgroup label="' + VP.POSTS[p].name + '">' + VP.POSTS[p].syms.map(opt).join("") + '</optgroup>').join(""));
   if (cur && ![...$("cs").options].some(o => o.value === cur)) $("cs").insertAdjacentHTML("beforeend", '<option value="' + esc(cur) + '">' + esc(cur) + '</option>');
-  $("cs").value = cur || "";
+  $("cs").value = cur || ""; drawPick();
   const sk = VP.postKey("", cur);
   $("csn").textContent = k && cur && sk && sk !== k ? "⚠ “" + cur + "” " + VP.POSTS[sk].name + " পদের প্রতীক — " + VP.POSTS[k].name + " পদের নয়।" : "";
+}
+// big buttons for the post and pictures for the symbol
+function drawPick() {
+  $("cpk").innerHTML = Object.values(VP.POSTS).map(p => '<button type="button" data-v="' + esc(p.label) + '" aria-pressed="' + ($("cp").value === p.label) + '">' + esc(p.name === "সাধারণ সদস্য" ? "মেম্বার (সাধারণ সদস্য)" : p.name) + "</button>").join("");
+  const k = VP.postKey($("cp").value), cur = $("cs").value, box = $("csk"), L = k ? VP.POSTS[k].syms.slice() : []; if (cur && !L.includes(cur)) L.unshift(cur);
+  box.classList.toggle("one", !!cur && !mkOpen);
+  box.innerHTML = L.length ? L.map(n => '<button type="button" data-v="' + esc(n) + '" aria-pressed="' + (n === cur) + '">' + (VPSYM.has(n) ? '<img alt="" src="' + esc(VPSYM.url(n)) + '">' : "") + esc(n) + "</button>").join("") + '<button type="button" class="ch">মার্কা বদলান</button>' : "<p>আগে উপরে পদ চাপুন, তারপর মার্কার ছবি আসবে।</p>";
 }
 // a written post from before ("মেম্বার পদপ্রার্থী", "চেয়ারম্যান প্রার্থী") becomes the matching choice
 function setPost(v) { const k = VP.postKey(v); if (k) $("cp").value = VP.POSTS[k].label; else if (v) { $("cp").insertAdjacentHTML("beforeend", '<option>' + esc(v) + '</option>'); $("cp").value = v; } }
@@ -603,6 +656,7 @@ try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"), cd = VP.ca
   if (sv.cp) setPost(sv.cp); fillSyms(sv.cs || "");
   KEEP.forEach(k => { if (k !== "cp" && k !== "cs" && sv[k] && !$(k).value) $(k).value = sv[k]; });
   if (sv.ds) { const x = document.querySelector('input[name="ds"][value="' + sv.ds + '"]'); if (x) x.checked = true; } } catch (e) {}
+if (q.get("sym")) { const k = VP.postKey("", q.get("sym")); if (k) $("cp").value = VP.POSTS[k].label; fillSyms(q.get("sym")); }   // a symbol chosen on the symbols page
 const save = () => { try { const o = { ds: pick("ds"), st: pick("st") }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {}
   VP.cand.set({ n: $("cn").value.trim(), p: $("cp").value, s: $("cs").value, u: $("cu").value.trim() }); };
 $("cp").addEventListener("change", () => { fillSyms(); drawSample(); save(); });
@@ -845,6 +899,7 @@ function showFiles() {
     src => { const keepTab = tab && tab.src !== src ? tab : null; migrated = migrated.filter(x => x.src !== src);
       setRows(rows.filter(x => (x.src || "") !== src), keepTab, { migrated }); },
     () => { $("file").value = ""; setRows([], null, {}); status("তালিকা মুছে ফেলা হয়েছে — নতুন ফাইল দিন", true); });
+  $("chkd").hidden = !rows.length && !tab; if (tab) $("chkd").open = true; $("dropn").hidden = rows.length > 0; $("drop").classList.toggle("sm", rows.length > 0); if (rows.length) $("wzer").textContent = "";
   $("dropb").textContent = rows.length ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "এখানে চাপ দিয়ে ফাইল বেছে নিন";
 }
 async function load(files) {
@@ -1188,33 +1243,35 @@ function find() {
   hit.slice(0, 30).forEach(r => {
     const b = document.createElement("button"); b.type = "button";
     b.innerHTML = "<b>" + esc(bn(r.s || "—")) + " · " + esc(r.n) + "</b><small>" + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.ar].filter(Boolean).join(" · ")) + "</small>";
-    b.addEventListener("click", () => { one = r; drawSample(); $("onebar").hidden = false; houseBtn(); $("onest").textContent = ""; $("pv").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    b.addEventListener("click", () => { one = r; drawSample(); $("onebar").hidden = false; houseBtn(); $("onest").textContent = ""; placePv(); $("pvw").scrollIntoView({ behavior: "smooth", block: "center" }); });
     $("hits").append(b);
   });
 }
 let fT; $("q").addEventListener("input", () => { clearTimeout(fT); fT = setTimeout(find, 180); }); VP.voice($("q"));
-$("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); drawSample(); });
-function needInfo() {
-  const need = [["cn", "প্রার্থীর নাম"], ["cp", "পদ"], ["cs", "প্রতীক (মার্কা)"], ["pn", "ছাপাখানার নাম"], ["pa", "ছাপাখানার ঠিকানা"], ["pm", "ছাপাখানার মোবাইল নম্বর"]];
+$("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); drawSample(); placePv(); });
+function needInfo(only) {
+  const need = [["cn", "প্রার্থীর নাম", 2], ["cp", "পদ", 2], ["cs", "মার্কা", 2], ["pn", "ছাপাখানার নাম", 3], ["pa", "ছাপাখানার ঠিকানা", 3], ["pm", "ছাপাখানার মোবাইল নম্বর", 3]].filter(x => !only || x[2] === only);
   document.querySelectorAll(".missing").forEach(x => x.classList.remove("missing"));
   const miss = need.filter(([id]) => !$(id).value.trim());
   if (!miss.length) return "";
   miss.forEach(([id]) => $(id).classList.add("missing"));
   // take the person straight to the first empty box
+  if (!only && window.vpStep) vpStep(miss[0][2]);
   setTimeout(() => { $(miss[0][0]).scrollIntoView({ behavior: "smooth", block: "center" }); $(miss[0][0]).focus({ preventScroll: true }); }, 50);
-  return "আগে লাল দাগ দেওয়া ঘরগুলো পূরণ করুন: " + miss.map(x => x[1]).join(", ") + "।";
+  return "বাকি আছে: " + miss.map(x => x[1]).join(", ") + "।";
 }
 document.addEventListener("input", e => { if (e.target.classList && e.target.classList.contains("missing") && e.target.value.trim()) e.target.classList.remove("missing"); });
 function picked(inp, out) { $(inp).addEventListener("change", e => { $(out).textContent = e.target.files[0] ? "✓ ছবি দেওয়া হয়েছে" : ""; }); }
 picked("cph", "cphs"); picked("ci", "cis");
 function prtSum() {
-  const el = $("prtsum"); if (!el) return;
+  if (window.vpStep) plan(); return;
+  const el = $("prtsum");
   if (!rows.length) { el.textContent = "আগে ১ নম্বর ধাপে ভোটার তালিকা দিন।"; return; }
   const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
   el.innerHTML = "<b>" + bn(rows.length) + "টি স্লিপ</b> ছাপা হবে — এক পাতায় " + bn(per) + "টি করে, মোট " + bn(Math.ceil(rows.length / per)) + " পাতা।";
 }
 function houseMates(r) { return r && r.a ? (hmCompute(), rows.filter(x => x.a && root(hkey(x)) === root(hkey(r)))) : []; }
-function houseBtn() { const n = houseMates(one).length, b = $("onehouse"), ok = n > 1 && hasAddr(); b.hidden = !ok; if (ok) b.innerHTML = '<i data-i="print"></i> এই বাড়ির সবার স্লিপ (' + bn(n) + ' জন)'; }
+function houseBtn() { const n = houseMates(one).length, b = $("onehouse"), ok = n > 1 && hasAddr(); b.hidden = !ok; if (ok) b.innerHTML = 'এই বাড়ির সবার স্লিপ (' + bn(n) + ' জন)' + (VPPAY.on() ? '<small> · ১টি ডাউনলোড</small>' : ''); }
 $("onehouse").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; return; }
   if (VPPDF.blocked() || busy) return;
@@ -1270,66 +1327,69 @@ function ordered(list) {
 const listSum = list => { let h = 0; list.forEach(r => { const t = (r.s || "") + (r.n || "") + (r.v || ""); let k = 7; for (let i = 0; i < t.length; i++) k = Math.imul(k, 31) + t.charCodeAt(i) | 0; h = h + k | 0; }); return (h >>> 0).toString(36); };
 const lookOf = () => [$("cp").value.trim(), $("cs").value.trim(), pick("ds"), pick("sz")].join("|");
 const jobOf = list => [list.length, list[0].s, list[list.length - 1].s, list[0].ar || "", listSum(list), lookOf()].join("|");
-$("go").addEventListener("click", () => {
-  const m = needInfo() || (!rows.length ? "ভোটার তালিকা দিন।" : "");
-  if (m) { $("er").textContent = m; return; }
-  const list = chosen();
-  if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
-  $("er").textContent = "";
-  if (VPPDF.blocked()) return;
-  ordered(list);
-  if (busy) return;                        // a second tap while the slips are being made
-  const job = jobOf(list);
-  countMake(() => { showLeft(); adOnce(() => { VPPDF.old(); setBusy(true); runPrint(list, false); }); }, job);
-});
+// one file holds 500 slips; a short rest (under 50) goes into the last file instead of becoming one more file
+const FILE = 500;
+function filesOf(n) { const out = []; for (let i = 0; i < n; i += FILE) out.push([i, Math.min(n, i + FILE)]); if (out.length > 1 && n - out[out.length - 1][0] < 50) { out.pop(); out[out.length - 1][1] = n; } return out; }
+const info = (a, b, i, n) => ({ name: "Voter-Slip-" + (a + 1) + "-" + b + ".pdf", label: (n > 1 ? "ফাইল " + bn(i + 1) + ": " : "") + "স্লিপ " + bn(a + 1) + "–" + bn(b) });
+function readyList() {
+  const m = !rows.length ? "আগে ভোটার তালিকা দিন।" : needInfo();
+  if (!rows.length) vpStep(1);
+  if (m) { $("wzer").textContent = m; return null; }
+  const list = chosen(); if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return null; }
+  $("er").textContent = ""; if (busy || making || VPPDF.blocked()) return null;
+  return ordered(list);
+}
+let running = false, stopIt = false, noAsk = false;
+// phone: one tap makes all the files, one after another; each can be saved or sent as soon as it is ready
+async function makeAll() {
+  const list = readyList(); if (!list || running) return;
+  const P = filesOf(list.length); running = true; stopIt = noAsk = false; VPPDF.old(); plan(); $("wzstop").hidden = P.length < 2;
+  try { for (let i = 0; i < P.length && !stopIt; i++) { const [a, b] = P[i]; await printList(list.slice(a, b), perNow(), Object.assign(info(a, b, i, P.length), { more: i < P.length - 1, step: P.length > 1 ? "ফাইল " + bn(i + 1) + "/" + bn(P.length) : "" })); } }
+  finally { running = false; prog(); plan(); }
+}
+// computer: each file opens its own print page
+function printPart(i) {
+  const list = readyList(); if (!list) return;
+  const P = filesOf(list.length); if (!P[i]) return; const [a, b] = P[i], part = list.slice(a, b); noAsk = false;
+  VPPAY.gate(() => { showLeft(); printList(part, perNow(), Object.assign(info(a, b, i, P.length), { done: () => { DONE.add(a + "-" + b); plan(); } })); }, jobOf(part));
+}
+const DONE = new Set();
+$("go").addEventListener("click", () => VPPDF.phone ? makeAll() : printPart(0));
+$("wzstop").addEventListener("click", () => { stopIt = true; $("wzpn").textContent = "এই ফাইলটি শেষ হলে থামবে।"; });
+$("parts").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) printPart(+b.dataset.i); });
+function prog(t, f, step) {
+  $("wzp").hidden = !t; if (!t) return;
+  $("wzpt").textContent = (step ? step + " — " : "") + t; $("wzpb").style.width = Math.round((f || 0) * 100) + "%";
+  if (!stopIt) $("wzpn").textContent = "এই পেজ খোলা রাখুন। ফোনের স্ক্রিন বন্ধ করবেন না।".replace("ফোনের স্ক্রিন", VPPDF.phone ? "ফোনের স্ক্রিন" : "এই জানালা");
+}
+// what will come out and what it costs, said before anything is made
+function plan() {
+  const el = $("plan"), n = rows.length ? chosen().length : 0, P = filesOf(n), ph = VPPDF.phone, on = VPPAY.on(), left = on ? VPPAY.left() : 0;
+  $("ordbox").hidden = !rows.length; $("go").hidden = !ph || !n || running; $("parts").hidden = ph || !n;
+  if (!n) { el.innerHTML = rows.length ? "এই বাছাইয়ে কোনো ভোটার নেই।" : '<span class="no">আগে ১ নম্বর ধাপে ভোটার তালিকা দিন।</span>'; return; }
+  el.innerHTML = '<b class="big">' + bn(n) + "টি স্লিপ = " + bn(P.length) + "টি ফাইল</b>" + (P.length > 1 ? "<span>এক ফাইলে " + bn(FILE) + "টি স্লিপ।</span>" : "") +
+    (on ? "<span><b>১টি ফাইল নিতে ১টি ডাউনলোড লাগবে।</b> ৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড।</span>" +
+      (left ? "<span>আপনার বাকি আছে <b>" + bn(left) + "টি</b>" + (left < P.length ? '। <span class="no">সব ফাইল নিতে আরও ' + bn(P.length - left) + "টি লাগবে।</span>" : "।") + "</span>" : "") : "");
+  if (!running) { delete $("go").dataset.t; if (!busy) $("go").textContent = P.length > 1 ? bn(P.length) + "টি ফাইল তৈরি করুন" : "ফাইল তৈরি করুন"; }
+  if (!ph) $("parts").innerHTML = P.map(([a, b], i) => '<div class="row"><div><b>' + (P.length > 1 ? "ফাইল " + bn(i + 1) : "স্লিপের ফাইল") + (DONE.has(a + "-" + b) ? " ✓" : "") + "</b><small>স্লিপ " + bn(a + 1) + "–" + bn(b) + " · " + bn(Math.ceil((b - a) / perNow())) + ' পাতা</small></div><button type="button" class="btn" data-i="' + i + '"' + (busy ? " disabled" : "") + ">🖨️ প্রিন্ট করুন" + (on ? "<small>১টি ডাউনলোড</small>" : "") + "</button></div>").join("") +
+    "<small>প্রিন্টার না থাকলে প্রিন্টের পাতায় <b>Save as PDF</b> বেছে নিন, তারপর ফাইলটি দোকানে দিন। কাগজ: A4।</small>";
+}
 function bigSize() { const x = document.querySelector('input[name="sz"][value="lg"]'); x.checked = true; x.dispatchEvent(new Event("change")); }
 let busy = false, busyT;
 function setBusy(on) {
   busy = on; clearTimeout(busyT); const b = $("go"); $("parts").querySelectorAll("button").forEach(x => x.disabled = on);
   if (!b.dataset.t) b.dataset.t = b.innerHTML;
-  b.disabled = on; b.innerHTML = on ? "⏳ স্লিপ তৈরি হচ্ছে… একটু অপেক্ষা করুন" : b.dataset.t;
-  if (on) busyT = setTimeout(() => setBusy(false), 20000);
+  b.disabled = on; if (!on) b.innerHTML = b.dataset.t;
+  if (on) busyT = setTimeout(() => { if (!making && !running) setBusy(false); }, 20000);
 }
 window.addEventListener("afterprint", () => setTimeout(() => setBusy(false), 500));
 function showLeft() {
   const el = $("payleft"); if (!VPPAY.on()) { el.hidden = true; return; }
   const n = VPPAY.left(); el.hidden = false;
-  el.textContent = n ? "বাকি ডাউনলোড: " + VPPAY.bn(n) + " বার" : VPPDF.phone ? "ফাইল সেভ বা পাঠানো: ৳" + VPPAY.bn(VPPAY.cfg.price) + "-এ " + VPPAY.bn(VPPAY.cfg.uses) + " বার। একটি স্লিপ ফ্রি।" : "পুরো তালিকা ডাউনলোড: ৳" + VPPAY.bn(VPPAY.cfg.price) + "-এ " + VPPAY.bn(VPPAY.cfg.uses) + " বার। একটি স্লিপ প্রিন্ট ফ্রি।";
+  el.hidden = true; if (window.vpStep) plan();
 }
 showLeft();
-let paid = "";
 const perNow = () => ({ sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")]);
-function runPrint(list, all) {
-  const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
-  const PART = per * 50;   // 50 pages at a time: fast even on a cheap phone
-  const phone = VPPDF.phone, info = (a, b) => ({ name: "Voter-Slip-" + (a + 1) + "-" + b + ".pdf", label: "ভোটার স্লিপ " + bn(a + 1) + "–" + bn(b) });
-  if (list.length > PART && !all) {
-    const parts = []; for (let i = 0; i < list.length; i += PART) parts.push([i, Math.min(list.length, i + PART)]);
-    $("parts").hidden = false;
-    $("parts").innerHTML = '<b>' + bn(list.length) + '' + (phone ? "টি স্লিপ — " + bn(parts.length) + "টি ফাইলে ভাগ হবে:" : "টি স্লিপ — মোবাইলে দ্রুত করতে ভাগে ভাগে প্রিন্ট / PDF করুন:") + '</b>' + (phone ? '<button type="button" class="btn" style="background:var(--g);color:#fff" data-each="1">সব ' + bn(parts.length) + 'টি ফাইল একবারে বানান</button><small>বানানোর সময় এই পেজ খোলা রাখুন। অথবা একটি একটি করে নিন:</small>' : '') + '<div class="pbtn">' +
-      parts.map(([a, b], i) => '<button type="button" class="btn" data-pa="' + a + '" data-pb="' + b + '">অংশ ' + bn(i + 1) + ': ' + bn(a + 1) + '–' + bn(b) + ' <small>(' + bn(Math.ceil((b - a) / per)) + ' পাতা)</small></button>').join("") +
-      '</div>' + (phone ? '' : '<button type="button" class="lnk" data-pall="1">না, সব একসাথে (কম্পিউটারে)</button>');
-    // the parts belong to the download that was just counted; with another design or candidate they are a new one
-    paid = lookOf();
-    $("parts").onclick = e => { const b = e.target.closest("button"); if (!b || making || busy || VPPDF.blocked()) return;
-      const m = needInfo(); if (m) { $("er").textContent = m; return; } $("er").textContent = "";
-      if (phone || lookOf() === paid) return makePart(b);
-      countMake(() => { paid = lookOf(); $("parts").querySelectorAll(".done").forEach(x => x.classList.remove("done")); showLeft(); adOnce(() => makePart(b)); }, jobOf(list));
-    };
-    const makePart = async b => {
-      if (phone) VPPDF.old();
-      if (b.dataset.each) {
-        for (const x of $("parts").querySelectorAll("[data-pa]")) { const u = +x.dataset.pa, v = +x.dataset.pb; await printList(list.slice(u, v), perNow(), Object.assign(info(u, v), { more: v < list.length })); x.classList.add("done"); }
-        return;
-      }
-      if (b.dataset.pall) { runPrint(list, true); return; }
-      b.classList.add("done"); printList(list.slice(+b.dataset.pa, +b.dataset.pb), perNow(), info(+b.dataset.pa, +b.dataset.pb)); };
-    $("parts").scrollIntoView({ behavior: "smooth", block: "center" });
-    setBusy(false);
-    return;
-  }
-  printList(list, per, phone ? info(0, list.length) : null);
-}
 const place = a => String(a || "").split(/[,;।]/).slice(0, 2).map(x => x.trim()).filter(Boolean).join(", ");
 const areaName = x => { x = String(x || "").trim(); return x.split("(").length > x.split(")").length ? x.slice(0, x.lastIndexOf("(")).trim() : x; };
 function houseSheet(list) {
@@ -1347,27 +1407,27 @@ function houseSheet(list) {
 }
 $("hlgo").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("er").textContent = m; return; }
-  const c = chosen(); if (!c.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
+  noAsk = false; const c = chosen(); if (!c.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return; }
   $("er").textContent = ""; if (busy || VPPDF.blocked()) return;
   // same job name as the slips: the list and its slips together use one download
-  const o = ordered(c.slice()), job = jobOf(o);
+  const o = ordered(c.slice()), job = "list|" + jobOf(o);
   countMake(() => { showLeft(); $("sheet").innerHTML = houseSheet(c); 
-    if (VPPDF.phone) { adOnce(async () => { VPPDF.old(); setBusy(true); await housePages(); output(HOUSEF, "House-List.pdf", "বাড়ির তালিকা (এতে স্লিপ নেই)"); }); return; }
-    status("✓ বাড়ির তালিকা — প্রিন্টের পাতা খুলছে (এতে স্লিপ নেই)", true); setTimeout(() => window.print(), 300); }, job);
+    if (VPPDF.phone) { adOnce(async () => { VPPDF.old(); setBusy(true); await housePages(); output(HOUSEF, "House-List.pdf", "বাড়ির তালিকা (স্লিপ নয়)"); }); return; }
+    setTimeout(() => window.print(), 300); }, job);
 });
 // ---- output: the print page on a computer; on a phone a ready PDF file with "send" and "save" buttons, so nobody has to look for it ----
 const SLIPF = { fonts: { Kalpurush: [400] }, css: ".vpg>.pg{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center}.vpg>.pg.one{grid-template-columns:max-content}" };
 const HOUSEF = { fonts: { "Hind Siliguri": [400, 700], "Noto Sans Bengali": [400, 700], Kalpurush: [400] }, css: ".vpg>.hsheet{display:block;width:756px;text-rendering:geometricPrecision}.vpg .hsheet table{table-layout:fixed}" };
-async function output(kind, name, label, el, more) {
+async function output(kind, name, label, el, more, step) {
   if (!VPPDF.phone) { setTimeout(() => window.print(), 300); return; }
-  const say = (a, b) => { const t = "⏳ PDF তৈরি হচ্ছে… " + bn(a) + "/" + bn(b) + " পাতা"; if (el) { el.className = "stat ok"; el.textContent = t; } else status(t, true); $("go").textContent = t; };
+  const say = (a, b) => { const t = "ফাইল তৈরি হচ্ছে: " + bn(a) + "/" + bn(b) + " পাতা"; if (el) { el.className = "stat ok"; el.textContent = "⏳ " + t; } else prog(t, .15 + .85 * a / b, step); };
   try {
     setBusy(true); clearTimeout(busyT); say(0, $("sheet").querySelectorAll(".pg").length);
     await VPPDF.file([...$("sheet").querySelectorAll(".pg")], Object.assign({ name: name, label: label, key: lookOf(), sub: [$("cn").value.trim(), $("cs").value.trim()].filter(Boolean).join(" · "), say: say }, kind));
-    const t = "✓ ফাইল তৈরি হয়েছে — “ফোনে সেভ করুন” বা “WhatsApp-এ পাঠান” চাপুন"; if (el) el.textContent = t; else status(t, true);
-    if (!more) { $("sheet").innerHTML = ""; VPPDF.view(); }
+    if (el) el.textContent = "✓ ফাইল তৈরি হয়েছে";
+    if (!more) { $("sheet").innerHTML = ""; prog(); VPPDF.view(); }
   } catch (e) { const pr = () => { document.documentElement.classList.remove("nopr"); window.print(); setTimeout(() => { document.documentElement.classList.add("nopr"); $("sheet").innerHTML = ""; }, 90000); }; if (/^Voter-Slip-No-/.test(name)) pr(); else VPPAY.gate(pr, name + lookOf()); }   // an old phone that cannot draw the file still gets the print page
-  finally { setBusy(false); }
+  finally { setBusy(false); if (!running) prog(); }
 }
 // A computer counts when the print page opens. A phone counts each save and each send of a finished file, so making it is not counted.
 const countMake = (go, job) => VPPDF.phone ? go() : VPPAY.gate(go, job);
@@ -1392,33 +1452,68 @@ async function housePages() {
   sh.style.cssText = ""; sh.innerHTML = "";
   pages.forEach((p, i) => { const d = document.createElement("div"); d.className = "pg hsheet"; d.innerHTML = (i ? "" : head) + "<table>" + cols + th + "<tbody></tbody></table>" + '<div style="text-align:right;font-size:8pt;margin-top:3px">পাতা ' + bn(i + 1) + "/" + bn(pages.length) + "</div>"; d.querySelector("tbody").append(...p); sh.append(d); });
 }
-if (VPPDF.phone) {
-  $("go").innerHTML = '<i data-i="print"></i> স্লিপের PDF ফাইল বানান'; $("oneprint").innerHTML = '<i data-i="print"></i> এই স্লিপের PDF'; $("hlgo").innerHTML = '<i data-i="print"></i> বাড়ির তালিকার PDF বানান';
-  $("psteps").innerHTML = "<li>লাল বোতামে চাপ দিন। একটু অপেক্ষা করুন, ফাইল এই পেজেই তৈরি হবে।</li><li><b>WhatsApp-এ পাঠান</b> চেপে দোকানে বা নিজের কাছে পাঠান।</li><li>অথবা <b>ফোনে সেভ করুন</b> চাপুন। ফাইল থাকবে ফোনের <b>Downloads</b> ফোল্ডারে।</li><li>প্রতিবার সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে। ফাইল এই পেজেও থাকবে।</li>";
-}
+$("go").textContent = "ফাইল তৈরি করুন";
+{ const c = VPPAY.on() ? "<small>১টি ডাউনলোড লাগবে</small>" : "", ph = VPPDF.phone;
+  $("oneprint").textContent = ph ? "এই স্লিপের ফাইল নিন (ফ্রি)" : "এই স্লিপ প্রিন্ট করুন (ফ্রি)"; $("oneshare").textContent = "ছবি করে পাঠান (ফ্রি)";
+  $("hlgo").innerHTML = (ph ? "বাড়ির তালিকার ফাইল বানান" : "বাড়ির তালিকা প্রিন্ট করুন") + (ph ? "" : c); }
+// ---- choices with pictures (they fill the two lists behind them) ----
+function setSel(id, v) { const e = $(id); e.value = v; e.classList.remove("missing"); e.dispatchEvent(new Event("change", { bubbles: true })); }
+$("cpk").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSel("cp", b.dataset.v); });
+$("csk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v == null) { mkOpen = true; drawPick(); return; } mkOpen = false; setSel("cs", b.dataset.v); $("csk").scrollIntoView({ block: "center" }); });
+// ---- the five steps ----
+let STEP = 1, sound = null;
+function placePv() { const at5 = STEP === 5; $(at5 ? "pvs5" : "pvs4").append($("pvw")); $("pvw").hidden = at5 && !one; }
+function quiet() { if (sound) { sound.pause(); sound = null; } document.querySelectorAll(".lis.on").forEach(b => { b.classList.remove("on"); b.textContent = "🔊 শুনুন"; }); }
+document.querySelectorAll(".lis").forEach(b => b.addEventListener("click", () => {
+  if (b.classList.contains("on")) return quiet(); quiet();
+  sound = new Audio("assets/voice/slip-" + (b.dataset.v === "5" ? (VPPDF.phone ? "5p" : "5c") : b.dataset.v) + ".mp3"); b.classList.add("on"); b.textContent = "⏸ থামান"; sound.onended = quiet; sound.play().catch(quiet);
+}));
+window.vpStep = function (n, back) {
+  n = Math.max(1, Math.min(5, n)); quiet(); const same = n === STEP; STEP = n; $("wzer").textContent = "";
+  document.querySelectorAll(".wzb").forEach(b => b.classList.toggle("on", +b.dataset.s === n));
+  document.querySelectorAll("#wzs button").forEach((b, i) => { b.className = i + 1 === n ? "on" : i + 1 < n ? "ok" : ""; b.disabled = i + 1 > n; });
+  $("wzprev").hidden = n === 1; $("wznext").hidden = n === 5; $("wznext").textContent = n === 4 ? "শেষ ধাপ →" : "পরের ধাপ →"; seeFiles();
+  placePv(); if (n >= 4) drawSample(); if (n === 5) { houseSum(); plan(); }
+  if (!same) { if (!back) history.pushState({ wz: n }, ""); $("wzs").scrollIntoView({ block: "start" }); }
+};
+// the phone's own Back button goes one step back, not out of the page
+history.replaceState({ wz: 1 }, ""); addEventListener("popstate", e => vpStep((e.state && e.state.wz) || 1, true));
+$("wznext").addEventListener("click", () => {
+  const m = STEP === 1 && !rows.length ? "আগে সবুজ ঘরে চাপ দিয়ে ভোটার তালিকা দিন।" : STEP === 2 || STEP === 3 ? needInfo(STEP) : "";
+  if (m) { $("wzer").textContent = m; if (STEP === 1) $("drop").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  vpStep(STEP + 1);
+});
+$("wzprev").addEventListener("click", () => vpStep(STEP - 1));
+$("wzs").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) vpStep(+b.dataset.go); });
+["input", "change"].forEach(t => document.querySelector(".form").addEventListener(t, e => { if (e.target.value && e.target.classList) e.target.classList.remove("missing"); $("wzer").textContent = ""; }));
+let have = 0; function seeFiles() { $("wzfiles").hidden = !have || STEP === 5; $("wzfiles").textContent = "📄 আপনার তৈরি করা " + bn(have) + "টি ফাইল দেখুন"; }
+$("wzfiles").addEventListener("click", () => { vpStep(5); VPPDF.view(); });
+addEventListener("vp-files", e => { have = e.detail; seeFiles(); });
+["fa", "fg", "r1", "r2"].forEach(id => $(id).addEventListener("input", plan)); document.querySelectorAll('input[name="ord"],input[name="sz"],input[name="ds"]').forEach(x => x.addEventListener("change", () => { DONE.clear(); plan(); }));
+placePv(); plan();
 VPPDF.mount($("files"));
 let making = false;
 async function printList(list, per, meta) {
   meta = meta || {};
-  if (making) return; making = true; setBusy(true); status("⏳ স্লিপ তৈরি হচ্ছে…", true); await breathe();
+  if (making) return; making = true; setBusy(true); if (!meta.el) { prog("স্লিপ সাজানো হচ্ছে…", 0, meta.step); $("wzp").scrollIntoView({ behavior: "smooth", block: "center" }); } await breathe();
   try {
     $("sheet").innerHTML = "";
     for (let i = 0; i < list.length; i += per * 6) {
       let h = ""; for (let j = i; j < Math.min(list.length, i + per * 6); j += per) h += '<div class="pg">' + list.slice(j, j + per).map(r => slipHTML(r)).join("") + "</div>";
       $("sheet").insertAdjacentHTML("beforeend", h); await breathe();
     }
-    await fitPages($("sheet"), (a, b) => { const t = "⏳ স্লিপ তৈরি হচ্ছে… " + bn(a) + "/" + bn(b) + " পাতা"; status(t, true); $("go").textContent = t; });
+    await fitPages($("sheet"), (a, b) => { if (!meta.el) prog("স্লিপ সাজানো হচ্ছে: " + bn(a) + "/" + bn(b) + " পাতা", (VPPDF.phone ? .15 : 1) * a / b, meta.step); });
     // the pictures must be ready before the print page opens
     const pics = new Map(); $("sheet").querySelectorAll("img").forEach(x => pics.set(x.src, x));
     await Promise.race([Promise.all([...pics.values()].map(x => x.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]);
-  } catch (e) { setBusy(false); $("er").textContent = "স্লিপ তৈরি করা গেল না। আবার চাপুন।"; return; } finally { making = false; }
+  } catch (e) { setBusy(false); prog(); $("er").textContent = "স্লিপ তৈরি করা গেল না। আবার চাপুন।"; return; } finally { making = false; }
   const out = [...$("sheet").querySelectorAll(".slip")].filter(x => x.querySelector("[data-p][hidden]")).length;
-  if (out && pick("sz") !== "lg" && confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।")) {
-    const was = "|" + lookOf(); bigSize(); paid = lookOf();
-    try { const l = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); if (l && l.k && l.k.endsWith(was)) { l.k = l.k.slice(0, -was.length) + "|" + paid; localStorage.setItem("vp-pay-last", JSON.stringify(l)); } } catch (e) {}
+  if (out && pick("sz") !== "lg" && !noAsk && ((noAsk = true), confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।"))) {
+    const was = "|" + lookOf(); bigSize();
+    try { const l = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); if (l && l.k && l.k.endsWith(was)) { l.k = l.k.slice(0, -was.length) + "|" + lookOf(); localStorage.setItem("vp-pay-last", JSON.stringify(l)); } } catch (e) {}
     await printList(list, 8, meta); return; }
-  status("✓ " + bn(list.length) + "টি স্লিপ, " + bn(Math.ceil(list.length / per)) + " পাতা" + (VPPDF.phone ? "" : " — প্রিন্টের পাতা খুলছে"), true);
-  await output(SLIPF, meta.name || "Voter-Slip-1-" + list.length + ".pdf", meta.label || "ভোটার স্লিপ — " + bn(list.length) + "টি", meta.el, meta.more);
+  await output(SLIPF, meta.name || "Voter-Slip-1-" + list.length + ".pdf", meta.label || "ভোটার স্লিপ — " + bn(list.length) + "টি", meta.el, meta.more, meta.step);
+  if (!VPPDF.phone) prog(); if (meta.done) meta.done();
 }
 if (q.get("qr") === "link") document.querySelector('input[name="qm"][value="link"]').checked = true;
 updateQR(); find();
