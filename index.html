@@ -95,13 +95,18 @@
     <h2>প্রথমে এটি দেখুন</h2>
     <div class="grid" id="g0"></div>
   </section>
+  <section id="s7" hidden>
+    <h2>সবচেয়ে নতুন ভিডিও</h2>
+    <p class="sub">এই কয়েক দিনে বানানো। আমাদের এখনকার কাজ দেখতে আগে এগুলো দেখুন।</p>
+    <div class="grid" id="g7"></div>
+  </section>
   <section>
-    <h2>নতুন পরিচিতি ভিডিও</h2>
-    <p class="sub">সবশেষ বানানো ভিডিও। প্রতিটির নিচে প্রার্থীর পদ আর জেলা লেখা আছে — আপনার মতো প্রার্থীর ভিডিওটি দেখুন।</p>
+    <h2>আরও পরিচিতি ভিডিও</h2>
+    <p class="sub">প্রতিটির নিচে প্রার্থীর পদ আর জেলা লেখা আছে — আপনার মতো প্রার্থীর ভিডিওটি দেখুন।</p>
     <div class="grid" id="g5"></div>
   </section>
   <section>
-    <h2>নতুন — বিষয়ভিত্তিক ভিডিও</h2>
+    <h2>বিষয়ভিত্তিক ভিডিও</h2>
     <p class="sub">রাস্তা, মাদক, শিক্ষা, দুর্যোগ, স্বচ্ছতা — একটি ভিডিওতে একটি বিষয়, একই প্রার্থীর জন্য পরপর কয়েকটি।</p>
     <div class="grid" id="g6"></div>
   </section>
@@ -460,6 +465,7 @@ const DUR = /*DUR*/{"00":106,"01":46,"02":80,"03":50,"04":68,"05":68,"06":47,"07
 const len = s => bn(Math.floor(s/60)) + ":" + bn(String(s%60).padStart(2,"0"));
 const PLAY = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
 
+$("s7").hidden = !V.some(v => v[3] === 7);   // group 7 = the newest videos, shown first
 const NO = []; let k = 0;
 V.forEach((v,i) => {
   const [id,title,sub,grp] = v;
@@ -479,7 +485,7 @@ V.forEach((v,i) => {
 { const row = $("vrow"), H = { "মেম্বার": x => /মেম্বার/.test(x) && !/নারী|মহিলা/.test(x), "চেয়ারম্যান": x => /চেয়ারম্যান/.test(x.normalize("NFC")) || /চেয়ারম্যান/.test(x), "নারী": x => /নারী|মহিলা/.test(x) };
   const pickP = p => {
     document.querySelectorAll(".vpk button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
-    const al = V.map((v, i) => [v, i]).filter(([v]) => v[3] && [1, 5, 6].includes(v[3])), own = al.filter(([v]) => H[p](v[1] + " " + v[2]));
+    const al = V.map((v, i) => [v, i]).filter(([v]) => v[3] && [1, 5, 6, 7].includes(v[3])).sort((a, b) => (b[0][3] === 7) - (a[0][3] === 7)), own = al.filter(([v]) => H[p](v[1] + " " + v[2]));
     const l = own.concat(own.length < 4 ? al.filter(x => !own.includes(x) && x[0][3] === 6) : []).slice(0, 8);   // few samples for this post: add the subject videos, which suit anyone
     row.innerHTML = l.map(([v, i]) => '<button type="button" data-i="' + i + '"><b class="vc-p" data-bg="v/' + v[0] + '.webp"><i>▶</i></b><span></span></button>').join(""); lazyBg(row.querySelectorAll("[data-bg]"));
     row.querySelectorAll("span").forEach((x, n) => { x.textContent = l[n][0][1]; }); row.scrollLeft = 0;
@@ -504,7 +510,7 @@ document.querySelectorAll("[data-vn]").forEach(x => { x.textContent = bn(k) + "�
   document.addEventListener("click", e => { const l = e.target.closest('a[href="#demo"]'); if (l) { e.preventDefault(); show(true); all.scrollIntoView({ behavior: "smooth" }); } }); }
 // long galleries: show a few first, the rest on request
 document.querySelectorAll("#demo .grid").forEach(g => {
-  const cards = [...g.children], keep = g.id === "g0" ? 2 : 4;
+  const cards = [...g.children], keep = g.id === "g0" ? 2 : g.id === "g7" ? 8 : 4;
   if (cards.length <= keep + 1) return;
   cards.slice(keep).forEach(c => c.hidden = true);
   const m = document.createElement("button"); m.type = "button"; m.className = "gmore";
