@@ -27,6 +27,7 @@
 .morej{margin:14px 0}.morej>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;border:2px solid var(--line);border-radius:14px;padding:12px 44px 12px 16px;min-height:58px;box-sizing:border-box;font-size:18px;font-weight:600;position:relative;background:#fff}
 .morej>summary::-webkit-details-marker{display:none}.morej>summary small{font-weight:400;color:var(--mut);font-size:15px}.morej>summary::after{content:"＋";position:absolute;right:14px;color:var(--g);font-size:24px}.morej[open]>summary::after{content:"−"}.morej[open]>summary{margin-bottom:14px}
 .aboutd{max-width:var(--w,1080px);margin-left:auto;margin-right:auto}.aboutd>summary{margin:0 16px}
+.pkh{font-size:22px;margin:22px 0 16px}.pk2{margin-bottom:18px}.pk .fr0{border-color:var(--g)!important}.pkb{display:grid;place-items:center;min-height:52px;border-radius:6px;background:var(--g);color:#fff!important;font-weight:700;font-size:19px;text-decoration:none;margin-top:4px}
 </style>
 </head>
 <body data-page="home">
@@ -137,8 +138,18 @@
 
 <section class="wrap" id="pack">
   <h2>প্যাকেজ</h2>
-  <p class="sub">যত বেশি ভিডিও, প্রতি ভিডিওর খরচ তত কম। পছন্দের প্যাকেজে চাপ দিলে অর্ডার ফর্মে বসে যাবে।</p>
+  <p class="sub">যত বেশি ভিডিও, প্রতি ভিডিওর খরচ তত কম। ভিডিওর প্যাকেজে চাপ দিলে অর্ডার ফর্মে বসে যাবে।</p>
+  <h3 class="pkh">প্রচার ভিডিও</h3>
   <div class="pk" id="pk"></div>
+  <h3 class="pkh">ভোটার স্লিপ ও ভোটার হিসাব</h3>
+  <div class="pk pk2">
+    <div><h3>ভোটার স্লিপ</h3><div class="pr"><span data-pp>৳১০০</span> <small><span data-pu>১০</span>টি ফাইল</small></div>
+      <ul><li>এক ফাইলে ৫০০টি স্লিপ, A4 কাগজে ছাপার জন্য তৈরি</li><li>আপনার ছবি, মার্কা ও ভোটারের ক্রমিক নম্বর সহ</li><li>ভোটার তালিকার PDF দিন, নিজেই বানিয়ে নিন</li><li>একজন ভোটারের স্লিপ সবসময় ফ্রি</li><li>পুরো ভোটার তালিকা বাড়ির নাম ধরে সাজিয়েও নিতে পারবেন (১টি ফাইল)</li></ul>
+      <a class="pkb" href="slip.html">স্লিপ বানান</a></div>
+    <div class="fr0"><span class="badge">ফ্রি</span><h3>ভোটার হিসাব</h3><div class="pr">৳০ <small>পুরোটাই ফ্রি</small></div>
+      <ul><li>কোন বাড়িতে কত ভোট, কে আপনার পক্ষে, এক নজরে</li><li>নাম বা বাড়ি দিয়ে ভোটার খুঁজুন</li><li>কর্মীদের কাজ ভাগ করে দিন, রোজ হিসাব দেখুন</li><li>ইন্টারনেট ছাড়াও চলে, তালিকা আপনার ফোনেই থাকে</li></ul>
+      <a class="pkb" href="hisab.html">ফ্রি শুরু করুন</a></div>
+  </div>
   <div class="honest"><b>আমাদের কথা পরিষ্কার</b>
     <ul>
       <li>"জয় নিশ্চিত" বা "লাখ লাখ ভিউ নিশ্চিত" — এমন মিথ্যা কথা আমরা বলি না</li>
@@ -357,6 +368,7 @@
   <div class="bar"><button id="cl">✕ বন্ধ</button><button class="od" id="od">অর্ডার</button><button class="nx" id="nx">পরেরটি ▶</button></div>
 </div>
 
+<script src="assets/pay.js?v=7"></script>
 <script src="assets/site.js?v=27"></script>
 <script>
 { // the next phase-1 deadline, with the page that helps with it
@@ -541,6 +553,9 @@ PACKS.forEach(p => {
   });
   $("pk").append(d);
 });
+
+// slip price: one place only (assets/pay.js)
+if (window.VPPAY) { document.querySelector("[data-pp]").textContent = "৳" + bn(VPPAY.cfg.price); document.querySelector("[data-pu]").textContent = bn(VPPAY.cfg.uses); }
 
 // count-up numbers
 const io = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches;
