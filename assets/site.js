@@ -136,7 +136,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
     '<p>প্রার্থীদের জন্য ফেসবুক প্রচার ভিডিও ও ফ্রি নির্বাচনী তথ্য</p>' +
     (VP.PHONE ? '<p>মোবাইল / হোয়াটসঅ্যাপ: <a href="tel:' + VP.PHONE + '">' + bn(VP.PHONE) + '</a></p>' : '') +
     '<p style="font-size:15px;opacity:.85">এই সাইটের নির্বাচনী তথ্য সংবাদমাধ্যমে প্রকাশিত নির্বাচন কমিশনের সিদ্ধান্ত থেকে নেওয়া। চূড়ান্ত তথ্যের জন্য রিটার্নিং অফিসার বা <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">নির্বাচন কমিশন</a> দেখুন।</p>' +
-    '<p style="font-size:15px;opacity:.85"><b>ভোট প্রচার একটি বেসরকারি সেবা — নির্বাচন কমিশন বা কোনো সরকারি প্রতিষ্ঠানের সাথে যুক্ত নয়।</b> সরকারি তথ্যের উৎস: <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">ecs.gov.bd</a> · <a href="privacy.html">গোপনীয়তা নীতি / Privacy policy</a></p>';
+    '<p style="font-size:15px;opacity:.85"><b>ভোট প্রচার একটি বেসরকারি সেবা — নির্বাচন কমিশন বা কোনো সরকারি প্রতিষ্ঠানের সাথে যুক্ত নয়।</b> সরকারি তথ্যের উৎস: <a href="https://www.ecs.gov.bd/" target="_blank" rel="noopener">ecs.gov.bd</a> · <a href="privacy.html">গোপনীয়তা নীতি / Privacy policy</a> · <a href="app.html">📲 অ্যাপ হিসেবে মোবাইলে নিন</a></p>';
   var home = cur === "home" ? "" : "index.html";
   var dock = document.createElement("nav");
   dock.className = "tabbar"; dock.setAttribute("aria-label", "প্রধান কাজ");
@@ -151,6 +151,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   var sheet = document.createElement("div");
   sheet.id = "vp-sheet"; sheet.className = "vp-sheet"; sheet.hidden = true; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "সব পাতা");
   sheet.innerHTML = '<div class="sh-in"><div class="sh-h"><b>ভোট প্রচার — সব পাতা</b><button type="button" class="sh-x" aria-label="বন্ধ করুন">✕</button></div>' +
+    (window.matchMedia && matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "" : '<a class="sh-app" href="app.html"><img src="assets/icons/icon-192.png" alt="" width="40" height="40"><span><b>অ্যাপ হিসেবে মোবাইলে রাখুন</b><small>কীভাবে নেবেন, ছবি দেখে শিখুন</small></span></a>') +
     G.map(function (g) { return '<h4>' + g[0] + '</h4><div class="sh-g">' + g[1].map(function (p) { var on = p[0].split("#")[0] === location.pathname.split("/").pop() && !p[0].includes("#"); return '<a href="' + p[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + icon(p[1]) + '<span><b>' + p[2] + '</b>' + (p[3] ? '<small>' + p[3] + '</small>' : '') + '</span></a>'; }).join("") + '</div>'; }).join("") +
     '<div class="sh-f">' + (VP.WHATSAPP ? '<a href="https://wa.me/' + VP.WHATSAPP + '">' + icon("chat") + ' হোয়াটসঅ্যাপে কথা বলুন</a>' : '') + '<a href="privacy.html">গোপনীয়তা নীতি</a></div></div>';
   var openSheet = function () { sheet.hidden = false; document.documentElement.classList.add("sh-open"); setTimeout(function () { sheet.querySelector(".sh-x").focus(); }, 30); };
@@ -233,16 +234,37 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   add("link", { rel: "apple-touch-icon", href: "assets/icons/apple-180.png" });
   add("link", { rel: "icon", type: "image/png", href: "assets/icons/icon-192.png" });
   if ("serviceWorker" in navigator && location.protocol !== "file:") window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
-  var deferred = null, btn = null;
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault(); deferred = e;
-    var bar = document.querySelector(".vp-bar .wrap"); if (!bar || btn) return;
-    btn = document.createElement("button"); btn.type = "button"; btn.className = "vp-inst"; btn.innerHTML = "📲 <span>অ্যাপ হিসেবে রাখুন</span>";
-    btn.title = "মোবাইলের হোম স্ক্রিনে রাখুন — ইন্টারনেট ছাড়াও চলবে";
-    btn.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; btn.remove(); }); };
-    var wa = bar.querySelector(".vp-wa"); if (wa) wa.before(btn); else bar.append(btn);
-  });
-  window.addEventListener("appinstalled", function () { if (btn) btn.remove(); });
+  // The site as an app: one button that is always there (not only when Chrome offers it), and a page with pictures: app.html.
+  var ua = navigator.userAgent || "", mm = function (q) { return window.matchMedia && matchMedia(q).matches; };
+  var A = VP.app = {
+    in: mm("(display-mode: standalone)") || navigator.standalone === true,
+    ios: /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android: /Android/i.test(ua),
+    inapp: /FBAN|FBAV|FB_IAB|Instagram|Messenger|musical_ly|TikTok/i.test(ua) || (/Android/i.test(ua) && /; wv\)/.test(ua)),   // Facebook's own browser cannot install anything
+    prompt: null, done: false,
+    // Chrome on the phone opens this address outside Facebook
+    chrome: function (path) { return "intent://" + location.host + "/" + path + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.origin + "/" + path) + ";end"; },
+    get: function () {
+      if (!A.prompt) { if (cur !== "app") location.href = "app.html"; return; }
+      var p = A.prompt; A.prompt = null; p.prompt(); p.userChoice.then(function (r) { if (r && r.outcome !== "accepted") window.dispatchEvent(new Event("vp-app")); });
+    }
+  };
+  var cur = document.body.dataset.page || "home", has = false; try { has = !!localStorage.getItem("vp-app-in"); } catch (e) {}
+  if (!A.in) {
+    var bar = document.querySelector(".vp-bar .wrap"), btn = document.createElement("button"); btn.type = "button"; btn.className = "vp-inst"; btn.hidden = has;
+    btn.innerHTML = "<b aria-hidden='true'>📲</b> <span>অ্যাপ নিন</span>"; btn.setAttribute("aria-label", "ভোট প্রচার অ্যাপ মোবাইলে নিন"); btn.onclick = A.get;
+    if (bar) { var wa = bar.querySelector(".vp-wa"); if (wa) wa.before(btn); else bar.append(btn); }
+    // a wide strip on phones; closing it hides it for three days
+    var off = 0; try { off = +localStorage.getItem("vp-app-x") || 0; } catch (e) {}
+    var band = document.createElement("div"); band.className = "vp-app"; band.hidden = has || cur === "app" || (A.inapp && A.android) || Date.now() - off < 3 * 864e5;
+    band.innerHTML = '<img src="assets/icons/icon-192.png" alt="" width="44" height="44"><div><b>ভোট প্রচার অ্যাপ মোবাইলে রাখুন</b><small>ফ্রি · ইন্টারনেট ছাড়াও চলে</small></div><button type="button" class="g">অ্যাপ নিন</button><button type="button" class="x" aria-label="বন্ধ করুন">✕</button>';
+    band.querySelector(".g").onclick = A.get;
+    band.querySelector(".x").onclick = function () { band.hidden = true; try { localStorage.setItem("vp-app-x", Date.now()); } catch (e) {} };
+    var st = document.querySelector(".vp-strip"); if (st) st.after(band);
+    window.addEventListener("beforeinstallprompt", function (e) {   // Chrome offers it: so it is not (or no longer) on this phone
+      e.preventDefault(); A.prompt = e; btn.hidden = false; try { localStorage.removeItem("vp-app-in"); } catch (x) {} window.dispatchEvent(new Event("vp-app"));
+    });
+    window.addEventListener("appinstalled", function () { A.done = true; A.prompt = null; btn.hidden = band.hidden = true; try { localStorage.setItem("vp-app-in", "1"); } catch (e) {} window.dispatchEvent(new Event("vp-app")); });
+  }
   var note = function () {
     var n = document.getElementById("vp-off");
     if (navigator.onLine) { if (n) n.remove(); return; }

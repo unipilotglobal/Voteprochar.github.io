@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://voteprochar.com/v/00.jpg">
 <link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=20">
 <style>.due{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:14px}.due[hidden]{display:none}.due div{display:grid;gap:2px}.due small{color:var(--mut);font-size:15px}.due b{font-size:20px;line-height:1.3}.due span{color:var(--mut);font-size:16px}.due strong{font-size:38px;line-height:1;color:var(--r);text-align:center}.due strong em{display:block;font-style:normal;font-size:14px;margin-top:4px}.due .btn{grid-column:1/-1}</style>
 <style>.tr{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.tr li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}.tr b{display:block;font-size:17.5px;margin-bottom:2px}.vhook{display:flex;gap:12px;align-items:center;background:#fff3c4;border:2px solid #f2b632;border-radius:14px;padding:10px 14px;margin:0 0 18px;color:#2a2200;text-decoration:none;max-width:52ch}.vhook span{font-size:30px;line-height:1}.vhook i{font-style:normal;font-size:16px;line-height:1.4}.vhook b{display:block;font-size:18px}.vpk{display:flex;gap:8px;margin-bottom:12px}.vpk button{flex:1;min-height:52px;border:2px solid var(--line);background:#fff;color:#111;border-radius:12px;font:inherit;font-weight:600;font-size:17px;cursor:pointer}.vpk button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
 #video{scroll-margin-top:90px}.vrow{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -14px;padding:0 14px 10px}.vrow button{flex:0 0 150px;scroll-snap-align:center;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.vrow .vc-p{display:block;box-sizing:border-box}.vrow span{display:block;font-size:15.5px;line-height:1.35;margin-top:6px}
@@ -66,6 +66,7 @@
   <div class="due" id="due" hidden></div>
   <details class="morej"><summary>আরও কাজ দেখুন <small>ভোট কবে, মনোনয়ন, প্রতীক, এজেন্ট…</small></summary>
   <div class="hub">
+    <a href="app.html"><b><i data-i="download"></i></b><strong>অ্যাপ হিসেবে মোবাইলে রাখুন</strong><span>APK লাগে না, ইন্টারনেট ছাড়াও চলে</span></a>
     <a href="slip.html#bari"><b><i data-i="home"></i></b><strong>বাড়ি অনুযায়ী ভোটার তালিকা</strong><span>পুরো তালিকা বাড়ির নাম ধরে সাজানো, এক ফাইলে</span></a>
     <a href="khujun.html"><b><i data-i="search"></i></b><strong>ইউনিয়ন খুঁজুন</strong><span>আপনার ইউনিয়নের ভোট কোন ধাপে, কবে</span></a>
     <a href="niyom.html"><b><i data-i="pen"></i></b><strong>মনোনয়ন ও নিয়ম</strong><span>ফরম পূরণ, কাগজপত্র, জামানত, আচরণবিধি</span></a>
@@ -356,7 +357,7 @@
   <div class="bar"><button id="cl">✕ বন্ধ</button><button class="od" id="od">অর্ডার</button><button class="nx" id="nx">পরেরটি ▶</button></div>
 </div>
 
-<script src="assets/site.js?v=26"></script>
+<script src="assets/site.js?v=27"></script>
 <script>
 { // the next phase-1 deadline, with the page that helps with it
   const i = VP.DUE.findIndex(d => daysTo(d[0]) >= 0), d = VP.DUE[i];
