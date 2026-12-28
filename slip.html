@@ -6,7 +6,7 @@
 <title>ভোটার স্লিপ তৈরি | ভোট প্রচার</title>
 <link rel="canonical" href="https://voteprochar.com/slip">
 <meta property="og:url" content="https://voteprochar.com/slip">
-<meta name="description" content="ভোটার তালিকা (Excel, CSV বা ইসির PDF) দিন — নাম বা নম্বর দিয়ে ভোটার খুঁজুন, কয়েক রকম নকশায় সাদা-কালো ভোটার স্লিপ প্রিন্ট বা শেয়ার করুন। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
+<meta name="description" content="ভোটার তালিকা (Excel, CSV বা ইসির PDF) দিন — বাড়ির নাম অনুযায়ী পুরো ভোটার তালিকা নিন, নাম বা নম্বর দিয়ে ভোটার খুঁজুন, কয়েক রকম নকশায় সাদা-কালো ভোটার স্লিপ প্রিন্ট বা শেয়ার করুন। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
 <link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
 <link rel="stylesheet" href="assets/site.css?v=19">
@@ -370,6 +370,16 @@ label:has(>#cph){min-width:0;overflow:hidden}
 .wzback{border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:8px;min-height:56px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.wzback[hidden]{display:none}
 .tabbar,.dock{display:none!important}body[data-page=slip]{padding-bottom:0!important}
 @media(min-width:900px){main .form,.wzs{max-width:820px;margin-left:auto!important;margin-right:auto!important}}
+/* ---------- extra option: the whole voter list, house by house (not slips) ---------- */
+.hv{border:2px solid var(--g);border-radius:12px;padding:14px;display:grid;gap:10px;background:#fff;scroll-margin-top:90px}.hv h4{margin:0;font-size:21px;line-height:1.35}.hv p{margin:0;font-size:17px;line-height:1.5}.hv .btn small{color:inherit;opacity:.95;font-weight:400}.hv #hvgo{min-height:64px;font-size:20px;display:grid;justify-items:center;line-height:1.3;padding:8px 12px}
+.hv .new{justify-self:start;background:#fff7dd;border:1px solid #c98a00;color:#5b3f00;border-radius:6px;font-size:14px;font-weight:700;padding:1px 10px}.hv [hidden]{display:none!important}
+.hvp{overflow:auto;border:1px solid var(--line);border-radius:8px}.hvp table{border-collapse:collapse;width:100%;font-size:15px}.hvp td,.hvp th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.hvp .h th{background:var(--gl);font-size:16px}
+#hvpairs{display:grid;gap:6px;max-height:420px;overflow:auto;padding-bottom:8px}
+.bl{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#000;font-size:12.5px;line-height:1.3;width:1085px;text-rendering:geometricPrecision}
+.bl h2{border:0;padding:0;font-family:"Kalpurush","Noto Sans Bengali",sans-serif;font-size:23px;line-height:1.25;margin:0;font-weight:400}.bl .bt{margin:0 0 6px;font-size:13px;line-height:1.45;color:#000;max-width:none}
+.bl table{width:1085px;border-collapse:collapse;table-layout:fixed}.bl th,.bl td{border:1px solid #777;padding:2px 5px;text-align:left;vertical-align:top;overflow-wrap:anywhere;font-weight:400}
+.bl thead th{background:#ddd;font-weight:700;border-color:#000;vertical-align:middle}.bl .hh th{background:#eee;border:1px solid #000;font-weight:700;font-size:14.5px;padding:3px 6px}.bl .hh small{font-weight:400;font-size:11px}.bl .hh i{font-style:normal;float:right}
+.bl .aa th{font-weight:700;font-size:15px;border:2px solid #000}.bl td.s{font-weight:700}.bl .ft{display:flex;justify-content:space-between;font-size:11px;margin-top:3px}.bl .bx{display:block;width:11px;height:11px;border:1.3px solid #000;margin:2px auto 0}
 </style>
 </head>
 <body data-page="slip">
@@ -413,6 +423,19 @@ label:has(>#cph){min-width:0;overflow:hidden}
         <input type="file" id="file" accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" multiple>
       </label>
       <div class="vfiles" id="vfiles" hidden></div>
+      <div class="hv" id="bari">
+        <span class="new">স্লিপ ছাড়া · আলাদা সুবিধা</span>
+        <h4>🏠 বাড়ির নাম অনুযায়ী ভোটার তালিকা</h4>
+        <p id="hvt"></p>
+        <div class="hvp" id="hvprev" hidden></div>
+        <details class="hm" id="hvm" hidden><summary id="hvms"></summary>
+          <p class="hint" style="margin:6px 0">এই নামগুলো প্রায় এক, কিন্তু আলাদা বাড়িও হতে পারে। <b>একই বাড়ি হলে টিক দিন।</b> না জানলে যেমন আছে তেমন থাকুক।</p>
+          <div id="hvpairs"></div></details>
+        <button type="button" class="btn" id="hvgo"></button>
+        <div class="wzp" id="hvw" hidden role="status"><b id="hvwt"></b><div class="pbar"><span id="hvwb"></span></div><small>এই পেজ খোলা রাখুন।</small></div>
+        <p class="stat" id="hvst" role="status"></p>
+        <div id="hvfiles"></div>
+      </div>
       
       <details class="more" id="chkd" hidden><summary>তালিকা ঠিক আছে কি না দেখুন</summary>
       <ul class="vchk" id="chk"></ul>
@@ -595,12 +618,13 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/symbols.js?v=9"></script>
-<script src="assets/site.js?v=25"></script>
+<script src="assets/site.js?v=26"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
-<script src="assets/voterlist.js?v=10"></script>
-<script src="assets/pay.js?v=6"></script>
-<script src="assets/pdfout.js?v=6"></script>
+<script src="assets/voterlist.js?v=11"></script>
+<script src="assets/houselist.js?v=1"></script>
+<script src="assets/pay.js?v=7"></script>
+<script src="assets/pdfout.js?v=7"></script>
 <script>
 {
 var mkOpen = false;
@@ -855,7 +879,7 @@ const sortRows = () => rows.sort((a, b) => (a.ar || "").localeCompare(b.ar || ""
 function setRows(r, t, info) {
   tab = t || null; rows = r; one = null; $("onebar").hidden = true; placePv(); rows.forEach(x => ["n", "f", "m", "a"].forEach(k => { if (x[k]) x[k] = VL.lakshmi(x[k]); })); migrated = (info && info.migrated) || []; one = null; $("onebar").hidden = true; sortRows(); showFiles();
   $("mapw").hidden = !rows.length && !tab;
-  drawMap(); preview(); report(info || {}); fillAreas(); find(); houseSum();
+  drawMap(); preview(); report(info || {}); fillAreas(); find(); houseSum(); hvJoin = {};
   const areas = new Set(rows.map(x => x.ar).filter(Boolean)).size;
   status(rows.length ? "✓ " + bn(rows.length) + " জন ভোটার পাওয়া গেছে" + (areas > 1 ? " — " + bn(areas) + "টি এলাকা" : "") : "কোনো ভোটার পাওয়া যায়নি — ফাইলটি দেখে আবার চেষ্টা করুন", rows.length > 0);
 }
@@ -907,6 +931,7 @@ function fillAreas() {
   const cur = $("fa").value, a = [...new Set(rows.map(r => r.ar).filter(Boolean))];
   $("fa").innerHTML = '<option value="">সব এলাকা</option>' + a.map(x => '<option>' + esc(x) + '</option>').join("");
   if (a.includes(cur)) $("fa").value = cur;
+  HV = hvLast = null; hvShow();
 }
 
 // ---- reading (several files join one list) ----
@@ -1543,6 +1568,81 @@ $("go").textContent = "ফাইল তৈরি করুন";
 { const c = VPPAY.on() ? "<small>১টি ডাউনলোড লাগবে</small>" : "", ph = VPPDF.phone;
   $("oneprint").textContent = ph ? "এই স্লিপের ফাইল নিন (ফ্রি)" : "এই স্লিপ প্রিন্ট করুন (ফ্রি)"; $("oneshare").textContent = "ছবি করে পাঠান (ফ্রি)";
   $("hlgo").innerHTML = (ph ? "বাড়ির তালিকার ফাইল বানান" : "বাড়ির তালিকা প্রিন্ট করুন") + (ph ? "" : c); }
+// ---------- extra option: the whole voter list put in order by house name, one PDF file, one download ----------
+const BLF = { fonts: { "Hind Siliguri": [400, 700], "Noto Sans Bengali": [400, 700], Kalpurush: [400] }, land: true };
+let HV = null, hvJoin = {}, hvLast = null, hvBusy = false;
+const hvHas = () => rows.length > 0 && rows.filter(r => r.a).length >= rows.length * .5;
+const hvBuild = () => HV && HV.rows === rows && HV.len === rows.length ? HV : (HV = Object.assign(VPHOUSE.build(rows, hvJoin), { rows: rows, len: rows.length }));
+const hvJob = () => "bari|" + rows.length + "|" + listSum(rows);
+const hvName = h => h.none === "num" ? "বাড়ির নাম নেই, শুধু নম্বর আছে" : h.none ? "ঠিকানায় বাড়ির নাম নেই" : h.name + (h.place ? ", " + h.place : "");
+function hvShow() {
+  const t = $("hvt"), b = $("hvgo"), ok = hvHas(); if (hvBusy) return;
+  $("hvprev").hidden = $("hvm").hidden = !ok; $("hvst").textContent = "";
+  b.disabled = rows.length > 0 && !ok;
+  b.innerHTML = rows.length ? (VPPDF.phone ? "পুরো তালিকার ফাইল বানান" : "পুরো তালিকা ডাউনলোড করুন") + "<small>PDF · ১টি ফাইল" + (VPPAY.on() ? " · ১টি ডাউনলোড" : "") + "</small>" : "আগে ভোটার তালিকা দিন";
+  if (!rows.length) { t.textContent = "এক বাড়ির সব ভোটার একসাথে, বাড়ির নাম অ-আ-ক-খ ধরে সাজানো। তালিকার PDF দিন, পুরো তালিকা ১টি ফাইলে নিন। প্রার্থীর তথ্য লাগবে না।"; return; }
+  if (!ok) { t.textContent = "এই তালিকায় ঠিকানা নেই, তাই বাড়ি অনুযায়ী সাজানো যাবে না।"; return; }
+  const v = hvBuild(), named = v.houses.filter(h => !h.none), rest = v.n - named.reduce((a, h) => a + h.m.length, 0);
+  t.innerHTML = "<b>" + bn(v.n) + " জন ভোটার, " + bn(named.length) + "টি বাড়ি।</b> এক বাড়ির সবাই একসাথে, বাড়ির নাম অ-আ-ক-খ ধরে সাজানো। একই বাড়ির আলাদা বানান (যেমন ব্যাপারী / বেপারী / ব্যাঃ) মেলানো হয়েছে।" + (rest ? " " + bn(rest) + " জনের ঠিকানায় বাড়ির নাম নেই, তাঁরা তালিকার শেষে আছেন।" : "");
+  const top = named.filter(h => h.m.length > 2).slice(0, 2);
+  $("hvprev").innerHTML = "<table>" + (top.length ? top : v.houses.slice(0, 2)).map(h => '<tr class="h"><th colspan="4">' + bn(h.no) + ". " + esc(hvName(h)) + " (" + bn(h.m.length) + " জন)</th></tr>" + h.m.slice(0, 3).map(r => "<tr><td>" + bn(r.s || "") + "</td><td>" + esc(r.n) + "</td><td>" + esc(r.f || "") + "</td><td>" + bn(r.v || "") + "</td></tr>").join("")).join("") + '<tr><td colspan="4">… নমুনা। পুরো তালিকা ফাইলে পাবেন।</td></tr></table>';
+  const P = v.pairs.slice(0, 80); $("hvm").hidden = !P.length;
+  $("hvms").innerHTML = "ইচ্ছা হলে: প্রায় একই নামের বাড়ি মিলিয়ে নিন (" + bn(P.length) + "টি)";
+  $("hvpairs").innerHTML = P.map((p, i) => '<label class="hmp"><input type="checkbox" data-i="' + i + '"' + (hvJoin[p.key] ? " checked" : "") + "><span>" + [p.x, p.y].map(g => esc(g.label) + " <small>(" + bn(g.n) + " জন)</small>").join("<i>↕</i>") + "</span></label>").join("");
+}
+$("hvpairs").addEventListener("change", e => { const p = HV.pairs[+e.target.dataset.i]; if (!p) return; const at = $("hvpairs").scrollTop; hvJoin[p.key] = e.target.checked; HV = hvLast = null; hvShow(); $("hvpairs").scrollTop = at; });
+// A4 pages, sideways. Every row is measured first, so no row is cut and no house name is left alone at the foot of a page.
+async function hvPages(v) {
+  const sexes = new Set(rows.map(r => r.g || "")).size > 1, areas = new Set(v.houses.map(h => h.ar)).size, any = k => rows.some(r => r[k]);
+  const C = [["", 24, () => '<i class="bx"></i>'], ["নতুন ক্রম", 46, (r, n) => bn(n)], ["তালিকার ক্রমিক", 58, r => bn(r.s || ""), "s"], ["ভোটারের নাম", 215, (r, n, h) => esc(r.n) + (h.nos ? " <small>(বাড়ি নং " + esc(bn(h.nos.get(r))) + ")</small>" : "")]]
+    .concat(sexes ? [["নারী/ পুরুষ", 48, r => esc(r.g || "")]] : [], any("v") ? [["ভোটার নং", 112, r => bn(r.v || "")]] : [], any("f") ? [["পিতা / স্বামী", 205, r => esc(r.f || "")]] : [], any("m") ? [["মাতা", 180, r => esc(r.m || "")]] : [], any("o") ? [["পেশা", 122, r => esc(r.o || "")]] : [], any("d") ? [["জন্ম তারিখ", 82, r => bn(r.d || "")]] : []);
+  const sum = C.reduce((a, c) => a + c[1], 0), N = C.length;
+  const cols = "<colgroup>" + C.map(c => '<col style="width:' + (c[1] * 1085 / sum).toFixed(1) + 'px">').join("") + "</colgroup>", th = "<thead><tr>" + C.map(c => "<th>" + c[0] + "</th>").join("") + "</tr></thead>";
+  const w = [...new Set(rows.map(r => r.w).filter(Boolean))], g = [...new Set(rows.map(r => r.g).filter(Boolean))], ars = [...new Set(rows.map(r => areaName(r.ar)).filter(Boolean))];
+  const hd = (h, on) => '<tr class="hh"><th colspan="' + N + '">' + (on ? "" : "<i>" + bn(h.m.length) + " জন</i>") + bn(h.no) + ". " + esc(hvName(h)) + (on ? " <small>(আগের পাতার পর)</small>" : h.also.length ? "<br><small>তালিকায় এভাবেও লেখা: " + h.also.slice(0, 5).map(esc).join(" · ") + (h.also.length > 5 ? " · আরও " + bn(h.also.length - 5) + " রকম" : "") + "</small>" : "") + "</th></tr>";
+  const L = []; let n = 0, last = null;
+  v.houses.forEach(h => { if (h.ar !== last) { last = h.ar; n = 0; if (areas > 1) L.push({ k: "a", t: '<tr class="aa"><th colspan="' + N + '">ভোটার এলাকা: ' + esc(areaName(h.ar) || "—") + "</th></tr>" }); }
+    L.push({ k: "h", h: h, t: hd(h) }); h.m.forEach(r => { n++; L.push({ k: "r", h: h, t: "<tr>" + C.map(c => "<td" + (c[3] ? ' class="' + c[3] + '"' : "") + ">" + c[2](r, n, h) + "</td>").join("") + "</tr>" }); }); });
+  const head = "<h2>বাড়ির নাম অনুযায়ী ভোটার তালিকা" + (g.length === 1 ? " (" + esc(g[0]) + ")" : "") + '</h2><p class="bt"><b>' + [ars.length === 1 ? "ভোটার এলাকা: " + esc(ars[0]) : ars.length ? bn(ars.length) + "টি ভোটার এলাকা" : "", w.length === 1 ? "ওয়ার্ড: " + esc(bn(w[0])) : "", "মোট ভোটার: " + bn(v.n), "বাড়ি: " + bn(v.houses.filter(h => !h.none).length)].filter(Boolean).join(" · ") + "</b><br>ভোটকেন্দ্রে লাগবে <b>“তালিকার ক্রমিক”</b> — সেটি নির্বাচন অফিসের তালিকার আসল নম্বর। এটি সরকারি তালিকা নয়, ওই তালিকা থেকে বাড়ি ধরে সাজানো।</p>";
+  const box = document.createElement("div"); box.style.cssText = "position:absolute;left:-10000px;top:0;visibility:hidden"; box.innerHTML = '<div class="bl">' + head + "<table>" + cols + th + "<tbody></tbody></table></div>"; document.body.append(box);
+  try {
+    const body = box.querySelector("tbody"), txt = "বাড়ির নাম অনুযায়ী ভোটার তালিকা ০১২৩৪৫৬৭৮৯" + rows.slice(0, 40).map(r => r.n + r.f + r.a).join("");
+    await Promise.race([Promise.all(['400 13px "Hind Siliguri"', '700 13px "Hind Siliguri"', '400 13px "Noto Sans Bengali"', '700 13px "Noto Sans Bengali"', "400 13px Kalpurush"].map(f => document.fonts.load(f, txt))).then(() => document.fonts.ready), new Promise(r => setTimeout(r, 6000))]).catch(() => {});
+    const first = body.getBoundingClientRect().top - box.getBoundingClientRect().top, thH = box.querySelector("thead").getBoundingClientRect().height;
+    for (let i = 0; i < L.length; i += 400) { body.innerHTML = L.slice(i, i + 400).map(x => x.t).join(""); [...body.rows].forEach((r, j) => { L[i + j].px = r.getBoundingClientRect().height; }); await breathe(); }
+    const MAX = 756 - 22, pages = [[]]; let used = first;
+    L.forEach((x, i) => {
+      // a house name needs its first two voters under it; an area name needs its first house
+      let need = x.px; if (x.k !== "r") for (let j = i + 1, k = 0; j < L.length && k < (x.k === "a" ? 3 : 2) && (L[j].k !== "a") && (x.k === "a" || L[j].k === "r"); j++, k++) need += L[j].px;
+      if (used + need > MAX && pages[pages.length - 1].length) { pages.push([]); used = thH; if (x.k === "r") { pages[pages.length - 1].push(hd(x.h, true)); used += 27; } }
+      pages[pages.length - 1].push(x.t); used += x.px;
+    });
+    return pages.map((p, i) => { const d = document.createElement("div"); d.className = "pg bl"; d.innerHTML = (i ? "" : head) + "<table>" + cols + th + "<tbody>" + p.join("") + '</tbody></table><div class="ft"><span>voteprochar.com</span><span>পাতা ' + bn(i + 1) + "/" + bn(pages.length) + "</span></div>"; return d; });
+  } finally { box.remove(); }
+}
+function hvSave(f) { VP.adGate(() => { const a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 60000);
+  const st = $("hvst"); st.className = "stat ok"; st.textContent = "✓ ডাউনলোড হয়েছে: " + f.name + " (" + bn(f.n) + " পাতা)। কম্পিউটারের Downloads ফোল্ডারে দেখুন।"; }); }
+async function hvMake() {
+  if (hvBusy || busy) return; const st = $("hvst"), job = hvJob(), v = hvBuild(), say = (t, f) => { $("hvwt").textContent = t; $("hvwb").style.width = Math.round(f * 100) + "%"; };
+  hvBusy = true; setBusy(true); clearTimeout(busyT); $("hvgo").disabled = true; st.textContent = ""; $("hvw").hidden = false; say("তালিকা সাজানো হচ্ছে…", .02); await breathe();
+  const o = Object.assign({ name: "Voter-List-By-House.pdf", label: "বাড়ি অনুযায়ী ভোটার তালিকা — " + bn(v.n) + " জন", key: job, sub: areaName((rows[0] || {}).ar), say: (a, b) => say("ফাইল তৈরি হচ্ছে: " + bn(a) + "/" + bn(b) + " পাতা", .05 + .95 * a / b) }, BLF);
+  let pages = null;
+  try {
+    pages = await hvPages(v);
+    if (VPPDF.phone) { VPPDF.old(); $("hvfiles").append($("files")); await VPPDF.file(pages, o); VPPDF.view(); }
+    else { const f = { name: VPPDF.stamp(o.name), blob: await VPPDF.make(pages, o), job: job, n: pages.length }; VPPAY.gate(() => { hvLast = f; hvSave(f); showLeft(); }, job); }
+  } catch (e) {   // an old browser that cannot draw the file still gets the print page
+    if (!pages) { st.className = "stat bad"; st.textContent = "তালিকা তৈরি করা গেল না। আবার চাপুন।"; }
+    else VPPAY.gate(() => { const s = document.createElement("style"); s.textContent = "@media print{@page{size:A4 landscape;margin:5mm}#sheet .pg.bl{display:block!important}}"; document.head.append(s); $("sheet").innerHTML = ""; $("sheet").append(...pages); document.documentElement.classList.remove("nopr"); window.print(); setTimeout(() => { s.remove(); $("sheet").innerHTML = ""; if (VPPDF.phone) document.documentElement.classList.add("nopr"); }, 90000); }, job);
+  } finally { hvBusy = false; setBusy(false); $("hvw").hidden = true; $("hvgo").disabled = false; }
+}
+$("hvgo").addEventListener("click", () => {
+  if (!rows.length) { $("drop").scrollIntoView({ behavior: "smooth", block: "center" }); $("hvst").className = "stat bad"; $("hvst").textContent = "আগে উপরের সবুজ ঘরে চাপ দিয়ে ভোটার তালিকা দিন।"; return; }
+  if (hvBusy || busy || VPPDF.blocked()) return;
+  if (hvLast && hvLast.job === hvJob()) return hvSave(hvLast);   // the same file again on this page: not counted again
+  // a phone counts when the file is saved or sent; a computer when it is downloaded, so a code is asked for before the work starts
+  if (VPPDF.phone || VPPAY.had(hvJob())) hvMake(); else VPPAY.need(hvMake);
+});
 // ---- choices with pictures (they fill the two lists behind them) ----
 function setSel(id, v) { const e = $(id); e.value = v; e.classList.remove("missing"); e.dispatchEvent(new Event("change", { bubbles: true })); }
 $("cpk").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSel("cp", b.dataset.v); });
@@ -1572,6 +1672,7 @@ window.vpStep = function (n, back) {
   document.querySelectorAll(".wzb").forEach(b => b.classList.toggle("on", +b.dataset.s === n));
   document.querySelectorAll("#wzs button").forEach((b, i) => { b.className = i + 1 === n ? "on" : i + 1 < n ? "ok" : ""; b.disabled = i + 1 > n; });
   $("wzprev").hidden = n === 1; $("wznext").hidden = n === 5; $("wznext").textContent = n === 4 ? "শেষ ধাপ →" : "পরের ধাপ →"; seeFiles();
+  if (n === 5) $("payleft").before($("files"));
   placePv(); if (n === 2) $("newc").hidden = !($("cn").value.trim() || $("cs").value || photo); if (n >= 4 || one) drawSample(); if (n === 5) { houseSum(); plan(); }
   if (!same) { if (!back) history.pushState({ wz: n }, ""); $("wzs").scrollIntoView({ block: "start" }); }
 };
@@ -1592,8 +1693,9 @@ $("wzfind").addEventListener("click", () => { vpStep(1); $("onebox").scrollIntoV
 $("wzfiles").addEventListener("click", () => { vpStep(5); VPPDF.view(); });
 addEventListener("vp-files", e => { have = e.detail; seeFiles(); });
 ["fa", "fg", "r1", "r2"].forEach(id => $(id).addEventListener("input", plan)); document.querySelectorAll('input[name="ord"],input[name="sz"],input[name="ds"]').forEach(x => x.addEventListener("change", () => { DONE.clear(); plan(); }));
-placePv(); plan();
+placePv(); plan(); hvShow();
 VPPDF.mount($("files"));
+if (location.hash === "#bari") setTimeout(() => $("bari").scrollIntoView({ block: "start" }), 400);
 let making = false;
 async function printList(list, per, meta) {
   meta = meta || {};

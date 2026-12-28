@@ -60,12 +60,12 @@
   function popup(go, n) {
     if (!document.getElementById("vppay-css")) { var st = document.createElement("style"); st.id = "vppay-css"; st.textContent = css; document.head.append(st); }
     var wa = CFG.wa || (window.VP && VP.WHATSAPP) || "";
-    var text = "আসসালামু আলাইকুম, ভোটার স্লিপ ডাউনলোড চালু করতে চাই।\nনাম: \nউপজেলা: \nবিকাশ TrxID: ";
+    var text = "আসসালামু আলাইকুম, ভোটার স্লিপ / তালিকা ডাউনলোড চালু করতে চাই।\nনাম: \nউপজেলা: \nবিকাশ TrxID: ";
     var m = document.createElement("div"); m.className = "vppay"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
     m.innerHTML = '<div class="vppay-box"><button type="button" class="x" aria-label="বন্ধ করুন">×</button>' +
       '<h3>ফাইল নিতে কোড লাগবে</h3>' +
       (left() ? '<div class="who">এই কাজে ' + bn(n || 1) + 'টি ডাউনলোড লাগবে। আপনার আছে ' + bn(left()) + 'টি।</div>' : '') +
-      '<div><b>৳' + bn(CFG.price) + '</b> দিলে <b>' + bn(CFG.uses) + 'টি ডাউনলোড</b> পাবেন। ১টি ডাউনলোডে ১টি ফাইল, এক ফাইলে ৫০০টি স্লিপ।</div>' +
+      '<div><b>৳' + bn(CFG.price) + '</b> দিলে <b>' + bn(CFG.uses) + 'টি ডাউনলোড</b> পাবেন। ১টি ডাউনলোডে ১টি ফাইল: ৫০০টি স্লিপ, অথবা বাড়ি অনুযায়ী পুরো একটি ভোটার তালিকা।</div>' +
       '<ol><li>বিকাশ অ্যাপে <b>Send Money</b> করুন এই নম্বরে:<br><span class="bkn">' + bn(CFG.bkash) + '</span></li>' +
       '<li>নিচের সবুজ বোতাম চেপে হোয়াটসঅ্যাপে TrxID পাঠান।</li>' +
       '<li>আমরা একটি কোড পাঠাব — সেটি এখানে লিখুন।</li></ol>' +
@@ -95,6 +95,8 @@
     need: function (go, n) { n = n || 1; if (!CFG.bkash || left() >= n) return go(); if (!document.querySelector(".vppay")) popup(function () { VPPAY.need(go, n); }, n); },
     spend: function (n) { n = n || 1; var ok = !CFG.bkash || left() >= n; if (ok && CFG.bkash) while (n--) spend(); window.dispatchEvent(new Event("vp-left")); return ok; },
     cfg: CFG, make: make, check: check, left: left, bn: bn,
+    // the same job was paid for in the last 30 minutes
+    had: function (job) { try { var l = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); return !!(l && l.k === job && Date.now() - l.t < 30 * 60000); } catch (e) { return false; } },
     // run go() if a download is allowed (and count it); otherwise show the payment box
     // job: what is being downloaded. The same job again within 30 minutes (a second tap, a cancelled
     // print dialog, a retry) is not counted again.

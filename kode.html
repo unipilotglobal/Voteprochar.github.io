@@ -30,7 +30,7 @@ small{color:#555;font-weight:400}
   <div id="out" hidden><div class="code" id="c"></div><p id="t"></p><a class="wa" id="send" target="_blank" rel="noopener" hidden>হোয়াটসঅ্যাপে কোড পাঠান</a></div>
 </main>
 <script src="assets/upazilas.js?v=1"></script>
-<script src="assets/pay.js?v=3"></script>
+<script src="assets/pay.js?v=7"></script>
 <script>
 (function () {
 const $ = id => document.getElementById(id);
@@ -41,7 +41,7 @@ $("go").addEventListener("click", () => {
   const code = VPPAY.make();
   $("out").hidden = false; $("c").textContent = code;
   $("t").textContent = (name || "গ্রাহক") + (up ? " · " + up : "") + " · " + ord(n) + " কেনা — " + VPPAY.bn(VPPAY.cfg.uses) + "টি ডাউনলোড।";
-  const msg = "ধন্যবাদ" + (name ? ", " + name : "") + "! আপনার ভোটার স্লিপ ডাউনলোড কোড: " + code + "\n\nকোড কোথায় লিখবেন:\n১. voteprochar.com/slip খুলুন\n২. শেষ ধাপে ফাইল নেওয়ার বোতাম চাপুন (মোবাইলে: ফোনে সেভ করুন / WhatsApp-এ পাঠান, কম্পিউটারে: প্রিন্ট করুন)\n৩. কোডটি লিখে সবুজ বোতাম চাপুন\n\nএই কোডে " + VPPAY.bn(VPPAY.cfg.uses) + "টি ডাউনলোড পাবেন। ১টি ডাউনলোডে ১টি ফাইল, এক ফাইলে ৫০০টি স্লিপ।";
+  const msg = "ধন্যবাদ" + (name ? ", " + name : "") + "! আপনার ডাউনলোড কোড: " + code + "\n\nকোড কোথায় লিখবেন:\n১. voteprochar.com/slip খুলুন\n২. ফাইল নেওয়ার বোতাম চাপুন (স্লিপের জন্য শেষ ধাপে, বাড়ি অনুযায়ী তালিকার জন্য প্রথম ধাপেই)\n৩. কোডটি লিখে সবুজ বোতাম চাপুন\n\nএই কোডে " + VPPAY.bn(VPPAY.cfg.uses) + "টি ডাউনলোড পাবেন। ১টি ডাউনলোডে ১টি ফাইল: ৫০০টি স্লিপ, অথবা বাড়ি অনুযায়ী পুরো একটি ভোটার তালিকা।";
   let w = $("w").value.replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, ""); if (w.startsWith("0")) w = "88" + w;
   $("send").hidden = !w; if (w) $("send").href = "https://wa.me/" + w + "?text=" + encodeURIComponent(msg);
 });

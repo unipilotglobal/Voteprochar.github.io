@@ -54,8 +54,9 @@
     var z = await new Response(new Blob([o]).stream().pipeThrough(new CompressionStream("deflate"))).blob();
     return { f: "/FlateDecode", cs: "/DeviceGray", bpc: 4, b: z };
   }
-  /* pages: elements, one for each A4 page. opt: { css, fonts:{family:[weights]}, say(done, total), thumb(canvas) } → Blob */
+  /* pages: elements, one for each A4 page. opt: { land (sideways A4), css, fonts:{family:[weights]}, say(done, total), thumb(canvas) } → Blob */
   async function make(pages, opt) {
+    var W = opt.land ? 1123 : 794, H = opt.land ? 794 : 1123, PT = opt.land ? ["841.89", "595.28"] : ["595.28", "841.89"];
     var root = document.createElement("div"); pages.forEach(function (p) { root.append(p.cloneNode(true)); });
     var R = rules(root), fc = await fontCss(R.fonts, opt.fonts), pics = {}, els = root.querySelectorAll("img");
     for (var i = 0; i < els.length; i++) { var u = els[i].src; if (!pics[u]) pics[u] = u.indexOf("data:") === 0 ? u : await dataUrl(u); }
@@ -78,10 +79,10 @@
         cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
         cx.drawImage(im, 0, H * j, W, H, 0, 0, cv.width, cv.height);
         if (!(a + j) && opt.thumb) opt.thumb(cv);
-        var z = await pack(cv, cx), id = 3 + (a + j) * 3, cm = "q 595.28 0 0 841.89 0 0 cm /I Do Q";
+        var z = await pack(cv, cx), id = 3 + (a + j) * 3, cm = "q " + PT[0] + " 0 0 " + PT[1] + " 0 0 cm /I Do Q";
         off[id] = at; put(id + " 0 obj\n<</Type/XObject/Subtype/Image/Width " + cv.width + "/Height " + cv.height + "/ColorSpace" + z.cs + "/BitsPerComponent " + z.bpc + "/Filter" + z.f + "/Length " + z.b.size + ">>\nstream\n"); put(z.b); put("\nendstream\nendobj\n");
         obj(id + 1, "<</Length " + cm.length + ">>\nstream\n" + cm + "\nendstream");
-        obj(id + 2, "<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I " + id + " 0 R>>>>/Contents " + (id + 1) + " 0 R>>"); kids.push(id + 2 + " 0 R");
+        obj(id + 2, "<</Type/Page/Parent 2 0 R/MediaBox[0 0 " + PT.join(" ") + "]/Resources<</XObject<</I " + id + " 0 R>>>>/Contents " + (id + 1) + " 0 R>>"); kids.push(id + 2 + " 0 R");
         if (opt.say) opt.say(a + j + 1, n); await pause();
       }
       im.src = "";
@@ -182,7 +183,7 @@
   async function file(pages, o) {
     var lock = null; try { lock = await navigator.wakeLock.request("screen"); } catch (e) {}
     try {
-      var pic = "", blob = await make(pages, { css: o.css, fonts: o.fonts, say: o.say, thumb: function (cv) { var t = document.createElement("canvas"); t.width = 124; t.height = 175; var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, 124, 175); pic = t.toDataURL("image/jpeg", .8); } });
+      var pic = "", blob = await make(pages, { land: o.land, css: o.css, fonts: o.fonts, say: o.say, thumb: function (cv) { var t = document.createElement("canvas"); t.width = 124; t.height = Math.round(124 * cv.height / cv.width); var x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cv, 0, 0, t.width, t.height); pic = t.toDataURL("image/jpeg", .8); } });
       var f = { id: Date.now(), batch: batch, name: stamp(o.name), base: o.name, label: o.label, key: o.key || "", sub: o.sub || "", n: pages.length, blob: blob, pic: pic };
       files = files.filter(function (x) { return (x.base || x.name) !== f.base || x.label !== f.label || (x.key || "") !== f.key ? true : (tx("readwrite", function (s) { return s.delete(x.id); }).catch(function () {}), delete fresh[x.id], false); });
       files.unshift(f); fresh[f.id] = 1;
