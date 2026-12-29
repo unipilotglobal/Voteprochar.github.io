@@ -118,6 +118,7 @@
 <div id="vp-end"></div>
 <script src="assets/site.js?v=27"></script>
 <script src="assets/voterlist.js?v=11"></script>
+<script src="assets/findname.js?v=1"></script>
 <script>
 {
 const KEY = "vp-votedin";
@@ -181,7 +182,9 @@ $("cts").addEventListener("input", async e => {
   if (e.target.dataset.k !== "n") return; const q = e.target.value.trim(); if (q.length < 2) return;
   if (!voters) { const l = await VL.store.get("list"); voters = (l && l.rows) || []; }
   hits = voters.filter(r => (r.n || "").includes(q)).slice(0, 12);
-  $("vl").innerHTML = hits.map(r => '<option value="' + esc(r.n) + '">' + esc([r.f && "পিতা/স্বামী: " + r.f, r.s && "ক্রমিক " + bn(r.s)].filter(Boolean).join(", ")) + "</option>").join("");
+  // the browser only offers options that contain what was typed, so a name spelled differently carries the typed text in its label
+  const same = new Set(hits); if (hits.length < 12) hits = hits.concat(VF.near(q, voters, r => [r.n, r.f, r.m], 24).map(x => x.r).filter(r => !same.has(r)).slice(0, 12 - hits.length));
+  $("vl").innerHTML = hits.map(r => '<option value="' + esc(r.n) + '">' + esc([!same.has(r) && "“" + q + "” এর কাছাকাছি নাম", r.f && "পিতা/স্বামী: " + r.f, r.s && "ক্রমিক " + bn(r.s)].filter(Boolean).join(", ")) + "</option>").join("");
 });
 
 // ---- printing ----
