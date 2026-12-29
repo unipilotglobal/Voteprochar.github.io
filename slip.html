@@ -367,6 +367,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 .onebox{border:2px solid var(--g);border-radius:8px;padding:14px;display:grid;gap:12px;background:#fff;scroll-margin-top:90px}.onebox[hidden]{display:none}.onebox h4{margin:0;font-size:22px}.onebox #q{min-height:60px;font-size:20px}.onebox .hits{max-height:none}.onebar{display:grid;gap:8px}.onebar[hidden]{display:none}.onebar .btn small,.ord .btn small{color:inherit;opacity:.95}
 .kept{background:#fff7dd;border-radius:8px;padding:12px 14px;display:grid;gap:6px;font-size:17px;line-height:1.45}.kept[hidden]{display:none}.kept p{margin:0}.lnk2{justify-self:start;border:0;background:none;color:#8a1c22;text-decoration:underline;font:inherit;font-size:17px;min-height:44px;padding:0 4px;cursor:pointer}.lnk2[hidden]{display:none}
 .askb{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}.askb>div{background:#fff;border-radius:12px;padding:20px 18px;display:grid;gap:12px;max-width:440px;width:100%}.askb h3{margin:0;font-size:23px;line-height:1.35}.askb p{margin:0;font-size:19px}.askb .btn{display:grid;justify-items:center;min-height:66px;font-size:20px;line-height:1.3;padding:8px 12px}.askb .btn small{color:inherit;font-weight:400;font-size:15px}
+.nrh{margin:8px 0 0;font-weight:700;font-size:18px}
 .wzback{border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:8px;min-height:56px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.wzback[hidden]{display:none}
 .tabbar,.dock{display:none!important}body[data-page=slip]{padding-bottom:0!important}
 @media(min-width:900px){main .form,.wzs{max-width:820px;margin-left:auto!important;margin-right:auto!important}}
@@ -622,6 +623,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=11"></script>
+<script src="assets/findname.js?v=1"></script>
 <script src="assets/houselist.js?v=1"></script>
 <script src="assets/pay.js?v=7"></script>
 <script src="assets/pdfout.js?v=7"></script>
@@ -1339,13 +1341,18 @@ function find(more) {
   const t = norm($("q").value.trim()); $("onebox").hidden = !rows.length; $("hits").innerHTML = ""; $("qmore").hidden = true;
   if (!rows.length) { $("qn").textContent = ""; return; }
   if (!t) { $("qn").textContent = "নাম, পিতা বা স্বামীর নাম, মাতার নাম, ক্রমিক বা ভোটার নম্বর। মোট " + bn(rows.length) + " জন।"; return; }
-  let hit; if (/^\d+$/.test(t)) hit = rows.filter(r => num(r.s) === +t).concat(t.length > 3 ? rows.filter(r => num(r.s) !== +t && VL.toEn(r.v || "").includes(t)) : []);   // the serial number first; a voter number needs at least 4 digits
+  let hit, exact = -1, full = true; if (/^\d+$/.test(t)) hit = rows.filter(r => num(r.s) === +t).concat(t.length > 3 ? rows.filter(r => num(r.s) !== +t && VL.toEn(r.v || "").includes(t)) : []);   // the serial number first; a voter number needs at least 4 digits
   else {
     const at = r => { const k = srch(r); return k[0].startsWith(t) ? 0 : k[0].includes(t) ? 1 : k.some(x => x.includes(t)) ? 2 : 9; }, ph = t.split(" ").map(phon).join(" ");
     hit = rows.map(r => [at(r), r]).map(x => x[0] === 9 && ph.length > 1 && sounds(x[1]).some(y => y.includes(ph)) ? [3, x[1]] : x).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    // words from two places (name + father's name), then names spelled a little differently
+    const have = new Set(hit), L = VF.near(t, rows, r => [r.n, r.f, r.m], 1e5).filter(x => !have.has(x.r)), ok = x => x.all && x.s >= .955, E = L.filter(ok);
+    hit = hit.concat(E.map(x => x.r)); exact = hit.length; const rest = L.filter(x => !ok(x)).slice(0, 60);
+    hit = hit.concat(rest.map(x => x.r)); full = !rest.length || rest[0].all;
   }
-  $("qn").textContent = hit.length ? bn(hit.length) + " জন পাওয়া গেছে" + (hit.length > shown ? " — প্রথম " + bn(shown) + " জন দেখানো হচ্ছে" : "") : "কাউকে পাওয়া যায়নি। নামের একটি অংশ লিখে দেখুন, যেমন শুধু “করিম”।";
-  hit.slice(0, shown).forEach(r => {
+  $("qn").textContent = exact === 0 && hit.length ? "হুবহু এই নামে কেউ নেই। " + (full ? "কাছাকাছি নাম: " : "নামের একটি অংশ মিলেছে: ") + bn(hit.length) + " জন।" : hit.length ? bn(exact > 0 ? exact : hit.length) + " জন পাওয়া গেছে" + (exact > 0 && hit.length > exact ? ", নিচে কাছাকাছি নামের আরও " + bn(hit.length - exact) + " জন" : "") + (hit.length > shown ? " — প্রথম " + bn(shown) + " জন দেখানো হচ্ছে" : "") : "কাউকে পাওয়া যায়নি। নামের একটি অংশ লিখে দেখুন, যেমন শুধু “করিম”।";
+  hit.slice(0, shown).forEach((r, i) => {
+    if (exact > 0 && i === exact) { const h = document.createElement("p"); h.className = "nrh"; h.textContent = "কাছাকাছি নাম:"; $("hits").append(h); }
     const b = document.createElement("button"); b.type = "button";
     b.innerHTML = "<b>" + esc(bn(r.s || "—")) + " · " + esc(r.n) + "</b><small>" + esc([r.f && "পিতা/স্বামী: " + r.f, r.m && "মাতা: " + r.m, r.a && place(r.a), r.ar].filter(Boolean).join(" · ")) + "</small>";
     b.addEventListener("click", () => { one = r; $("onebar").hidden = false; houseBtn(); $("onest").textContent = ""; placePv(); drawSample(); $("pvw").scrollIntoView({ behavior: "smooth", block: "center" }); });

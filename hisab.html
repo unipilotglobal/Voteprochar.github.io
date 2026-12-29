@@ -251,6 +251,7 @@
 .kl{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#111;font:inherit;text-align:left;padding:6px 12px;cursor:pointer}.kl>span:nth-child(2){flex:1;min-width:0}.kl b{font-size:16.5px;font-weight:600}.kl small{display:block;color:var(--mut);font-size:14px}.kl em{flex:none;font-style:normal;font-weight:700;color:var(--gd);background:var(--gl);border-radius:8px;padding:3px 10px;font-size:15px}
 .pbc{border:1px solid var(--line);border-left:6px solid #e8243a;border-radius:12px;padding:10px;display:grid;gap:6px}.pbc.w{border-left-color:#f2b632}.pbc.d{border-left-color:#1f9d55}.pbc small{color:var(--mut);font-size:14.5px}.pbc>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pbc>div button{min-height:50px;border:2px solid var(--line);border-radius:12px;background:#fff;color:#111;font:inherit;font-size:14.5px;font-weight:600;line-height:1.2;padding:2px;cursor:pointer}.pbc>div button[aria-pressed=true]{background:var(--gd);border-color:var(--gd);color:#fff}.pbc .lnk{justify-self:end}.pbc .off{color:#111;background:#fff8e6;border-radius:8px;padding:6px 10px}.okl{display:flex;gap:10px;align-items:center;min-height:48px;font-size:16px;cursor:pointer}.okl input{width:26px;height:26px;flex:none;accent-color:var(--g)}
 .hpit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font:inherit;color:#111;cursor:pointer;min-height:64px}.hpit>span:first-child{flex:1;min-width:0}.hpit b{font-size:18px}.hpit small{display:block;color:var(--mut);font-size:14.5px}.hpit em{flex:none;font-style:normal;font-weight:700;font-size:15px;color:var(--gd)}.hpit em.lf{color:#8a5a00}
+.nrn{background:#fff7dd;border:2px solid #d9a400;border-radius:12px;padding:12px 14px;margin:0 0 12px;display:grid;gap:8px;font-size:18px;line-height:1.45;color:#3b2a00}.nrb{width:100%;min-height:54px;margin:0 0 12px;font-size:18px}
 </style>
 </head>
 <body data-page="hisab">
@@ -474,7 +475,7 @@
 <div id="vp-end"></div>
 <div id="lst" class="ov" hidden role="dialog" aria-modal="true" aria-label="ভোটার তালিকা">
   <div class="wh"><div><button type="button" id="lx">← ফিরুন</button><span class="ttl">ভোটার তালিকা</span></div>
-    <div><input type="search" id="q" placeholder="নাম, বাড়ি, পিতা বা ক্রমিক লিখুন" autocomplete="off" aria-label="ভোটার খুঁজুন"></div>
+    <div><input type="search" id="q" placeholder="নাম, পিতার নাম, বাড়ি বা ক্রমিক" autocomplete="off" aria-label="ভোটার খুঁজুন"></div>
     <div><button type="button" class="pl" id="fhb">🏠 সব বাড়ি ▾</button><select id="fp" aria-label="পাড়া"></select><button type="button" class="mo" id="mob" aria-expanded="false">আরও ▾</button></div></div>
   <div class="wb" id="lbd"><div>
     <div class="mpan" id="mpan" hidden>
@@ -526,6 +527,7 @@
 <script src="assets/site.js?v=27"></script>
 <script src="assets/voterlist.js?v=11"></script>
 <script src="assets/voterrel.js?v=9"></script>
+<script src="assets/findname.js?v=1"></script>
 <script>
 {
 // one section open at a time, so the page stays short; closed ones are one tap away
@@ -671,7 +673,8 @@ const once = x => x.replace(/(.)\1+/g, "$1"), cons = x => once(x.replace(/[iu]/g
 const latB = w => once([...String(w).normalize("NFC").replace(/\u09AF\u09BC|\u09DF/g, "").replace(/\u09A1\u09BC|\u09DC|\u09A2\u09BC|\u09DD/g, "র")].map(c => LB[c] || "").join(""));
 const latE = w => once(w.toLowerCase().replace(/ch/g, "c").replace(/c(?=[kq])/g, "").replace(/x/g, "ks").replace(/ph/g, "f").replace(/ee|y/g, "i").replace(/oo/g, "u").replace(/ck|q/g, "k").replace(/z/g, "j").replace(/v/g, "b").replace(/[aeohw]/g, "").replace(/[^a-z]/g, ""));
 const spl = x => String(x || "").normalize("NFC").replace(/ঞা/g, "\u09DF\u09BE").normalize("NFC");
-const hay = fs => fs.filter(Boolean).map(f => { f = spl(f); return { f, a: VR.nn(f), p: VR.phon(f), w: null }; });
+const snd = x => VR.phon(x).replace(/ছ/g, "স");   // for searching only: ছবিনা = সবিনা, ছালাম = সালাম
+const hay = fs => fs.filter(Boolean).map(f => { f = spl(f); return { f, a: VR.nn(f), p: snd(f), w: null }; });
 // gives the place of the first field that fits (0 is best), 99 when the words fit only across fields, -1 when nothing fits
 function finder(t) {
   t = spl(t).trim(); if (!t) return null;
@@ -680,11 +683,17 @@ function finder(t) {
     ws = t.split(/[\s.,-]+/).filter(w => /[a-z]/i.test(w)).map(latE).filter(Boolean);
     hit = (h, q) => { if (!h.w) h.w = h.f.split(/[\s.,()-]+/).map(latB).filter(Boolean); const c = cons(q); return h.w.some(x => x.startsWith(q) || (c.length > 2 && cons(x).startsWith(c))); };
   } else {
-    ws = t.split(/\s+/).map(w => [VR.nn(w), VR.phon(w)]).filter(w => w[0] && w[1]);
+    ws = t.split(/\s+/).map(w => [VR.nn(w), snd(w)]).filter(w => w[0] && w[1]);
     hit = (h, q) => h.a.includes(q[0]) || h.p.includes(q[1]);
   }
   if (!ws.length) return null;
   return hs => { const i = hs.findIndex(h => ws.every(q => hit(h, q))); return i >= 0 ? i : ws.length > 1 && ws.every(q => hs.some(h => hit(h, q))) ? 99 : -1; };
+}
+// the same search for the family and house screens; when nobody fits, the closest names
+function fndq(t) {
+  const f = finder(t); if (!f) return null; const c = fndq.c = fndq.c || new WeakMap(), hr = r => { let h = c.get(r); if (!h) c.set(r, h = hay([r.n, r.f || "-", r.m || "-"])); return h; };
+  let set = null; if (!rows.some(r => f(hr(r)) >= 0) && String(t).trim().length > 2) set = new Set(VF.near(t, rows, who, 40).map(x => x.r));
+  return { h: n => f(hay([n])) >= 0, r: r => set ? set.has(r) : f(hr(r)) >= 0 };
 }
 // every house, plus small groups for voters whose address has no house name, so nobody is missed
 let UN = null, UNg = null;
@@ -711,14 +720,19 @@ const FLT = {
   yold: (r, m) => m.c === "y" && !isAway(m) && (!m.seen || Date.now() - m.seen > 3 * 864e5), ph: (r, m) => !!m.ph, note: (r, m) => !!m.nt,
   prob: (r, m) => pbs(m).some(p => p.s !== "d"), probd: (r, m) => pbs(m).length > 0 && pbs(m).every(p => p.s === "d"), next: (r, m) => !!m.nx && m.nx <= dayS(),
   young: (r, m) => age(r) != null && age(r) <= 23 && !isAway(m), old: (r, m) => age(r) != null && age(r) >= 70 && !isAway(m) };
-let base = [];
+let base = [], NEAR = null, wantNear = "";   // NEAR: what the line above the list says about names spelled another way
+const who = r => [r.n, r.f, r.m];
 function filtered() {
-  const Z = [], ZU = {};
+  const Z = [], ZU = {}; NEAR = null;
   const u = units(), t = $("q").value.trim(), n = /^[\d০-৯]+$/.test(t) ? VL.toEn(t) : "", find = n ? null : finder(t), fa = $("fa").value, fw = $("fw").value, fp = $("fp").value, fg = $("fg").value, ag = $("fage").value === "" ? null : AG[+$("fage").value];
-  base = rows.filter((r, i) => {
-    const x = u.of[i];
+  const inF = r => {
+    const x = u.of[r.__i];
     if ((FH && x.key !== FH) || (fp && x.para !== fp) || (fa && r.ar !== fa) || (fg && r.g !== fg) || (fw && mk(r).w !== fw)) return false;
     if (ag) { const a = age(r); if (a == null || a < ag[0] || a > ag[1]) return false; }
+    return true;
+  };
+  base = rows.filter((r, i) => {
+    const x = u.of[i]; if (!inF(r)) return false;
     if (n) return num(r.s) === +n || (n.length > 3 && VL.toEn(r.v || "").includes(n));
     if (!find) return true;
     const z = find(u.hr[i] = u.hr[i] || hay([x.name, r.n, r.f || "-", r.m || "-", x.para, r.ar].concat(x.other))); if (z < 0) return false;
@@ -726,6 +740,12 @@ function filtered() {
   });
   // words that fit only when mixed from different fields are kept only if nothing better was found
   if (find && base.some(r => Z[r.__i] < 99)) base = base.filter(r => Z[r.__i] < 99);
+  // nobody with exactly this name: the closest spellings are shown instead of an empty page
+  if (find && t.length > 1) {
+    const have = new Set(base), all = VF.near(t, rows, who, 80).filter(x => !have.has(x.r)), L = all.filter(x => inF(x.r)), on = !base.length || wantNear === t;
+    NEAR = { t, exact: base.length, n: L.length, on, full: L.length ? L[0].all : true, out: !base.length && !L.length ? (rows.filter((r, i) => find(u.hr[i] = u.hr[i] || hay([u.of[i].name, r.n, r.f || "-", r.m || "-", u.of[i].para, r.ar].concat(u.of[i].other))) >= 0).length || all.length) : 0 };
+    if (on) { L.forEach(x => { const i = x.r.__i, k = u.of[i].key, z = 200 - x.s * 100; Z[i] = z; if (ZU[k] == null || z < ZU[k]) ZU[k] = z; }); base = base.concat(L.map(x => x.r)); }
+  }
   const f = FLT[$("fl").value], out = f ? base.filter(r => f(r, mk(r))) : base.slice(), s = r => num(r.s) || 0, cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
   if (SORT === "n") out.sort((a, b) => (find ? Z[a.__i] - Z[b.__i] : 0) || VR.nn(a.n).localeCompare(VR.nn(b.n), "bn"));
   else if (SORT === "s") out.sort((a, b) => cmp(a.ar || "", b.ar || "") || s(a) - s(b));
@@ -757,8 +777,12 @@ function list(keep) {
   $("fhb").textContent = FH && u.byK[FH] ? "🏠 " + u.byK[FH].name : "🏠 সব বাড়ি ▾"; $("fhb").classList.toggle("on", !!FH); $("fp").classList.toggle("on", !!$("fp").value); $("mob").classList.toggle("on", !!more); $("mob").textContent = (more ? "আরও (" + bn(more) + ")" : "আরও") + ($("mpan").hidden ? " ▾" : " ▴");
   document.querySelectorAll("#srt button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === SORT));
   let last = null;
-  $("vlist").innerHTML = cur.length ? cur.slice(0, shown).map(r => { const x = u.of[r.__i]; let h = ""; if (SORT === "h" && x !== last) { last = x; h = '<div class="gh"><div><b>' + (x.lone ? "📍 " : "🏠 ") + esc(x.name) + '</b><small>' + esc([x.para !== x.name && x.para, bn(n[x.key]) + " জন"].filter(Boolean).join(" · ")) + '</small></div><button type="button" data-wu="' + esc(x.key) + '">🚶 যাই</button></div>'; } return h + rowHTML(r); }).join("")
-    : '<div class="empty">এই বাছাইয়ে কেউ নেই। বানান বদলে দেখুন, বা “বাছাই মুছুন” চাপুন।</div>';
+  const N = NEAR, qb = t => "“" + esc(t) + "”", note = !N ? "" :
+    N.on && N.n ? '<div class="nrn"><b>' + (N.exact ? "কাছাকাছি নামসহ দেখানো হচ্ছে" : qb(N.t) + " নামে হুবহু কেউ নেই") + "</b>" + (N.exact ? "" : "<span>" + (N.full ? "কাছাকাছি নাম দেখানো হচ্ছে। তালিকায় বানান অন্য রকম থাকতে পারে।" : "নামের একটি অংশ মিলেছে, এমন ভোটার দেখানো হচ্ছে।") + "</span>") + "</div>" :
+    N.n ? '<button type="button" class="btn light nrb" data-near="1">কাছাকাছি নামও দেখুন (' + bn(N.n) + " জন)</button>" :
+    N.out ? '<div class="nrn"><b>এই বাছাইয়ে ' + qb(N.t) + ' নেই, কিন্তু পুরো তালিকায় ' + bn(N.out) + ' জন আছে।</b><button type="button" class="btn" data-allq="1">পুরো তালিকায় দেখুন</button></div>' : "";
+  $("vlist").innerHTML = note + (cur.length ? cur.slice(0, shown).map(r => { const x = u.of[r.__i]; let h = ""; if (SORT === "h" && x !== last) { last = x; h = '<div class="gh"><div><b>' + (x.lone ? "📍 " : "🏠 ") + esc(x.name) + '</b><small>' + esc([x.para !== x.name && x.para, bn(n[x.key]) + " জন"].filter(Boolean).join(" · ")) + '</small></div><button type="button" data-wu="' + esc(x.key) + '">🚶 যাই</button></div>'; } return h + rowHTML(r); }).join("")
+    : N && N.out ? "" : '<div class="empty">' + (N && base.length ? "এই রঙে বা বাছাইয়ে কেউ নেই। উপরে “সবাই” চাপুন।" : N ? "এই নামে বা কাছাকাছি নামে কেউ নেই। শুধু নামের প্রথম অংশ লিখুন, যেমন “ছবিনা”। অথবা পিতা বা স্বামীর নাম দিয়ে খুঁজুন।" : "এই বাছাইয়ে কেউ নেই। “বাছাই মুছুন” চাপুন।") + '</div>');
   $("more").hidden = cur.length <= shown;
 }
 function resetF() { FH = ""; ["q","fp","fg","fage","fa","fw"].forEach(id => $(id).value = ""); $("fl").value = "all"; }
@@ -802,6 +826,8 @@ function setMark(r, patch) {
 let lt; function later() { clearTimeout(lt); lt = setTimeout(() => { segments(); strategy(); report(); fams(true); day(); }, 400); }
 $("vlist").addEventListener("click", e => {
   const wu = e.target.closest("[data-wu]"); if (wu) { walkOpen("", [wu.dataset.wu]); return; }
+  if (e.target.closest("[data-near]")) { wantNear = $("q").value.trim(); list(); return; }
+  if (e.target.closest("[data-allq]")) { const t = $("q").value; resetF(); $("q").value = t; list(); return; }
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const r = byKey(b.closest(".vr").dataset.k); if (!r) return;
   const m = mk(r), a = b.dataset.a;
@@ -912,7 +938,7 @@ function passes(o, key) {
 function fams(keep) {
   if (!rows.length) return;
   if (!keep) fshown = 6;
-  const gr = graph(), fa = $("ffa").value, fv = $("fv").value, q = VR.nn($("ffq").value), qf = finder($("ffq").value);
+  const gr = graph(), fa = $("ffa").value, fv = $("fv").value, q = fndq($("ffq").value), qf = finder($("ffq").value);
   $("ffl").querySelector('[value=meet]').disabled = fv !== "house";
   if (fv !== "house" && $("ffl").value === "meet") $("ffl").value = "left";
   let cards = [], votes = 0, label = "";
@@ -946,7 +972,7 @@ function fams(keep) {
     }).join(""); }
 
     const list = gr.clans.filter(c => !fa || c.ar === fa).map(c => ({ c, m: c.list.map(i => rows[i]) }))
-      .filter(x => { x.o = hstat(x.m); return passes(x.o) && (!q || x.c.houses.some(k => VR.nn(gr.houseMap[k].name).includes(q)) || x.m.some(r => VR.nn(r.n).includes(q))); });
+      .filter(x => { x.o = hstat(x.m); return passes(x.o) && (!q || x.c.houses.some(k => q.h(gr.houseMap[k].name)) || x.m.some(q.r)); });
     votes = list.reduce((a, x) => a + x.o.real, 0);
     cards = list.slice(0, fshown).map(({ c, m, o }) => {
       const cm = marks["c|" + c.key] || {}, el = c.elder != null ? rows[c.elder] : null;
@@ -964,7 +990,7 @@ function fams(keep) {
   } else if (fv === "fam") {
     $("hsug").hidden = true;
     const list = gr.fams.map(ix => ix.map(i => rows[i])).filter(m => (!fa || m.some(r => r.ar === fa)))
-      .map(m => ({ m, o: hstat(m) })).filter(x => passes(x.o) && (!q || x.m.some(r => VR.nn(r.n).includes(q)))).sort((a, b) => b.m.length - a.m.length);
+      .map(m => ({ m, o: hstat(m) })).filter(x => passes(x.o) && (!q || x.m.some(q.r))).sort((a, b) => b.m.length - a.m.length);
     votes = list.reduce((a, x) => a + x.o.real, 0);
     cards = list.slice(0, fshown).map(({ m, o }) => {
       const hd = VR.head(m.map(r => r.__i), rows, gr.age), head = hd.i >= 0 ? rows[hd.i] : rows[hd.of], hk = gr.houseOf[head.__i];
@@ -976,7 +1002,7 @@ function fams(keep) {
     $("fcnt").textContent = bn(list.length) + "টি পরিবার, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "");
   } else {
     $("hsug").hidden = true;
-    const list = rows.map(r => ({ r, s: gr.score[r.__i] })).filter(x => (x.s.house >= 2 || x.s.fam >= 3) && (!fa || x.r.ar === fa) && !isAway(mk(x.r)) && (!q || VR.nn(x.r.n).includes(q)))
+    const list = rows.map(r => ({ r, s: gr.score[r.__i] })).filter(x => (x.s.house >= 2 || x.s.fam >= 3) && (!fa || x.r.ar === fa) && !isAway(mk(x.r)) && (!q || q.r(x.r)))
       .filter(x => { const c = mk(x.r).c; const fl = $("ffl").value; return fl === "all" || (fl === "left" && !c) || (fl === "y" && c === "y") || (fl === "swing" && c !== "g"); })
       .sort((a, b) => b.s.v - a.s.v);
     cards = list.slice(0, fshown).map(({ r, s: sc }) => {
