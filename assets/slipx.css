@@ -26,7 +26,7 @@
 .sx .xl.nw{white-space:nowrap}
 .sx .xl b{font-weight:700}
 .sx .xl.vn span,.sx .xl.nm span{font-weight:700}
-.sx .xl.vn{font-size:1.06em}
+.sx .xl.vn,.sx .xl.wd{margin-bottom:.14em}
 .sx .fo{text-align:center;padding:2px 8px 1px;font-weight:700;font-size:1em;line-height:1.3}
 .slip.sd.sx .pp{flex:none;text-align:center;padding:1px 6px!important;border:0}
 .sx .qq{align-self:center}
@@ -85,7 +85,7 @@
 .sx-vno .tb1{flex:none;display:flex;align-items:center;justify-content:space-between;background:#000;color:#fff;padding:.22em 8px .04em;font-weight:700}
 .sx-vno .tb1 b{font-size:1.25em}.sx-vno .tb1 span{font-size:1.15em}
 .sx-vno .dg{flex:none;display:flex;align-items:center;gap:6px;padding:4px 7px 2px}
-.sx-vno .dg b{flex:none}.sx-vno .dg p{flex:1;min-width:0;margin:0;display:flex;border:1.5px solid #000}
+.sx-vno .dg b{flex:none}.sx-vno .dg p{flex:1;min-width:0;margin:0;display:flex;border:1.5px solid #000;background:#dedede;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sx-vno .dg i{flex:1 1 0;min-width:0;font-style:normal;font-weight:700;text-align:center;font-size:1.5em;line-height:1.2;padding-top:.12em;border-left:1px solid #000}.sx-vno .dg i:first-child{border-left:0}
 .sx-vno .bx{border:0;padding:0 2px}
 .sx-vno .xcd{border-top:1.5px solid #000;padding:2px 8px;grid-template-columns:auto minmax(0,1fr) auto}.sx-vno .xcd.np{grid-template-columns:auto minmax(0,1fr)}
@@ -142,4 +142,4 @@
 .g10>.h1{top:55.59mm}.g10>.h2{top:113.43mm}.g10>.h3{top:171.27mm}.g10>.h4{top:229.11mm}
 .g8>.h1{top:69.24mm}.g8>.h2{top:141.68mm}.g8>.h3{top:214.12mm}
 .g14>.h1{top:39.60mm}.g14>.h2{top:80.70mm}.g14>.h3{top:121.80mm}.g14>.h4{top:162.90mm}.g14>.h5{top:204.00mm}.g14>.h6{top:245.10mm}
-.sx .xl.wd{display:flex;justify-content:space-between;gap:8px}
+.sx .xl.wd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}

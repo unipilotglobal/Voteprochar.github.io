@@ -18,9 +18,9 @@
     // the ward number is short: it stands beside the serial number
     var wd = ds !== "vno" && p.R.filter(function (x) { return x[0] === "ওয়ার্ড"; })[0], R = wd ? p.R.filter(function (x) { return x !== wd; }) : p.R;
     var line = function (x) {
-      if (wd && x[0] === "ক্রমিক নং") return '<div class="xl nw wd"><span><b>' + x[0] + ":</b> " + p.esc(x[1]) + "</span><span" + p.pr(wd[0]) + "><b>" + wd[0] + ":</b> " + p.esc(wd[1]) + "</span></div>";
+      if (wd && x[0] === "ক্রমিক নং") return '<div class="xl nw wd"><span><b>' + x[0] + ':</b> <strong class="hl">' + p.esc(x[1]) + "</strong></span><span" + p.pr(wd[0]) + "><b>" + wd[0] + ":</b> " + p.esc(wd[1]) + "</span></div>";
       var k = x[0], c = k === "ভোটার নং" ? " vn nw" : k === "নাম" ? " nm" : k === "ক্রমিক নং" || k === "ভোটের তারিখ" ? " nw" : vis(k) + vis(x[1]) < 11 ? " s" : "";
-      return '<div class="xl' + c + '"' + p.pr(k) + "><b>" + k + ":</b> <span>" + p.esc(x[1]) + "</span></div>";
+      return '<div class="xl' + c + '"' + p.pr(k) + "><b>" + k + ":</b> " + (k === "ভোটার নং" || k === "ক্রমিক নং" ? '<strong class="hl">' + p.esc(x[1]) + "</strong>" : "<span>" + p.esc(x[1]) + "</span>") + "</div>";
     };
     var box = function (l, c) { return '<div class="bx' + (c || "") + '">' + l.map(line).join("") + "</div>"; };
     var two = function (c, skip) { var f = function (l) { return skip ? l.filter(function (x) { return skip.indexOf(x[0]) < 0; }) : l; }; return '<div class="bb' + (p.qq ? " hq" : "") + '">' + box(f(p.L), c) + box(f(R), c) + p.qq + "</div>"; };

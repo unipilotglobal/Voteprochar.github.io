@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
 <link rel="stylesheet" href="assets/site.css?v=20">
-<link rel="stylesheet" href="assets/slipx.css?v=3">
+<link rel="stylesheet" href="assets/slipx.css?v=4">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop.on{background:#c9e8d6}
@@ -334,6 +334,10 @@ details.more[open]{padding-bottom:10px}
 label:has(>#cph){min-width:0;overflow:hidden}
 .sork{border:2px solid var(--g);border-radius:14px;padding:14px;margin-top:16px;background:#fff}.sork h2{font-size:20px;margin:0 0 4px;border:0;padding:0}.sork p{margin:0 0 10px;font-size:16px}.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.sb .btn{padding:0 8px;font-size:16px;min-height:52px;text-align:center}.sork details{margin-top:10px}.sork summary{cursor:pointer;font-weight:600;color:var(--gd);min-height:36px}.sork ol{margin:6px 0 10px;padding-left:22px;font-size:16px}.sk2{text-align:center;font-weight:600;margin:16px 0 0}
 .slip small{color:inherit!important}
+.sd .dl{align-items:baseline}.slip .b .i>div:has(.hl){margin-bottom:.12em}.sd-table .tb b{display:flex;align-items:center}.sd-table .hl{font-size:1.04em;padding-top:.12em}
+/* serial number and voter number: the two things a polling officer looks for */
+.slip .hl{display:inline-block;font-weight:700;font-size:1.12em;line-height:1.1;padding:.16em 5px 0;border:1.3px solid #000;border-radius:4px;background:#dedede;color:#000;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slip:not(.sc-card):not(.sc-big):not(.sd) .h span:last-child{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:.12em 7px 0}
 /* the chosen design stays in sight while the list of designs is scrolled */
 @media(max-width:719px) and (min-height:620px){#pvs4{position:sticky;top:0;z-index:5;background:#fff;margin:0 -6px;padding:4px 6px 6px;border-bottom:2px solid var(--g)}#pvs4 .pvt{margin:0 0 2px;font-size:16px}}
 /* ---------- five steps, one on the screen at a time ---------- */
@@ -499,7 +503,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
             <label class="f">মার্কার নাম লিখুন<input type="text" id="cso" placeholder="যেমন: আনারস"></label>
             <div class="f">মার্কার ছবি দিন<label class="pickf"><input type="file" id="ci" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cis"></em></label></div>
             <button type="button" class="btn" id="csob" style="width:100%;min-height:54px">এই মার্কা নিন</button></details></div>
-        <div class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে)</small><label class="pickf"><input type="file" id="cph" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cphs"></em></label><button type="button" class="lnk2" id="cphx" hidden>ছবি বাদ দিন</button></div>
+        <div class="f">প্রার্থীর ছবি <small>(ইচ্ছা হলে)</small><label class="pickf"><input type="file" id="cph" accept="image/*"><span class="btn light"><i data-i="image"></i> ছবি বেছে নিন</span><em id="cphs"></em></label><button type="button" class="lnk2" id="cphb" hidden></button><button type="button" class="lnk2" id="cphx" hidden>ছবি বাদ দিন</button></div>
         <label class="f">ইউনিয়ন <small>(ইচ্ছা হলে)</small><input type="text" id="cu" placeholder="যেমন: ৫ নং পাঁচথুবী ইউনিয়ন"></label>
       </div>
       <details class="more"><summary>আরও (ইচ্ছা হলে): ভোটের তারিখ, স্লোগান</summary><div class="two">
@@ -630,7 +634,8 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=12"></script>
-<script src="assets/slipx.js?v=2"></script>
+<script src="assets/slipx.js?v=3"></script>
+<script src="assets/cutout.js?v=1"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/houselist.js?v=1"></script>
 <script src="assets/pay.js?v=8"></script>
@@ -659,7 +664,7 @@ function faceBox(im, W, H, r) {
   const mid = (x, y, w, h, k) => { const cw = Math.min(w, h * r), ch = cw / r; return [x + (w - cw) / 2, y + (h - ch) * k, cw, ch]; };
   try {
     const z = 160 / Math.max(W, H), w = Math.max(8, Math.round(W * z)), h = Math.max(8, Math.round(H * z)), c = document.createElement("canvas"); c.width = w; c.height = h;
-    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, at = (a, b) => { const i = (b * w + a) * 4; return d[i + 3] < 40 ? [255, 255, 255] : [d[i], d[i + 1], d[i + 2]]; };
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, at = (a, b) => { const i = (b * w + a) * 4; return d[i + 3] < 40 ? [255, 0, 255] : [d[i], d[i + 1], d[i + 2]]; };
     const dif = (p, q) => Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])), bg = at(1, 1);
     // only a plain background can be cut: both top corners and the upper side edges must look the same
     if ([at(w - 2, 1), at(1, h >> 2), at(w - 2, h >> 2), at(w >> 2, 1)].some(q => dif(q, bg) > 26)) return mid(0, 0, W, H, H > W * 1.5 ? .12 : .35);
@@ -672,7 +677,7 @@ function faceBox(im, W, H, r) {
     return [X / z, Y / z, cw / z, ch / z];
   } catch (e) { return mid(0, 0, W, H, .35); }
 }
-function shrink(src, max, gray) {
+function shrink(src, max, gray, back) {
   return new Promise((ok, no) => {
     const im = new Image(); im.onerror = no;
     im.onload = () => { try {
@@ -680,7 +685,7 @@ function shrink(src, max, gray) {
       // the slip photo is cut to its box here, once: cutting it again on each of 500 slips made the print file very slow
       if (gray) { [sx, sy, w0, h0] = faceBox(im, w0, h0, .875); }
       const k = Math.min(1, max / Math.max(w0, h0)), W = Math.max(1, Math.round(w0 * k)), H = Math.max(1, Math.round(h0 * k));
-      const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, sx, sy, w0, h0, 0, 0, W, H);
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; if (back) { x.fillStyle = back; x.fillRect(0, 0, W, H); } x.drawImage(im, sx, sy, w0, h0, 0, 0, W, H);
       const a = x.getImageData(0, 0, W, H), d = a.data; let clear = false;
       for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 250) clear = true; if (gray) d[i] = d[i + 1] = d[i + 2] = ((d[i] * .2126 + d[i + 1] * .7152 + d[i + 2] * .0722) - 127.5) * 1.1 + 127.5; }
       if (gray) x.putImageData(a, 0, 0);
@@ -689,7 +694,35 @@ function shrink(src, max, gray) {
     im.src = src;
   });
 }
-function usePhoto(src) { return shrink(src, 400, true).then(u => { photo = u; drawSample(); return true; }, () => { photo = ""; drawSample(); return false; }); }
+// The photo is shown at once; its background is cut away by itself a moment later (on this phone, nothing is uploaded).
+const BACK = "#d9d9d9";   // light grey behind the person, so a white panjabi does not melt into the paper
+let phSrc = "", phCut = 0, cutting = 0, phNote = "";   // phCut: 1 cut, 0 whole photo
+const loadIm = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+function usePhoto(src, whole) {
+  const job = ++phJob; phNote = "⏳ ছবি খোলা হচ্ছে…"; phCut = 0; setTimeout(showPh, 0);
+  return loadIm(src).then(async im => {
+    const c = document.createElement("canvas"), k = Math.min(1, 1000 / Math.max(im.naturalWidth || 1000, im.naturalHeight || 1000)); c.width = Math.max(1, Math.round((im.naturalWidth || 1000) * k)); c.height = Math.max(1, Math.round((im.naturalHeight || 1000) * k));
+    const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, c.width, c.height);
+    let done = clearPart(c);   // a photo that was cut out before
+    if (done) { phNote = ""; photo = await shrink(c.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { phSrc = ""; phCut = 1; phSet("1"); drawSample(); } return true; }
+    x.globalCompositeOperation = "destination-over"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); if (!done) done = whiteBack(c);   // nothing to cut: a studio photo on white
+    phSrc = c.toDataURL("image/jpeg", .92); const first = await shrink(phSrc, 400, true); if (job !== phJob) return true;
+    photo = first; phCut = done ? 1 : 0; drawSample(); if (done || whole) { phNote = ""; phSet(whole && !done ? "0" : "1"); return true; }
+    phNote = ""; cutting++; showPh();
+    try {
+      const r = await VPCUT.cut(c, { max: 900 }), u = await shrink(r.canvas.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { photo = u; phCut = 1; }
+    } catch (e) { if (job === phJob) phNote = /no person/.test(e && e.message) ? "ছবিতে মানুষ স্পষ্ট বোঝা যায়নি, তাই পুরো ছবি রাখা হলো।" : "পেছনের অংশ কাটা যায়নি। ইন্টারনেট চালু রেখে নিচের বোতাম চাপুন।"; }
+    finally { cutting--; }
+    if (job === phJob) { phSet("1"); drawSample(); showPh(); } return true;
+  }).catch(() => { if (job === phJob) { photo = ""; phSrc = ""; drawSample(); } return false; });
+}
+var phJob = 0;
+const phSet = v => { try { localStorage.setItem("vp-slip-cut", v); } catch (e) {} };
+function whiteBack(c) {
+  const W = c.width, H = c.height, d = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data, ok = (x, y) => { const i = ((y | 0) * W + (x | 0)) * 4; return d[i] > 232 && d[i + 1] > 232 && d[i + 2] > 232; };
+  let n = 0, k = 0; for (let j = 0; j < 40; j++) { n += 3; k += ok(W * j / 40, 2) + ok(2, H * .55 * j / 40) + ok(W - 3, H * .55 * j / 40); } return k >= n * .96;
+}
+function clearPart(c) { const d = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 64) if (d[i] < 20) n++; return n > d.length / 64 * .04; }
 $("pd").value = (() => { const d = new Date(bdToday()); return bn(d.getUTCDate()) + "/" + bn(d.getUTCMonth()+1) + "/" + bn(d.getUTCFullYear()); })();
 const q = new URLSearchParams(location.search);
 if (q.get("sym")) $("cs").value = q.get("sym");
@@ -1021,7 +1054,7 @@ const ask2 = (h, t, a, a2, b, b2) => new Promise(ok => {
 });
 // everything that belongs to one candidate is emptied; the printing shop stays
 function newCand() {
-  ["cn", "cu", "ow", "oc", "cso", "cph", "qlink"].forEach(k => $(k).value = ""); $("cp").value = ""; noImg(); photo = ""; keepPh("none"); showPh();
+  ["cn", "cu", "ow", "oc", "cso", "cph", "qlink"].forEach(k => $(k).value = ""); $("cp").value = ""; noImg(); phJob++; phSrc = ""; photo = ""; keepPh("none"); showPh();
   try { ["vp-symimg", "vp-sym", "vp-commit-link"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   mkOpen = false; fillSyms(""); updateQR(); drawSample(); save();
 }
@@ -1089,7 +1122,7 @@ $("wipeall").addEventListener("click", async () => {
   if (!confirm("এই ফোন বা কম্পিউটার থেকে ভোটার তালিকা, প্রার্থীর তথ্য ও ছবি, আর তৈরি করা সব ফাইল মুছে যাবে।" + (synced ? " ভোটার হিসাব পাতার তালিকাও মুছবে।" : "") + "\n\nকেনা ডাউনলোড মুছবে না।\n\nমুছবেন?")) return;
   removeEventListener("pagehide", save); keepOn = false; clearTimeout(keepT);
   await Promise.all([VL.store.del("sliplist"), VPPDF.clear(), synced ? VL.store.get("list").then(l => VL.store.set("list", Object.assign({}, l || {}, { rows: [], at: Date.now() }))) : null].map(x => Promise.resolve(x).catch(() => {})));
-  try { ["vp-slip", "vp-slip-photo", "vp-slip-photo-t", "vp-photo", "vp-photo-cut", "vp-symimg", "vp-sym", "vp-cand"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { ["vp-slip", "vp-slip-photo", "vp-slip-photo-t", "vp-slip-cut", "vp-photo", "vp-photo-cut", "vp-symimg", "vp-sym", "vp-cand"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   location.href = location.pathname;
 });
 
@@ -1098,9 +1131,14 @@ $("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) 
 // a photo prepared later with the poster or background tool is newer than the one kept here
 const toolPh = () => { try { const p = localStorage.getItem("vp-photo") || ""; return p.length + p.slice(-24); } catch (e) { return ""; } };
 const keepPh = v => { try { localStorage.setItem("vp-slip-photo", v); localStorage.setItem("vp-slip-photo-t", toolPh()); } catch (e) {} };
-function showPh() { $("cphs").textContent = photo ? "✓ ছবি দেওয়া হয়েছে" : ""; $("cphx").hidden = !photo; }
-$("cphx").addEventListener("click", () => { photo = ""; $("cph").value = ""; keepPh("none"); showPh(); drawSample(); });
-try { const p1 = localStorage.getItem("vp-slip-photo-t") === toolPh() && localStorage.getItem("vp-slip-photo"), p0 = localStorage.getItem("vp-photo"); if (p1 && p1 !== "none") { photo = p1; showPh(); } else if (p0 && !p1) usePhoto(p0).then(showPh); } catch (e) {}
+function showPh() {
+  $("cphs").textContent = !photo ? "" : cutting ? "⏳ ছবির পেছনের অংশ কাটা হচ্ছে…" : phNote || (phCut ? "✓ ছবি দেওয়া হয়েছে, পেছনের অংশ কাটা হয়েছে" : "✓ ছবি দেওয়া হয়েছে"); $("cphx").hidden = !photo;
+  $("cphb").hidden = !photo || !phSrc || !!cutting; $("cphb").textContent = phCut ? "পেছনের অংশসহ পুরো ছবি চাই" : "ছবির পেছনের অংশ কাটুন";
+}
+$("cphb").addEventListener("click", () => { const w = !!phCut; usePhoto(phSrc, w).then(() => { keepPh(photo || "none"); showPh(); }); showPh(); });
+$("cph").addEventListener("click", () => VPCUT.warm().catch(() => {}), { once: true });
+$("cphx").addEventListener("click", () => { phJob++; phSrc = ""; photo = ""; $("cph").value = ""; keepPh("none"); showPh(); drawSample(); });
+try { const p1 = localStorage.getItem("vp-slip-photo-t") === toolPh() && localStorage.getItem("vp-slip-photo"), p0 = localStorage.getItem("vp-photo"); if (p1 && p1 !== "none") { photo = p1; showPh(); if (localStorage.getItem("vp-slip-cut") == null) usePhoto(p1).then(() => { keepPh(photo || p1); showPh(); }); } else if (p0 && !p1) usePhoto(p0).then(showPh); } catch (e) {}
 function qrText() { const m = pick("qm"); if (m === "commit") { try { return JSON.parse(localStorage.getItem("vp-commit-link")) || ""; } catch (e) { return ""; } } if (m === "link") return $("qlink").value.trim(); return ""; }
 function updateQR() {
   const m = pick("qm"); $("qcommit").hidden = m !== "commit"; $("qlinkw").hidden = m !== "link";
@@ -1184,6 +1222,7 @@ function trimSym(src) {
   }
   return src;
 }
+const hlv = (k, v) => k === "ভোটার নং" || k === "ক্রমিক নং" || k === "ক্রমিক" ? '<strong class="hl">' + esc(v) + '</strong>' : esc(v);
 const endClean = t => String(t || "").trim().replace(/[\s,;।]+$/, "");
 // "গশ্চি (১নং ওয়ার্ড)": the ward has its own place on the slip; a bracket cut off by the PDF is not printed
 const arName = t => { t = String(t || "").trim(); const o = t.lastIndexOf("("); return o > 0 && (t.indexOf(")", o) < 0 || /^\([০-৯0-9]+\s*(?:নং|নম্বর)?\s*(?:ওয়ার্ড)?\s*(?:নং)?\s*[০-৯0-9]*\)$/.test(t.slice(o).normalize("NFC").replace(/য\u09BC/g, "য়"))) ? t.slice(0, o).trim() : t; };
@@ -1216,7 +1255,7 @@ function slipHTML0(r, dsOver, szOver) {
   return '<div class="' + cls + '">' +
     '<div class="h"><span>ভোটার স্লিপ' + (hno ? ' ' + hno : '') + '</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
     (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span>' + hno + '</div>' : '') +
-    '<div class="b"><div class="i">' + info.map(x => '<div' + prA(x[0]) + (info.length > 5 && ds !== "big" && SHORTK.includes(x[0]) && (x[0] + x[1]).replace(/[\u0981-\u0983\u09BC-\u09CD\u09D7]/g, "").length < (qr ? 18 : 24) ? ' class="s"' : '') + '><b>' + x[0] + ':</b> ' + (x[0] === "ভোটার নং" ? '<strong>' + esc(x[1]) + '</strong>' : esc(x[1])) + '</div>').join("") + '</div></div>' + qr +
+    '<div class="b"><div class="i">' + info.map(x => '<div' + prA(x[0]) + (info.length > 5 && ds !== "big" && SHORTK.includes(x[0]) && (x[0] + x[1]).replace(/[\u0981-\u0983\u09BC-\u09CD\u09D7]/g, "").length < (qr ? 18 : 24) ? ' class="s"' : '') + '><b>' + x[0] + ':</b> ' + hlv(x[0], x[1]) + '</div>').join("") + '</div></div>' + qr +
     '<div class="c">' + (sImg ? symWrap('<img alt="" src="' + short(sImg) + '">') : '') +
       '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div>' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + '</div>' +
     '<div class="p">' + printer + '</div>' +
@@ -1234,7 +1273,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer, vno) {
   const qq = qrImg ? '<div class="qq"><img alt="" src="' + short(qrImg) + '"></div>' : '';
   const sn = esc(s ? bn(s) : "—");
   const vis = v => String(v).replace(/[\u0981-\u0983\u09BC-\u09CD\u09D7]/g, "").length, wide = (v, k) => ds === "split" ? vis(v) > 5 : ds === "table" ? vis(v) > 13 : vis(v) + vis(k) > (ds === "poster" ? 21 : 15);
-  const dl = (k, v) => '<div class="dl' + (wide(v, k) || k === "নাম" ? " w" : "") + '"' + prA(k) + '><b>' + k + ':</b><span>' + (k === "ভোটার নং" ? '<strong>' + esc(v) + '</strong>' : esc(v)) + '</span></div>';
+  const dl = (k, v) => '<div class="dl' + (wide(v, k) || k === "নাম" ? " w" : "") + '"' + prA(k) + '><b>' + k + ':</b><span>' + hlv(k, v) + '</span></div>';
   const cls = "slip sd sd-" + ds + (sz === "lg" ? " lg" : "");
   if (XD.includes(ds)) {
     const LL = ["ভোটার নং", "নাম", "পিতা/স্বামী", "মাতা"], yr = (bn(en($("cd").value)).match(/[০-৯]{4}/) || [""])[0];
@@ -1257,7 +1296,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer, vno) {
       '<div class="hd">' + (top ? '<div class="t1 one">' + top + '</div>' : '') + '<div class="t2 one">' + elec + '</div><div class="po one">' + post + '</div></div>' + sy() +
       '<div class="nm bk one">' + nameK + '</div>' +
       '<div class="sr"><b>' + esc(sym) + ' মার্কায় ভোট দিন</b><span class="pill bk">ভোটার স্লিপ</span></div>' +
-      '<div class="tw"><div class="tb">' + tb.filter(x => wide(x[1]) || x[0] === "নাম").map(x => '<b class="lw1"' + prA(x[0]) + '>' + x[0] + '</b><span class="w"' + prA(x[0]) + '>' + esc(x[1]) + '</span>').join("") + tb.filter(x => !(wide(x[1]) || x[0] === "নাম")).map(x => '<b' + prA(x[0]) + '>' + x[0] + '</b><span' + prA(x[0]) + '>' + (x[0] === "ভোটার নং" ? '<strong>' + esc(x[1]) + '</strong>' : esc(x[1])) + '</span>').join("") + '</div>' + qq + '</div>' +
+      '<div class="tw"><div class="tb">' + tb.filter(x => wide(x[1]) || x[0] === "নাম").map(x => '<b class="lw1"' + prA(x[0]) + '>' + x[0] + '</b><span class="w"' + prA(x[0]) + '>' + esc(x[1]) + '</span>').join("") + tb.filter(x => !(wide(x[1]) || x[0] === "নাম")).map(x => '<b' + prA(x[0]) + '>' + x[0] + '</b><span' + prA(x[0]) + '>' + hlv(x[0], x[1]) + '</span>').join("") + '</div>' + qq + '</div>' +
       '<div class="pp">' + printer + '</div></div>';
   }
   if (ds === "split") {
@@ -1519,6 +1558,7 @@ function readyList() {
   if (!rows.length) vpStep(1);
   if (m) { $("wzer").textContent = m; return null; }
   const list = chosen(); if (!list.length) { $("er").textContent = "এই বাছাইয়ে কোনো ভোটার নেই।"; return null; }
+  if (cutting) { $("er").textContent = "প্রার্থীর ছবি ঠিক করা হচ্ছে। কয়েক সেকেন্ড পরে আবার চাপুন।"; return null; }
   $("er").textContent = ""; if (busy || making || VPPDF.blocked()) return null;
   if (healed.left && healed.left.length && !okBad) { if (!confirm("তালিকায় " + bn(healed.left.length) + "টি যুক্তাক্ষর ভাঙা আছে। স্লিপে ভুল ছাপা হবে।\n\nআগে ১ নম্বর ধাপে গিয়ে ঠিক করে নিন (Cancel)।\nএভাবেই ছাপাতে চাইলে OK চাপুন।")) { vpStep(1); $("fixl").scrollIntoView({ block: "center" }); return null; } okBad = true; }
   const nv = noV(list).length; if (nv && okNoV !== nv) { if (!confirm(bn(nv) + " জনের ভোটার নম্বর তালিকায় নেই। তাঁদের স্লিপে নম্বরের জায়গা ফাঁকা থাকবে, হাতে লিখতে হবে।\n\nতবু ফাইল তৈরি করবেন?")) { vpStep(1); return null; } okNoV = nv; }

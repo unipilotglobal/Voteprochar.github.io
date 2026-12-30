@@ -320,7 +320,7 @@
       <summary><b><i data-i="image"></i></b><div><strong>ছবির ব্যাকগ্রাউন্ড মুছুন</strong><span>নিজের ছবির পেছনের অংশ এক চাপে মুছে স্বচ্ছ PNG — পোস্টার, লিফলেট, ভিডিওর জন্য</span></div></summary>
       <div class="tbody form">
         <label class="f">ছবি দিন <small>(সামনের দিকে তাকানো, কোমর পর্যন্ত, পরিষ্কার আলোয় তোলা)</small><input type="file" id="bgf" accept="image/*"></label>
-        <p class="tiny" id="bgs">ছবি আপনার মোবাইলেই প্রসেস হয় — কোথাও আপলোড হয় না। প্রথমবার ১০–৩০ সেকেন্ড লাগতে পারে।</p>
+        <p class="tiny" id="bgs">ছবি আপনার মোবাইলেই প্রসেস হয় — কোথাও আপলোড হয় না। কয়েক সেকেন্ড লাগে।</p>
         <div class="bgcmp" id="bgcmp" hidden>
           <figure><img id="bga" alt="আসল ছবি"><figcaption>আগে</figcaption></figure>
           <figure class="chkb"><img id="bgb" alt="ব্যাকগ্রাউন্ড ছাড়া"><figcaption>পরে</figcaption></figure>
@@ -379,6 +379,7 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
+<script src="assets/cutout.js?v=1"></script>
 <script src="assets/site.js?v=27"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
@@ -736,14 +737,13 @@ if (location.hash) { const d = document.querySelector(location.hash); if (d && d
     const f = e.target.files[0]; if (!f) return;
     const src = await shrinkF(f, 1400);
     $("bga").src = src; $("bgb").removeAttribute("src"); $("bgcmp").hidden = false; $("bgbtn").hidden = true; $("bgbgw").hidden = true;
-    $("bgs").textContent = "ছবির পেছনের অংশ মোছা হচ্ছে… (প্রথমবার ১০–৩০ সেকেন্ড)";
+    $("bgs").textContent = "ছবির পেছনের অংশ মোছা হচ্ছে… কয়েক সেকেন্ড";
     try {
-      const m = await import("./assets/bgremove.js?v=10");
-      cutUrl = await m.removeBg(await loadI(src));
+      cutUrl = await VPCUT.png(await loadI(src), { max: 1400 });
       $("bgb").src = cutUrl; $("bgbtn").hidden = false; $("bgbgw").hidden = false;
       $("bgs").textContent = "✓ হয়ে গেছে। ছবিটি পোস্টার মেকার ও ভোটার স্লিপেও নিজে থেকে বসে যাবে।";
       try { localStorage.setItem("vp-photo", cutUrl); localStorage.setItem("vp-photo-cut", "1"); } catch (er) {}
-    } catch (err) { $("bgs").textContent = "ব্যাকগ্রাউন্ড মোছা গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা অন্য ছবি দিন।"; }
+    } catch (err) { $("bgs").textContent = /no person/.test(err && err.message) ? "ছবিতে মানুষ স্পষ্ট বোঝা যায়নি। মুখ ও কাঁধ দেখা যায় এমন ছবি দিন।" : "ব্যাকগ্রাউন্ড মোছা গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা অন্য ছবি দিন।"; }
   });
   $("bgd").addEventListener("click", async () => {
     if (!cutUrl) return;

@@ -191,6 +191,7 @@
 <script src="assets/site.js?v=27"></script>
 <script src="assets/bdpath.js?v=5"></script>
 <script src="assets/symbols.js?v=11"></script>
+<script src="assets/cutout.js?v=1"></script>
 <script src="assets/posterkit.js?v=13"></script>
 <script>
 {
@@ -328,24 +329,24 @@ async function setPhoto(url, cut) {
   if (!put("vp-photo", url)) put("vp-photo", null); put("vp-photo-cut", cut ? "1" : "0");
   $("zoom").value = 1; $("px").value = 0; $("py").value = 0; update();
 }
+function hasClear(im) { const c = document.createElement("canvas"); c.width = c.height = 80; const x = c.getContext("2d"); x.drawImage(im, 0, 0, 80, 80); const d = x.getImageData(0, 0, 80, 80).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 20) n++; return n > 260; }
 async function autoCut() {
-  $("bgr").hidden = false; $("bgrb").hidden = true; $("bgru").hidden = true; $("bgrt").textContent = "ছবির পেছনের অংশ মোছা হচ্ছে… (প্রথমবার ১০-৩০ সেকেন্ড)";
+  $("bgr").hidden = false; $("bgrb").hidden = true; $("bgru").hidden = true; $("bgrt").textContent = "ছবির পেছনের অংশ মোছা হচ্ছে… কয়েক সেকেন্ড";
   try {
-    const m = await import("./assets/bgremove.js?v=8");
-    const im = await loadImg(origUrl);
-    const out = await m.removeBg(im);
+    const out = await VPCUT.png(await loadImg(origUrl), { max: 1400 });
     await setPhoto(out, true);
     $("bgrt").textContent = "পেছনের অংশ মোছা হয়েছে।"; $("bgru").hidden = false;
   } catch (err) {
-    $("bgrt").textContent = "পেছনের অংশ মোছা গেল না (ইন্টারনেট দেখুন)। আসল ছবিই ফ্রেমে বসানো হলো।"; $("bgrb").hidden = false;
+    $("bgrt").textContent = (/no person/.test(err && err.message) ? "ছবিতে মানুষ স্পষ্ট বোঝা যায়নি।" : "পেছনের অংশ মোছা গেল না (ইন্টারনেট দেখুন)।") + " আসল ছবিই ফ্রেমে বসানো হলো।"; $("bgrb").hidden = false;
   }
 }
 $("photo").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
   const png = /png|webp/.test(f.type);
   origUrl = await shrink(f, 1400, png);
-  await setPhoto(origUrl, png);
-  if (!png) autoCut();
+  const im = png && await loadImg(origUrl), clear = im && hasClear(im);   // a PNG screenshot still has its background
+  await setPhoto(origUrl, !!clear);
+  if (!clear) autoCut();
 });
 let TOPS = []; try { TOPS = JSON.parse(get("vp-tops") || "[]"); } catch (e) {}
 function showTops() {
