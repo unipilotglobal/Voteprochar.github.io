@@ -183,6 +183,13 @@
 .start2 .lnk{text-align:center;font-size:16px;min-height:44px;display:grid;place-items:center}
 .demo{background:#fff3c4;border:2px solid var(--gold,#f2b632);border-radius:14px;padding:12px 14px;margin-top:16px;display:grid;gap:10px;font-size:17px}
 .demo .btn{min-height:48px}
+.tbar{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-left:6px solid var(--g);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.35;color:inherit;cursor:pointer;margin:0}
+.tbar b{display:block}.tbar small{color:var(--mut);font-size:14px}.tbar.w{border-left-color:#e0a800;background:#fff8e6}.tbar.e{border-left-color:var(--r);background:#fdf1f2}
+.tw{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;background:#fff}.tw .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.tw .t b{font-size:19px}.tw p{margin:0;font-size:16px}.tw .n{font-size:15px;color:var(--mut)}
+.tw .n.on{color:#0a7a3e;font-weight:700}.twl{display:grid;gap:10px;margin-top:12px}.tw .btns{display:flex;gap:8px;flex-wrap:wrap}.tw .btn{min-height:46px;font-size:16px;padding:8px 14px}
+.joinc{text-align:center;display:grid;gap:12px;justify-items:center}.joinc h3{margin:0}.joinc .btn{width:100%;max-width:420px}
+.tsteps{margin:0 0 12px;padding-left:22px;font-size:17px;display:grid;gap:6px}
+#joinbox:not([hidden])~#loadbox,#joinbox:not([hidden])~#privn,body.worker #loadbox,body.worker #handadd,body.worker #whobox .fv,body.worker #menubox [data-go=stratbox],body.worker #menubox [data-go=sumbox],body.worker #menubox [data-go=pagebox],body.worker #menubox [data-go=relbox],body.worker #menubox [data-go=repbox],body.worker #sumbox,body.worker #areabox,body.worker #segbox,body.worker #stratbox,body.worker #repbox,body.worker #pagebox,body.worker #relbox,body.worker #sharebox,body.worker #hvid,body.worker #wipe,body.worker .bulk #fprint{display:none!important}
 .wgo{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:16px;background:var(--g);color:#fff;padding:16px;margin-bottom:12px;cursor:pointer;font:inherit}
 .wgo span{font-size:34px;line-height:1}.wgo b{display:block;font-size:20px;line-height:1.25}.wgo small{font-size:15px;color:#fff!important}
 #walk{position:fixed;inset:0;z-index:9000;background:#f4f7f5;display:flex;flex-direction:column}
@@ -265,6 +272,7 @@
   <div class="demo" id="demobar" hidden><span><b>👀 এটা নমুনা।</b> সব নাম, বাড়ি ও সংখ্যা কাল্পনিক। যা খুশি চেপে দেখুন — কিছুই সেভ হবে না, আপনার আসল তালিকাও ঠিক থাকবে।</span><a class="btn" href="hisab.html">নমুনা বন্ধ করে নিজের তালিকা দিন</a></div>
 
   <div class="form" style="margin-top:16px">
+    <div class="box joinc" id="joinbox" hidden></div>
     <div class="box" id="loadbox">
       <h3><i>১</i>ভোটার তালিকা</h3>
       <div id="whobox" hidden>
@@ -286,7 +294,7 @@
       </div>
     </div>
 
-  <div class="note" id="privn" style="margin:0"><i data-i="lock"></i> <b>তালিকা আর চিহ্ন শুধু এই মোবাইলে থাকে</b> — আমাদের কাছে বা ইন্টারনেটে কোথাও যায় না। কর্মীকে দিতে চাইলে নিচের “ভাগ করুন” দিয়ে ফাইল পাঠান।</div>
+  <div class="note" id="privn" style="margin:0"><i data-i="lock"></i> <b>তালিকা আর চিহ্ন এই মোবাইলেই থাকে।</b> শুধু আপনি “কর্মীদের দল” চালু করলে তালাবদ্ধ (এনক্রিপ্ট) কপি অনলাইনে যায়, যাতে কর্মীদের সাথে মেলে — সেটি আমরা পড়তে পারি না।</div>
     <div class="box" id="handbox" hidden>
       <h3 style="font-size:20px">✍️ হাতে ভোটার যোগ করুন</h3>
       <p class="hint" style="margin-top:0">একটি বাড়ির নাম লিখুন, তারপর সেই বাড়ির ভোটারদের একে একে যোগ করুন। বাড়ির নাম থেকে যাবে, শুধু মানুষের নাম বদলাবেন।</p>
@@ -308,12 +316,14 @@
       <p class="tiny">পরে ইসির তালিকা পেলে ওপরের “হাতে লেখা” অংশটি ✕ চেপে বাদ দিন, নইলে একই মানুষ দুইবার গোনা হবে।</p>
     </div>
 
+    <button type="button" class="tbar" id="tbar" hidden><span id="tbi">☁️</span><span><b id="tbt"></b><small id="tbs"></small></span></button>
     <div class="box" id="menubox" hidden>
       <button type="button" class="wgo" id="wgo"><span>🚶</span><i style="font-style:normal"><b>বাড়ি বাড়ি যাওয়া শুরু করুন</b><small id="wgot">একটা একটা করে বাড়ি আসবে, শুধু রঙে চাপ দিন</small></i></button>
       <button type="button" class="wgo l2" id="lgo"><span>📋</span><i style="font-style:normal"><b>ভোটার তালিকা দেখুন</b><small>বাড়ির নাম, পাড়া, রং, বয়স দিয়ে বাছুন</small></i></button>
       <div class="rem" id="rem"></div>
       <h3 style="font-size:20px">আর কী করতে চান?</h3>
       <div class="menu">
+        <button type="button" data-go="teambox" id="tgo" hidden><span>👥</span><b>কর্মীদের দল</b><small>সবার চিহ্ন নিজে থেকে এক হিসাবে</small></button>
         <button type="button" data-go="fambox"><span>🏠</span><b>বাড়ি ধরে ভোটার</b><small>কোন বাড়িতে কতজন, কে প্রধান</small></button>
         <button type="button" data-go="stratbox"><span>📋</span><b>আজ কী করবেন</b><small>কোথায় আগে যাবেন</small></button>
         <button type="button" data-go="sumbox"><span>🎯</span><b>জিততে কত ভোট</b><small>লক্ষ্য ও অগ্রগতি</small></button>
@@ -324,6 +334,12 @@
         <button type="button" data-go="repbox"><span>📨</span><b>আজকের রিপোর্ট</b><small>হোয়াটসঅ্যাপে পাঠান, কপি রাখুন</small></button>
         <button type="button" id="hopen2"><span>✍️</span><b>হাতে ভোটার যোগ</b><small>তালিকায় নেই এমন কেউ</small></button>
       </div>
+    </div>
+
+    <div class="box fold closed" id="teambox" hidden>
+      <h3>👥 কর্মীদের দল — সবার কাজ এক হিসাবে</h3>
+      <div id="tbody"></div>
+      <p class="stat" id="tst" role="status"></p>
     </div>
 
     <div class="box" id="sumbox" hidden>
@@ -441,7 +457,7 @@
     </div>
 
     <div class="box fold closed" id="sharebox" hidden>
-      <h3><i>১১</i>কর্মীদের সাথে ভাগ করুন</h3>
+      <h3><i>১১</i>ফাইল দিয়ে ভাগ করুন (ইন্টারনেট ছাড়া)</h3>
       <p class="hint" style="margin-top:0">প্রতিটি পাড়ার কর্মী নিজের মোবাইলে চিহ্ন দেবেন, তারপর ফাইল পাঠাবেন। আপনি ফাইলগুলো “যোগ করুন” দিলে সবার কাজ এক হিসাবে মিলে যাবে — যার চিহ্ন পরে দেওয়া, সেটি থাকবে।</p>
       <div class="two">
         <label class="f">কোন এলাকার জন্য<select class="sel" id="xa" style="min-height:46px;border:2px solid var(--line);border-radius:10px;font-size:16px"><option value="">সব এলাকা</option></select></label>
@@ -528,6 +544,8 @@
 <script src="assets/voterlist.js?v=12"></script>
 <script src="assets/voterrel.js?v=9"></script>
 <script src="assets/findname.js?v=1"></script>
+<script src="assets/fflate.js?v=1"></script>
+<script src="assets/team.js?v=1"></script>
 <script>
 {
 // one section open at a time, so the page stays short; closed ones are one tap away
@@ -549,9 +567,12 @@ const isAway = m => !!m.st;
 
 function status(id, t, good) { $(id).textContent = t; $(id).className = "stat " + (good ? "ok" : "bad"); }
 let saveT;
-function saveMarks() { clearTimeout(saveT); saveT = setTimeout(() => VL.store.set("marks", marks).catch(() => status("st", "চিহ্ন সেভ করা গেল না — ব্রাউজারের জায়গা দেখুন।", false)), 250); }
+function saveMarks() { TM.touch(); clearTimeout(saveT); saveT = setTimeout(() => VL.store.set("marks", marks).catch(() => status("st", "চিহ্ন সেভ করা গেল না — ব্রাউজারের জায়গা দেখুন।", false)), 250); }
 
 async function init() {
+  await init0(); if (!DEMO) teamInit();
+}
+async function init0() {
   if (DEMO) {
     $("demobar").hidden = false; $("loadbox").hidden = $("privn").hidden = true;
     try { await new Promise((ok, no) => { const j = document.createElement("script"); j.src = "assets/demolist.js?v=2"; j.onload = ok; j.onerror = no; document.head.append(j); }); }
@@ -578,7 +599,7 @@ function render() {
   G = null;
   const has = rows.length > 0;
   ["menubox","sumbox","areabox","segbox","stratbox","repbox","fambox","pagebox","relbox","issbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
-  $("whobox").hidden = !has; $("start2").hidden = $("demogo").hidden = has; $("addf").hidden = !has; $("loadbox").classList.toggle("slim", has); $("privn").hidden = has || DEMO; if (has && !handOpen) $("handbox").hidden = true;
+  $("teambox").hidden = !has || !(TON || TM.on()); $("whobox").hidden = !has; $("start2").hidden = $("demogo").hidden = has; $("addf").hidden = !has; $("loadbox").classList.toggle("slim", has); $("privn").hidden = has || DEMO; if (has && !handOpen) $("handbox").hidden = true;
   $("dropb").textContent = has ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
   VL.fileBox($("vfiles"), rows,
     async src => { rows = rows.filter(x => (x.src || "") !== src); await VL.store.set("list", { rows: rows.map(clean), at: Date.now(), cand }).catch(() => {}); status("st", "✓ ফাইলটি বাদ দেওয়া হয়েছে — মোট " + fmt(rows.length) + " জন", true); render(); },
@@ -602,6 +623,7 @@ const ago = t => { if (!t) return ""; const d = Math.floor((Date.now() - t) / 86
 function workers() {
   const w = [...new Set(Object.values(marks).map(m => m.w).filter(Boolean))].sort();
   ["fw","xwk"].forEach(id => { const v = $(id).value; $(id).innerHTML = '<option value="">সব কর্মী</option>' + w.map(x => '<option>' + esc(x) + '</option>').join(""); if (w.includes(v)) $(id).value = v; });
+  TW.forEach(x => { if (!w.includes(x.n)) w.push(x.n); });
   $("wlist").innerHTML = w.map(x => '<option value="' + esc(x) + '">').join("");
 }
 // ---- age ----
@@ -1276,7 +1298,7 @@ $("file").addEventListener("change", async e => {
 });
 
 // ---- share with workers ----
-const clean = r => { const o = {}; for (const k in r) if (k !== "__k" && r[k]) o[k] = r[k]; return o; };
+const clean = r => { const o = {}; for (const k in r) if (k.slice(0, 2) !== "__" && r[k]) o[k] = r[k]; return o; };
 $("xp").addEventListener("click", () => sendFile($("xa").value, $("xwk").value, pick("xw") === "l", "xst"));
 async function sendFile(xa, xw, full, out) {
   const part = rows.filter(r => (!xa || r.ar === xa) && (!xw || mk(r).w === xw)), keys = new Set(part.map(K)), mm = {};
@@ -1329,7 +1351,8 @@ $("pr").addEventListener("click", () => {
 });
 $("wipe").addEventListener("click", async () => {
   if (!confirm("এই মোবাইল থেকে ভোটার তালিকা আর সব চিহ্ন মুছে যাবে, আর ফেরত আনা যাবে না। মুছবেন?")) return;
-  await Promise.all([VL.store.del("list"), VL.store.del("sliplist"), VL.store.del("marks")]);
+  if (TM.boss()) { if (!confirm("আপনার কর্মীদের দলও বন্ধ হবে, আর অনলাইনের কপিও মুছে যাবে। ঠিক আছে?")) return; try { await TM.close(); } catch (e) { status("st", "ইন্টারনেট নেই, তাই দল বন্ধ করা গেল না। আবার চেষ্টা করুন।", false); return; } teamShow(); }
+  await Promise.all([VL.store.del("list"), VL.store.del("sliplist"), VL.store.del("marks"), VL.store.del("before-team")]);
   rows = []; marks = {}; cand = {}; render(); status("st", "✓ সব মুছে ফেলা হয়েছে", true);
 });
 
@@ -1634,7 +1657,10 @@ function walkOpen(sel, keys) {   // keys: only these houses, chosen in the list
   walkShow(); $("wbd").scrollTop = 0;
 }
 function walkClose() { wOpen = false; if (wDirty) { wDirty = false; saveMarks(); renderAll(); report(); } if (!$("lst").hidden) list(true); }
-$("wgo").addEventListener("click", () => { $("wm").value = "u"; walkOpen(""); });
+$("wgo").addEventListener("click", () => {
+  $("wm").value = "u"; const me = TM.on() && !TM.boss() ? TM.name() : "";   // a worker starts with the houses given to him or her
+  const my = me ? units().L.filter(x => uLeft(x) && x.m.some(r => mk(r).w === me)).map(x => x.key) : []; walkOpen("", my.length ? my : null);
+});
 $("wa").addEventListener("change", e => { if (e.target.value !== "*") walkOpen(e.target.value); });
 $("wm").addEventListener("change", () => walkOpen($("wa").value));
 // go straight to a house by its name; the others stay in line after it
@@ -1649,6 +1675,100 @@ $("wbo").addEventListener("click", e => {
   else walkMark(x.m[+b.closest(".wm").dataset.i], b.dataset.c);
   saveMarks(); walkShow();
 });
+
+// ================= কর্মীদের দল: one hisab on many phones (assets/team.js) =================
+var TON = false, TW = [], TWat = 0, twT = 0;   // var: the drawing code above may ask before this line has run
+const setList = (k, v) => VL.store.set(k, v);
+var TM = new VPTeam({
+  store: VL.store, marks: () => marks, rows: () => rows, key: K, clean: r => clean(r), cand: () => cand,
+  extra: () => ({ ph: phase(), nc: $("nc").value }),
+  setRows: x => { rows = x; G = null; },
+  setCand: (c, x) => { cand = c; if (x.ph != null) { try { localStorage.setItem("vp-hisab-ph", x.ph); } catch (e) {} const i = document.querySelector('input[name="ph"][value="' + x.ph + '"]'); if (i) i.checked = true; } if (x.nc) $("nc").value = x.nc; },
+  reset: (m, r) => { marks = m || {}; rows = r || []; G = null; },
+  save: () => setList("marks", marks), saveList: () => setList("list", { rows: rows.map(clean), at: Date.now(), cand }),
+  wipe: async () => { rows = []; marks = {}; cand = {}; await Promise.all(["list", "marks", "sliplist", "before-team"].map(k => VL.store.del(k))); while (OV.length) ovBack(); render(); },
+  progress: n => { const e = $("jpg"); if (e) e.textContent = "তালিকা আসছে… " + bn(n) + "%"; },
+  twice: () => { $("tbar").hidden = false; $("tbar").className = "tbar e"; $("tbi").textContent = "⚠️"; $("tbt").textContent = "ভোটার হিসাব আরেকটি ট্যাবে খোলা আছে"; $("tbs").textContent = "এখানে কাজ করবেন না — এই ট্যাবটি বন্ধ করুন, আগেরটিতে কাজ করুন।"; $("menubox").hidden = true; },
+  gone: why => { teamShow(); const e = $("joinbox"); e.hidden = false; e.innerHTML = '<div style="font-size:48px">🔒</div><h3>' + (why === "gone" ? "দলটি বন্ধ করা হয়েছে" : "আপনি এই দলে আর নেই") + '</h3><p>তালিকা ও চিহ্ন এই মোবাইল থেকে মুছে ফেলা হয়েছে। ভুল হলে প্রার্থীর কাছে নতুন লিংক চান।</p>'; },
+  state: teamBar, changed: teamChanged
+});
+function teamChanged(keys, rowsNew, hxNew) {
+  if (rowsNew || hxNew) G = null;
+  if (rowsNew) render(); else { workers(); renderAll(); report(); remind(); }
+  if (wOpen && !rowsNew && WL[wi] && WL[wi].m.some(r => keys[K(r)])) { const t = $("wbd").scrollTop; walkShow(); $("wbd").scrollTop = t; }
+  if (PR && keys[K(PR)] && !(document.activeElement && $("pfo").contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) { const t = $("fbd").scrollTop; profShow(); $("fbd").scrollTop = t; }
+  if (TM.boss()) teamWorkers();
+}
+const mins = ms => ms < 9e4 ? "এইমাত্র" : ms < 36e5 ? bn(Math.round(ms / 6e4)) + " মিনিট আগে" : ms < 864e5 ? bn(Math.round(ms / 36e5)) + " ঘণ্টা আগে" : bn(Math.round(ms / 864e5)) + " দিন আগে";
+function teamBar() {
+  const i = TM.info(), b = $("tbar"); b.hidden = !i; document.body.classList.toggle("worker", !!i && i.role !== "boss"); if (!i) return;
+  const off = i.err === "net", w = i.voters; b.className = "tbar" + (i.err === "x" ? " e" : off || w ? " w" : "");
+  $("tbi").textContent = off ? "📴" : w ? "⏳" : i.err ? "⚠️" : "☁️";
+  $("tbt").textContent = off ? (w ? bn(w) + " জনের চিহ্ন এই মোবাইলে জমা আছে" : "ইন্টারনেট নেই — কাজ চালিয়ে যান") : i.err ? "মেলানো যাচ্ছে না" : w ? bn(w) + " জনের চিহ্ন যাচ্ছে…" : "✓ সবার হিসাব মিলানো আছে";
+  $("tbs").textContent = (i.role !== "boss" ? i.name + " · " : "") + (off ? "ইন্টারনেট এলে নিজে থেকেই চলে যাবে।" : i.err ? "একটু পরে নিজে থেকে আবার চেষ্টা হবে।" : i.last ? "শেষ মিলেছে: " + mins(Date.now() - i.last) + " · এখনই মেলাতে চাপুন" : "মিলছে…");
+}
+setInterval(() => { if (TM.on() && !document.hidden) teamBar(); }, 30000);
+$("tbar").addEventListener("click", () => { if (TM.on()) { TM.sync(); if (TM.boss()) { TWat = 0; teamWorkers(); } } });
+const areaPick = () => { const a = TM.areas(); return a.length > 1 ? '<fieldset><legend>কোন এলাকার ভোটার দেখবেন? <small>(না বাছলে সব)</small></legend><div class="chips">' + a.map((x, i) => '<label><input type="checkbox" name="tsc" value="' + (i + 1) + '"><span>' + esc(x || "—") + '</span></label>').join("") + '</div></fieldset>' : ""; };
+function teamShow() {
+  const on = TM.on(), boss = TM.boss(); $("tgo").hidden = !(TON || on); if (rows.length) $("teambox").hidden = !(TON || on); teamBar();
+  if (!on) $("tbody").innerHTML = '<ol class="tsteps"><li>নিচের বোতাম চাপুন — দল তৈরি হবে।</li><li>কর্মীর নাম লিখে লিংকটি তাঁর হোয়াটসঅ্যাপে পাঠান।</li><li>কর্মী লিংক খুলে বাড়ি বাড়ি চিহ্ন দেবেন — আপনার হিসাবে <b>নিজে থেকেই</b> চলে আসবে।</li></ol><p class="hint">ইন্টারনেট না থাকলেও কর্মী কাজ করতে পারবেন, ইন্টারনেট এলে চিহ্ন নিজে থেকে যাবে।</p><button type="button" class="btn" id="tnew">দল চালু করুন</button><p class="tiny">🔒 তালিকা আর চিহ্ন আপনার মোবাইলেই তালাবদ্ধ (এনক্রিপ্ট) হয়ে অনলাইনে যায়। চাবি থাকে শুধু আপনার আর কর্মীর লিংকে — আমরা পড়তে পারি না।</p>';
+  else if (boss) { $("tbody").innerHTML = '<form id="tadd" class="hf" autocomplete="off"><label class="l">নতুন কর্মীর নাম<input type="text" id="tn" placeholder="যেমন: রফিক" maxlength="40" required></label>' + areaPick() + '<button type="submit" class="btn">＋ কর্মীর লিংক বানান</button></form><div class="twl" id="twl"><p class="hint">কর্মীদের তালিকা আসছে…</p></div>' +
+    '<details class="fold2" style="margin-top:14px"><summary>আমার মোবাইল হারালে / দল বন্ধ করতে</summary><p>নিচের <b>নিজের গোপন লিংক</b> নিজের হোয়াটসঅ্যাপে রেখে দিন। নতুন মোবাইলে এটি খুললে পুরো হিসাব ফিরে আসবে। এই লিংক <b>কাউকে দেবেন না</b>।</p><div class="btns"><button type="button" class="btn light" id="tself">নিজের গোপন লিংক রাখুন</button><button type="button" class="btn red" id="tclose">দল বন্ধ করুন</button></div></details>'; TWat = 0; teamWorkers(); }
+  else $("tbody").innerHTML = '<p><b>' + esc(TM.name()) + '</b>, আপনি এই দলের কর্মী। আপনার দেওয়া প্রতিটি চিহ্ন নিজে থেকেই প্রার্থীর হিসাবে চলে যায়, আর অন্য কর্মীদের চিহ্নও আপনার এখানে আসে।</p><p class="hint">তালিকা কাউকে দেবেন না। কাজ শেষ হলে বা মোবাইল বদলালে দল ছেড়ে দিন — এই মোবাইল থেকে তালিকা মুছে যাবে।</p><button type="button" class="btn red" id="tleave">দল ছেড়ে দিন</button>';
+}
+async function teamWorkers() {
+  if (!TM.boss() || !$("twl")) return;
+  if (Date.now() - TWat > 45000) { TWat = Date.now(); try { TW = await TM.workers(); workers(); } catch (e) { if (!TW.length) { TWat = 0; $("twl").innerHTML = '<p class="hint">ইন্টারনেট এলে কর্মীদের তালিকা দেখা যাবে।</p>'; return; } } }
+  if (!$("twl")) return;
+  const t0 = today0(), n = {}; rows.forEach(r => { const m = mk(r); if (!m.by || !(m.c || m.st)) return; const x = n[m.by] = n[m.by] || { a: 0, d: 0, g: 0, y: 0, r: 0 }; x.a++; if ((m.seen || 0) >= t0) x.d++; if (m.c && !m.st) x[m.c]++; });
+  const A = TM.areas();
+  $("twl").innerHTML = TW.length ? TW.map((w, i) => { const x = n[w.n] || { a: 0, d: 0, g: 0, y: 0, r: 0 }, on = w.devs && w.ago != null && w.ago < 5 * 6e4;
+    return '<div class="tw" data-i="' + i + '"><div class="t"><b>' + esc(w.n) + '</b><span class="n' + (on ? " on" : "") + '">' + (!w.devs ? "এখনো লিংক খোলেননি" : on ? "● এখন কাজ করছেন" : "শেষ দেখা " + mins(w.ago)) + '</span></div>' + (w.scope ? '<p class="n">📍 ' + esc(w.scope.split(",").map(z => A[z - 1]).filter(Boolean).join(", ")) + '</p>' : "") +
+      '<p>আজ <b>' + bn(x.d) + '</b> জন · মোট <b>' + bn(x.a) + '</b> জন &nbsp; 🟢 ' + bn(x.g) + ' 🟡 ' + bn(x.y) + ' 🔴 ' + bn(x.r) + '</p><div class="btns"><button type="button" class="btn ' + (w.devs ? "light" : "wa") + '" data-tw="s">' + (w.devs ? "আবার লিংক পাঠান" : "হোয়াটসঅ্যাপে লিংক পাঠান") + '</button><button type="button" class="btn light" data-tw="c">লিংক কপি</button><button type="button" class="btn light" data-tw="x">বাদ দিন</button></div></div>'; }).join("") : '<p class="hint">এখনো কোনো কর্মী নেই। ওপরে নাম লিখে প্রথম কর্মীর লিংক বানান।</p>';
+}
+const invite = w => "আসসালামু আলাইকুম " + w.n + ",\n" + (cand.n ? cand.n + "-এর " : "আমাদের ") + "ভোটার হিসাবের দলে আপনাকে যোগ করা হয়েছে। নিচের লিংকে চাপ দিন, তারপর “দলে যোগ দিন” চাপুন:\n\n" + TM.link(w) + "\n\nএই লিংক শুধু আপনার জন্য — অন্য কাউকে দেবেন না।";
+const copyT = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { prompt("লিংকটি কপি করুন:", t); return false; } };
+$("teambox").addEventListener("submit", async e => {
+  e.preventDefault(); if (e.target.id !== "tadd") return; const n = $("tn").value.replace(/\s+/g, " ").trim(); if (!n) return;
+  if (TW.some(w => w.n === n) || n === "প্রার্থী") { status("tst", "“" + n + "” নামে একজন আছেন। আলাদা করে লিখুন, যেমন: " + n + " (উত্তর পাড়া)", false); return; }
+  const sc = [...document.querySelectorAll('input[name="tsc"]:checked')].map(x => x.value).join(","), b = e.target.querySelector("[type=submit]"); b.disabled = true;
+  try { await TM.addWorker(n, sc); $("tn").value = ""; TWat = 0; await teamWorkers(); status("tst", "✓ " + n + "-এর লিংক তৈরি। এবার “হোয়াটসঅ্যাপে লিংক পাঠান” চাপুন।", true); } catch (x) { status("tst", x.code === "full" ? "এক দলে সর্বোচ্চ ৮০ জন কর্মী রাখা যায়।" : "ইন্টারনেট নেই। একটু পরে আবার চেষ্টা করুন।", false); }
+  b.disabled = false;
+});
+$("teambox").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "tnew") { b.disabled = true; b.textContent = "তৈরি হচ্ছে…"; status("tst", "তালিকা তালাবদ্ধ করে পাঠানো হচ্ছে — পাতাটি বন্ধ করবেন না।", true);
+    try { await TM.create(); status("tst", "✓ দল তৈরি হয়েছে। এবার প্রথম কর্মীর নাম লিখুন।", true); teamShow(); render(); } catch (x) { status("tst", x && x.code === "many" ? "আজ এই ইন্টারনেট থেকে অনেক দল খোলা হয়েছে। কাল আবার চেষ্টা করুন।" : "দল তৈরি হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", false); teamShow(); } return; }
+  if (b.id === "tself") { const t = "ভোটার হিসাব — আমার নিজের গোপন লিংক (কাউকে দেবেন না):\n" + TM.bossLink(); if (navigator.share) { try { await navigator.share({ text: t }); } catch (x) {} } else if (await copyT(TM.bossLink())) status("tst", "✓ কপি হয়েছে — নিজের কাছে রাখুন।", true); return; }
+  if (b.id === "tclose") { if (!confirm("দল বন্ধ করলে কর্মীদের মোবাইল থেকে তালিকা মুছে যাবে, আর অনলাইনের কপিও মুছে যাবে। আপনার নিজের হিসাব এই মোবাইলে থেকে যাবে। বন্ধ করবেন?")) return; try { await TM.close(); TW = []; teamShow(); status("tst", "✓ দল বন্ধ হয়েছে। আপনার হিসাব এই মোবাইলে আছে।", true); } catch (x) { status("tst", "ইন্টারনেট নেই। আবার চেষ্টা করুন।", false); } return; }
+  if (b.id === "tleave") { const i = TM.info(); if (!confirm((i.voters ? "সাবধান: " + bn(i.voters) + " জনের চিহ্ন এখনো যায়নি! " : "") + "দল ছাড়লে এই মোবাইল থেকে তালিকা ও চিহ্ন মুছে যাবে। ছাড়বেন?")) return; await TM.leave(); teamShow(); return; }
+  const c = b.closest(".tw"); if (!c || !b.dataset.tw) return; const w = TW[+c.dataset.i];
+  if (b.dataset.tw === "x") { if (!confirm("“" + w.n + "”-কে বাদ দেবেন? তাঁর মোবাইল পরের বার ইন্টারনেট পেলেই তালিকা মুছে যাবে। তাঁর দেওয়া চিহ্ন আপনার হিসাবে থেকে যাবে।")) return; try { await TM.remove(w); TWat = 0; await teamWorkers(); status("tst", "✓ " + w.n + " বাদ", true); } catch (x) { status("tst", "ইন্টারনেট নেই। আবার চেষ্টা করুন।", false); } return; }
+  if (w.devs && (b.dataset.tw === "s" || b.dataset.tw === "c")) { if (confirm(w.n + " কি নতুন মোবাইল নিয়েছেন? “OK” চাপলে তাঁর আগের মোবাইল বন্ধ হবে, নতুন মোবাইলে লিংক খুলবে।")) { try { await TM.free(w); TWat = 0; } catch (x) { status("tst", "ইন্টারনেট নেই। আবার চেষ্টা করুন।", false); return; } } }
+  if (b.dataset.tw === "s") window.open("https://wa.me/?text=" + encodeURIComponent(invite(w)), "_blank", "noopener");
+  else if (await copyT(invite(w))) status("tst", "✓ " + w.n + "-এর লিংক কপি হয়েছে", true);
+});
+async function teamInit() {
+  // the list can change in other places of this page and on the slip page: tell the team
+  const set0 = VL.store.set; VL.store.set = (k, v) => set0(k, v).then(x => { if (k === "list" && TM.on()) TM.touch(); return x; });
+  const inv = TM.read(location.hash); if (inv) history.replaceState(history.state, "", location.pathname + location.search);   // the key does not stay in the address bar
+  fetch("/api/team").then(r => r.json()).then(j => { TON = !!(j && j.ok); teamShow(); }).catch(() => {});
+  let on = false; try { on = await TM.start(); } catch (e) {}
+  if (on) { teamShow(); render(); }
+  if (inv) teamJoin(inv, on);
+}
+async function teamJoin(inv, on) {
+  const e = $("joinbox"); e.hidden = false; e.scrollIntoView(); e.innerHTML = '<p>লিংক দেখা হচ্ছে…</p>';
+  if (on && TM.peek().T.id === inv.id && (TM.boss() ? inv.role === "boss" : TM.peek().T.mid === inv.mid)) { e.hidden = true; return; }
+  if (on && TM.boss()) { e.innerHTML = '<div style="font-size:48px">✋</div><h3>এটি কর্মীর লিংক</h3><p>এই মোবাইলে আপনার নিজের দল চলছে। লিংকটি কর্মীর মোবাইলে খুলতে বলুন।</p><button type="button" class="btn" id="jx">ঠিক আছে</button>'; $("jx").onclick = () => e.hidden = true; return; }
+  try { inv = await TM.look(inv); } catch (x) {
+    e.innerHTML = '<div style="font-size:48px">' + (x.net ? "📴" : "🔒") + '</div><h3>' + (x.net ? "ইন্টারনেট নেই" : x.code === "used" ? "এই লিংক অন্য মোবাইলে ব্যবহার হয়েছে" : "লিংকটি আর চালু নেই") + '</h3><p>' + (x.net ? "ইন্টারনেট চালু করে আবার চেষ্টা করুন।" : "প্রার্থীর কাছে নতুন লিংক চান।") + '</p>' + (x.net ? '<button type="button" class="btn" id="jr">আবার চেষ্টা করুন</button>' : ""); if ($("jr")) $("jr").onclick = () => teamJoin(inv, on); return; }
+  e.innerHTML = '<div style="font-size:48px">👥</div><h3>' + (inv.role === "boss" ? "আপনার হিসাব ফিরিয়ে আনুন" : esc(inv.name) + ", দলে স্বাগতম!") + '</h3><p>' + (inv.role === "boss" ? "পুরো তালিকা ও চিহ্ন এই মোবাইলে চলে আসবে।" : "ভোটার তালিকা আপনার মোবাইলে আসবে। বাড়ি বাড়ি গিয়ে শুধু রঙে চাপ দিন — হিসাব নিজে থেকেই প্রার্থীর কাছে চলে যাবে।") + '</p>' + (rows.length ? '<p class="hint">⚠️ এই মোবাইলে আগে থেকেই একটি তালিকা আছে। যোগ দিলে তার জায়গায় দলের তালিকা আসবে' + (inv.role === "boss" ? "।" : "; একই ভোটারের চিহ্নগুলো দলের হিসাবে যোগ হবে।") + '</p>' : "") + '<button type="button" class="btn" id="jgo">' + (inv.role === "boss" ? "ফিরিয়ে আনুন" : "দলে যোগ দিন") + '</button><p class="hint" id="jpg"></p><p class="tiny">ভোটার তালিকা শুধু দলের কাজের জন্য — কাউকে দেবেন না বা প্রকাশ করবেন না।</p>';
+  $("jgo").onclick = async () => { const b = $("jgo"); b.disabled = true; $("jpg").textContent = "তালিকা আসছে…";
+    try { if (TM.on()) { await TM.sync(); if (TM.info().voters) throw { net: 1 }; await VL.store.del("team"); } await TM.join(inv); e.hidden = true; teamShow(); render(); status("st", "", true); $("menubox").scrollIntoView(); if (TM.name() && !TM.boss()) alert("✓ " + TM.name() + ", আপনি দলে যোগ দিয়েছেন।\n\n“বাড়ি বাড়ি যাওয়া শুরু করুন” চেপে কাজ শুরু করুন।"); }
+    catch (x) { b.disabled = false; $("jpg").textContent = "আনা গেল না — ইন্টারনেট দেখে আবার চাপুন।"; render(); } };
+}
 
 init();
 }
