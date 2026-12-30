@@ -15,13 +15,16 @@
   var vis = function (v) { return String(v).replace(/[\u0981-\u0983\u09BC-\u09CD\u09D7]/g, "").length; };
   /* p: { cls, elec, name, nameK, post, sym, sy, pb, np, qq, slogan, pp, sn, vno, L, R, esc, pr } — L and R are [label, value] lines */
   function html(ds, p) {
+    // the ward number is short: it stands beside the serial number
+    var wd = ds !== "vno" && p.R.filter(function (x) { return x[0] === "ওয়ার্ড"; })[0], R = wd ? p.R.filter(function (x) { return x !== wd; }) : p.R;
     var line = function (x) {
+      if (wd && x[0] === "ক্রমিক নং") return '<div class="xl nw wd"><span><b>' + x[0] + ":</b> " + p.esc(x[1]) + "</span><span" + p.pr(wd[0]) + "><b>" + wd[0] + ":</b> " + p.esc(wd[1]) + "</span></div>";
       var k = x[0], c = k === "ভোটার নং" ? " vn nw" : k === "নাম" ? " nm" : k === "ক্রমিক নং" || k === "ভোটের তারিখ" ? " nw" : vis(k) + vis(x[1]) < 11 ? " s" : "";
       return '<div class="xl' + c + '"' + p.pr(k) + "><b>" + k + ":</b> <span>" + p.esc(x[1]) + "</span></div>";
     };
     var box = function (l, c) { return '<div class="bx' + (c || "") + '">' + l.map(line).join("") + "</div>"; };
-    var two = function (c, skip) { var f = function (l) { return skip ? l.filter(function (x) { return skip.indexOf(x[0]) < 0; }) : l; }; return '<div class="bb' + (p.qq ? " hq" : "") + '">' + box(f(p.L), c) + box(f(p.R), c) + p.qq + "</div>"; };
-    var one = function (skip) { return '<div class="bb' + (p.qq ? " hq" : "") + '">' + box(p.L.concat(p.R)) + p.qq + "</div>"; };
+    var two = function (c, skip) { var f = function (l) { return skip ? l.filter(function (x) { return skip.indexOf(x[0]) < 0; }) : l; }; return '<div class="bb' + (p.qq ? " hq" : "") + '">' + box(f(p.L), c) + box(f(R), c) + p.qq + "</div>"; };
+    var one = function (skip) { return '<div class="bb' + (p.qq ? " hq" : "") + '">' + box(p.L.concat(R)) + p.qq + "</div>"; };
     var tp = '<small>' + p.elec + "</small><b>ভোটার স্লিপ</b>", mk = p.sym + " মার্কা", vote = p.sym + " মার্কায় ভোট দিন";
     var foot = '<span class="one">' + (p.slogan || vote) + "</span>", pp = '<div class="pp">' + p.pp + "</div>";
     var cd = function (pill) { return '<div class="xcd' + p.np + '">' + p.pb + '<div class="cn"><b>' + p.name + "</b><i>" + p.post + '</i><span class="pl">' + (pill || mk) + "</span></div>" + p.sy + "</div>"; };

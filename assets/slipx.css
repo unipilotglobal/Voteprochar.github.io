@@ -1,7 +1,7 @@
 /* ভোট প্রচার — twelve more voter slip designs. Black and white, normal size 3.5×2.1 in or large 3.75×2.6 in. Markup: assets/slipx.js */
 .slip.sd.sx{--sy:.7in;--ph:.5in;display:flex;flex-direction:column;border:1.5px solid #000;font-size:9pt;line-height:1.24}
 .slip.sd.sx.lg{--sy:.86in;--ph:.62in;font-size:10.6pt}
-.slip.sd.sx.tight{--sy:.56in;--ph:.42in}
+.slip.sd.sx.tight{--sy:.6in;--ph:.42in}
 .sx .bg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .sx .tp,.sx .xcd,.sx .fo,.sx .rb,.sx .pn{position:relative;flex:none;min-width:0}
 .sx .tp>:not(.bg),.sx .fo>:not(.bg),.sx .rb>:not(.bg),.sx .pn>:not(.bg){position:relative}
@@ -15,7 +15,7 @@
 .sx .cn i{display:block;font-style:normal;font-size:1em;line-height:1.25}
 .sx .pl{display:inline-block;background:#000;color:#fff;border-radius:1em;padding:.2em 14px .02em;font-weight:700;font-size:1.05em;line-height:1.25;margin-top:1px}
 .sx .sy .sym,.sx .sy .nsym{background:#fff}
-.sx.rs .sy .sym,.sx.rs .sy .nsym{border:1.5px solid #000;border-radius:50%;padding:calc(var(--sy)*.13);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 2.2px #000}
+.sx.rs .sy .sym,.sx.rs .sy .nsym{border:1.5px solid #000;border-radius:50%;padding:calc(var(--sy)*.17);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 2.2px #000}
 .sx .bb{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:3px 7px}
 .sx .bb.hq{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
 .sx .bx{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6px;grid-auto-flow:dense;align-content:space-evenly;padding:1px 6px;border:1px solid #000;border-radius:6px}
@@ -31,8 +31,8 @@
 .sx .bul .xl{padding-left:8px;position:relative}
 .sx .bul .xl::before{content:"";position:absolute;left:0;top:.5em;width:4px;height:4px;border-radius:50%;background:#000}
 /* ঢেউ */
-.sx-wave .tp{color:#fff;padding:2px 8px 11px}
-.sx-wave .xcd{margin-top:-5px}
+.sx-wave .tp{color:#fff;padding:2px 8px 14px}
+.sx-wave .xcd{margin-top:-7px}
 .sx-wave .fo{color:#fff;padding:7px 8px 1px}
 /* গম্বুজ */
 .sx-arch .tp{color:#fff;padding:2px 8px 13px}
@@ -140,3 +140,4 @@
 .g10>.h1{top:55.59mm}.g10>.h2{top:113.43mm}.g10>.h3{top:171.27mm}.g10>.h4{top:229.11mm}
 .g8>.h1{top:69.24mm}.g8>.h2{top:141.68mm}.g8>.h3{top:214.12mm}
 .g14>.h1{top:39.60mm}.g14>.h2{top:80.70mm}.g14>.h3{top:121.80mm}.g14>.h4{top:162.90mm}.g14>.h5{top:204.00mm}.g14>.h6{top:245.10mm}
+.sx .xl.wd{display:flex;justify-content:space-between;gap:8px}
