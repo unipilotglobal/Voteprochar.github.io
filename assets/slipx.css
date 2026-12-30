@@ -1,0 +1,142 @@
+/* ভোট প্রচার — twelve more voter slip designs. Black and white, normal size 3.5×2.1 in or large 3.75×2.6 in. Markup: assets/slipx.js */
+.slip.sd.sx{--sy:.7in;--ph:.5in;display:flex;flex-direction:column;border:1.5px solid #000;font-size:9pt;line-height:1.24}
+.slip.sd.sx.lg{--sy:.86in;--ph:.62in;font-size:10.6pt}
+.slip.sd.sx.tight{--sy:.56in;--ph:.42in}
+.sx .bg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.sx .tp,.sx .xcd,.sx .fo,.sx .rb,.sx .pn{position:relative;flex:none;min-width:0}
+.sx .tp>:not(.bg),.sx .fo>:not(.bg),.sx .rb>:not(.bg),.sx .pn>:not(.bg){position:relative}
+.sx .tp{text-align:center;padding:2px 8px}
+.sx .tp small{display:block;font-size:.84em;line-height:1.25}
+.sx .tp b{display:block;font-size:1.4em;line-height:1.2}
+.sx .xcd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:0 8px}
+.sx .xcd.np{grid-template-columns:minmax(0,1fr) auto}
+.sx .cn{text-align:center;min-width:0}
+.sx .cn b{display:block;font-size:1.55em;line-height:1.18}
+.sx .cn i{display:block;font-style:normal;font-size:1em;line-height:1.25}
+.sx .pl{display:inline-block;background:#000;color:#fff;border-radius:1em;padding:.2em 14px .02em;font-weight:700;font-size:1.05em;line-height:1.25;margin-top:1px}
+.sx .sy .sym,.sx .sy .nsym{background:#fff}
+.sx.rs .sy .sym,.sx.rs .sy .nsym{border:1.5px solid #000;border-radius:50%;padding:calc(var(--sy)*.13);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 2.2px #000}
+.sx .bb{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:3px 7px}
+.sx .bb.hq{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.sx .bx{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6px;grid-auto-flow:dense;align-content:space-evenly;padding:1px 6px;border:1px solid #000;border-radius:6px}
+.sx .xl{grid-column:1/-1;min-width:0;overflow-wrap:break-word;word-break:normal}
+.sx .xl.s{grid-column:auto;white-space:nowrap}
+.sx .xl.nw{white-space:nowrap}
+.sx .xl b{font-weight:700}
+.sx .xl.vn span,.sx .xl.nm span{font-weight:700}
+.sx .xl.vn{font-size:1.06em}
+.sx .fo{text-align:center;padding:2px 8px 1px;font-weight:700;font-size:1em;line-height:1.3}
+.slip.sd.sx .pp{flex:none;text-align:center;padding:1px 6px!important;border:0}
+.sx .qq{align-self:center}
+.sx .bul .xl{padding-left:8px;position:relative}
+.sx .bul .xl::before{content:"";position:absolute;left:0;top:.5em;width:4px;height:4px;border-radius:50%;background:#000}
+/* ঢেউ */
+.sx-wave .tp{color:#fff;padding:2px 8px 11px}
+.sx-wave .xcd{margin-top:-5px}
+.sx-wave .fo{color:#fff;padding:7px 8px 1px}
+/* গম্বুজ */
+.sx-arch .tp{color:#fff;padding:2px 8px 13px}
+.sx-arch .xcd{margin-top:-6px}.sx-arch .cn{padding-top:5px}
+.sx-arch .bx{border:0;border-top:1.5px solid #000;border-radius:0;padding:1px 3px}
+.sx-arch .bx+.bx{border-top:1.5px solid #000}
+.sx-arch .fo{border-top:1px solid #000}
+/* কোনাকুনি */
+.sx-slash .pn{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:0 8px 0 0}
+.sx-slash .pn .tx{color:#fff;padding:3px 26px 3px 9px;min-width:0}
+.sx-slash .pn .tx small{display:block;font-size:.82em;line-height:1.25}
+.sx-slash .pn .tx b{display:block;font-size:1.65em;line-height:1.2}
+.sx-slash .pn .tx i{display:block;font-style:normal}
+.sx-slash .mv{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 9px 0;font-weight:700}
+.sx-slash .mv b{font-size:1.35em;line-height:1.2}.sx-slash .mv span{border:1.2px solid #000;border-radius:3px;padding:.14em 6px 0;white-space:nowrap}
+.sx-slash .bx{border:0;border-left:3.5px solid #000;border-radius:0}
+.slip.sd.sx-slash.sx{--sy:.8in}.slip.sd.sx-slash.lg{--sy:.98in}.slip.sd.sx-slash.tight{--sy:.62in}
+/* সনদ */
+.slip.sd.sx-frame{padding:5px;border:2.5px solid #000}
+.sx-frame .in{flex:1 1 0;min-height:0;min-width:0;border:1px solid #000;display:flex;flex-direction:column;position:relative}
+.sx-frame .k{position:absolute;box-sizing:border-box;width:11px;height:11px;z-index:1;background:#fff;border:1.5px solid #000;border-radius:50%}
+.sx-frame .k1{left:1px;top:1px}.sx-frame .k2{right:1px;top:1px}.sx-frame .k3{left:1px;bottom:1px}.sx-frame .k4{right:1px;bottom:1px}
+.sx-frame .tp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 8px;padding:2px 14px 0}
+.sx-frame .tp small{grid-column:1/-1}.sx-frame .tp u{height:3px;border-top:1px solid #000;border-bottom:1px solid #000}
+.sx-frame .bx{border:0;border-radius:0;padding:0 3px}.sx-frame .bx+.bx{border-left:1px solid #000;padding-left:8px}
+.sx-frame .bb{border-top:1px solid #000;margin:2px 6px 0;padding:1px 0}
+.sx-frame .pl{background:none;color:#000;padding:0;font-size:1.15em}
+.sx-frame .fo{font-weight:400;border-top:1px solid #000;margin:0 6px}
+/* নকশি */
+.sx-nakshi .nk{flex:none;height:12px;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M12 1l7 5-7 5-7-5zM0 2.5L3.5 6 0 9.5zM24 2.5L20.5 6 24 9.5z' fill='%23fff'/%3E%3Cpath d='M12 4l2.8 2-2.8 2-2.8-2z'/%3E%3C/svg%3E") repeat-x center/24px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sx-nakshi .bx{border:0;padding:0 3px}.sx-nakshi .bb{border-top:1px dashed #000;margin:2px 7px 0;padding:1px 0}
+.sx-nakshi .tp{padding:1px 8px 0}.sx-nakshi .tp b{font-size:1.25em}.sx-nakshi .tp small{display:inline}
+.sx-nakshi .fo{font-size:.95em;padding:1px 8px}
+/* পাশের পট্টি */
+.slip.sd.sx-side{flex-direction:row}
+.sx-side .cl{flex:none;width:.98in;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:3px 4px;box-sizing:border-box;min-height:0}
+.lg.sx-side .cl{width:1.16in}
+.sx-side .cl .sy .sym,.sx-side .cl .sy .nsym{border-radius:8px;padding:4px;color:#000}
+.sx-side .cl b{font-size:1.22em;line-height:1.2}
+.sx-side .cl .pho{border:1.5px solid #fff!important}
+.sx-side .rt{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.sx-side .hd2{flex:none;padding:2px 7px 1px;border-bottom:1.5px solid #000}
+.sx-side .hd2 small{display:block;font-size:.82em}.sx-side .hd2 b{display:block;font-size:1.5em;line-height:1.18}
+.sx-side .bb{grid-template-columns:minmax(0,1fr);gap:0;padding:1px 3px}.sx-side .bb.hq{grid-template-columns:minmax(0,1fr) auto}
+.sx-side .bx{border:0;padding:0 4px}
+.slip.sd.sx-side.sx{--sy:.78in;--ph:.46in}.slip.sd.sx-side.lg{--sy:.94in;--ph:.56in}.slip.sd.sx-side.tight{--sy:.66in;--ph:.4in}
+/* বড় ভোটার নম্বর */
+.sx-vno .tb1{flex:none;display:flex;align-items:center;justify-content:space-between;background:#000;color:#fff;padding:.22em 8px .04em;font-weight:700}
+.sx-vno .tb1 b{font-size:1.25em}.sx-vno .tb1 span{font-size:1.15em}
+.sx-vno .dg{flex:none;display:flex;align-items:center;gap:6px;padding:4px 7px 2px}
+.sx-vno .dg b{flex:none}.sx-vno .dg p{flex:1;min-width:0;margin:0;display:flex;border:1.5px solid #000}
+.sx-vno .dg i{flex:1 1 0;min-width:0;font-style:normal;font-weight:700;text-align:center;font-size:1.5em;line-height:1.2;padding-top:.12em;border-left:1px solid #000}.sx-vno .dg i:first-child{border-left:0}
+.sx-vno .bx{border:0;padding:0 2px}
+.sx-vno .xcd{border-top:1.5px solid #000;padding:2px 8px;grid-template-columns:auto minmax(0,1fr) auto}.sx-vno .xcd.np{grid-template-columns:auto minmax(0,1fr)}
+.sx-vno .cn{text-align:left}.sx-vno .cn b{font-size:1.4em}
+.slip.sd.sx-vno.sx{--sy:.58in;--ph:.42in}.slip.sd.sx-vno.lg{--sy:.74in;--ph:.54in}.slip.sd.sx-vno.tight{--sy:.46in;--ph:.36in}
+/* ফিতা */
+.sx-ribbon .xcd{padding:3px 8px 0}
+.sx-ribbon .cn b{font-size:1.4em}.sx-ribbon .cn i:first-child{font-size:.84em}
+.sx-ribbon .rb{color:#fff;text-align:center;font-weight:700;margin:2px 5px 0;padding:.26em 22px .2em;font-size:1.36em;line-height:1.2}
+.sx-ribbon .bx{border:0;padding:0 3px}.sx-ribbon .bx+.bx{border-left:1px dashed #000;border-radius:0;padding-left:8px}
+/* বড় মার্কা */
+.sx-mark .rw{flex:1 1 0;min-height:0;display:flex}
+.sx-mark .mk1{flex:none;width:1.3in;box-sizing:border-box;border-right:1.5px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-height:0}
+.lg.sx-mark .mk1{width:1.5in}
+.sx-mark .mk1 .sy{flex:1;padding:3px}
+.sx-mark .mk1 .cp1{align-self:stretch;background:#000;color:#fff;font-weight:700;padding:.24em 3px .06em;line-height:1.2}
+.sx-mark .mk1 .cp1 b{display:block;font-size:1.3em}
+.sx-mark .rt{flex:1;min-width:0;display:flex;flex-direction:column}
+.sx-mark .hd3{flex:none;display:flex;align-items:center;gap:6px;padding:3px 7px 2px;border-bottom:1px solid #000}
+.sx-mark .hd3>div:first-child{flex:1;min-width:0}.sx-mark .hd3 b{display:block;font-size:1.42em;line-height:1.18}.sx-mark .hd3 i{font-style:normal;display:block}
+.sx-mark .bb{grid-template-columns:minmax(0,1fr);gap:0;padding:1px 3px}.sx-mark .bb.hq{grid-template-columns:minmax(0,1fr) auto}
+.sx-mark .bx{border:0;padding:0 4px}.sx-mark .pp{border-top:1px solid #000!important}
+.slip.sd.sx-mark.sx{--sy:1.16in;--ph:.42in}.slip.sd.sx-mark.lg{--sy:1.36in;--ph:.52in}.slip.sd.sx-mark.tight{--sy:1in;--ph:.36in}
+/* খাতা */
+.sx-list .tp{display:flex;align-items:baseline;justify-content:space-between;text-align:left;padding:2px 8px 1px;border-bottom:2.5px double #000}
+.sx-list .tp b{font-size:1.3em}.sx-list .tp small{font-size:.86em}
+.sx-list .bb{gap:12px;padding:1px 8px}.sx-list .bx{border:0;border-radius:0;padding:0}
+.sx-list .xl{border-bottom:1px dotted #000}
+.sx-list .xcd{margin:1px 6px 0;border:1.5px solid #000;border-radius:9px;padding:2px 8px;grid-template-columns:auto minmax(0,1fr) auto}.sx-list .xcd.np{grid-template-columns:auto minmax(0,1fr)}
+.sx-list .cn{text-align:left}.sx-list .cn b{font-size:1.4em}
+.slip.sd.sx-list.sx{--sy:.6in;--ph:.42in}.slip.sd.sx-list.lg{--sy:.76in;--ph:.54in}.slip.sd.sx-list.tight{--sy:.48in;--ph:.36in}
+/* কালো-সাদা */
+.sx-night .dk{flex:none;background:#000;color:#fff;padding:2px 0 4px}
+.sx-night .dk .tp{padding:0 8px 1px}.sx-night .dk .tp small{display:inline}.sx-night .dk .tp b{display:inline;font-size:1.1em}
+.sx-night .cn .pl{background:#fff;color:#000}
+.sx-night .xcd .sy .sym,.sx-night .xcd .sy .nsym{border-radius:8px;padding:4px;color:#000}
+.sx-night .pho{border-color:#fff!important}
+.sx-night .bx{border:0;border-radius:0;padding:0 3px}.sx-night .bx+.bx{border-left:1px solid #000;padding-left:8px}
+.sx-night .fo{border-top:1px solid #000}
+/* রশ্মি */
+.sx-sun .xcd{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:0 8px;overflow:hidden;border-bottom:1.5px solid #000}
+.sx-sun .xcd>:not(.bg){position:relative}
+.sx-sun .xcd .lf,.sx-sun .xcd .rg{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.sx-sun .xcd .lf b{font-size:1.32em;line-height:1.2}.sx-sun .xcd .lf span,.sx-sun .xcd .lf b,.sx-sun .xcd .rg b,.sx-sun .xcd .rg small{background:#fff;padding:0 4px}
+.sx-sun .xcd .rg small{font-size:.84em;line-height:1.25}
+.sx-sun .bx{border:0;padding:0 3px}.sx-sun .vt{flex:none;background:#000;color:#fff;text-align:center;font-weight:700;font-size:1.25em;line-height:1.2;padding:.24em 6px .06em}
+.slip.sd.sx-sun.sx{--sy:.82in;--ph:.42in}.slip.sd.sx-sun.lg{--sy:1in;--ph:.52in}.slip.sd.sx-sun.tight{--sy:.62in;--ph:.34in}
+/* ---------- the A4 page: room for cutting between the slips ---------- */
+.pg.gp{position:relative;width:max-content;margin:0 auto;column-gap:8mm;row-gap:4.5mm}
+.pg.gp.g8{row-gap:6.4mm}.pg.gp.g14{row-gap:3mm}
+.cut{position:absolute;display:block;pointer-events:none}
+.cut.v{left:50%;top:0;bottom:0;border-left:1px dashed #888}
+.cut.h{left:-4mm;right:-4mm;border-top:1px dashed #888}
+.g10>.h1{top:55.59mm}.g10>.h2{top:113.43mm}.g10>.h3{top:171.27mm}.g10>.h4{top:229.11mm}
+.g8>.h1{top:69.24mm}.g8>.h2{top:141.68mm}.g8>.h3{top:214.12mm}
+.g14>.h1{top:39.60mm}.g14>.h2{top:80.70mm}.g14>.h3{top:121.80mm}.g14>.h4{top:162.90mm}.g14>.h5{top:204.00mm}.g14>.h6{top:245.10mm}

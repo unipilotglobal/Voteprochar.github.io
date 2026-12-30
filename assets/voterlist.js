@@ -93,7 +93,7 @@
     "\u00EE": "চ্চ", "\u0130": "প্ত", "\u0185": "হৃ", "\u014F": "ল্ড", "\u0132": "প্প", "\u03BC": "ড়", "\u00C2": "য়", "\u00CC": "্ল",
     "\u007F": "ছ্", "\u008F": "ব্", "\u017D": "গু", "\u017E": "ন্তু", "\u0182": "রূ", "\u017C": "হ্য",
     "\u018C": "শ্রু", "\u0140": "ভ্র", "\u0131": "প্ল", "\u0103": "ড্র", "\u012E": "ন্ত্র", "\u016C": "স্প",
-    "\u0159": "শ্য", "\u0162": "স্ট্র", "\u25CC": "", "\u0000": ""
+    "\u0159": "শ্য", "\u0162": "স্ট্র", "\u00FF": "ট্ট", "\u25CC": "", "\u0000": ""
   };
   var GLYPH_RE = new RegExp("[" + Object.keys(GLYPH).map(function (c) { return "\\u" + ("000" + c.charCodeAt(0).toString(16)).slice(-4); }).join("") + "]", "g");
   var REAL_VISUAL = /(?:^|[\s:,.।()ঃ\u0985-\u0994\u09BE-\u09CC])[িেৈ]\s?[\u0995-\u09B9\u09DC-\u09DF]/g;
@@ -123,11 +123,44 @@
   var ODD = /[\u0980-\u09FF][^\s\u0980-\u09FF\d.,:;।()\/'"-]|[^\s\u0980-\u09FF\d.,:;।()\/'"-][\u0980-\u09FF]/;
   function normText(t, mode) {
     t = String(t || ""); if (looksBijoy(t)) t = bijoy(t); if (mode === "half" || looksVisual(t)) t = fixVisual(t, mode);
-    return lakshmi(joinSplit(t.normalize("NFC")));
+    return known(lakshmi(joinSplit(t.normalize("NFC"))));
   }
   // লক্ষ্মীপুর: many EC fonts have no Unicode for the joined letter ক্ষ্ম, so it comes out as "লÙীপুর", "লÚীপুর", "লক্ষীপুর"
   function lakshmi(t) {
     return String(t || "").replace(/ল[^\s\u0980-\u09FF0-9A-Za-z.,:;()\/'"-]{1,3}[\s\u25CC]*ী/g, "লক্ষ্মী").replace(/লক্ষী(?=\s?পুর)/g, "লক্ষ্মী");
+  }
+  // A symbol left inside a Bangla word is a joined letter the PDF's font did not name ("চÿগ্রাম"). Known ones are put back at once.
+  // For an unknown one, every joined letter is tried in all the words that hold it, and the one that gives real words wins.
+  var SYM = "[^\\s\\u0980-\\u09FF\\u200C\\u200D0-9A-Za-z.,:;।()\\/'\"“”‘’\\-–—_&+*#%\\[\\]]";
+  var INW = new RegExp("(?:[\\u0980-\\u09FF]" + SYM + "|" + SYM + "[\\u0980-\\u09FF])"), ONE = new RegExp(SYM, "g");
+  function known(t) {
+    t = String(t || ""); if (!INW.test(t)) return t;
+    return lakshmi(t.replace(/\S+/g, function (w) { return INW.test(w) ? w.replace(GLYPH_RE, function (c) { return /[\uE000-\uE002]/.test(GLYPH[c]) || !GLYPH[c] ? c : GLYPH[c]; }) : w; })).normalize("NFC");
+  }
+  var JOIN = "ক্ক ক্ট ক্ত ক্র ক্ল ক্ষ ক্স গ্ধ গ্ন গ্ম গ্র গ্ল ঙ্ক ঙ্খ ঙ্গ ঙ্ঘ চ্চ চ্ছ জ্জ জ্ঞ জ্ব ঞ্চ ঞ্ছ ঞ্জ ট্ট ট্র ড্ড ড্র ণ্ট ণ্ঠ ণ্ড ত্ত ত্থ ত্ন ত্ম ত্ব ত্র দ্দ দ্ধ দ্ব দ্ম দ্র ধ্ব ধ্র ন্ট ন্ঠ ন্ড ন্ত ন্ত্র ন্থ ন্দ ন্দ্র ন্ধ ন্ন ন্ব ন্ম ন্স প্ট প্ত প্ন প্প প্র প্ল ফ্র ব্জ ব্দ ব্ধ ব্ব ব্র ব্ল ভ্র ম্প ম্ব ম্ভ ম্ম ম্ল ল্ক ল্ট ল্ড ল্প ল্ল শ্চ শ্ন শ্ব শ্ম শ্র শ্ল ষ্ক ষ্ট ষ্ঠ ষ্ণ ষ্প ষ্ম স্ক স্ট স্ত স্ত্র স্থ স্ন স্প স্ফ স্ব স্ম হ্ন হ্ম হ্ব ক্ষ্ম গু রু রূ শু হু হৃ সু নু দু কু".split(" ");
+  var WORDS = ("চট্টগ্রাম ব্রাহ্মণবাড়িয়া কুমিল্লা কক্সবাজার লক্ষ্মীপুর কিশোরগঞ্জ নারায়ণগঞ্জ মুন্সীগঞ্জ মুন্সিগঞ্জ মানিকগঞ্জ গোপালগঞ্জ সুনামগঞ্জ হবিগঞ্জ সিরাজগঞ্জ চাঁপাইনবাবগঞ্জ নবাবগঞ্জ পঞ্চগড় বান্দরবান সাতক্ষীরা ঝালকাঠি পার্বত্য রাঙ্গামাটি টাঙ্গাইল চুয়াডাঙ্গা ভাঙ্গা আলমডাঙ্গা নেত্রকোনা ময়মনসিংহ কুষ্টিয়া রংপুর নরসিংদী ফরিদপুর " +
+    "রহমান আব্দুল আব্দুর আব্দুস আব্দুছ আবদুল্লাহ আব্দুল্লাহ উল্লাহ উল্যা মোহাম্মদ মুহাম্মদ মোহাম্মাদ আহম্মদ আহাম্মদ উদ্দিন উদ্দীন মোস্তফা মুস্তফা মোস্তাফিজুর আক্তার আকতার আখতার রাজ্জাক জব্বার ছত্তার সাত্তার খালেক মান্নান হান্নান গফ্ফার গাফফার কুদ্দুস কুদ্দুছ রশিদ রশীদ সিদ্দিক সিদ্দিকী ইব্রাহিম ইব্রাহীম ইস্রাফিল ইদ্রিস ইদ্রিছ ইসমাইল মোজাম্মেল মোয়াজ্জেম মোশাররফ মোফাজ্জল তোফাজ্জল সাজ্জাদ জিন্নাত জান্নাত জান্নাতুল ফেরদৌস শামসুন্নাহার শামসুন্নাহার নুরুন্নাহার নূরুন্নাহার নাহার মুন্নি মুন্না মুন্নী পান্না ঝর্ণা স্বপ্না স্বপন সুরুজ্জামান মনিরুজ্জামান আসাদুজ্জামান কামরুজ্জামান জামান মাষ্টার মাস্টার মিস্ত্রী মিস্ত্রি চন্দ্র চন্দ্ কৃষ্ণ লক্ষ্মী লক্ষী রঞ্জন বিশ্বাস চক্রবর্তী ভট্টাচার্য দত্ত ব্যাপারী ব্যাপারি শ্রমিক শ্রী গৃহিনী গৃহিণী ছাত্র ছাত্রী ব্যবসা প্রবাসী শিক্ষক শিক্ষিকা ডাক্তার মিস্ত্রী দক্ষিণ উত্তর পশ্চিম পূর্ব মধ্য প্রামানিক ফুল্লরা উম্মে কুলসুম হোসেন হোসাইন বক্স বকস সৈয়দ দপ্তরী ক্ষেত্র বিক্রম প্রদীপ পুষ্প পুষ্পা দুলাল নুরুল নূরুল নুর নুরজাহান রুহুল রুবেল রুমা রুমানা রুনা রুপা সুফিয়া সুমন সুলতান সুলতানা শুক্কুর শুকুর হুমায়ুন হুদা কুলছুম মুক্তা মুক্তার শান্তি শান্ত বাসন্তী জয়ন্তী অন্তর নন্দ আনন্দ গোবিন্দ বৃন্দা সন্ধ্যা সম্রাট জম্মু ইঞ্জিনিয়ার মঞ্জু মঞ্জুর মঞ্জুরুল রেঞ্জু কাঞ্চন পঞ্চানন বাচ্চু বাচ্চা সাচ্চু ইচ্ছা উচ্চ মোল্লা মোল্যা মাল্লা বেল্লাল হিল্লোল পল্লী কল্যাণ জিল্লুর ইন্তাজ মন্টু ঝন্টু পিন্টু মিন্টু সেন্টু রেন্টু লিটন ঠান্ডু পন্ডিত মন্ডল মণ্ডল আন্ডার খন্দকার ইন্দ্রজিত শুভ্র ব্রজেন্দ্র মহেন্দ্র নরেন্দ্র সুরেন্দ্র দ্বীন দ্বীপ বিদ্যা বিদ্যালয় প্রাথমিক সম্পদ চম্পা শম্ভু সম্ভু বিল্ডিং আলহাজ্ব হাজ্বী হজ্জ").split(" ");
+  function healRows(rows) {
+    var K = ["n", "f", "m", "o", "a", "ar", "c"], left = {}, own = {}, n = 0;
+    rows.forEach(function (r) { K.forEach(function (k) {
+      if (!r[k]) return; var t = known(r[k]); if (t !== r[k]) { r[k] = t; n++; }
+      if (INW.test(t)) t.split(/[\s,;:()।.]+/).forEach(function (w) { if (!INW.test(w)) return; (w.match(ONE) || []).forEach(function (c) { (left[c] = left[c] || {})[w] = 1; }); });
+      else if (/্|ু|ৃ/.test(t)) t.split(/[\s,;:()।.]+/).forEach(function (w) { if (w.length > 4) own[w] = (own[w] || 0) + 1; });
+    }); });
+    var syms = Object.keys(left), fix = {}; if (!syms.length) return { n: n, left: [] };
+    var dic = {}; WORDS.forEach(function (w) { dic[w.normalize("NFC")] = 3; }); Object.keys(own).forEach(function (w) { if (!dic[w] && own[w] > 1) dic[w] = 1; });
+    syms.forEach(function (c) {
+      var ws = Object.keys(left[c]).filter(function (w) { return (w.match(ONE) || []).every(function (x) { return x === c; }); }).slice(0, 400), best = null, second = 0;
+      JOIN.forEach(function (j) { var sc = 0; ws.forEach(function (w) { sc += dic[w.split(c).join(j).normalize("NFC")] || 0; }); if (!best || sc > best.s) { second = best ? best.s : 0; best = { j: j, s: sc }; } else if (sc > second) second = sc; });
+      if (best && best.s >= 3 && best.s >= second * 2) fix[c] = best.j;
+    });
+    if (Object.keys(fix).length) n += swap(rows, fix);
+    return { n: n, fixed: fix, left: syms.filter(function (c) { return !fix[c]; }).map(function (c) { return { c: c, w: Object.keys(left[c]).slice(0, 4) }; }) };
+  }
+  // put one or more letters in the place of a symbol, in the whole list
+  function swap(rows, fix) {
+    var n = 0; rows.forEach(function (r) { ["n", "f", "m", "o", "a", "ar", "c"].forEach(function (k) { if (!r[k] || !INW.test(r[k])) return; var t = r[k]; Object.keys(fix).forEach(function (c) { t = t.split(c).join(fix[c]); }); t = lakshmi(t.normalize("NFC")); if (t !== r[k]) { r[k] = t; n++; } }); });
+    return n;
   }
   // PDFs cut words into pieces: "আব্দু ল", "মো হা ম্মদ". A vowel sign, hasanta or nukta never starts a word,
   // so a space in front of one is a cut; stray zero-width marks and odd colons are tidied too.
@@ -149,6 +182,8 @@
   function headerInfo(h) {
     h = clean(normText(h)); var o = {};
     var ar = h.match(/ভোটার এলাকার নাম\s*[:ঃ]\s*(.+?)(?=\s+(?:ভোটার এলাকার নম্বর|এলাকার নম্বর|পুরুষ|মহিলা|নারী|হিজড়া|ইউনিয়ন|ওয়ার্ড|উপজেলা|জেলা|পোস্ট|ডাকঘর|উপজেলা|সিটি|পৌরসভা|ছবি)|$)/);
+    // "গশ্চি (১নং ওয়ার্ড)": what is inside the brackets belongs to the name
+    var br = ar && ar[1].split("(").length > ar[1].split(")").length && h.slice(ar.index).match(/ভোটার এলাকার নাম\s*[:ঃ]\s*([^()]*\([^()]{0,40}\))/); if (br) ar = br;
     if (ar) o.ar = ar[1].replace(/[,;]+$/, "").trim();
     var w = h.match(/ওয়ার্ড\s*(?:নং|নম্বর)?\s*(?:\([^)]*\))?\s*[:ঃ]?\s*([০-৯0-9]{1,2})(?![০-৯0-9])/); if (w) o.w = toBn(w[1]);
     if (/মহিলা|নারী/.test(h)) o.g = "নারী"; else if (/পুরুষ/.test(h)) o.g = "পুরুষ"; else if (/হিজড়া|তৃতীয়/.test(h)) o.g = "হিজড়া";
@@ -199,7 +234,7 @@
   var FOOT = /\s*(?:পৃষ্ঠা|পাতা|Page|মুদ্রণের তারিখ|প্রকাশের তারিখ|চূড়ান্ত ভোটার তালিকা|খসড়া ভোটার তালিকা|হালনাগাদ|ছবি ছাড়া|ছবিসহ|[০-৯0-9]{1,5}\s*[.।]\s*মাইগ্রে).*$/i;
   function tidy(r) {
     var ch = 0;
-    ["n", "f", "m", "o", "a", "d"].forEach(function (k) { if (r[k]) { var v = lakshmi(String(r[k]).replace(FOOT, "").trim()); if (v !== r[k]) { r[k] = v; ch = 1; } } });
+    ["n", "f", "m", "o", "a", "d"].forEach(function (k) { if (r[k]) { var v = known(lakshmi(String(r[k]).replace(FOOT, "").trim())); if (v !== r[k]) { r[k] = v; ch = 1; } } });
     if (r.d) { var dm = toBn(r.d).match(/[০-৯]{1,2}\s*[\/.-]\s*[০-৯]{1,2}\s*[\/.-]\s*[০-৯]{4}/); if (dm && dm[0].replace(/\s/g, "") !== r.d) { r.d = dm[0].replace(/\s/g, ""); ch = 1; } }
     return ch;
   }
@@ -498,6 +533,6 @@
 
   function key(r) { if (r.hid) return "h" + r.hid; var v = toEn(r.v || ""); return v ? "v" + v : "s" + (r.ar || "") + "|" + (r.g || "") + "|" + toEn(r.s || ""); }
 
-  window.VL = { repair: repair, lakshmi: lakshmi, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
+  window.VL = { repair: repair, heal: healRows, swap: swap, isOdd: function (t) { return INW.test(String(t || "")); }, lakshmi: lakshmi, fixVisual: fixVisual, looksVisual: looksVisual, normText: normText, store: store, key: key, FIELDS: FIELDS, GUESS: GUESS, bijoy: bijoy, looksBijoy: looksBijoy, parseText: parseText, pageText: pageText,
     headerInfo: headerInfo, readFiles: readFiles, warm: warm, merge: merge, files: files, fileBox: fileBox, readText: readText, tableRows: tableRows, check: check, tidy: tidy, toBn: toBn, toEn: toEn };
 })();
