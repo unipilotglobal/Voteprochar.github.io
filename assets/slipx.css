@@ -15,7 +15,9 @@
 .sx .cn i{display:block;font-style:normal;font-size:1em;line-height:1.25}
 .sx .pl{display:inline-block;background:#000;color:#fff;border-radius:1em;padding:.2em 14px .02em;font-weight:700;font-size:1.05em;line-height:1.25;margin-top:1px}
 .sx .sy .sym,.sx .sy .nsym{background:#fff}
-.sx.rs .sy .sym,.sx.rs .sy .nsym{border:1.5px solid #000;border-radius:50%;padding:calc(var(--sy)*.17);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 2.2px #000}
+/* the ring is on the frame: a round picture would lose its corners (hooves, comb) */
+.sx.rs .sy{width:var(--sy);height:var(--sy);box-sizing:border-box;justify-self:center;background:#fff;border:1.5px solid #000;border-radius:50%;box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 2.2px #000}
+.slip.sd.sx.rs .sy .sym,.slip.sd.sx.rs .sy .nsym{width:calc(var(--sy)*.645)!important;height:calc(var(--sy)*.645)!important;background:none;border:0}
 .sx .bb{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:3px 7px}
 .sx .bb.hq{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
 .sx .bx{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 6px;grid-auto-flow:dense;align-content:space-evenly;padding:1px 6px;border:1px solid #000;border-radius:6px}
