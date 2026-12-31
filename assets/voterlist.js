@@ -381,7 +381,7 @@
   }
 
   /* ---------- files ---------- */
-  function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
+  function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; if (/tesseract/.test(src)) { s.crossOrigin = "anonymous"; s.integrity = "sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F"; } s.onload = ok; s.onerror = no; document.head.append(s); }); }
   var ocrW = null;
   function prep(src) {
     return new Promise(function (res) {
@@ -394,7 +394,7 @@
   }
   async function ocr(list, say) {
     say("ছবি থেকে লেখা পড়ার ব্যবস্থা লোড হচ্ছে… (প্রথমবার কিছুটা সময় লাগে)");
-    if (!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+    if (!window.Tesseract) await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js?i=1");
     var cur = 0;
     if (!ocrW) ocrW = await Tesseract.createWorker("ben+eng", 1, { logger: function (m) { if (m.status === "recognizing text") say("ছবি পড়া হচ্ছে… " + toBn(Math.round(m.progress * 100)) + "%" + (list.length > 1 ? " (পাতা " + toBn(cur + 1) + "/" + toBn(list.length) + ")" : "")); } });
     var rows = [], text = "";
@@ -410,8 +410,8 @@
   var libP = null;
   function pdfLib() {
     if (window.pdfjsLib) return Promise.resolve();
-    return libP = libP || loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function () {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    return libP = libP || loadScript("assets/lib/pdf.min.js").then(function () {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/lib/pdf.worker.min.js";
     }).catch(function (e) { libP = null; throw e; });
   }
   function warm() { pdfLib().then(function () { fetch(pdfjsLib.GlobalWorkerOptions.workerSrc).catch(function () {}); }).catch(function () {}); }
@@ -434,7 +434,7 @@
       rows = rows.concat(parseText(pt.head + "\n" + pt.body, meta));
       all += "\n" + pt.head + "\n" + pt.body;
     }
-    if (rows.length) return { rows: rows, text: all, bijoy: bij };
+    if (rows.length) { try { pdf.destroy(); } catch (e) {} return { rows: rows, text: all, bijoy: bij }; }   // gives the memory back before the next file
     // scanned PDF: read the pages as pictures
     var cans = [];
     for (var q = 1; q <= Math.min(pdf.numPages, 30); q++) {
@@ -454,7 +454,7 @@
       var file = files[i], ext = (file.name.split(".").pop() || "").toLowerCase();
       say("ফাইল পড়া হচ্ছে… " + (files.length > 1 ? toBn(i + 1) + "/" + toBn(files.length) : ""));
       if (ext === "xlsx" || ext === "xls") {
-        if (!window.XLSX) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+        if (!window.XLSX) await loadScript("assets/lib/xlsx.full.min.js");
         var wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
         var a = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
         var hi = Math.max(0, a.findIndex(function (r) { return r.some(function (c) { return FIELDS.some(function (f) { return GUESS[f[0]].test(String(c).trim()); }); }); }));

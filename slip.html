@@ -645,7 +645,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/site.js?v=27"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
-<script src="assets/voterlist.js?v=12"></script>
+<script src="assets/voterlist.js?v=13"></script>
 <script src="assets/slipx.js?v=3"></script>
 <script src="assets/cutout.js?v=1"></script>
 <script src="assets/findname.js?v=1"></script>
@@ -1438,7 +1438,7 @@ $("oneprint").addEventListener("click", () => {
 $("oneshare").addEventListener("click", async () => {
   const st = $("onest"); st.className = "stat ok"; st.textContent = "ছবি তৈরি হচ্ছে…";
   try {
-    if (!window.html2canvas) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
+    if (!window.html2canvas) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "assets/lib/html2canvas.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
     const el = $("pv").querySelector(".slip");
     // html2canvas cannot draw SVG pictures or CSS filters: turn every picture into a grey PNG first
     const imgs = [...el.querySelectorAll("img")], png = await Promise.all(imgs.map(im => new Promise(ok => {

@@ -188,6 +188,12 @@
 .tw{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;background:#fff}.tw .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.tw .t b{font-size:19px}.tw p{margin:0;font-size:16px}.tw .n{font-size:15px;color:var(--mut)}
 .tw .n.on{color:#0a7a3e;font-weight:700}.twl{display:grid;gap:10px;margin-top:12px}.tw .btns{display:flex;gap:8px;flex-wrap:wrap}.tw .btn{min-height:46px;font-size:16px;padding:8px 14px}
 .joinc{text-align:center;display:grid;gap:12px;justify-items:center}.joinc h3{margin:0}.joinc .btn{width:100%;max-width:420px}
+#wait{position:fixed;left:16px;right:16px;bottom:96px;z-index:90;background:#141a18;color:#fff;border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;font-size:17px;box-shadow:0 8px 30px #0006}#wait[hidden]{display:none}#wait span{width:24px;height:24px;flex:none;border:3px solid #fff5;border-top-color:#fff;border-radius:50%;animation:wsp 1s linear infinite}@keyframes wsp{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){#wait span{animation:none}}
+.ub h3{margin:0}.ubt{font-size:17px;margin:6px 0 12px}.ubg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ubg.l{grid-template-columns:1fr 1fr}
+.ubg button{font:inherit;color:#111;background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 8px 8px;display:grid;gap:3px;text-align:left;cursor:pointer;min-height:96px;align-content:start}
+.ubg button[aria-pressed=true]{border-color:#006a4e;background:#eef7f1;box-shadow:0 0 0 1px #006a4e}.ubg b{font-size:17px;line-height:1.2}.ubg strong{font-size:22px;line-height:1.1}.ubg small{font-size:14.5px;color:#444;line-height:1.25}.ubg .low strong{color:#b3202c}
+.ubg .bar2{display:flex;height:7px;border-radius:4px;overflow:hidden;background:#dfe6e2;margin:3px 0 1px}.ubg .bar2 i{display:block;height:100%}.ubd{scroll-margin-bottom:100px;margin-top:12px;border-radius:14px;background:#eef7f1;padding:12px 14px;font-size:17px;display:grid;gap:8px}.ubd p{margin:0}.ubd .btns{display:flex;flex-wrap:wrap;gap:8px}.ubd .btn{flex:1 1 140px}.ubw{margin-top:12px;border-radius:14px;background:#fff3c4;color:#2a2200;padding:12px 14px;font-size:16.5px}
+.wtag{display:inline-block;background:#fff;color:#006a4e;border-radius:999px;padding:1px 10px;font-weight:700;font-size:15px;margin-left:6px}.tsum{font-size:17px;margin:0 0 4px}.tw.idle{border-color:#e0a800;background:#fffaf0}
 .tplan{border-radius:14px;padding:12px 14px;background:#eef7f1;margin-bottom:12px;font-size:17px;display:grid;gap:4px}.tplan.w{background:#fff3c4}.tplan small{color:var(--mut);font-size:15px}
 .tbuy{border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;display:grid;gap:12px;font-size:17px}.tbuy h4{margin:0;font-size:20px}.tpk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpk button{font:inherit;border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px 4px;display:grid;gap:2px;text-align:center;cursor:pointer;color:inherit;min-height:84px}.tpk button b{font-size:21px}.tpk button small{font-size:15px;color:var(--mut)}.tpk button[aria-pressed=true]{border-color:#006a4e;background:#eef7f1}
@@ -321,6 +327,7 @@
     </div>
 
     <button type="button" class="tbar" id="tbar" hidden><span id="tbi">☁️</span><span><b id="tbt"></b><small id="tbs"></small></span></button>
+    <div class="box ub" id="ubox" hidden></div>
     <div class="box" id="menubox" hidden>
       <button type="button" class="wgo" id="wgo"><span>🚶</span><i style="font-style:normal"><b>বাড়ি বাড়ি যাওয়া শুরু করুন</b><small id="wgot">একটা একটা করে বাড়ি আসবে, শুধু রঙে চাপ দিন</small></i></button>
       <button type="button" class="wgo l2" id="lgo"><span>📋</span><i style="font-style:normal"><b>ভোটার তালিকা দেখুন</b><small>বাড়ির নাম, পাড়া, রং, বয়স দিয়ে বাছুন</small></i></button>
@@ -493,6 +500,7 @@
   </div>
 </main>
 <div id="vp-end"></div>
+<div id="wait" hidden role="status"><span></span><b>বাড়ি ধরে সাজানো হচ্ছে… একটু দাঁড়ান</b></div>
 <div id="lst" class="ov" hidden role="dialog" aria-modal="true" aria-label="ভোটার তালিকা">
   <div class="wh"><div><button type="button" id="lx">← ফিরুন</button><span class="ttl">ভোটার তালিকা</span></div>
     <div><input type="search" id="q" placeholder="নাম, পিতার নাম, বাড়ি বা ক্রমিক" autocomplete="off" aria-label="ভোটার খুঁজুন"></div>
@@ -545,7 +553,7 @@
 </div>
 <div id="sheet"></div>
 <script src="assets/site.js?v=27"></script>
-<script src="assets/voterlist.js?v=12"></script>
+<script src="assets/voterlist.js?v=13"></script>
 <script src="assets/voterrel.js?v=9"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/fflate.js?v=1"></script>
@@ -571,6 +579,19 @@ const mk = r => marks[K(r)] || {};
 const isAway = m => !!m.st;
 
 function status(id, t, good) { $(id).textContent = t; $(id).className = "stat " + (good ? "ok" : "bad"); }
+// ---- wards: a union list is seen ward by ward; a list without ward numbers is seen area by area ----
+let WS = "", GRP = null, WRc = null, WRk = "";
+const wardOf = r => { if (r.__w === undefined) { const a = String(r.ar || "").normalize("NFC"), m = a.match(/([০-৯0-9]{1,2})\s*(?:নং|নম্বর)?\s*ও\u09AF\u09BCার্ড/) || a.match(/ও\u09AF\u09BCার্ড\s*(?:নং|নম্বর)?\s*[-:]?\s*([০-৯0-9]{1,2})/), n = parseInt(VL.toEn(r.w || (m ? m[1] : "")), 10); r.__w = n > 0 ? String(n) : ""; } return r.__w; };
+function groups() {   // { by: "w" | "a", keys } or null when there is only one
+  if (GRP && GRP.rows === rows && GRP.n === rows.length) return GRP.keys.length > 1 ? GRP : null;
+  const w = new Set(), a = new Set(); rows.forEach(r => { w.add(wardOf(r)); a.add(r.ar || ""); });
+  const real = [...w].filter(Boolean), by = real.length > 1 ? "w" : "a";
+  GRP = { rows, n: rows.length, by, keys: by === "w" ? real.sort((x, y) => x - y).concat(w.has("") ? [""] : []) : [...a] };
+  return GRP.keys.length > 1 ? GRP : null;
+}
+const gkey = r => GRP && GRP.by === "w" ? wardOf(r) : r.ar || "", glabel = k => GRP && GRP.by === "w" ? (k ? "ওয়ার্ড " + bn(k) : "ওয়ার্ড লেখা নেই") : k || "এলাকা লেখা নেই";
+const inW = r => WS === "" || "=" + gkey(r) === WS, hW = h => WS === "" || inW(rows[h.list[0]]), uW = x => WS === "" || inW(x.m[0]), wname = () => WS === "" ? "" : glabel(WS.slice(1));   // WS: "" = everything, otherwise "=" and the group
+function WR() { if (WS === "") return rows; const k = WS + rows.length; if (WRk !== k || WRc.from !== rows) { WRc = rows.filter(inW); WRc.from = rows; WRk = k; } return WRc; }
 let saveT;
 function saveMarks() { TM.touch(); clearTimeout(saveT); saveT = setTimeout(() => VL.store.set("marks", marks).catch(() => status("st", "চিহ্ন সেভ করা গেল না — ব্রাউজারের জায়গা দেখুন।", false)), 250); }
 
@@ -616,13 +637,49 @@ function render() {
   $("wt").textContent = "মোট " + fmt(rows.length) + " জন";
   const opts = '<option value="">সব এলাকা</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join("");
   ["fa","xa","ffa","da","pga","isa"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
-  remind(); workers(); summary(); areaTable(); segments(); strategy(); report(); fams(); pages(); rels(); issues(); if (!$("lst").hidden) list(); day();
+  if (WS !== "" && !(groups() && GRP.keys.includes(WS.slice(1)))) WS = "";
+  board(); workers(); fshown = 6; sections(); if (!$("lst").hidden) list(); videoIdea(); idle(remind);
 }
+const idle = f => setTimeout(f, 60);
+// A closed section is not drawn; it is drawn when it is opened. With 20,000 voters this is what keeps the page quick.
+const LZ = { areabox: () => areaTable(), segbox: () => segments(), stratbox: () => strategy(), repbox: () => report(), fambox: () => fams(true), pagebox: () => pages(true), relbox: () => rels(true), issbox: () => issues(), daybox: () => day() }, STALE = new Set();
+let sumT = 0;
+function sections() {
+  clearTimeout(sumT); sumT = setTimeout(() => { summary(); if (!(G && Gat === rows.length)) graphSoon(() => { summary(); if (WS === "") issues(); }); }, 30);
+  Object.keys(LZ).forEach(id => { if ($(id).classList.contains("closed")) STALE.add(id); else { STALE.delete(id); LZ[id](); } });
+}
+new MutationObserver(l => l.forEach(m => { const id = m.target.id; if (STALE.has(id) && rows.length && !m.target.classList.contains("closed")) { STALE.delete(id); whenReady(LZ[id]); } })).observe(document.querySelector("main"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+
+// ---- the union at a glance: one tile per ward; a tap makes everything below about that ward ----
+function board() {
+  const e = $("ubox"), g = groups(); e.hidden = !g; if (!g) return;
+  const t0 = today0(), S = {}, N = () => ({ n: 0, real: 0, g: 0, y: 0, r: 0, u: 0, td: 0, vt: 0, gv: 0, m: 0, f: 0, w: {} }), T = N(); g.keys.forEach(k => S[k] = N());
+  rows.forEach(r => { const o = S[gkey(r)], m = mk(r), a = isAway(m), td = m.seen >= t0 && m.c && !a; [o, T].forEach(o => { o.n++; if (r.g === "নারী") o.f++; else if (r.g === "পুরুষ") o.m++; if (a) return; o.real++; if (m.c === "g") o.g++; else if (m.c === "y") o.y++; else if (m.c === "r") o.r++; else o.u++; if (td) { o.td++; const w = m.by || m.w; if (w) o.w[w] = (o.w[w] || 0) + 1; } if (m.vt) { o.vt++; if (m.c === "g") o.gv++; } }); });
+  const pc = o => o.real ? Math.round((o.real - o.u) * 100 / o.real) : 0, left = daysTo(PH[phase()].vote), vd = left === 0 || T.vt > T.real * 0.01, avg = pc(T), ks = g.keys.filter(k => S[k].real), low = ks.slice().sort((a, b) => pc(S[a]) - pc(S[b]))[0], slow = k => !vd && avg >= 5 && pc(S[k]) < avg * 0.6;
+  const vp = o => o.real ? Math.round(o.vt * 100 / o.real) : 0, miss = [], half = [];
+  if (g.by === "w" && !(TM.on() && !TM.boss()) && g.keys.filter(Boolean).length > 3) { for (let i = 1; i <= 9; i++) if (!S[i]) miss.push(bn(i)); g.keys.forEach(k => { const o = S[k]; if (k && o.n > 50 && (!o.m || !o.f)) half.push(glabel(k) + " (শুধু " + (o.m ? "পুরুষ" : "নারী") + ")"); }); }
+  const o = WS === "" ? T : S[WS.slice(1)], ws = Object.entries(o.w).sort((a, b) => b[1] - a[1]), nm = wname();
+  e.innerHTML = '<h3>' + (g.by === "w" ? "🗺️ ওয়ার্ড ধরে অবস্থা" : "🗺️ এলাকা ধরে অবস্থা") + '</h3><p class="ubt"><b>' + fmt(T.n) + ' ভোটার</b> · ' + (vd ? 'ভোট দিয়েছেন <b>' + bn(vp(T)) + '%</b>' : 'কথা হয়েছে <b>' + bn(avg) + '%</b> · আজ <b>' + fmt(T.td) + ' জন</b>' + (left > 0 ? ' · ভোটের ' + bn(left) + ' দিন বাকি' : '')) + '</p>' +
+    '<div class="ubg' + (g.by === "w" ? "" : " l") + '" role="group" aria-label="ওয়ার্ড বা এলাকা বাছুন">' + g.keys.map(k => { const o = S[k]; return '<button type="button" data-ws="=' + esc(k) + '" class="' + (slow(k) ? "low" : "") + '" aria-pressed="' + (WS === "=" + k) + '"><b>' + esc(glabel(k)) + '</b><strong>' + bn(vd ? vp(o) : pc(o)) + '%</strong>' + bar(o) + '<small>' + (vd ? "🟢 বাকি " + fmt(o.g - o.gv) : o.u ? "বাকি " + fmt(o.u) : "✓ সব শেষ") + '</small>' + (vd ? "" : '<small>আজ ' + fmt(o.td) + '</small>') + '</button>'; }).join("") + '</div>' +
+    (WS === "" ? '<p class="hint" style="margin:10px 0 0">একটি ঘরে চাপুন, নিচের সব হিসাব শুধু সেটির হয়ে যাবে।' + (!vd && low != null && ks.length > 2 && slow(low) ? ' <b>সবচেয়ে পিছিয়ে: ' + esc(glabel(low)) + ' (' + bn(pc(S[low])) + '%)</b>' : '') + '</p>'
+      : '<div class="ubd"><p><b>' + esc(nm) + '</b> · ' + fmt(o.real) + ' আসল ভোটার<br>🟢 ' + fmt(o.g) + ' · 🟡 ' + fmt(o.y) + ' · 🔴 ' + fmt(o.r) + ' · বাকি ' + fmt(o.u) + '</p>' +
+        (vd ? '<p>ভোট দিয়েছেন <b>' + fmt(o.vt) + '</b> জন। সবুজদের <b>' + fmt(o.g - o.gv) + ' জন</b> এখনো আসেননি।</p>' : o.u && left > 0 ? '<p>সময়মতো শেষ করতে রোজ <b>' + fmt(Math.ceil(o.u / left)) + ' জনের</b> সাথে কথা বলা দরকার। আজ হয়েছে ' + fmt(o.td) + ' জন।</p>' : '') +
+        (ws.length ? '<p>আজ কাজ করেছেন: ' + ws.slice(0, 6).map(x => esc(x[0]) + " (" + fmt(x[1]) + ")").join(", ") + '</p>' : vd || !TM.boss() ? '' : '<p>আজ এখানে কোনো কর্মীর চিহ্ন আসেনি।</p>') +
+        '<div class="btns">' + (vd ? '<button type="button" class="btn" data-ub="late">📞 কারা আসেননি</button>' : '<button type="button" class="btn" data-ub="walk">🚶 এখানে যাই</button>') + '<button type="button" class="btn light" data-ub="list">📋 তালিকা</button>' + (TM.boss() ? '<button type="button" class="btn light" data-ub="team">👥 কর্মী দিন</button>' : '') + '<button type="button" class="btn light" data-ws="">✕ সব দেখুন</button></div><p class="hint" style="margin:0">নিচের সব হিসাব এখন শুধু ' + esc(nm) + '-এর।</p></div>') +
+    (miss.length || half.length ? '<div class="ubw">⚠️ <b>তালিকা কম আছে।</b> ' + [miss.length && "ওয়ার্ড " + miss.join(", ") + "-এর তালিকা দেওয়া হয়নি", half.length && half.join(", ")].filter(Boolean).join(" · ") + '। পুরো ইউনিয়নের হিসাব পেতে বাকি ফাইল যোগ করুন। যে ওয়ার্ডে আপনার কাজ নেই, সেটি বাদ থাকলে সমস্যা নেই।</div>' : '');
+}
+function setWard(k) { WS = k; board(); fshown = 6; sections(); idle(remind); ["fa","ffa","da","pga","isa"].forEach(id => $(id).value = ""); $("fp").value = ""; FH = ""; if (!$("lst").hidden) list(); }
+$("ubox").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.ws != null) { const k = b.dataset.ws; setWard(k === WS ? "" : k); const x = $("ubox").querySelector('[aria-pressed=true]'); if (x) x.focus({ preventScroll: true }); const d = $("ubox").querySelector(".ubd"); if (d) d.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+  if (b.dataset.ub === "walk") $("wgo").click(); else if (b.dataset.ub === "list") { resetF(); listOpen(); } else if (b.dataset.ub === "late") { resetF(); $("fl").value = "gnv"; listOpen(); }
+  else { goBox("teambox"); const c = [...document.querySelectorAll('input[name="tsc"]')].find(x => "=" + x.dataset.g === WS); if (c) c.checked = true; if ($("tn") && !$("tadd").hidden) setTimeout(() => $("tn").focus({ preventScroll: true }), 500); }
+});
 
 // ---- phase (vote date) ----
 const phase = () => { try { const v = +localStorage.getItem("vp-hisab-ph"); return v >= 0 && v < PH.length ? v : 0; } catch (e) { return 0; } };
 $("phs").innerHTML = PH.map((p, i) => '<label><input type="radio" name="ph" value="' + i + '"' + (i === phase() ? " checked" : "") + '><span>' + p.n + ' — ' + bdate(p.vote) + '</span></label>').join("");
-document.querySelectorAll('input[name="ph"]').forEach(x => x.addEventListener("change", () => { try { localStorage.setItem("vp-hisab-ph", x.value); } catch (e) {} summary(); segments(); }));
+document.querySelectorAll('input[name="ph"]').forEach(x => x.addEventListener("change", () => { try { localStorage.setItem("vp-hisab-ph", x.value); } catch (e) {} sections(); board(); }));
 const ago = t => { if (!t) return ""; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "আজ" : d === 1 ? "গতকাল" : bn(d) + " দিন আগে"; };
 // ---- workers ----
 function workers() {
@@ -651,7 +708,7 @@ function count(list) {
   return o;
 }
 function summary() {
-  const o = count(rows), c = Math.max(2, parseInt(VL.toEn($("nc").value), 10) || 2), t = +pick("to");
+  const o = count(WR()), c = Math.max(2, parseInt(VL.toEn($("nc").value), 10) || 2), t = +pick("to");
   const cast = Math.round(o.real * t / 100), half = Math.floor(cast / 2) + 1, eq = Math.ceil(cast / c);
   const kp = (cls, label, val, sub) => '<div class="kpi ' + cls + '"><span>' + label + '</span><strong>' + val + '</strong>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
   $("kpis").innerHTML =
@@ -661,7 +718,7 @@ function summary() {
     kp("g", "🟢 সবুজ", fmt(o.g), "") + kp("y", "🟡 হলুদ", fmt(o.y), "") + kp("r", "🔴 লাল", fmt(o.r), "") +
     (o.vt ? kp("", "ভোট দিয়েছেন", fmt(o.vt), o.g ? "সবুজের " + fmt(o.gv) + "/" + fmt(o.g) + " জন" : "") : "");
   const need = Math.max(0, half - o.g), pct = x => o.real ? (x * 100 / o.real).toFixed(1) : 0;
-  const left = daysTo(PH[phase()].vote), gr0 = graph(), fam = gr0.houses.filter(h => h.list.every(i => !mk(rows[i]).c && !isAway(mk(rows[i])))).length + rows.filter(r => gr0.houseOf[r.__i] == null && !mk(r).c && !isAway(mk(r))).length / 3;
+  const left = daysTo(PH[phase()].vote), gr0 = G && Gat === rows.length ? G : null, fam = !gr0 ? 0 : gr0.houses.filter(h => hW(h) && h.list.every(i => !mk(rows[i]).c && !isAway(mk(rows[i])))).length + WR().filter(r => gr0.houseOf[r.__i] == null && !mk(r).c && !isAway(mk(r))).length / 3;
   const daily = left > 0 ? Math.ceil(o.u / left) : 0, dailyF = left > 0 ? Math.ceil(fam / left) : 0;
   // forecast: green mostly vote for you, yellow about half, unknown a fair share; turnout applied to all
   const T = t / 100, seenP = o.real ? o.seen / o.real : 0;
@@ -673,7 +730,7 @@ function summary() {
       '<div class="fcm" role="img" aria-label="পূর্বাভাস"><i style="width:' + Math.min(100, est * 100 / Math.max(1, half * 1.4)) + '%"></i><span style="left:' + (100 / 1.4) + '%">জয়ের রেখা ' + fmt(half) + '</span></div>' +
       '<p>' + lvl[2] + (o.y ? ' সবচেয়ে দ্রুত উপায়: <b>' + fmt(o.y) + ' জন হলুদ</b> ভোটার সবুজ হলে প্রায় <b>+' + fmt(gain) + ' ভোট</b>।' : '') + '</p>' +
       '<small>' + fmt(o.seen) + ' জনের চিহ্ন দেখে আনুমানিক হিসাব (' + bn(Math.round(seenP * 100)) + '% ভোটার) — যত বেশি বাড়িতে যাবেন, তত ঠিক হবে।</small></div>';
-  $("goal").innerHTML = fc +
+  $("goal").innerHTML = (WS === "" ? "" : '<p class="hint" style="margin:0 0 8px"><b>শুধু ' + esc(wname()) + '-এর হিসাব।</b> পুরোটা দেখতে ওপরে “সব দেখুন” চাপুন।</p>') + fc +
     '<p>ভোট পড়তে পারে প্রায়</p><div class="big">' + fmt(cast) + ' ভোট</div>' +
     '<p><b>নিশ্চিত জয়ের লক্ষ্য:</b> ' + fmt(half) + ' ভোট (মোট ভোটের অর্ধেকের বেশি)। ' + bn(c) + ' জন প্রার্থী সমান ভাগ পেলে প্রত্যেকে পেতেন ' + fmt(eq) + ' — জিততে এর চেয়ে বেশি লাগবে।</p>' +
     '<div class="gbar" role="img" aria-label="সবুজ ' + fmt(o.g) + ', হলুদ ' + fmt(o.y) + ', লাল ' + fmt(o.r) + '"><i class="bg" style="width:' + pct(o.g) + '%"></i><i class="by" style="width:' + pct(o.y) + '%"></i><i class="br" style="width:' + pct(o.r) + '%"></i></div>' +
@@ -681,14 +738,14 @@ function summary() {
     '<p>' + (need ? '<b>আরও ' + fmt(need) + ' জন নিশ্চিত সমর্থক দরকার।</b> ' + [o.y && 'সবচেয়ে বেশি সময় দিন ' + fmt(o.y) + ' জন হলুদ ভোটারকে', o.u && fmt(o.u) + ' জনের বাড়িতে এখনো যাওয়া হয়নি'].filter(Boolean).join(', আর ') + '।' : '<b>✓ সবুজ ভোটার লক্ষ্যে পৌঁছেছে।</b> এখন খেয়াল রাখুন, তাঁরা যেন ভোটের দিন কেন্দ্রে আসেন।') + '</p>';
 }
 function areaTable() {
-  const by = {}; rows.forEach(r => (by[r.ar || "—"] = by[r.ar || "—"] || []).push(r));
+  const by = {}; WR().forEach(r => (by[r.ar || "—"] = by[r.ar || "—"] || []).push(r));
   const keys = Object.keys(by);
   const tr = (name, o) => {
     const w = x => o.real ? (x * 100 / o.real) : 0;
     return '<tr><td>' + esc(name) + '<span class="mini"><i style="width:' + w(o.g) + '%;background:#1f9d55"></i><i style="width:' + w(o.y) + '%;background:#f2b632"></i><i style="width:' + w(o.r) + '%;background:#e8243a"></i></span></td><td>' + fmt(o.n) + '</td><td>' + fmt(o.real) + '</td><td>' + (o.real ? bn(Math.round(o.seen * 100 / o.real)) : "০") + '%</td><td>' + fmt(o.g) + '</td><td>' + fmt(o.y) + '</td><td>' + fmt(o.r) + '</td><td>' + fmt(o.vt) + '</td></tr>';
   };
   $("areas").innerHTML = '<tr><th>এলাকা</th><th>মোট</th><th>আসল</th><th>যাওয়া হয়েছে</th><th>🟢</th><th>🟡</th><th>🔴</th><th>ভোট দিয়েছেন</th></tr>' +
-    keys.map(k => tr(k, count(by[k]))).join("") + (keys.length > 1 ? tr("সব মিলিয়ে", count(rows)).replace("<tr>", '<tr style="font-weight:700">') : "");
+    keys.map(k => tr(k, count(by[k]))).join("") + (keys.length > 1 ? tr("সব মিলিয়ে", count(WR())).replace("<tr>", '<tr style="font-weight:700">') : "");
 }
 
 // ---- voter list ----
@@ -735,7 +792,7 @@ function units() {
 const uLeft = x => x.m.filter(r => !mk(r).c && !isAway(mk(r))).length, uYel = x => x.m.some(r => mk(r).c === "y" && !isAway(mk(r)));
 const uOk = (x, f) => !f || (f === "u" ? uLeft(x) > 0 : f === "y" ? uYel(x) : uLeft(x) === 0);
 function paraOpts(sel, what) {   // the paras with how many houses each has
-  const n = {}; units().L.forEach(x => { if (uOk(x, what)) n[x.para] = (n[x.para] || 0) + 1; });
+  const n = {}; units().L.forEach(x => { if (uW(x) && uOk(x, what)) n[x.para] = (n[x.para] || 0) + 1; });
   const v = sel.value, ks = Object.keys(n).sort((a, b) => n[b] - n[a]);
   sel.innerHTML = '<option value="">📍 সব পাড়া</option>' + ks.map(k => '<option value="' + esc(k) + '">' + esc(k || "অন্যান্য") + ' (' + bn(n[k]) + 'টি বাড়ি)</option>').join(""); sel.value = ks.includes(v) ? v : "";
 }
@@ -754,7 +811,7 @@ function filtered() {
   const u = units(), t = $("q").value.trim(), n = /^[\d০-৯]+$/.test(t) ? VL.toEn(t) : "", find = n ? null : finder(t), fa = $("fa").value, fw = $("fw").value, fp = $("fp").value, fg = $("fg").value, ag = $("fage").value === "" ? null : AG[+$("fage").value];
   const inF = r => {
     const x = u.of[r.__i];
-    if ((FH && x.key !== FH) || (fp && x.para !== fp) || (fa && r.ar !== fa) || (fg && r.g !== fg) || (fw && mk(r).w !== fw)) return false;
+    if (!inW(r) || (FH && x.key !== FH) || (fp && x.para !== fp) || (fa && r.ar !== fa) || (fg && r.g !== fg) || (fw && mk(r).w !== fw)) return false;
     if (ag) { const a = age(r); if (a == null || a < ag[0] || a > ag[1]) return false; }
     return true;
   };
@@ -798,7 +855,7 @@ function list(keep) {
   paraOpts($("fp")); $("fal").hidden = $("fa").options.length < 3;
   cur = filtered(); chips();
   const u = units(), n = {}; cur.forEach(r => { const k = u.of[r.__i].key; n[k] = (n[k] || 0) + 1; }); curU = Object.keys(n);
-  $("cnt").textContent = fmt(cur.length) + " জন · " + fmt(curU.length) + "টি বাড়ি";
+  $("cnt").textContent = (WS === "" ? "" : wname() + ": ") + fmt(cur.length) + " জন · " + fmt(curU.length) + "টি বাড়ি";
   const more = ["fg","fage","fa","fw"].filter(id => $(id).value).length + (CH.some(c => c[0] === $("fl").value) ? 0 : 1), any = more || FH || $("fp").value || $("q").value.trim() || $("fl").value !== "all";
   $("frs").hidden = !any; $("lwalk").hidden = !cur.length; $("lwalk").textContent = any ? (curU.length === 1 ? "🚶 এই বাড়িতে যাই" : "🚶 এই বাড়িগুলোতে যাই") : "🚶 হাঁটা শুরু";
   $("fhb").textContent = FH && u.byK[FH] ? "🏠 " + u.byK[FH].name : "🏠 সব বাড়ি ▾"; $("fhb").classList.toggle("on", !!FH); $("fp").classList.toggle("on", !!$("fp").value); $("mob").classList.toggle("on", !!more); $("mob").textContent = (more ? "আরও (" + bn(more) + ")" : "আরও") + ($("mpan").hidden ? " ▾" : " ▴");
@@ -809,11 +866,11 @@ function list(keep) {
     N.n ? '<button type="button" class="btn light nrb" data-near="1">কাছাকাছি নামও দেখুন (' + bn(N.n) + " জন)</button>" :
     N.out ? '<div class="nrn"><b>এই বাছাইয়ে ' + qb(N.t) + ' নেই, কিন্তু পুরো তালিকায় ' + bn(N.out) + ' জন আছে।</b><button type="button" class="btn" data-allq="1">পুরো তালিকায় দেখুন</button></div>' : "";
   $("vlist").innerHTML = note + (cur.length ? cur.slice(0, shown).map(r => { const x = u.of[r.__i]; let h = ""; if (SORT === "h" && x !== last) { last = x; h = '<div class="gh"><div><b>' + (x.lone ? "📍 " : "🏠 ") + esc(x.name) + '</b><small>' + esc([x.para !== x.name && x.para, bn(n[x.key]) + " জন"].filter(Boolean).join(" · ")) + '</small></div><button type="button" data-wu="' + esc(x.key) + '">🚶 যাই</button></div>'; } return h + rowHTML(r); }).join("")
-    : N && N.out ? "" : '<div class="empty">' + (N && base.length ? "এই রঙে বা বাছাইয়ে কেউ নেই। উপরে “সবাই” চাপুন।" : N ? "এই নামে বা কাছাকাছি নামে কেউ নেই। শুধু নামের প্রথম অংশ লিখুন, যেমন “ছবিনা”। অথবা পিতা বা স্বামীর নাম দিয়ে খুঁজুন।" : "এই বাছাইয়ে কেউ নেই। “বাছাই মুছুন” চাপুন।") + '</div>');
+    : N && N.out ? "" : WS !== "" && !N && $("q").value.trim() ? '<div class="nrn"><b>' + esc(wname()) + '-এ এই নম্বরে কেউ নেই।</b><button type="button" class="btn" data-allq="1">পুরো তালিকায় দেখুন</button></div>' : '<div class="empty">' + (N && base.length ? "এই রঙে বা বাছাইয়ে কেউ নেই। উপরে “সবাই” চাপুন।" : N ? "এই নামে বা কাছাকাছি নামে কেউ নেই। শুধু নামের প্রথম অংশ লিখুন, যেমন “ছবিনা”। অথবা পিতা বা স্বামীর নাম দিয়ে খুঁজুন।" : "এই বাছাইয়ে কেউ নেই। “বাছাই মুছুন” চাপুন।") + '</div>');
   $("more").hidden = cur.length <= shown;
 }
 function resetF() { FH = ""; ["q","fp","fg","fage","fa","fw"].forEach(id => $(id).value = ""); $("fl").value = "all"; }
-function listOpen() { ovOpen($("lst")); list(); }
+function listOpen() { whenReady(() => { ovOpen($("lst")); list(); }); }
 $("lgo").addEventListener("click", listOpen);
 ["lx","px","wx"].forEach(id => $(id).addEventListener("click", () => history.back()));
 $("frs").addEventListener("click", () => { resetF(); list(); });
@@ -829,7 +886,7 @@ let PK = null, pn = 60;
 function pickOpen(o) { PK = o; $("pq").value = ""; $("ps").value = ""; paraOpts($("pp")); $("pp").value = o.para || ""; if ($("pp").selectedIndex < 0) $("pp").value = ""; ovOpen($("pick")); pn = 60; pickShow(); $("pq").focus(); }
 function pickShow() {
   const f = finder($("pq").value), pp = $("pp").value, st = $("ps").value;
-  let L = units().L.filter(x => (!pp || x.para === pp) && uOk(x, st)).map(x => ({ x, z: 0 }));
+  let L = units().L.filter(x => uW(x) && (!pp || x.para === pp) && uOk(x, st)).map(x => ({ x, z: 0 }));
   if (f) L = L.filter(o => { const x = o.x, h = x.h1 = x.h1 || hay([x.name].concat(x.other)); if (f(h) >= 0) return true; x.h2 = x.h2 || x.m.map(r => ({ r, h: hay([r.n, r.f]) })); const p = x.h2.find(y => f(y.h) >= 0); if (p) { o.z = 1; o.who = p.r; return true; } o.z = 2; return f(x.h3 = x.h3 || hay([x.name, x.para, x.ar].concat(x.other))) >= 0; });
   L.sort((a, b) => a.z - b.z || (a.x.para < b.x.para ? -1 : a.x.para > b.x.para ? 1 : 0) || !!a.x.lone - !!b.x.lone || a.x.name.localeCompare(b.x.name, "bn"));
   $("pc").textContent = fmt(L.length) + "টি বাড়ি";
@@ -848,13 +905,13 @@ function setMark(r, patch) {
   marks[k] = m; saveMarks();
   const el = $("vlist").querySelector('[data-k="' + CSS.escape(k) + '"]');
   if (el) { const open = el.querySelector("details") && el.querySelector("details").open, tmp = document.createElement("div"); tmp.innerHTML = rowHTML(r); if (open) tmp.firstChild.querySelector("details").open = true; el.replaceWith(tmp.firstChild); chips(); }
-  summary(); areaTable(); later();
+  later();
 }
-let lt; function later() { clearTimeout(lt); lt = setTimeout(() => { segments(); strategy(); report(); fams(true); day(); }, 400); }
+let lt; function later() { clearTimeout(lt); lt = setTimeout(() => { sections(); board(); }, 250); }
 $("vlist").addEventListener("click", e => {
   const wu = e.target.closest("[data-wu]"); if (wu) { walkOpen("", [wu.dataset.wu]); return; }
   if (e.target.closest("[data-near]")) { wantNear = $("q").value.trim(); list(); return; }
-  if (e.target.closest("[data-allq]")) { const t = $("q").value; resetF(); $("q").value = t; list(); return; }
+  if (e.target.closest("[data-allq]")) { const t = $("q").value; if (WS !== "") setWard(""); resetF(); $("q").value = t; list(); return; }
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const r = byKey(b.closest(".vr").dataset.k); if (!r) return;
   const m = mk(r), a = b.dataset.a;
@@ -874,9 +931,9 @@ $("bwb").addEventListener("click", () => {
 function segments() {
   if (!rows.length) return;
   const seg = {}, add = (grp, name, r) => { const k = grp + "|" + name; (seg[k] = seg[k] || { grp, name, list: [] }).list.push(r); };
-  const occ = {}; rows.forEach(r => { if (r.o) occ[r.o] = (occ[r.o] || 0) + 1; });
+  const occ = {}; WR().forEach(r => { if (r.o) occ[r.o] = (occ[r.o] || 0) + 1; });
   const topO = Object.entries(occ).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
-  rows.forEach(r => {
+  WR().forEach(r => {
     const a = age(r); if (a != null) { const g = AG.find(x => a >= x[0] && a <= x[1]); if (g) add("বয়স", g[2], r); }
     if (r.g) add("নারী-পুরুষ", r.g, r);
     if (r.o) add("পেশা", topO.includes(r.o) ? r.o : "অন্যান্য", r);
@@ -905,6 +962,23 @@ let G = null, Gat = -1;
 const hx = () => { const x = marks.hx || (marks.hx = { merge: [], apart: [] }); x.clanJoin = x.clanJoin || []; x.clanApart = x.clanApart || []; return x; };
 function clanJoin(a, b) { const x = hx(); x.t = Date.now(); x.clanJoin.push([a, b]); x.clanApart = x.clanApart.filter(p => !(p.includes(a) && p.includes(b))); G = null; saveMarks(); renderAll(); }
 function clanApart(a, b) { const x = hx(); x.t = Date.now(); x.clanApart.push([a, b]); x.clanJoin = x.clanJoin.filter(p => !(p.includes(a) && p.includes(b))); G = null; saveMarks(); renderAll(); }
+// a long list: houses and families are worked out in a second thread; whoever needs them earlier gets them at once from graph()
+const RELV = ((document.querySelector('script[src*="voterrel.js"]') || {}).src || "").split("v=")[1] || "1"; let RW = null, RWid = 0, RJ = null;   // RJ: the job that is running and who waits for it
+function graphSoon(then) {
+  if (G && Gat === rows.length) { then(); return; }
+  if (rows.length < 3000 || !window.Worker) { graph(); then(); return; }
+  const h = JSON.parse(JSON.stringify(hx())), hs = JSON.stringify(h);
+  if (RJ && RJ.rows === rows && RJ.n === rows.length && RJ.hs === hs) { RJ.w.push(then); return; }
+  const J = RJ = { id: ++RWid, rows, n: rows.length, hs, w: [then] }, end = g => { if (RJ !== J) return; RJ = null; if (rows !== J.rows || rows.length !== J.n) { J.w.forEach(f => graphSoon(f)); return; } if (!(G && Gat === rows.length)) { if (g && JSON.stringify(hx()) === hs) { rows.forEach((r, i) => r.__i = i); G = g; Gat = rows.length; } else graph(); } J.w.forEach(f => f()); };
+  try {
+    if (!RW) RW = new Worker("assets/relwork.js?v=" + RELV);
+    RW.onerror = () => { RW = null; window.Worker = null; end(); };
+    RW.onmessage = e => { if (e.data.id === J.id) end(e.data.g); };
+    RW.postMessage({ id: J.id, hx: h, ages: rows.map(age), rows: rows.map(r => ({ n: r.n, f: r.f, m: r.m, a: r.a, ar: r.ar, g: r.g, fl: r.fl })) });
+  } catch (x) { end(); }
+}
+// a tap that needs the houses while they are still being worked out: says so and goes on by itself
+function whenReady(f) { if ((G && Gat === rows.length) || rows.length < 3000) { f(); return; } $("wait").hidden = false; graphSoon(() => { $("wait").hidden = true; f(); }); }
 function graph() { if (!G || Gat !== rows.length) { rows.forEach((r, i) => r.__i = i); G = VR.build(rows, age, K, hx()); Gat = rows.length; } return G; }
 // house decisions by the user: join two houses, or keep them apart
 function houseJoin(a, b) { const x = hx(); x.t = Date.now(); x.merge.push([a, b]); x.apart = x.apart.filter(p => !(p.includes(a) && p.includes(b)));
@@ -914,7 +988,7 @@ function houseApart(a, b) { const x = hx(); x.t = Date.now(); const gr = graph()
   else { ra.forEach((p, i) => ra.forEach((q, j) => { if (i < j) x.apart.push([p, q]); })); x.merge = x.merge.filter(m => !(ra.includes(m[0]) && ra.includes(m[1]))); }
   G = null; saveMarks(); renderAll(); }
 // what the user is looking at first, the rest a moment later so a tap answers at once
-let raT; function renderAll() { summary(); fams(true); clearTimeout(raT); raT = setTimeout(() => { areaTable(); segments(); strategy(); pages(true); rels(true); issues(); list(true); day(); }, 60); }
+let raT; function renderAll() { clearTimeout(raT); raT = setTimeout(() => { sections(); board(); remind(); if (!$("lst").hidden) list(true); }, 60); }
 const stc = r => { const m = mk(r); return isAway(m) ? "a" : (m.c || ""); };
 const dot = r => '<span class="dot ' + stc(r) + '"></span>';
 const hm = key => { if (marks["h|" + key]) return marks["h|" + key]; const h = G && G.houseMap[key]; if (h) for (const k of h.raw) if (marks["h|" + k]) return marks["h|" + k]; return {}; };
@@ -971,7 +1045,7 @@ function fams(keep) {
   let cards = [], votes = 0, label = "";
   if (fv === "house") {
     label = "বাড়ি";
-    const list = gr.houses.filter(h => h.list.length > 1 && (!fa || h.ar === fa)).map(h => ({ h, m: h.list.map(i => rows[i]) }))
+    const list = gr.houses.filter(h => hW(h) && h.list.length > 1 && (!fa || h.ar === fa)).map(h => ({ h, m: h.list.map(i => rows[i]) }))
       .filter(x => { x.o = hstat(x.m); return qf ? qf(hay([x.h.name].concat(x.h.other || [], x.m.map(r => r.n)))) >= 0 : passes(x.o, x.h.key); });
     votes = list.reduce((a, x) => a + x.o.real, 0);
     cards = list.slice(0, fshown).map(({ h, m, o }) => {
@@ -987,7 +1061,7 @@ function fams(keep) {
     });
     $("fmore").hidden = list.length <= fshown;
     $("hsug").hidden = true;
-    const noHouse = rows.filter(r => gr.houseOf[r.__i] == null).length;
+    const noHouse = WR().filter(r => gr.houseOf[r.__i] == null).length;
     $("fcnt").textContent = bn(list.length) + "টি বাড়ি, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "") + (noHouse ? " · " + fmt(noHouse) + " জনের ঠিকানায় বাড়ির নাম নেই" : "");
   } else if (fv === "clan") {
     $("hsug").hidden = true; $("hsug").innerHTML = "";
@@ -998,7 +1072,7 @@ function fams(keep) {
         '<div class="sgb"><button type="button" class="btn" data-cly="' + esc(o.a) + '" data-b="' + esc(o.b) + '">হ্যাঁ, একই গোষ্ঠী</button><button type="button" class="btn light" data-cln="' + esc(o.a) + '" data-b="' + esc(o.b) + '">না</button></div></div>';
     }).join(""); }
 
-    const list = gr.clans.filter(c => !fa || c.ar === fa).map(c => ({ c, m: c.list.map(i => rows[i]) }))
+    const list = gr.clans.filter(c => hW(c) && (!fa || c.ar === fa)).map(c => ({ c, m: c.list.map(i => rows[i]) }))
       .filter(x => { x.o = hstat(x.m); return passes(x.o) && (!q || x.c.houses.some(k => q.h(gr.houseMap[k].name)) || x.m.some(q.r)); });
     votes = list.reduce((a, x) => a + x.o.real, 0);
     cards = list.slice(0, fshown).map(({ c, m, o }) => {
@@ -1016,7 +1090,7 @@ function fams(keep) {
       "এখনো কোনো গোষ্ঠী পাওয়া যায়নি। পুরুষ ও মহিলা দুই তালিকাই দিলে গোষ্ঠী ভালো পাওয়া যায়। বাড়ির কার্ডে “আত্মীয়-বাড়ি যোগ করুন” চেপেও যোগ করা যায়।";
   } else if (fv === "fam") {
     $("hsug").hidden = true;
-    const list = gr.fams.map(ix => ix.map(i => rows[i])).filter(m => (!fa || m.some(r => r.ar === fa)))
+    const list = gr.fams.map(ix => ix.map(i => rows[i])).filter(m => inW(m[0]) && (!fa || m.some(r => r.ar === fa)))
       .map(m => ({ m, o: hstat(m) })).filter(x => passes(x.o) && (!q || x.m.some(q.r))).sort((a, b) => b.m.length - a.m.length);
     votes = list.reduce((a, x) => a + x.o.real, 0);
     cards = list.slice(0, fshown).map(({ m, o }) => {
@@ -1029,7 +1103,7 @@ function fams(keep) {
     $("fcnt").textContent = bn(list.length) + "টি পরিবার, " + fmt(votes) + " ভোট" + (list.length > fshown ? " — প্রথম " + bn(fshown) + "টি দেখানো হচ্ছে" : "");
   } else {
     $("hsug").hidden = true;
-    const list = rows.map(r => ({ r, s: gr.score[r.__i] })).filter(x => (x.s.house >= 2 || x.s.fam >= 3) && (!fa || x.r.ar === fa) && !isAway(mk(x.r)) && (!q || q.r(x.r)))
+    const list = WR().map(r => ({ r, s: gr.score[r.__i] })).filter(x => (x.s.house >= 2 || x.s.fam >= 3) && (!fa || x.r.ar === fa) && !isAway(mk(x.r)) && (!q || q.r(x.r)))
       .filter(x => { const c = mk(x.r).c; const fl = $("ffl").value; return fl === "all" || (fl === "left" && !c) || (fl === "y" && c === "y") || (fl === "swing" && c !== "g"); })
       .sort((a, b) => b.s.v - a.s.v);
     cards = list.slice(0, fshown).map(({ r, s: sc }) => {
@@ -1182,7 +1256,7 @@ $("pfo").addEventListener("click", async e => {
 document.addEventListener("click", e => { const b = e.target.closest("[data-jump]"); if (!b) return; const r = byKey(b.dataset.jump); if (r) profOpen(r); });
 // what is waiting: people to go back to today, and problems not solved yet
 function remind() {
-  const n = rows.filter(r => FLT.next(r, mk(r))).length, p = rows.filter(r => FLT.prob(r, mk(r))).length;
+  const n = WR().filter(r => FLT.next(r, mk(r))).length, p = WR().filter(r => FLT.prob(r, mk(r))).length;
   $("rem").innerHTML = (n ? '<button type="button" data-l="next">⏰ আজ ফেরার কথা <b>' + bn(n) + ' জন</b></button>' : '') + '<button type="button" data-l="prob">🛠️ সমস্যার সমাধান বাকি <b>' + bn(p) + ' জন</b></button>';
 }
 $("rem").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { resetF(); $("fl").value = b.dataset.l; listOpen(); } });
@@ -1203,8 +1277,8 @@ function relHTML(r) {
 function strategy() {
   if (!rows.length) return;
   const gr = graph(), T = [], add = (cls, html, go) => T.push('<li class="' + cls + '"><span>' + html + '</span>' + (go ? '<button type="button" class="btn light" data-go="' + go + '">দেখুন</button>' : '') + '</li>');
-  const hs = gr.houses.filter(h => h.list.length > 1).map(h => ({ h, o: hstat(h.list.map(i => rows[i])) }));
-  const o = count(rows), t = +pick("to"), cast = Math.round(o.real * t / 100), half = Math.floor(cast / 2) + 1;
+  const hs = gr.houses.filter(h => hW(h) && h.list.length > 1).map(h => ({ h, o: hstat(h.list.map(i => rows[i])) }));
+  const o = count(WR()), t = +pick("to"), cast = Math.round(o.real * t / 100), half = Math.floor(cast / 2) + 1;
   // the path to the target: biggest houses that are not already lost
   const open = hs.filter(x => x.o.r * 2 < x.o.real).sort((a, b) => b.o.real - a.o.real);
   let sum = 0, nH = 0; for (const x of open) { if (sum >= half) break; sum += x.o.real; nH++; }
@@ -1213,17 +1287,17 @@ function strategy() {
   if (fresh.length) add("w", "<b>" + bn(fresh.length) + "টি বড় বাড়িতে এখনো কেউ যাননি</b> (" + fmt(fresh.reduce((a, x) => a + x.o.real, 0)) + " ভোট) — যেমন " + fresh.slice(0, 3).map(x => esc(x.h.name) + " (" + bn(x.o.real) + ")").join(", ") + "।", "fv:house|ffl:left");
   const sw = hs.filter(x => isSwing(x.o));
   if (sw.length) add("w", "<b>" + bn(sw.length) + "টি বাড়ি দোদুল্যমান</b> — কেউ সবুজ, কেউ হলুদ বা লাল। বাড়ির মুরুব্বিকে নিয়ে উঠান বৈঠক করুন।", "fv:house|ffl:swing");
-  const inf = rows.filter(r => !isAway(mk(r)) && gr.score[r.__i].house >= 4 && mk(r).c !== "g").sort((a, b) => gr.score[b.__i].v - gr.score[a.__i].v);
-  { const grc = graph(), big = grc.clans.filter(c => c.houses.length >= 2 && c.list.length >= 8 && c.elder != null && mk(rows[c.elder]).c !== "g").slice(0, 3);
+  const inf = WR().filter(r => !isAway(mk(r)) && gr.score[r.__i].house >= 4 && mk(r).c !== "g").sort((a, b) => gr.score[b.__i].v - gr.score[a.__i].v);
+  { const grc = graph(), big = grc.clans.filter(c => hW(c) && c.houses.length >= 2 && c.list.length >= 8 && c.elder != null && mk(rows[c.elder]).c !== "g").slice(0, 3);
     if (big.length) add("w", "<b>" + bn(big.length) + "টি বড় গোষ্ঠীর মুরুব্বি এখনো সবুজ নন</b> — " + big.map(c => esc(c.name) + " (" + bn(c.list.length) + " ভোট, মুরুব্বি " + esc(rows[c.elder].n) + ")").join(", ") + "। গোষ্ঠীর মুরুব্বির সাথে একসাথে বৈঠক করুন — পুরো বংশের ভোট আসতে পারে।", "fv:clan|ffl:all"); }
   if (inf.length) add("w", "<b>" + bn(inf.length) + " জন বাড়ির মুরুব্বি বা প্রধান এখনো সবুজ নন</b> — যেমন " + inf.slice(0, 3).map(r => esc(r.n)).join(", ") + "। প্রার্থী নিজে গিয়ে দেখা করুন।", "fv:inf|ffl:swing");
   const abroadH = hs.filter(x => x.h.list.some(i => mk(rows[i]).st === "abroad"));
   if (abroadH.length) add("", "<b>" + bn(abroadH.length) + "টি বাড়ির কেউ বিদেশে।</b> প্রবাসীরা সাধারণত ভোট দিতে পারেন না, কিন্তু পরিবারে তাঁদের কথার দাম আছে — ফোনে আপনার জন্য পরিবারকে বলতে অনুরোধ করুন।");
-  const young = rows.filter(r => !isAway(mk(r)) && age(r) != null && age(r) <= 23);
+  const young = WR().filter(r => !isAway(mk(r)) && age(r) != null && age(r) <= 23);
   if (young.length) add("", "<b>নতুন ভোটার " + fmt(young.length) + " জন</b> (২৩ বছর পর্যন্ত) — " + fmt(young.filter(r => !mk(r).c).length) + " জনের কাছে কেউ যাননি। তাঁদের জন্য আলাদা ভিডিও: কাজ, খেলা, ইন্টারনেট।", "fl:young");
-  const old = rows.filter(r => !isAway(mk(r)) && age(r) != null && age(r) >= 70);
+  const old = WR().filter(r => !isAway(mk(r)) && age(r) != null && age(r) >= 70);
   if (old.length) add("", "<b>৭০ বছরের বেশি " + fmt(old.length) + " জন।</b> ভোটের দিন পরিবারের কাউকে সাথে নিয়ে আসতে বলুন (প্রার্থীর গাড়িতে ভোটার আনা নিষেধ)।", "fl:old");
-  const yOld = rows.filter(r => mk(r).c === "y" && !isAway(mk(r)) && (!mk(r).seen || Date.now() - mk(r).seen > 3 * 864e5)).length;
+  const yOld = WR().filter(r => mk(r).c === "y" && !isAway(mk(r)) && (!mk(r).seen || Date.now() - mk(r).seen > 3 * 864e5)).length;
   if (yOld) add("w", "<b>" + bn(yOld) + " জন হলুদ ভোটারের কাছে ৩ দিনের বেশি কেউ যাননি</b> — আবার যান, সমস্যা শুনুন।", "fl:yold");
   if (!T.length) add("", "কর্মীরা চিহ্ন দেওয়া শুরু করলে এখানে প্রতিদিনের পরামর্শ দেখাবে।");
   $("strat").innerHTML = T.join("");
@@ -1238,7 +1312,7 @@ $("strat").addEventListener("click", e => {
 // ---- walking list: house by house, for workers ----
 $("fprint").addEventListener("click", () => {
   const gr = graph(), fa = $("ffa").value;
-  const hs = gr.houses.filter(h => (!fa || h.ar === fa)).map(h => ({ h, m: h.list.map(i => rows[i]), o: hstat(h.list.map(i => rows[i])) })).filter(x => passes(x.o, x.h.key));
+  const hs = gr.houses.filter(h => hW(h) && (!fa || h.ar === fa)).map(h => ({ h, m: h.list.map(i => rows[i]), o: hstat(h.list.map(i => rows[i])) })).filter(x => passes(x.o, x.h.key));
   if (!hs.length) { $("fcnt").textContent = "এই বাছাইয়ে কোনো বাড়ি নেই।"; return; }
   const byPara = {}; hs.forEach(x => (byPara[x.h.para || x.h.ar || "—"] = byPara[x.h.para || x.h.ar || "—"] || []).push(x));
   $("sheet").innerHTML = '<h2>বাড়ি ধরে হাঁটার তালিকা' + (cand.n ? " · " + esc(cand.n) : "") + (fa ? " · " + esc(fa) : "") + '</h2>' +
@@ -1252,7 +1326,7 @@ $("fprint").addEventListener("click", () => {
 function day() {
   if (!rows.length) return;
   const da = $("da").value, dg = $("dg").value, t = VL.toEn($("ds").value.trim()).replace(/\D/g, "");
-  const pool = rows.filter(r => (!da || r.ar === da) && (!dg || r.g === dg));
+  const pool = WR().filter(r => (!da || r.ar === da) && (!dg || r.g === dg));
   const hit = t ? pool.filter(r => num(r.s) === +t) : [];
   $("found").innerHTML = !t ? "" : hit.length ? hit.map(r => { const m = mk(r);
     return '<div class="found" data-k="' + esc(K(r)) + '"><div><b>' + esc(bn(r.s)) + ' · ' + esc(r.n) + '</b><small style="display:block;color:var(--mut)">' + esc([r.f && "পিতা/স্বামী: " + r.f, r.ar, r.g, m.c === "g" ? "🟢 সবুজ" : m.c === "y" ? "🟡 হলুদ" : m.c === "r" ? "🔴 লাল" : ""].filter(Boolean).join(" · ")) + '</small></div>' +
@@ -1287,15 +1361,40 @@ $("addf").addEventListener("click", () => $("loadbox").classList.toggle("full"))
 document.querySelectorAll('input[name="to"]').forEach(x => x.addEventListener("change", summary));
 
 // ---- load a list here ----
+// lists of different wards often have the same file name ("male.pdf"): a file with other voters in it is kept as a second file, not put in place of the first
+function ownName(old, add) {
+  const vs = r => VL.toEn(r.v || "") || (r.ar || "") + "|" + (r.g || "") + "|" + VL.toEn(r.s || "");
+  [...new Set(add.map(r => r.src).filter(Boolean))].forEach(src => {
+    const mine = add.filter(r => r.src === src), V = new Set(mine.map(vs)); let nm = src, i = 2;
+    for (;;) { const o = old.filter(r => r.src === nm); if (!o.length || o.filter(r => V.has(vs(r))).length > Math.min(o.length, mine.length) * 0.2) break; nm = src + " (" + bn(i++) + ")"; }
+    if (nm !== src) mine.forEach(r => r.src = nm);
+  });
+  return add;
+}
+// a whole union is 18 files or more: each file is read and kept by itself, so one bad file or a closed page does not lose the rest
+async function loadMany(fs) {
+  let lock = null, added = 0, dup = 0, okN = 0; const bad = []; try { lock = await navigator.wakeLock.request("screen"); } catch (e) {}
+  for (let i = 0; i < fs.length; i++) {
+    const f = fs[i], say = t => status("st", "ফাইল " + bn(i + 1) + "/" + bn(fs.length) + " · " + t + (rows.length ? " · এ পর্যন্ত " + fmt(rows.length) + " জন" : "") + " — পাতাটি খোলা রাখুন", true); say("পড়া হচ্ছে…");
+    try { const x = await VL.readFiles([f], say); if (!x.rows.length) { bad.push(f.name); continue; }
+      const m = VL.merge(rows, ownName(rows, x.rows)); rows = m.rows.map(clean); added += m.added; dup += m.dup; okN++;
+      await VL.store.set("list", { rows, at: Date.now(), cand });
+    } catch (er) { bad.push(f.name); }
+  }
+  try { if (lock) lock.release(); } catch (e) {}
+  render();
+  status("st", (okN ? "✓ " + bn(okN) + "টি ফাইল থেকে " + fmt(added) + " জন যোগ হয়েছে — মোট " + fmt(rows.length) + " জন" + (dup ? " · " + fmt(dup) + " জন আগেই ছিলেন" : "") + "। " : "") + (bad.length ? "⚠️ " + bn(bad.length) + "টি ফাইল পড়া যায়নি: " + bad.join(", ") + "। শুধু এগুলো আবার দিন।" : ""), !bad.length);
+}
 $("file").addEventListener("change", async e => {
   const fs = [...e.target.files]; if (!fs.length) return;
+  if (fs.length > 1 && fs.every(f => /\.pdf$/i.test(f.name))) { await loadMany(fs); e.target.value = ""; return; }
   try {
     const r = await VL.readFiles(fs, t => status("st", t, true));
     if (!r.rows.length) { status("st", "ফাইল থেকে ভোটার পাওয়া যায়নি। Excel হলে ভোটার স্লিপ পাতায় কলাম মিলিয়ে দিন।", false); return; }
-    const had = rows.length, m = VL.merge(rows, r.rows), add = m.rows;
+    const had = rows.length, m = VL.merge(rows, ownName(rows, r.rows)), add = m.rows;
     const msg = had ? "✓ " + bn(m.added) + " জন ভোটার যোগ হয়েছে — মোট " + fmt(add.length) + " জন" + (m.replaced ? " (একই নামের পুরোনো ফাইলটি বদলে নতুনটি নেওয়া হয়েছে)" : "") + (m.dup ? " · " + bn(m.dup) + " জন আগেই ছিলেন" : "")
       : "✓ " + fmt(add.length) + " জন ভোটারের তালিকা নেওয়া হয়েছে" + (r.rows.some(x => x.src) && new Set(r.rows.map(x => x.src)).size > 1 ? " — " + bn(new Set(r.rows.map(x => x.src)).size) + "টি ফাইল থেকে" : "");
-    rows = add.map(x => { const o = Object.assign({}, x); delete o.__k; return o; });
+    rows = add.map(clean);
     await VL.store.set("list", { rows, at: Date.now(), cand });
     status("st", msg, true); render();
   } catch (err) { status("st", "ফাইল খোলা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", false); }
@@ -1389,9 +1488,9 @@ $("fams").addEventListener("toggle", e => { const k = e.target.dataset && e.targ
 let pgShown = 8;
 function makePages() {
   const gr = graph(), fa = $("pga").value, S = +$("pgs").value, out = [];
-  const areas = [...new Set(rows.map(r => r.ar || ""))].filter(a => !fa || a === fa);
+  const areas = [...new Set(WR().map(r => r.ar || ""))].filter(a => !fa || a === fa);
   areas.forEach(ar => {
-    const mine = rows.filter(r => (r.ar || "") === ar), seenH = {}, units = [];
+    const mine = WR().filter(r => (r.ar || "") === ar), seenH = {}, units = [];
     mine.slice().sort((a, b) => num(a.s) - num(b.s)).forEach(r => {
       const h = gr.houseOf[r.__i];
       if (h) { if (seenH[h]) return; seenH[h] = 1; units.push({ house: gr.houseMap[h], list: gr.houseMap[h].list.map(i => rows[i]).filter(x => (x.ar || "") === ar) }); }
@@ -1467,7 +1566,7 @@ let rlShown = 8;
 const relWord = (t, r) => { const F = VR.isWoman(r); return t === "par" ? (F ? "মা" : "বাবা") : t === "kids" ? (F ? "মেয়ে" : "ছেলে") : t === "sp" ? (F ? "স্ত্রী" : "স্বামী") : (F ? "বোন" : "ভাই"); };
 function relCards() {
   const gr = graph(), out = [];
-  rows.forEach(r => {
+  WR().forEach(r => {
     const m = mk(r); if (m.c !== "g" || isAway(m)) return;
     const l = gr.rel[r.__i], seen = new Set(), todo = [];
     ["sp", "kids", "par", "sib"].forEach(t => l[t].forEach(j => { if (seen.has(j)) return; seen.add(j); const x = rows[j], xm = mk(x); if (xm.c !== "g" && !isAway(xm)) todo.push({ x, t, c: xm.c || "" }); }));
@@ -1550,10 +1649,10 @@ function issues() {
   const gr = graph(), fa = $("isa").value, cnt = {}, byPara = {};
   const addT = (t, para, homes, votes) => { const o = cnt[t] = cnt[t] || { t, homes: 0, votes: 0, para: {} }; o.homes += homes; o.votes += votes; o.para[para] = (o.para[para] || 0) + votes; };
   const inHouse = new Set();
-  gr.houses.forEach(h => { if (fa && h.ar !== fa) return; const m = hm(h.key); if (!(m.iss && m.iss.length)) return; h.list.forEach(i => inHouse.add(i)); m.iss.forEach(t => addT(t, h.para || h.ar || "—", 1, h.list.length)); });
-  rows.forEach(r => { if (fa && r.ar !== fa) return; const m = mk(r); if (!(m.iss && m.iss.length) || inHouse.has(r.__i)) return; const h = gr.houseOf[r.__i]; m.iss.forEach(t => addT(t, (h && gr.houseMap[h].para) || r.ar || "—", 1, 1)); });
+  gr.houses.forEach(h => { if (!hW(h) || fa && h.ar !== fa) return; const m = hm(h.key); if (!(m.iss && m.iss.length)) return; h.list.forEach(i => inHouse.add(i)); m.iss.forEach(t => addT(t, h.para || h.ar || "—", 1, h.list.length)); });
+  WR().forEach(r => { if (fa && r.ar !== fa) return; const m = mk(r); if (!(m.iss && m.iss.length) || inHouse.has(r.__i)) return; const h = gr.houseOf[r.__i]; m.iss.forEach(t => addT(t, (h && gr.houseMap[h].para) || r.ar || "—", 1, 1)); });
   const list = Object.values(cnt).sort((a, b) => b.votes - a.votes);
-  if (!fa) videoIdea(list.find(o => o.homes >= 3));
+  if (!fa && WS === "") videoIdea(list.find(o => o.homes >= 3));
   if (!list.length) { $("iss").innerHTML = '<div class="empty">এখনো কোনো দাবি লেখা হয়নি। বাড়ির কার্ডে “📢 দাবি”-তে চাপ দিয়ে সমস্যা চিহ্ন দিন।</div>'; return; }
   const max = list[0].votes;
   $("iss").innerHTML = '<div class="ibars">' + list.map(o => {
@@ -1607,17 +1706,17 @@ $("hlst").addEventListener("click", async e => {
 const today0 = () => new Date().setHours(0, 0, 0, 0);
 function report() {
   if (!rows.length) return;
-  const t0 = today0(), o = count(rows), td = rows.filter(r => { const m = mk(r); return m.seen >= t0 && m.c && !isAway(m); }), c = count(td), fresh = td.filter(r => (mk(r).nv || 1) === 1).length;
+  const t0 = today0(), o = count(WR()), td = WR().filter(r => { const m = mk(r); return m.seen >= t0 && m.c && !isAway(m); }), c = count(td), fresh = td.filter(r => (mk(r).nv || 1) === 1).length;
   const left = daysTo(PH[phase()].vote), goal = left > 0 ? Math.ceil((o.u + fresh) / left) : 0;
   const kp = (cls, l, v, s2) => '<div class="kpi ' + cls + '"><span>' + l + '</span><strong>' + v + '</strong>' + (s2 ? '<small>' + s2 + '</small>' : '') + '</div>';
   $("repk").innerHTML = kp("", "আজ কথা হয়েছে", fmt(td.length) + " জন", goal ? "আজকের লক্ষ্য " + fmt(goal) + " জন" : "") + kp("g", "🟢 সবুজ", fmt(c.g), "") + kp("y", "🟡 হলুদ", fmt(c.y), "") + kp("r", "🔴 লাল", fmt(c.r), "");
-  const by = {}; td.forEach(r => { const w = mk(r).w; if (w) by[w] = (by[w] || 0) + 1; });
+  const by = {}; td.forEach(r => { const w = mk(r).by || mk(r).w; if (w) by[w] = (by[w] || 0) + 1; });
   const ws = Object.entries(by).sort((a, b) => b[1] - a[1]);
   const L = [!td.length ? "আজ এখনো কোনো চিহ্ন দেওয়া হয়নি।" : goal && fresh >= goal ? "<b>✓ আজকের লক্ষ্য পূরণ হয়েছে!</b>" : goal ? "আজকের লক্ষ্যে পৌঁছাতে নতুন আরও <b>" + fmt(goal - fresh) + " জন</b> বাকি।" : ""];
-  ws.forEach(([w, n]) => L.push("<b>" + esc(w) + "</b>-এর দায়িত্বের " + fmt(n) + " জনের সাথে আজ কথা হয়েছে"));
+  ws.forEach(([w, n]) => L.push("<b>" + esc(w) + "</b> আজ " + fmt(n) + " জনের সাথে কথা বলেছেন"));
   $("repw").innerHTML = L.filter(Boolean).map(x => "<li>" + x + "</li>").join("");
   const half = Math.floor(Math.round(o.real * +pick("to") / 100) / 2) + 1;
-  const msg = ["📨 আজকের রিপোর্ট" + (DEMO ? " (নমুনা)" : "") + " — " + new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long" }), cand.n || "", "", "আজ কথা হয়েছে: " + fmt(td.length) + " জন" + (goal ? " (লক্ষ্য " + fmt(goal) + ")" : ""), "🟢 " + fmt(c.g) + "  🟡 " + fmt(c.y) + "  🔴 " + fmt(c.r)].concat(ws.length ? [""].concat(ws.map(([w, n]) => "• " + w + ": " + fmt(n) + " জন")) : [], ["", "এ পর্যন্ত মোট: " + fmt(o.seen) + " / " + fmt(o.real) + " জন", "নিশ্চিত সমর্থক: " + fmt(o.g) + " (লক্ষ্য " + fmt(half) + ")", left > 0 ? "ভোটের আর " + bn(left) + " দিন" : ""]).filter((x, i, a) => x || (i && a[i - 1])).join("\n");
+  const msg = ["📨 আজকের রিপোর্ট" + (DEMO ? " (নমুনা)" : "") + " — " + new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long" }), (cand.n || "") + (WS === "" ? "" : " · " + wname()), "", "আজ কথা হয়েছে: " + fmt(td.length) + " জন" + (goal ? " (লক্ষ্য " + fmt(goal) + ")" : ""), "🟢 " + fmt(c.g) + "  🟡 " + fmt(c.y) + "  🔴 " + fmt(c.r)].concat(ws.length ? [""].concat(ws.map(([w, n]) => "• " + w + ": " + fmt(n) + " জন")) : [], ["", "এ পর্যন্ত মোট: " + fmt(o.seen) + " / " + fmt(o.real) + " জন", "নিশ্চিত সমর্থক: " + fmt(o.g) + " (লক্ষ্য " + fmt(half) + ")", left > 0 ? "ভোটের আর " + bn(left) + " দিন" : ""]).filter((x, i, a) => x || (i && a[i - 1])).join("\n");
   $("repgo").href = "https://wa.me/?text=" + encodeURIComponent(msg.trim());
   let bk = 0; try { bk = +localStorage.getItem("vp-hisab-bk") || 0; } catch (e) {}
   const nw = Object.values(marks).filter(m => (m.t || 0) > bk).length;
@@ -1629,13 +1728,13 @@ $("bkb").addEventListener("click", async () => { if (await sendFile("", "", true
 // ================= বাড়ি বাড়ি যাওয়া: one house at a time, big buttons =================
 let sayOpen = true, WL = [], wi = 0, wOpen = false, wDirty = false;
 function walkList(sel, f, keys) {
-  const byP = {}, L = units().L.filter(x => keys ? keys.includes(x.key) : uOk(x, f) && (!sel || x.para === sel)); L.forEach(x => { x.u = uLeft(x); byP[x.para] = (byP[x.para] || 0) + x.u; });
+  const byP = {}, K0 = keys && new Set(keys), L = units().L.filter(x => K0 ? K0.has(x.key) : uW(x) && uOk(x, f) && (!sel || x.para === sel)); L.forEach(x => { x.u = uLeft(x); byP[x.para] = (byP[x.para] || 0) + x.u; });
   return L.sort((a, b) => byP[b.para] - byP[a.para] || (a.para < b.para ? -1 : a.para > b.para ? 1 : 0) || (!!a.lone - !!b.lone) || b.u - a.u);
 }
 function walkShow() {
   const n = WL.length, x = WL[wi], done = WL.filter(h => h.m.every(r => mk(r).c || isAway(mk(r)))).length;
   $("wpi").style.width = (n ? done * 100 / n : 100) + "%";
-  $("wc").innerHTML = n ? '<b>' + (wi < n ? bn(wi + 1) + " নম্বর বাড়ি" : "শেষ") + '</b> · ' + bn(n) + 'টির মধ্যে ' + bn(done) + 'টি শেষ' : "";
+  $("wc").innerHTML = n ? (WS === "" ? "" : esc(wname()) + " · ") + '<b>' + (wi < n ? bn(wi + 1) + " নম্বর বাড়ি" : "শেষ") + '</b> · ' + bn(n) + 'টির মধ্যে ' + bn(done) + 'টি শেষ' : "";
   $("wp").disabled = wi === 0; $("wn2").textContent = !x ? "বন্ধ করুন" : wi === n - 1 ? "শেষ করুন" : "পরের বাড়ি →";
   if (!x) { $("wbo").innerHTML = '<div style="text-align:center;padding:40px 10px"><div style="font-size:64px">' + (n && n === done ? "🎉" : "🏁") + '</div><h2>' + (n ? "এই তালিকার শেষে চলে এসেছেন" : "এখানে কোনো বাড়ি বাকি নেই") + '</h2><p style="font-size:18px">' + (n - done > 0 ? bn(n - done) + 'টি বাড়ি এখনো বাকি — পরে আবার খুললে সেগুলোই আগে আসবে।' : 'ওপর থেকে অন্য পাড়া বা “🟡 হলুদ আছে” বেছে নিন, অথবা বাড়ির নাম দিয়ে খুঁজুন।') + '</p></div><div id="wvid"></div>'; VP.videoCard($("wvid"), { t: "আজ যাঁদের সাথে কথা হলো, তাঁদের ভিডিওটা পাঠান", b: "দেখা হওয়ার পর একটি ছোট ভিডিও থাকলে আপনার কথা মনে থাকে।", m: "আসসালামু আলাইকুম। ভোটারদের পাঠানোর জন্য একটি প্রচার ভিডিও বানাতে চাই।" }); return; }
   const btn = (r, c, l, on) => '<button type="button" data-c="' + c + '" aria-pressed="' + !!on + '" aria-label="' + esc(r.n) + ' ' + l + '">' + l + '</button>';
@@ -1661,11 +1760,11 @@ function walkOpen(sel, keys) {   // keys: only these houses, chosen in the list
   if (!wOpen) { wOpen = true; ovOpen($("walk"), walkClose); $("wx").focus(); }
   walkShow(); $("wbd").scrollTop = 0;
 }
-function walkClose() { wOpen = false; if (wDirty) { wDirty = false; saveMarks(); renderAll(); report(); } if (!$("lst").hidden) list(true); }
-$("wgo").addEventListener("click", () => {
+function walkClose() { wOpen = false; if (wDirty) { wDirty = false; saveMarks(); renderAll(); } if (!$("lst").hidden) list(true); }
+$("wgo").addEventListener("click", () => whenReady(() => {
   $("wm").value = "u"; const me = TM.on() && !TM.boss() ? TM.name() : "";   // a worker starts with the houses given to him or her
   const my = me ? units().L.filter(x => uLeft(x) && x.m.some(r => mk(r).w === me)).map(x => x.key) : []; walkOpen("", my.length ? my : null);
-});
+}));
 $("wa").addEventListener("change", e => { if (e.target.value !== "*") walkOpen(e.target.value); });
 $("wm").addEventListener("change", () => walkOpen($("wa").value));
 // go straight to a house by its name; the others stay in line after it
@@ -1699,7 +1798,7 @@ var TM = new VPTeam({
 });
 function teamChanged(keys, rowsNew, hxNew) {
   if (rowsNew || hxNew) G = null;
-  if (rowsNew) render(); else { workers(); renderAll(); report(); remind(); }
+  if (rowsNew) render(); else { workers(); renderAll(); }
   if (wOpen && !rowsNew && WL[wi] && WL[wi].m.some(r => keys[K(r)])) { const t = $("wbd").scrollTop; walkShow(); $("wbd").scrollTop = t; }
   if (PR && keys[K(PR)] && !(document.activeElement && $("pfo").contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) { const t = $("fbd").scrollTop; profShow(); $("fbd").scrollTop = t; }
   if (TM.boss()) teamWorkers();
@@ -1714,7 +1813,9 @@ function teamBar() {
 }
 setInterval(() => { if (TM.on() && !document.hidden) teamBar(); }, 30000);
 $("tbar").addEventListener("click", () => { if (TM.on()) { TM.sync(); if (TM.boss()) { TWat = 0; teamWorkers(); } } });
-const areaPick = () => { const a = TM.areas(); return a.length > 1 ? '<fieldset><legend>কোন এলাকার ভোটার দেখবেন? <small>(না বাছলে সব)</small></legend><div class="chips">' + a.map((x, i) => '<label><input type="checkbox" name="tsc" value="' + (i + 1) + '"><span>' + esc(x || "—") + '</span></label>').join("") + '</div></fieldset>' : ""; };
+const areaGroups = () => { groups(); const L = {}, of = {}; rows.forEach(r => { const a = r.ar || ""; if (!(a in of)) of[a] = gkey(r); }); TM.areas().forEach((a, i) => { const k = of[a] == null ? a : of[a]; (L[k] = L[k] || []).push(i + 1); }); return (GRP ? GRP.keys : []).filter(k => L[k]).map(k => [k, L[k]]).concat(Object.keys(L).filter(k => !GRP || !GRP.keys.includes(k)).map(k => [k, L[k]])); };
+const scopeText = sc => { const s = new Set(sc.split(",").map(Number)); return areaGroups().filter(g => g[1].some(i => s.has(i))).map(g => glabel(g[0]) + (g[1].every(i => s.has(i)) ? "" : " (অংশ)")).join(", "); };
+const areaPick = () => { const a = areaGroups(); return a.length > 1 ? '<fieldset><legend>কোন এলাকার দায়িত্বে? <small>(শুধু সেখানকার ভোটার দেখবেন; না বাছলে সব)</small></legend><div class="chips">' + a.map(x => '<label><input type="checkbox" name="tsc" data-g="' + esc(x[0]) + '" value="' + x[1].join(",") + '"><span>' + esc(glabel(x[0])) + '</span></label>').join("") + '</div></fieldset>' : ""; };
 function teamShow() {
   const on = TM.on(), boss = TM.boss(); $("tgo").hidden = !(TON || on); if (rows.length) $("teambox").hidden = !(TON || on); teamBar();
   if (!on) $("tbody").innerHTML = '<ol class="tsteps"><li>নিচের বোতাম চাপুন — দল তৈরি হবে।</li><li>কর্মীর নাম লিখে লিংকটি তাঁর হোয়াটসঅ্যাপে পাঠান।</li><li>কর্মী লিংক খুলে বাড়ি বাড়ি চিহ্ন দেবেন — আপনার হিসাবে <b>নিজে থেকেই</b> চলে আসবে।</li></ol><p class="hint">ইন্টারনেট না থাকলেও কর্মী কাজ করতে পারবেন, ইন্টারনেট এলে চিহ্ন নিজে থেকে যাবে।</p><p class="hint">আপনি আর <b>১ জন কর্মী: ফ্রি</b>। বেশি কর্মী লাগলে পরে ভেতর থেকে নিতে পারবেন। অনলাইনের কপি <b>সর্বোচ্চ ৩ মাস</b> থাকে, তারপর মুছে যায়।</p><label class="tagree"><input type="checkbox" id="tok"><span>আমি <a href="shorto.html" target="_blank" rel="noopener">শর্তাবলি</a> ও <a href="privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি</a> পড়েছি ও মানছি। ভোটারের মত বা ফোন নম্বর লিখে রাখার আগে আমি ও আমার কর্মীরা <b>তাঁর অনুমতি নেব</b>।</span></label><button type="button" class="btn" id="tnew">দল চালু করুন</button><p class="tiny">🔒 তালিকা আর চিহ্ন আপনার মোবাইলেই তালাবদ্ধ (এনক্রিপ্ট) হয়ে অনলাইনে যায়। চাবি থাকে শুধু আপনার আর কর্মীর লিংকে — আমরা পড়তে পারি না।</p>';
@@ -1742,7 +1843,7 @@ function planShow() {
 async function teamExcel() {   // everything about every voter, for the candidate to keep
   status("tst", "ফাইল তৈরি হচ্ছে…", true);
   try {
-    if (!window.XLSX) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
+    if (!window.XLSX) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "assets/lib/xlsx.full.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
     const u = units(), C = { g: "সবুজ", y: "হলুদ", r: "লাল" }, day = t => t ? new Date(t).toLocaleDateString("en-GB") : "";
     const A = rows.map(r => { const m = mk(r), h = u.of[r.__i] || {}; return { "ক্রমিক": r.s || "", "নাম": r.n || "", "পিতা/স্বামী": r.f || "", "মাতা": r.m || "", "ভোটার নম্বর": r.v || "", "জন্ম তারিখ": r.d || "", "লিঙ্গ": r.g || "", "পেশা": r.o || "", "বাড়ি": h.lone ? "" : h.name || "", "ঠিকানা": r.a || "", "এলাকা": r.ar || "", "চিহ্ন": C[m.c] || "", "এলাকায় আছেন?": m.st ? ST[m.st] || "" : "", "মোবাইল": m.ph || "", "সমস্যা": pbs(m).map(p => [p.k, p.x].filter(Boolean).join(": ") + (p.s === "d" ? " (সমাধান হয়েছে)" : "")).join("; "), "ভোটের দিন কখন": m.pl ? PL[m.pl][1] : "", "ভোট দিয়েছেন": m.vt ? "হ্যাঁ" : "", "দায়িত্বে": m.w || "", "মনে রাখার কথা": m.nt || "", "কে চিহ্ন দিয়েছেন": m.by || "", "শেষ দেখা": day(m.seen) }; });
     const ws = XLSX.utils.json_to_sheet(A), wb = XLSX.utils.book_new(); ws["!cols"] = Object.keys(A[0]).map(k => ({ wch: /নাম|ঠিকানা|পিতা|সমস্যা|কথা/.test(k) ? 26 : 14 })); XLSX.utils.book_append_sheet(wb, ws, "ভোটার হিসাব");
@@ -1758,9 +1859,10 @@ async function teamWorkers() {
   planShow();
   const t0 = today0(), n = {}; rows.forEach(r => { const m = mk(r); if (!m.by || !(m.c || m.st)) return; const x = n[m.by] = n[m.by] || { a: 0, d: 0, g: 0, y: 0, r: 0 }; x.a++; if ((m.seen || 0) >= t0) x.d++; if (m.c && !m.st) x[m.c]++; });
   const A = TM.areas();
-  $("twl").innerHTML = TW.length ? TW.map((w, i) => { const x = n[w.n] || { a: 0, d: 0, g: 0, y: 0, r: 0 }, on = w.devs && w.ago != null && w.ago < 5 * 6e4;
-    return '<div class="tw" data-i="' + i + '"><div class="t"><b>' + esc(w.n) + '</b><span class="n' + (on ? " on" : "") + '">' + (!w.devs ? "এখনো লিংক খোলেননি" : on ? "● এখন কাজ করছেন" : "শেষ দেখা " + mins(w.ago)) + '</span></div>' + (w.scope ? '<p class="n">📍 ' + esc(w.scope.split(",").map(z => A[z - 1]).filter(Boolean).join(", ")) + '</p>' : "") +
-      '<p>আজ <b>' + bn(x.d) + '</b> জন · মোট <b>' + bn(x.a) + '</b> জন &nbsp; 🟢 ' + bn(x.g) + ' 🟡 ' + bn(x.y) + ' 🔴 ' + bn(x.r) + '</p><div class="btns"><button type="button" class="btn ' + (w.devs ? "light" : "wa") + '" data-tw="s">' + (w.devs ? "আবার লিংক পাঠান" : "হোয়াটসঅ্যাপে লিংক পাঠান") + '</button><button type="button" class="btn light" data-tw="c">লিংক কপি</button><button type="button" class="btn light" data-tw="x">বাদ দিন</button></div></div>'; }).join("") : '<p class="hint">এখনো কোনো কর্মী নেই। ওপরে নাম লিখে প্রথম কর্মীর লিংক বানান।</p>';
+  const did = TW.filter(w => n[w.n] && n[w.n].d).length, all = TW.reduce((a, w) => a + (n[w.n] ? n[w.n].d : 0), 0);
+  $("twl").innerHTML = TW.length ? (TW.length > 1 ? '<p class="tsum">আজ <b>' + bn(TW.length) + ' জনের মধ্যে ' + bn(did) + ' জন</b> কাজ করেছেন, মোট <b>' + fmt(all) + ' জন</b> ভোটার</p>' : '') + TW.map((w, i) => [w, i]).sort((a, b) => ((n[b[0].n] || {}).d || 0) - ((n[a[0].n] || {}).d || 0)).map(([w, i]) => { const x = n[w.n] || { a: 0, d: 0, g: 0, y: 0, r: 0 }, on = w.devs && w.ago != null && w.ago < 5 * 6e4;
+    const lazy = w.devs && !x.d; return '<div class="tw' + (lazy ? " idle" : "") + '" data-i="' + i + '"><div class="t"><b>' + esc(w.n) + '</b><span class="n' + (on ? " on" : "") + '">' + (!w.devs ? "এখনো লিংক খোলেননি" : on ? "● এখন কাজ করছেন" : "শেষ দেখা " + mins(w.ago)) + '</span></div>' + (w.scope ? '<p class="n">📍 ' + esc(scopeText(w.scope)) + '</p>' : "") +
+      '<p>আজ <b>' + bn(x.d) + '</b> জন · মোট <b>' + bn(x.a) + '</b> জন &nbsp; 🟢 ' + bn(x.g) + ' 🟡 ' + bn(x.y) + ' 🔴 ' + bn(x.r) + '</p><div class="btns"><button type="button" class="btn ' + (w.devs ? "light" : "wa") + '" data-tw="s">' + (w.devs ? "আবার লিংক পাঠান" : "হোয়াটসঅ্যাপে লিংক পাঠান") + '</button><button type="button" class="btn light" data-tw="c">লিংক কপি</button>' + (lazy ? '<button type="button" class="btn wa" data-tw="n">💬 আজ কাজ হয়নি, মনে করান</button>' : '') + '<button type="button" class="btn light" data-tw="x">বাদ দিন</button></div></div>'; }).join("") : '<p class="hint">এখনো কোনো কর্মী নেই। ওপরে নাম লিখে প্রথম কর্মীর লিংক বানান।</p>';
 }
 const invite = w => "আসসালামু আলাইকুম " + w.n + ",\n" + (cand.n ? cand.n + "-এর " : "আমাদের ") + "ভোটার হিসাবের দলে আপনাকে যোগ করা হয়েছে। নিচের লিংকে চাপ দিন, তারপর “দলে যোগ দিন” চাপুন:\n\n" + TM.link(w) + "\n\nএই লিংক শুধু আপনার জন্য — অন্য কাউকে দেবেন না।";
 const copyT = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { prompt("লিংকটি কপি করুন:", t); return false; } };
@@ -1789,6 +1891,7 @@ $("teambox").addEventListener("click", async e => {
   const c = b.closest(".tw"); if (!c || !b.dataset.tw) return; const w = TW[+c.dataset.i];
   if (b.dataset.tw === "x") { if (!confirm("“" + w.n + "”-কে বাদ দেবেন? তাঁর মোবাইল পরের বার ইন্টারনেট পেলেই তালিকা মুছে যাবে। তাঁর দেওয়া চিহ্ন আপনার হিসাবে থেকে যাবে।")) return; try { await TM.remove(w); TWat = 0; await teamWorkers(); status("tst", "✓ " + w.n + " বাদ", true); } catch (x) { status("tst", "ইন্টারনেট নেই। আবার চেষ্টা করুন।", false); } return; }
   if (w.devs && (b.dataset.tw === "s" || b.dataset.tw === "c")) { if (confirm(w.n + " কি নতুন মোবাইল নিয়েছেন? “OK” চাপলে তাঁর আগের মোবাইল বন্ধ হবে, নতুন মোবাইলে লিংক খুলবে।")) { try { await TM.free(w); TWat = 0; } catch (x) { status("tst", "ইন্টারনেট নেই। আবার চেষ্টা করুন।", false); return; } } }
+  if (b.dataset.tw === "n") { window.open("https://wa.me/?text=" + encodeURIComponent("আসসালামু আলাইকুম " + w.n + ",\nআজ এখনো ভোটার হিসাবে আপনার কোনো চিহ্ন আসেনি।" + (w.scope ? " আপনার এলাকা: " + scopeText(w.scope) + "।" : "") + " আজ কয়েকটি বাড়িতে যেতে পারবেন? কাজ করে থাকলে ইন্টারনেট চালু করে পাতাটি একবার খুলুন, চিহ্ন চলে আসবে।" + (cand.n ? "\n— " + cand.n : "")), "_blank", "noopener"); return; }
   if (b.dataset.tw === "s") window.open("https://wa.me/?text=" + encodeURIComponent(invite(w)), "_blank", "noopener");
   else if (await copyT(invite(w))) status("tst", "✓ " + w.n + "-এর লিংক কপি হয়েছে", true);
 });
