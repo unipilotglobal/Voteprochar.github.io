@@ -97,11 +97,11 @@
       var into = { k: {}, r: 0 }, send = [], by = {}, na = 0, ops = [], a, r;
       for (var qi = 0; qi < Q.length && qi < 1500; qi++) { var o = Q[qi], x = o[0].slice(0, 2) === "R|" ? areaNo(o[3] && o[3].ar) : areaOf(o[0]); if (!by[x]) { if (na === 20) break; na++; by[x] = []; } by[x].push(o); send.push(o); }   // the rest goes in the next round
       for (a in by) ops.push({ a: +a, d: await lock(key, T.id, { v: T.dev, o: by[a] }) });
-      var t0 = Date.now(); r = await ask({ op: "sync", cur: T.cur || 0, ops: ops }, alive);
+      var t0 = Date.now(); r = await ask({ op: "sync", cur: T.cur || 0, ops: ops, own: T.own }, alive);
       T.off = Math.abs(r.now - (t0 + Date.now()) / 2) > 5000 ? Math.round(r.now - (t0 + Date.now()) / 2) : 0;
       Q.splice(0, send.length); collect();
       if (r.snap) { var sn = await fetchParts("snap"); collect(); sn.p.forEach(function (l) { apply(l, "", into); }); T.cur = sn.base; again = true; }
-      else { var got = []; for (var i = 0; i < (r.r || []).length; i++) { try { got.push(await open(key, T.id, r.r[i])); } catch (e) {} } collect(); got.forEach(function (b) { apply(b.o, b.v, into); }); T.cur = r.cur; if (r.more || Q.length) again = true; T.cnt = (T.cnt || 0) + (r.r || []).length + ops.length; }
+      else { var got = []; for (var i = 0; i < (r.r || []).length; i++) { try { got.push(await open(key, T.id, r.r[i])); } catch (e) {} } collect(); got.forEach(function (b) { apply(b.o, b.v, into); }); T.cur = r.cur; if (!r.more) delete T.own; if (r.more || Q.length) again = true; T.cnt = (T.cnt || 0) + (r.r || []).length + ops.length; }
       if (T.role !== "boss" && (r.lv !== T.lv || T.sig !== sig())) await getList(into);
       if (into.r) handRows();
       last = Date.now(); err = "";
@@ -154,11 +154,12 @@
     self.leave = async function (forced) { clearTimeout(timer); clearTimeout(saveT); if (!forced) await sync(); T = null; Q = []; S = {}; await h.store.del("team"); await h.wipe(); };
     // an invite link was opened
     self.read = function (hash) { var m = /^#dol=([aw])\.([\w-]+)\.([\w-]+)\.([\w-]+)(?:\.([\w-]+))?$/.exec(hash || ""); if (!m) return null; return m[1] === "a" ? { role: "boss", id: m[2], key: m[3], adm: m[4] } : m[5] ? { role: "worker", id: m[2], key: m[3], mid: m[4], tok: m[5] } : null; };
-    self.look = async function (inv) { inv.dev = inv.dev || rnd(6); var r = await call(Object.assign({ op: "join" }, inv.role === "boss" ? { id: inv.id, adm: inv.adm, dev: inv.dev } : { id: inv.id, mid: inv.mid, tok: inv.tok, dev: inv.dev })), k = await keyOf(inv.key); inv.name = inv.role === "boss" ? "প্রার্থী" : ((await open(k, inv.id, r.enc)).n || ""); inv.scope = r.scope; return inv; };
+    self.look = async function (inv) { if (!inv.dev) { inv.dev = await h.store.get("team-dev"); if (!inv.dev) { inv.dev = rnd(6); await h.store.set("team-dev", inv.dev); } }   // one number per phone, so opening the link again does not use up another place
+      var r = await call(Object.assign({ op: "join" }, inv.role === "boss" ? { id: inv.id, adm: inv.adm, dev: inv.dev } : { id: inv.id, mid: inv.mid, tok: inv.tok, dev: inv.dev })), k = await keyOf(inv.key); inv.name = inv.role === "boss" ? "প্রার্থী" : ((await open(k, inv.id, r.enc)).n || ""); inv.scope = r.scope; return inv; };
     self.join = async function (inv) {   // marks already on this phone for the same voters are kept if they are newer
       var mine = JSON.parse(JSON.stringify(h.marks())), oldRows = h.rows().slice(); 
       await h.store.set("before-team", { rows: oldRows.map(h.clean), marks: mine, at: Date.now() });
-      h.reset(); T = Object.assign({ cur: 0, off: 0 }, inv); S = {}; Q = []; areas = []; key = await keyOf(T.key);
+      h.reset(); T = Object.assign({ cur: 0, off: 0, own: 1 }, inv); S = {}; Q = []; areas = []; key = await keyOf(T.key);
       var into = { k: {}, r: 0 };
       try { if (!await getList(into)) throw { code: "gone" }; var sn = await fetchParts("snap"); sn.p.forEach(function (l) { apply(l, "", into); }); T.cur = sn.base; }
       catch (e) { T = null; h.reset(mine, oldRows); throw e; }
