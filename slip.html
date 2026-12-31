@@ -275,6 +275,7 @@ details.more[open]{padding-bottom:10px}
 .slip.mn.tight .c>.symw img,.slip.mn.tight .c>img:not(.ph){width:.34in!important;height:.34in!important}
 .slip .c img{margin:0!important}.slip .sy .sym,.slip .c img:not(.ph){filter:none!important}.slip .c>div{flex:1}.slip .c .m{font-size:1.2em}
 #sheet{display:none}
+.cen{border:2px solid var(--g);background:#eef7f2;border-radius:12px;padding:14px;margin:14px 0;display:grid;gap:12px}.cen[hidden]{display:none}.cen h4{margin:0;font-size:22px;line-height:1.35}.cen>p{margin:0;font-size:17px;line-height:1.5}.cen [hidden]{display:none!important}.cen #cenl{display:grid;gap:14px}.cen .ce{display:grid;gap:4px;justify-items:start}.cen .ce label{width:100%}.cen.need{border-color:#c98a00;background:#fff7dd}.cen .lnk2{min-height:44px;margin:0}
 .fixl{border:2px solid #c98a00;background:#fff7dd;border-radius:10px;padding:12px 14px}.fixl[hidden]{display:none}.fixl h4{margin:0 0 4px;font-size:20px}.fixl p{margin:0 0 8px;font-size:17px;line-height:1.5}.fixl p:last-child{margin:0}.fx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;margin:0 0 10px}.fx b{grid-column:1/-1;font-size:18px}.fx input{min-width:0;min-height:48px;font-size:18px}
 .ord{border:2px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:10px 0;display:grid;gap:8px;background:#fff}
 .ord legend{font-weight:700;font-size:17px;padding:0 6px}
@@ -436,6 +437,16 @@ label:has(>#cph){min-width:0;overflow:hidden}
       <div class="vfiles" id="vfiles" hidden></div>
       <div class="fixl" id="fixl" hidden></div>
       <div class="fixl" id="novn" hidden></div>
+      <div class="cen" id="cen" hidden>
+        <h4>🏫 ভোটকেন্দ্রের নাম লিখুন</h4>
+        <p id="cenh">ভোটার কোথায় ভোট দেবেন, সেটি স্লিপে ছাপা হবে।</p>
+        <div class="chips" id="cenm" hidden><label><input type="radio" name="cenm" value="one" checked><span>সবার কেন্দ্র একই</span></label><label><input type="radio" name="cenm" value="sep"><span>এলাকা অনুযায়ী আলাদা</span></label></div>
+        <label class="f" id="cen1">কেন্দ্রের নাম<input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
+        <div id="cenl" hidden></div>
+        <label class="f" id="cenw" hidden>ওয়ার্ড নং<input type="text" id="ow" inputmode="numeric" placeholder="যেমন: ৯"></label>
+        <p class="stat ok" id="ceno" hidden></p>
+        <button type="button" class="lnk2" id="cenb" hidden>কেন্দ্রের নাম বদলান</button>
+      </div>
       <div class="hv" id="bari">
         <span class="new">স্লিপ ছাড়া · আলাদা সুবিধা</span>
         <h4>🏠 বাড়ির নাম অনুযায়ী ভোটার তালিকা</h4>
@@ -539,10 +550,6 @@ label:has(>#cph){min-width:0;overflow:hidden}
         <label><input type="radio" name="st" value="seal"><span>মার্কার ওপর সিলের ছাপ</span></label>
         <label><input type="radio" name="st" value="box"><span>ব্যালটে যেভাবে — “এখানে সিল দিন” ঘর</span></label>
       </div><p class="hint" style="margin:6px 0 0">এটি আমাদের নিজের আঁকা ছাপ — নির্বাচন কমিশনের আসল সিলের নকল নয়।</p></fieldset>
-      <div class="two">
-        <label class="f">ওয়ার্ড নং <small>(তালিকায় না থাকলে)</small><input type="text" id="ow" placeholder="যেমন: ৯"></label>
-        <label class="f">ভোটকেন্দ্র <small>(তালিকায় না থাকলে)</small><input type="text" id="oc" placeholder="যেমন: চাঁনপুর সরকারি প্রাথমিক বিদ্যালয়"></label>
-      </div>
       
       <fieldset><legend>স্লিপের মাপ <small>(সব মাপেই দুই স্লিপের মাঝে কাটার জায়গা থাকে)</small></legend><div class="chips">
         <label><input type="radio" name="sz" value="sm" checked><span>৩.৫×২.১ ইঞ্চি — এক পাতায় ১০টি</span></label>
@@ -591,6 +598,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
         </details>
       </fieldset>
       
+      <div class="cen need" id="cen5" hidden><h4>⚠️ ভোটকেন্দ্রের নাম দেওয়া হয়নি</h4><p id="cen5t"></p><button type="button" class="btn" id="cen5b">কেন্দ্রের নাম লিখুন</button></div>
       <p class="err" id="er" role="alert"></p>
       <button class="send" type="button" id="go"></button>
       <div class="wzp" id="wzp" hidden role="status"><b id="wzpt"></b><div class="pbar"><span id="wzpb"></span></div><small id="wzpn"></small><button type="button" class="btn light" id="wzstop" hidden>থামান</button></div>
@@ -963,7 +971,7 @@ function vnBox() {
 function setRows(r, t, info) {
   tab = t || null; rows = r; one = null; $("onebar").hidden = true; placePv(); rows.forEach(x => ["n", "f", "m", "a"].forEach(k => { if (x[k]) x[k] = VL.lakshmi(x[k]); })); healed = VL.heal(rows); PHR(); migrated = (info && info.migrated) || []; one = null; $("onebar").hidden = true; sortRows(); showFiles();
   $("mapw").hidden = !rows.length && !tab;
-  drawMap(); preview(); report(info || {}); fillAreas(); find(); houseSum(); hvJoin = {};
+  drawMap(); preview(); report(info || {}); fillAreas(); find(); houseSum(); hvJoin = {}; cenList();
   const areas = new Set(rows.map(x => x.ar).filter(Boolean)).size;
   status(rows.length ? "✓ " + bn(rows.length) + " জন ভোটার পাওয়া গেছে" + (areas > 1 ? " — " + bn(areas) + "টি এলাকা" : "") : "কোনো ভোটার পাওয়া যায়নি — ফাইলটি দেখে আবার চেষ্টা করুন", rows.length > 0);
 }
@@ -1055,14 +1063,14 @@ const ask2 = (h, t, a, a2, b, b2) => new Promise(ok => {
 });
 // everything that belongs to one candidate is emptied; the printing shop stays
 function newCand() {
-  ["cn", "cu", "ow", "oc", "cso", "cph", "qlink"].forEach(k => $(k).value = ""); $("cp").value = ""; noImg(); phJob++; phSrc = ""; photo = ""; keepPh("none"); showPh();
+  ["cn", "cu", "ow", "oc", "cso", "cph", "qlink"].forEach(k => $(k).value = ""); $("cp").value = ""; noImg(); phJob++; phSrc = ""; photo = ""; keepPh("none"); showPh(); CEN = { m: "", v: {}, a: CEN.a }; cenKeep(); cenShow();
   try { ["vp-symimg", "vp-sym", "vp-commit-link"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   mkOpen = false; fillSyms(""); updateQR(); drawSample(); save();
 }
 async function oldList() {
   if (!restored || !rows.length) return;
   const add = await ask2("আগের তালিকা আছে (" + bn(rows.length) + " জন)", "নতুন ফাইলটি কি আলাদা তালিকা?", "হ্যাঁ, নতুন তালিকা", "আগেরটা বাদ যাবে", "না, আগের সাথে যোগ করুন", "যেমন মহিলা বা অন্য এলাকার ফাইল");
-  restored = false; if (!add) { synced = false; setRows([], null, {}); status("", true); }
+  restored = false; if (!add) { cenNew = true; synced = false; setRows([], null, {}); status("", true); }
   if (!add && ($("cn").value.trim() || $("cs").value || photo)) {
     const same = await ask2("প্রার্থী কি আগের জনই?", [$("cn").value.trim(), $("cs").value].filter(Boolean).join(" · "), "না, অন্য প্রার্থী", "নাম, ছবি ও মার্কা নতুন করে দেবেন", "হ্যাঁ, একই প্রার্থী", "আগের নাম, ছবি ও মার্কা থাকবে");
     if (!same) newCand();
@@ -1123,7 +1131,7 @@ $("wipeall").addEventListener("click", async () => {
   if (!confirm("এই ফোন বা কম্পিউটার থেকে ভোটার তালিকা, প্রার্থীর তথ্য ও ছবি, আর তৈরি করা সব ফাইল মুছে যাবে।" + (synced ? " ভোটার হিসাব পাতার তালিকাও মুছবে।" : "") + "\n\nকেনা ডাউনলোড মুছবে না।\n\nমুছবেন?")) return;
   removeEventListener("pagehide", save); keepOn = false; clearTimeout(keepT);
   await Promise.all([VL.store.del("sliplist"), VPPDF.clear(), synced ? VL.store.get("list").then(l => VL.store.set("list", Object.assign({}, l || {}, { rows: [], at: Date.now() }))) : null].map(x => Promise.resolve(x).catch(() => {})));
-  try { ["vp-slip", "vp-slip-photo", "vp-slip-photo-t", "vp-slip-cut", "vp-photo", "vp-photo-cut", "vp-symimg", "vp-sym", "vp-cand"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { ["vp-slip", "vp-slip-photo", "vp-slip-photo-t", "vp-slip-cut", "vp-photo", "vp-photo-cut", "vp-symimg", "vp-sym", "vp-cand", "vp-slip-cen"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   location.href = location.pathname;
 });
 
@@ -1223,6 +1231,31 @@ function trimSym(src) {
   }
   return src;
 }
+let CEN = { m: "", v: {}, a: [] }, cenNew = false, cenAsk = {}, cenOpen = true;   // m: one centre for all, or one for each voter area
+try { CEN = Object.assign(CEN, JSON.parse(localStorage.getItem("vp-slip-cen") || "{}")); } catch (e) {}
+const cenKeep = () => { try { localStorage.setItem("vp-slip-cen", JSON.stringify(CEN)); } catch (e) {} };
+const cenKey = r => VL.toEn(String(r.w || "")).trim() + "|" + arName(r.ar).replace(/\s+/g, " ").normalize("NFC");
+let cenA = [];   // the areas of this list whose centre is not in the list itself: [key, ward, area, voters]
+const cenMode = () => cenA.length < 2 ? "one" : CEN.m || (new Set(cenA.map(x => x[1])).size > 1 ? "sep" : "one");
+const cenOf = r => r.c || (cenMode() === "sep" ? String(CEN.v[cenKey(r)] || "").trim() : $("oc").value.trim());
+const cenMiss = () => !cenA.length ? 0 : cenMode() === "sep" ? cenA.reduce((n, x) => n + (String(CEN.v[x[0]] || "").trim() ? 0 : x[3]), 0) : $("oc").value.trim() ? 0 : cenA.reduce((n, x) => n + x[3], 0);
+const cenSig = () => cenMode() === "sep" ? cenA.map(x => CEN.v[x[0]] || "").join("~") : $("oc").value.trim();
+function cenList() {
+  const M = new Map(); rows.forEach(r => { if (r.c) return; const k = cenKey(r), x = M.get(k); x ? x[3]++ : M.set(k, [k, String(r.w || ""), arName(r.ar) || "", 1]); });
+  cenA = [...M.values()].map((x, i) => [x, i]).sort((a, b) => (num(a[0][1]) || 0) - (num(b[0][1]) || 0) || a[1] - b[1]).map(x => x[0]); if (!rows.length) { if (CEN.a.length) cenNew = true; return cenShow(); }
+  const all = [...new Set(rows.map(cenKey))];
+  // a new list of another area: the old centre and ward must not be printed on it
+  if (cenNew && !all.some(k => k !== "|" && CEN.a.includes(k))) { $("oc").value = ""; $("ow").value = ""; CEN = { m: "", v: {}, a: [] }; save(); }
+  cenNew = false; cenAsk = {}; cenOpen = true; CEN.a = all; cenKeep(); cenShow();
+}
+function cenShow() {
+  $("cen").hidden = !rows.length; if (!rows.length) return;
+  const sep = cenMode() === "sep", have = rows.length && !cenA.length, shut = !have && sep && !cenMiss() && !cenOpen, noW = rows.some(r => !r.w);
+  $("cenm").hidden = cenA.length < 2 || shut; document.querySelectorAll('input[name="cenm"]').forEach(x => x.checked = x.value === (sep ? "sep" : "one"));
+  $("cenh").hidden = have || shut; $("cen1").hidden = have || sep; $("cenl").hidden = have || !sep || shut; $("cenw").hidden = !noW || shut; $("cenb").hidden = !shut;
+  $("ceno").hidden = !have && !shut; $("ceno").textContent = have ? "✓ আপনার তালিকায় কেন্দ্রের নাম আছে: " + [...new Set(rows.map(r => r.c))].slice(0, 2).join(", ") : shut ? "✓ " + bn(cenA.length) + "টি এলাকার কেন্দ্রের নাম দেওয়া হয়েছে" : "";
+  $("cenl").innerHTML = !sep ? "" : cenA.map((x, i) => '<div class="ce"><label class="f">' + esc([x[1] && bn(x[1]) + " নং ওয়ার্ড", x[2]].filter(Boolean).join(" · ") || "এলাকার নাম নেই") + " <small>(" + bn(x[3]) + ' জন)</small><input type="text" data-k="' + esc(x[0]) + '" value="' + esc(CEN.v[x[0]] || "") + '" placeholder="কেন্দ্রের নাম লিখুন"></label>' + (i ? '<button type="button" class="lnk2" data-up="' + i + '">⬆ উপরের কেন্দ্রটাই</button>' : "") + '</div>').join("");
+}
 const hlv = (k, v) => k === "ভোটার নং" || k === "ক্রমিক নং" || k === "ক্রমিক" ? '<strong class="hl">' + esc(v) + '</strong>' : esc(v);
 const endClean = t => String(t || "").trim().replace(/[\s,;।]+$/, "");
 // "গশ্চি (১নং ওয়ার্ড)": the ward has its own place on the slip; a bracket cut off by the PDF is not printed
@@ -1234,7 +1267,7 @@ function slipHTML0(r, dsOver, szOver) {
   const sh = picks("sh").split(", "), ds = dsOver || pick("ds");
   let sz = szOver || pick("sz"); if (sz === "mn" && NEWD.includes(ds)) sz = "sm";   // new designs need the normal size
   const mini = sz === "mn";
-  const s = r.s || "", c = r.c || $("oc").value.trim(), w = r.w || $("ow").value.trim();
+  const s = r.s || "", c = cenOf(r), w = r.w || $("ow").value.trim();
   const sym = $("cs").value.trim() || "[প্রতীক]";
   const sk = window.VPSYM && Object.keys(VPSYM.list).find(k => k.replace(/\s|-/g, "") === sym.replace(/\s|-/g, ""));
   const sImg = trimSym(symImg || (sk ? VPSYM.url(sk) : ""));
@@ -1582,7 +1615,7 @@ function printPart(i) {
 }
 const DONE = new Set();
 let madeOf = "";
-const nowOf = () => [rows.length, rows.length ? listSum(rows) : 0, $("cn").value.trim(), $("cu").value.trim(), lookOf(), photo.length + photo.slice(-32), symImg.length + symImg.slice(-32)].join("|");
+const nowOf = () => [cenSig(), $("ow").value.trim(), rows.length, rows.length ? listSum(rows) : 0, $("cn").value.trim(), $("cu").value.trim(), lookOf(), photo.length + photo.slice(-32), symImg.length + symImg.slice(-32)].join("|");
 $("go").addEventListener("click", () => VPPDF.phone ? makeAll() : printPart(0));
 $("wzstop").addEventListener("click", () => { stopIt = true; $("wzpn").textContent = "এই ফাইলটি শেষ হলে থামবে।"; });
 $("parts").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) printPart(+b.dataset.i); });
@@ -1596,6 +1629,7 @@ function plan() {
   const el = $("plan"), n = rows.length ? chosen().length : 0, P = filesOf(n), ph = VPPDF.phone, on = VPPAY.on(), left = on ? VPPAY.left() : 0;
   if (madeOf && !running && nowOf() !== madeOf) { madeOf = ""; DONE.clear(); VPPDF.old(); }
   $("ordbox").hidden = !rows.length; $("go").hidden = !ph || !n || running; $("parts").hidden = ph || !n;
+  const cm = cenMiss(); $("cen5").hidden = !cm; if (cm) $("cen5t").textContent = bn(cm) + "টি স্লিপে কেন্দ্রের নাম থাকবে না। ফাইল নেওয়ার আগে লিখে দিন।";
   if (!n) { el.innerHTML = rows.length ? "এই বাছাইয়ে কোনো ভোটার নেই।" : '<span class="no">আগে ১ নম্বর ধাপে ভোটার তালিকা দিন।</span>'; return; }
   el.innerHTML = '<b class="big">' + bn(n) + "টি স্লিপ = " + bn(P.length) + "টি ফাইল</b>" + (P.length > 1 ? "<span>এক ফাইলে " + bn(FILE) + "টি স্লিপ।</span>" : "") +
     (on ? "<span><b>১টি ফাইল নিতে ১টি ডাউনলোড লাগবে।</b> ৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড।</span>" +
@@ -1774,10 +1808,23 @@ function takeOwn() {
 }
 $("cso").addEventListener("change", () => setTimeout(takeOwn, 300));   // not at once: the page must not move under a finger that is tapping "next"
 $("csob").addEventListener("click", () => { if (!$("cso").value.trim()) { $("cso").classList.add("missing"); $("cso").focus(); return; } takeOwn(); $("mkx").open = false; $("cs").scrollIntoView({ block: "center" }); });
+// ---- polling centre: government lists do not have it, so it is asked for in plain sight ----
+$("cenm").addEventListener("change", e => { CEN.m = e.target.value; cenAsk = {}; cenOpen = true; cenKeep(); cenShow(); drawSample(); });
+$("cenl").addEventListener("input", e => { const k = e.target.dataset.k; if (k === undefined) return; CEN.v[k] = e.target.value; clearTimeout(tyT); tyT = setTimeout(() => { cenKeep(); drawSample(); }, 220); });
+$("cenl").addEventListener("click", e => { const b = e.target.closest("[data-up]"); if (!b) return; const I = [...$("cenl").querySelectorAll("input")], i = +b.dataset.up; I[i].value = CEN.v[I[i].dataset.k] = I[i - 1].value; I[i].classList.remove("missing"); cenKeep(); drawSample(); });
+$("cenb").addEventListener("click", () => { cenOpen = true; cenShow(); });
+$("cen5b").addEventListener("click", () => { cenOpen = true; vpStep(4); cenGo(); });
+function cenGo() {   // to the first empty box
+  const x = cenMode() === "sep" ? [...$("cenl").querySelectorAll("input")].find(i => !i.value.trim()) : $("oc"); if (!x) return;
+  x.classList.add("missing"); setTimeout(() => { (cenMode() === "sep" ? x : $("cen")).scrollIntoView({ behavior: "smooth", block: "center" }); x.focus({ preventScroll: true }); }, 60);
+}
+// "next" stops once when the name is missing; whoever does not know it yet can go on
+function cenStop() { if (!rows.length || cenAsk[STEP] || !cenMiss()) return ""; cenAsk[STEP] = 1; cenOpen = true; cenShow(); cenGo(); return "ভোটকেন্দ্রের নাম লিখুন। এখনো জানা না থাকলে আবার “" + $("wznext").textContent.replace("→", "").trim() + "” চাপুন।"; }
 // ---- the five steps ----
 let STEP = 1, sound = null;
 function placePv() {   // the search box and the sample slip go where they are needed
   const f = STEP === 1 || STEP === 5; if (f) $(STEP === 1 ? "fs1" : "fs5").append($("onebox"));
+  if (STEP === 4) $("pvs4").after($("cen")); else $("novn").after($("cen"));
   $(f ? "pvs5" : "pvs4").append($("pvw")); $("pvw").hidden = f && !one; $("wzfind").hidden = !rows.length || f;
 }
 function quiet() { if (sound) { sound.pause(); sound = null; } document.querySelectorAll(".lis.on").forEach(b => { b.classList.remove("on"); b.textContent = "🔊 শুনুন"; }); }
@@ -1791,6 +1838,7 @@ window.vpStep = function (n, back) {
   document.querySelectorAll("#wzs button").forEach((b, i) => { b.className = i + 1 === n ? "on" : i + 1 < n ? "ok" : ""; b.disabled = i + 1 > n; });
   $("wzprev").hidden = n === 1; $("wznext").hidden = n === 5; $("wznext").textContent = n === 4 ? "শেষ ধাপ →" : "পরের ধাপ →"; seeFiles();
   if (n === 5) $("payleft").before($("files"));
+  if (!same) { cenOpen = n === 1 || !!cenMiss(); cenShow(); }
   placePv(); if (n === 2) $("newc").hidden = !($("cn").value.trim() || $("cs").value || photo); if (n >= 4 || one) drawSample(); if (n === 5) { houseSum(); plan(); }
   if (!same) { if (!back) history.pushState({ wz: n }, ""); $("wzs").scrollIntoView({ block: "start" }); }
 };
@@ -1798,7 +1846,7 @@ window.vpStep = function (n, back) {
 history.replaceState({ wz: 1 }, ""); addEventListener("popstate", e => vpStep((e.state && e.state.wz) || 1, true));
 $("wznext").addEventListener("click", () => {
   takeOwn();
-  const m = STEP === 1 && !rows.length ? "আগে সবুজ ঘরে চাপ দিয়ে ভোটার তালিকা দিন।" : STEP === 2 || STEP === 3 ? needInfo(STEP) : "";
+  const m = STEP === 1 && !rows.length ? "আগে সবুজ ঘরে চাপ দিয়ে ভোটার তালিকা দিন।" : STEP === 2 || STEP === 3 ? needInfo(STEP) : cenStop();
   if (m) { $("wzer").textContent = m; if (STEP === 1) $("drop").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   vpStep(STEP + 1);
 });
