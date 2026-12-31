@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>দলের কোড বানান — ভোট প্রচার</title>
+<link rel="stylesheet" href="assets/fonts.css?v=14">
+<style>
+body{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;background:#f4f6f5;margin:0;padding:16px;color:#111;font-size:17px}
+main{max-width:520px;margin:0 auto;display:grid;gap:14px}.b{background:#fff;border-radius:16px;padding:18px;display:grid;gap:12px}
+h1{font-size:22px;margin:0}h2{font-size:19px;margin:0}label{display:grid;gap:4px;font-weight:600}
+input,select{font:inherit;padding:10px;border:2px solid #bbb;border-radius:10px;width:100%;box-sizing:border-box;background:#fff}
+button,.wa{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px;background:#0a7c3e;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.wa{background:#1a9c4b;display:block}.code{font-size:24px;font-weight:700;letter-spacing:1px;text-align:center;background:#f1f7f3;border-radius:12px;padding:14px;user-select:all;overflow-wrap:anywhere}
+small{color:#555;font-weight:400}.it{border-top:1px solid #ddd;padding:10px 0;display:grid;gap:2px}.it button{justify-self:start;background:#eee;color:#a11;padding:6px 12px;font-size:15px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="b" id="no" hidden><h1>এই পাতা খোলা যাবে না</h1><p>আপনার নিজের গোপন লিংক দিয়ে খুলুন।</p></div>
+  <div class="b" id="mk" hidden>
+    <h1>কর্মীদের দলের কোড বানান</h1>
+    <small>শুধু আপনার জন্য — এই পাতার লিংক কাউকে দেবেন না। বিকাশে টাকা এসেছে দেখে তারপর কোড দিন।</small>
+    <label>প্যাকেজ<select id="p"><option value="5">৫ জন পর্যন্ত — ৳৯৯৯</option><option value="10">১০ জন পর্যন্ত — ৳১,৪৯৯</option><option value="20">২০ জন পর্যন্ত — ৳১,৯৯৯</option></select></label>
+    <label>কার জন্য <small>(নাম আর TrxID, যাতে পরে চিনতে পারেন)</small><input id="n" maxlength="120" placeholder="যেমন: রহিম, TrxID ABC123"></label>
+    <label>গ্রাহকের হোয়াটসঅ্যাপ নম্বর <small>(সেভ হয় না)</small><input id="w" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+    <button type="button" id="go">কোড বানান</button>
+    <div id="out" hidden><div class="code" id="c"></div><p><a class="wa" id="send" target="_blank" rel="noopener">হোয়াটসঅ্যাপে কোড পাঠান</a></p></div>
+    <p id="e" role="status"></p>
+  </div>
+  <div class="b" id="ls" hidden><h2>আগের কোড</h2><div id="l"></div></div>
+</main>
+<script>
+(async function () {
+const $ = i => document.getElementById(i), bn = x => String(x).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]), day = t => new Date(t).toLocaleDateString("bn-BD", { day: "numeric", month: "long" });
+const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), show = c => "VPD-" + c.match(/.{4}/g).join("-"), PR = { 5: "৯৯৯", 10: "১,৪৯৯", 20: "১,৯৯৯" };
+let key = ""; const m = /^#k=([\w-]{20,60})$/.exec(location.hash);
+try { if (m) { localStorage.setItem("vp-dolk", m[1]); history.replaceState(null, "", location.pathname); } key = localStorage.getItem("vp-dolk") || ""; } catch (e) { key = m ? m[1] : ""; }
+const ask = async q => { const r = await fetch("/api/team", { method: "POST", body: JSON.stringify(Object.assign({ key }, q)) }); return r.json(); };
+async function list() {
+  let x; try { x = await ask({ op: "codes" }); } catch (e) { $("mk").hidden = false; $("e").textContent = "ইন্টারনেট নেই — একটু পরে পাতাটি আবার খুলুন।"; return; }
+  if (!x.ok) { $("no").hidden = false; return; }
+  $("mk").hidden = $("ls").hidden = false;
+  $("l").innerHTML = x.l.length ? x.l.map(o => '<div class="it"><b>' + show(o.c) + '</b><span>' + bn(o.max) + ' জন · ৳' + PR[o.max] + (o.note ? " · " + esc(o.note) : "") + '</span><small>' + day(o.made) + ' বানানো · ' + (o.used ? (o.until ? "চালু আছে, " + bn(o.n) + " জন কর্মী, " + day(o.until) + " পর্যন্ত" : "ব্যবহার হয়েছে, দল এখন নেই") : "এখনো ব্যবহার হয়নি") + '</small>' + (o.used ? "" : '<button type="button" data-c="' + o.c + '">বাতিল করুন</button>') + '</div>').join("") : "এখনো কোনো কোড বানানো হয়নি।";
+}
+$("l").addEventListener("click", async e => { const c = e.target.dataset.c; if (c && confirm(show(c) + " বাতিল করবেন? এই কোড আর চলবে না।")) { await ask({ op: "rm", c }); list(); } });
+$("go").addEventListener("click", async () => {
+  $("go").disabled = true; $("e").textContent = "";
+  try { const x = await ask({ op: "mk", max: +$("p").value, note: $("n").value.trim() }); if (!x.ok) throw 0; const c = show(x.c); $("c").textContent = c; $("out").hidden = false;
+    const t = "ধন্যবাদ! ভোটার হিসাবে কর্মীদের দলের কোড:\n" + c + "\n\nপ্যাকেজ: " + bn(x.max) + " জন পর্যন্ত কর্মী, ৩ মাস\n\nকোড কোথায় লিখবেন:\n১. voteprochar.com/hisab খুলুন\n২. “কর্মীদের দল” চাপুন, দল না থাকলে চালু করুন\n৩. “আরও কর্মী নিন” চেপে কোডটি লিখুন\n\nকোড একবারই চলে, কাউকে দেবেন না। ৩ মাস পরে অনলাইনের কপি মুছে যায়, তার আগে Excel ফাইল নামিয়ে রাখুন।";
+    let w = $("w").value.replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, ""); if (w.startsWith("0")) w = "88" + w; $("send").href = "https://wa.me/" + w + "?text=" + encodeURIComponent(t); $("n").value = $("w").value = ""; list(); }
+  catch (e) { $("e").textContent = "কোড বানানো গেল না — ইন্টারনেট দেখে আবার চাপুন।"; }
+  $("go").disabled = false;
+});
+list();
+})();
+</script>
+</body>
+</html>

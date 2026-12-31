@@ -30,6 +30,7 @@
     var arOf = null, areaOf = function (k) { if (!arOf) { arOf = {}; h.rows().forEach(function (r) { arOf[h.key(r)] = areaNo(r.ar); }); } return arOf[k] || 0; };
     var who = function () { return T.role === "boss" ? { id: T.id, adm: T.adm, dev: T.dev } : { id: T.id, mid: T.mid, tok: T.tok, dev: T.dev }; };
     var ask = function (o, alive) { return call(Object.assign(who(), o), alive); };
+    function take(r) { if (r.max) { if (T.until !== r.until || T.max !== r.max) keepSoon(); T.max = r.max; T.until = r.until; T.paid = r.paid || 0; } }   // how many workers, until when
     async function keep() { clearTimeout(saveT); saveT = 0; if (!T) return; await h.save(); await h.store.set("team", { T: T, S: S, Q: Q, areas: areas }); }   // marks first, then what is known to be sent
     function keepSoon() { if (!saveT) saveT = setTimeout(function () { keep().catch(function () {}); }, 1200); }
     function put(k, f, ts, v) { var o = [k, f, ts, v === undefined ? null : v]; (S[k] = S[k] || {})[f] = [ts, T.dev, o[3]]; Q.push(o); }
@@ -98,7 +99,7 @@
       for (var qi = 0; qi < Q.length && qi < 1500; qi++) { var o = Q[qi], x = o[0].slice(0, 2) === "R|" ? areaNo(o[3] && o[3].ar) : areaOf(o[0]); if (!by[x]) { if (na === 20) break; na++; by[x] = []; } by[x].push(o); send.push(o); }   // the rest goes in the next round
       for (a in by) ops.push({ a: +a, d: await lock(key, T.id, { v: T.dev, o: by[a] }) });
       var t0 = Date.now(); r = await ask({ op: "sync", cur: T.cur || 0, ops: ops, own: T.own }, alive);
-      T.off = Math.abs(r.now - (t0 + Date.now()) / 2) > 5000 ? Math.round(r.now - (t0 + Date.now()) / 2) : 0;
+      take(r); T.off = Math.abs(r.now - (t0 + Date.now()) / 2) > 5000 ? Math.round(r.now - (t0 + Date.now()) / 2) : 0;
       Q.splice(0, send.length); collect();
       if (r.snap) { var sn = await fetchParts("snap"); collect(); sn.p.forEach(function (l) { apply(l, "", into); }); T.cur = sn.base; again = true; }
       else { var got = []; for (var i = 0; i < (r.r || []).length; i++) { try { got.push(await open(key, T.id, r.r[i])); } catch (e) {} } collect(); got.forEach(function (b) { apply(b.o, b.v, into); }); T.cur = r.cur; if (!r.more) delete T.own; if (r.more || Q.length) again = true; T.cnt = (T.cnt || 0) + (r.r || []).length + ops.length; }
@@ -112,19 +113,19 @@
       if (!T || !key) return Promise.resolve(); if (busy) { again = true; return busy; }
       clearTimeout(timer); again = false; h.state();
       busy = round(alive).catch(function (e) {
-        if (e && e.net) err = "net"; else if (e && (e.code === "off" || e.code === "gone" || e.code === "dev") && T.role !== "boss") { var why = e.code; busy = null; self.leave(true).then(function () { h.gone(why); }); }
-        else if (e && e.code === "gone") { T = null; h.store.del("team"); h.gone("gone"); }
+        if (e && e.net) err = "net"; else if (e && (e.code === "off" || e.code === "gone" || e.code === "dev" || e.code === "end") && T.role !== "boss") { var why = e.code; busy = null; self.leave(true).then(function () { h.gone(why); }); }
+        else if (e && (e.code === "gone" || e.code === "end")) { var over = e.code === "end" || (T.until && T.until < now()); T = null; Q = []; S = {}; h.store.del("team"); h.gone(over ? "bossend" : "bossgone"); }
         else { err = "x"; if (window.console) console.warn("team", e); }
         again = false;
       }).then(function () { busy = null; if (!T) return; if (again) return sync(); plan(); h.state(); });
       return busy;
     }
-    function plan() { clearTimeout(timer); if (!T || document.hidden) return; var b = T.role === "boss" ? 25 : 45; timer = setTimeout(sync, 1000 * (err ? 20 : Math.min(240, b * Math.pow(1.35, Math.max(0, idle - 3))))); }
+    function plan() { clearTimeout(timer); if (!T || document.hidden) return; var b = T.role === "boss" ? 40 : 75; timer = setTimeout(sync, 1000 * (err ? 20 : Math.min(240, b * Math.pow(1.35, Math.max(0, idle - 3))))); }
     var soonT = 0;
     self.touch = function () { if (!T) return; setTimeout(function () { if (T && collect()) h.state(); }, 0); clearTimeout(soonT); soonT = setTimeout(sync, 3500); };   // called after every change on this phone
     self.sync = function () { idle = 0; return sync(); };
     self.on = function () { return !!T; }; self.boss = function () { return !!T && T.role === "boss"; }; self.name = function () { return T ? T.name || "" : ""; };
-    self.info = function () { return T && { wait: Q.length, voters: Object.keys(Q.reduce(function (o, x) { o[x[0]] = 1; return o; }, {})).length, last: last, err: err, busy: !!busy, role: T.role, name: T.name, scope: T.scope }; };
+    self.info = function () { return T && { wait: Q.length, voters: Object.keys(Q.reduce(function (o, x) { o[x[0]] = 1; return o; }, {})).length, last: last, err: err, busy: !!busy, role: T.role, name: T.name, scope: T.scope, max: T.max, until: T.until, paid: T.paid }; };
     self.areas = function () { return areas; }; self.collect = collect;
     self.peek = function () { return { T: T, S: S, Q: Q }; };
 
@@ -139,13 +140,14 @@
       sync(); return true;
     };
     var bossLink = function () { return location.origin + "/hisab#dol=a." + T.id + "." + T.key + "." + T.adm; };
-    self.create = async function () {
+    self.create = async function (terms) {
       T = { role: "boss", id: rnd(9), key: rnd(16), adm: rnd(16), dev: rnd(6), name: "প্রার্থী", cur: 0, off: 0 }; S = {}; Q = []; areas = []; key = await keyOf(T.key);
-      try { var r = await call({ op: "create", id: T.id, adm: T.adm }); T.off = Math.abs(r.now - Date.now()) > 5000 ? r.now - Date.now() : 0; h.rows().forEach(function (x) { if (x.ar && areas.indexOf(x.ar) < 0) areas.push(x.ar); }); await sendList(); var nm = T.name; T.name = ""; collect(); T.name = nm; Q = []; await sendSnap(0); await keep(); }
+      try { var r = await call({ op: "create", id: T.id, adm: T.adm, terms: terms }); T.max = r.max; T.until = r.until; T.paid = 0; T.off = Math.abs(r.now - Date.now()) > 5000 ? r.now - Date.now() : 0; h.rows().forEach(function (x) { if (x.ar && areas.indexOf(x.ar) < 0) areas.push(x.ar); }); await sendList(); var nm = T.name; T.name = ""; collect(); T.name = nm; Q = []; await sendSnap(0); await keep(); }
       catch (e) { T = null; h.store.del("team"); throw e; }
       T = null; await self.start();
     };
     self.addWorker = async function (name, scope) { var m = rnd(8), t = rnd(16); await ask({ op: "add", m: m, t: t, enc: await lock(key, T.id, { n: name, t: t }), scope: scope || "" }); return { mid: m, n: name, t: t }; };
+    self.code = async function (c) { var r = await ask({ op: "code", code: c }); take(r); await keep(); return r; };
     self.workers = async function () { var r = await ask({ op: "mems" }), o = []; for (var i = 0; i < r.m.length; i++) { var m = r.m[i], d = {}; try { d = await open(key, T.id, m.enc); } catch (e) {} o.push({ mid: m.mid, n: d.n || "?", t: d.t, scope: m.scope, devs: m.devs, ago: m.seen ? r.now - m.seen : null }); } return o; };
     self.link = function (w) { return location.origin + "/hisab#dol=w." + T.id + "." + T.key + "." + w.mid + "." + w.t; };
     self.bossLink = bossLink;
