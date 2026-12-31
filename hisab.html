@@ -304,7 +304,7 @@
       </div>
     </div>
 
-  <div class="note" id="privn" style="margin:0"><i data-i="lock"></i> <b>তালিকা আর চিহ্ন শুধু এই মোবাইলে থাকে</b> — আমাদের কাছে বা ইন্টারনেটে কোথাও যায় না। কর্মীকে দিতে চাইলে নিচের “ভাগ করুন” দিয়ে ফাইল পাঠান।</div>
+  <div class="note" id="privn" style="margin:0"><i data-i="lock"></i> <b>তালিকা আর চিহ্ন এই মোবাইলেই থাকে।</b> শুধু আপনি “কর্মীদের দল” চালু করলে তালাবদ্ধ (এনক্রিপ্ট) কপি অনলাইনে যায়, যাতে কর্মীদের সাথে মেলে — সেটি আমরা পড়তে পারি না।</div>
     <div class="box" id="handbox" hidden>
       <h3 style="font-size:20px">✍️ হাতে ভোটার যোগ করুন</h3>
       <p class="hint" style="margin-top:0">একটি বাড়ির নাম লিখুন, তারপর সেই বাড়ির ভোটারদের একে একে যোগ করুন। বাড়ির নাম থেকে যাবে, শুধু মানুষের নাম বদলাবেন।</p>
@@ -1899,9 +1899,7 @@ async function teamInit() {
   // the list can change in other places of this page and on the slip page: tell the team
   const set0 = VL.store.set; VL.store.set = (k, v) => set0(k, v).then(x => { if (k === "list" && TM.on()) TM.touch(); return x; });
   const inv = TM.read(location.hash); if (inv) history.replaceState(history.state, "", location.pathname + location.search);   // the key does not stay in the address bar
-  // not on sale yet: the button shows only on a phone that opened hisab?dol=1 once (hisab?dol=0 hides it again); running teams and invite links keep working
-  let open1 = false; try { const q = /[?&]dol=([01])\b/.exec(location.search); if (q) localStorage.setItem("vp-dol", q[1]); open1 = localStorage.getItem("vp-dol") === "1"; } catch (e) {}
-  if (open1) fetch("/api/team").then(r => r.json()).then(j => { TON = !!(j && j.ok); teamShow(); }).catch(() => {});
+  fetch("/api/team").then(r => r.json()).then(j => { TON = !!(j && j.ok); teamShow(); }).catch(() => {});
   let on = false; try { on = await TM.start(); } catch (e) {}
   if (on) { teamShow(); render(); }
   if (inv) teamJoin(inv, on);
