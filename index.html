@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="assets/site.css?v=20">
 <style>.due{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:14px}.due[hidden]{display:none}.due div{display:grid;gap:2px}.due small{color:var(--mut);font-size:15px}.due b{font-size:20px;line-height:1.3}.due span{color:var(--mut);font-size:16px}.due strong{font-size:38px;line-height:1;color:var(--r);text-align:center}.due strong em{display:block;font-style:normal;font-size:14px;margin-top:4px}.due .btn{grid-column:1/-1}</style>
 <style>.tr{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.tr li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}.tr b{display:block;font-size:17.5px;margin-bottom:2px}.vhook{display:flex;gap:12px;align-items:center;background:#fff3c4;border:2px solid #f2b632;border-radius:14px;padding:10px 14px;margin:0 0 18px;color:#2a2200;text-decoration:none;max-width:52ch}.vhook span{font-size:30px;line-height:1}.vhook i{font-style:normal;font-size:16px;line-height:1.4}.vhook b{display:block;font-size:18px}.vpk{display:flex;gap:8px;margin-bottom:12px}.vpk button{flex:1;min-height:52px;border:2px solid var(--line);background:#fff;color:#111;border-radius:12px;font:inherit;font-weight:600;font-size:17px;cursor:pointer}.vpk button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
-#video{scroll-margin-top:90px}.vrow{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -14px;padding:0 14px 10px}.vrow button{flex:0 0 150px;scroll-snap-align:center;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.vrow .vc-p{display:block;box-sizing:border-box}.vrow span{display:block;font-size:15.5px;line-height:1.35;margin-top:6px}
+#video{scroll-margin-top:90px}.vrow{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -14px;padding:0 14px 10px}.vrow button{flex:0 0 150px;scroll-snap-align:center;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.vrow .vc-p{display:block;box-sizing:border-box}.vrow .vc-p i{inset:auto 8px 8px auto;margin:0;width:40px;height:40px;font-size:16px;box-shadow:0 0 0 2px #fff}#demo .play{inset:auto auto 12px 12px;translate:none;width:44px;height:44px;box-shadow:0 0 0 2px #fff}#demo .play svg{width:18px;height:18px}.vrow em{display:block;font-style:normal;font-size:14px;color:var(--mute,#5b6b64)}.vrow span{display:block;font-size:15.5px;line-height:1.35;margin-top:6px}
 .v3{list-style:none;counter-reset:a;margin:10px 0 14px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.v3 li{counter-increment:a;position:relative;padding:8px 10px 8px 52px;font-size:16px;line-height:1.4;min-height:40px}.v3 li::before{content:counter(a,bengali);position:absolute;left:6px;top:9px;width:36px;height:36px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-weight:700}.v3 b{display:block;font-size:17.5px}
 .vwhen{background:#fff3c4;border-radius:12px;padding:12px 14px;font-size:16.5px}.vgo{display:grid;gap:8px;margin-bottom:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.vgo .btn{min-height:58px}
 .big4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}@media(min-width:800px){.big4{grid-template-columns:repeat(4,1fr)}}
@@ -468,6 +468,9 @@ const DUR = /*DUR*/{"00":106,"01":46,"02":80,"03":50,"04":68,"05":68,"06":47,"07
 const len = s => bn(Math.floor(s/60)) + ":" + bn(String(s%60).padStart(2,"0"));
 const PLAY = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
 
+// the best of the newest work, shown first in the home row and in the galleries (sample numbers do not change)
+const BEST = ["m38","m17","m33","m04","m36","m32","m29","m35","m10","m19","m34","m18","m41","m07","m37","m08","m39","m05"];
+const rank = v => { const b = BEST.indexOf(v[0]); return v[3] === 7 ? -1000 - V.indexOf(v) : b >= 0 ? b : v[3] >= 5 ? 100 : 200; };   // group 7 (added by add-videos.py): the last one added comes first
 $("s7").hidden = !V.some(v => v[3] === 7);   // group 7 = the newest videos, shown first
 const NO = []; let k = 0;
 V.forEach((v,i) => {
@@ -481,22 +484,23 @@ V.forEach((v,i) => {
   const t = b.querySelector(".t"); t.textContent = title;
   if (sub) { const s = document.createElement("span"); s.textContent = sub; if (grp) s.className = "tag"; t.append(grp ? document.createElement("br") : "", s); }
   b.addEventListener("click", () => open(i));
-  $("g"+grp).append(b);
+  b._r = rank(v); $("g"+grp).append(b);
 });
+["g5","g6","g7"].forEach(g => [...$(g).children].sort((a, b) => a._r - b._r).forEach(c => $(g).append(c)));
 
 // samples for the chosen post, and a ready message
 { const row = $("vrow"), H = { "মেম্বার": x => /মেম্বার/.test(x) && !/নারী|মহিলা/.test(x), "চেয়ারম্যান": x => /চেয়ারম্যান/.test(x.normalize("NFC")) || /চেয়ারম্যান/.test(x), "নারী": x => /নারী|মহিলা/.test(x) };
   const pickP = p => {
     document.querySelectorAll(".vpk button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
-    const al = V.map((v, i) => [v, i]).filter(([v]) => v[3] && [1, 5, 6, 7].includes(v[3])).sort((a, b) => (b[0][3] === 7) - (a[0][3] === 7)), own = al.filter(([v]) => H[p](v[1] + " " + v[2]));
-    const l = own.concat(own.length < 4 ? al.filter(x => !own.includes(x) && x[0][3] === 6) : []).slice(0, 8);   // few samples for this post: add the subject videos, which suit anyone
+    const al = V.map((v, i) => [v, i]).filter(([v]) => v[3] && [1, 5, 6, 7].includes(v[3])).sort((a, b) => rank(a[0]) - rank(b[0])), own = al.filter(([v]) => H[p](v[1] + " " + v[2]));
+    const l = own.concat(own.length < 4 ? al.filter(x => !own.includes(x) && x[0][3] === 6).sort((x, y) => /^চে/.test(x[0][2].normalize("NFC")) - /^চে/.test(y[0][2].normalize("NFC"))) : []).slice(0, 8);   // few samples for this post: add the subject videos, which suit anyone
     row.innerHTML = l.map(([v, i]) => '<button type="button" data-i="' + i + '"><b class="vc-p" data-bg="v/' + v[0] + '.webp"><i>▶</i></b><span></span></button>').join(""); lazyBg(row.querySelectorAll("[data-bg]"));
-    row.querySelectorAll("span").forEach((x, n) => { x.textContent = l[n][0][1]; }); row.scrollLeft = 0;
+    row.querySelectorAll("span").forEach((x, n) => { const v = l[n][0], d = v[2].split(" · ")[1]; x.textContent = v[1]; if (d && v[3] > 4) { const e = document.createElement("em"); e.textContent = d; x.append(e); } }); row.scrollLeft = 0;
     $("vgo").href = waLink("আসসালামু আলাইকুম। আমি " + (p === "নারী" ? "সংরক্ষিত নারী সদস্য" : p) + " প্রার্থী। একটি প্রচার ভিডিও বানাতে চাই।", VP.WHATSAPP);
     const r = document.querySelector('input[name="post"][value^="' + (p === "নারী" ? "সংরক্ষিত" : p) + '"]'); if (r) r.checked = true;
   };
   document.querySelector(".vpk").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pickP(b.dataset.p); });
-  row.addEventListener("click", e => { const b = e.target.closest("button"); if (b) open(+b.dataset.i); });
+  row.addEventListener("click", e => { const b = e.target.closest("button"); if (b) open(+b.dataset.i, [...row.children].map(x => +x.dataset.i)); });
   pickP("মেম্বার");
   const nx = PH.find(x => daysTo(x.sym) > 0); if (nx) { $("vwhen").hidden = false; $("vwhen").innerHTML = "⏳ <b>" + nx.n + "ের প্রতীক বরাদ্দ আর " + bn(daysTo(nx.sym)) + " দিন পর।</b> প্রতীক পাওয়ার আগে প্রচার করা যায় না — তাই ভিডিওটা এখন বানিয়ে রাখুন, আর সেদিনই ছাড়ুন।"; }
 }
@@ -523,9 +527,9 @@ document.querySelectorAll("#demo .grid").forEach(g => {
 });
 document.addEventListener("contextmenu", e => { if (e.target.closest("video,.pic")) e.preventDefault(); });
 const pl = $("pl"), vid = $("vid"), cap = $("cap");
-let cur = 0;
-function open(i){
-  cur = i; const [id,title] = V[i];
+let cur = 0, line = null;   // line = the row the video was opened from; "next" follows it
+function open(i, l){
+  cur = i; line = l || null; const [id,title] = V[i];
   vid.src = "v/"+id+".mp4"; vid.poster = "v/"+id+".jpg";
   cap.textContent = (NO[i] ? "নমুনা " + bn(NO[i]) + " — " : "") + title;
   $("od").textContent = NO[i] ? "এটার মতো চাই" : "অর্ডার";
@@ -534,7 +538,7 @@ function open(i){
 }
 function close(){ vid.pause(); vid.removeAttribute("src"); vid.load(); pl.classList.remove("on"); document.body.style.overflow = ""; }
 $("cl").addEventListener("click", close);
-$("nx").addEventListener("click", () => open((cur+1) % V.length));
+$("nx").addEventListener("click", () => line ? open(line[(line.indexOf(cur)+1) % line.length], line) : open((cur+1) % V.length));
 $("od").addEventListener("click", () => { const n = NO[cur];
   if (n) { const f = $("lk"), have = en(f.value).split(/[^0-9]+/).filter(Boolean);
     if (!have.includes(String(n))) f.value = (f.value.trim() ? f.value.trim() + ", " : "") + bn(n); }
