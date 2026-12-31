@@ -108,5 +108,57 @@
     pairs.sort(function (a, b) { return Math.min(b.x.n, b.y.n) - Math.min(a.x.n, a.y.n) || b.x.n - a.x.n; });
     return { houses: out, n: rows.length, pairs: pairs };
   }
-  window.VPHOUSE = { build: build, _key: key };
+  /* The order of the slips. VPHOUSE.order(v) turns the houses of build() into groups that can be printed one after another:
+     { t:"h" house | "n" house known by its number | "f" family | "1" one voter alone, no, name, place, ar, m:[rows] }
+     Named houses keep the number they have in the house-wise list. An address without a house name ("বেড়িবাঁধ", only the village)
+     is shared by many families, so those voters are put together by family: husband and wife, father and children, brothers and sisters. */
+  var TITLE = /^(মৃত|মরহুম|মরহুমা|মোহামদ|মুহামদ|মোহামমদ|মোসামত|মোসামমত|মোসা|মো|মোস|আলহাজ|হাজি|মুসামত|md|mohammad|mst|late|সরি|সরিমতি)$/, NM = new Map();
+  function man(x) {
+    x = uni(x); var k = NM.get(x); if (k !== undefined) return k;
+    k = x.replace(/মো(ছা|সা)?[ঃ:.]/g, " ").replace(/(^|\s)(আবঃ|আঃ|আ:)/g, "$1আব্দুল ").split(/[^\u0980-\u09FFa-zA-Z]+/).filter(Boolean).map(function (w) { return sound(w.toLowerCase()); }).filter(function (w) { return w && !TITLE.test(w); }).join("");
+    if (k.length < 3) k = ""; NM.set(x, k); return k;
+  }
+  function year(r) { var m = en(r.d).match(/(?:19|20)\d\d/); return m ? +m[0] : 0; }
+  function families(L) {
+    var P = L.map(function (_, i) { return i; }), f = function (x) { while (P[x] !== x) x = P[x] = P[P[x]]; return x; }, u = function (a, b) { a = f(a); b = f(b); if (a !== b) P[Math.max(a, b)] = Math.min(a, b); };
+    var A = L.map(function (r) { return key(split(r.a)[0]).k + "|" + (split(r.a)[1] ? key(split(r.a)[1]).k : ""); }), men = {}, wife = {}, sib = {};
+    L.forEach(function (r, i) {
+      var n = man(r.n), h = man(r.f); if (!n) return;
+      if (r.g !== "নারী") (men[A[i] + "|" + n] = men[A[i] + "|" + n] || []).push(i);
+      if (r.g !== "পুরুষ" && r.fl !== "পিতা" && h) (wife[A[i] + "|" + h + "|" + n] = wife[A[i] + "|" + h + "|" + n] || []).push(i);
+    });
+    L.forEach(function (r, i) {
+      var h = man(r.f), m = man(r.m), y = year(r); if (!h) return;
+      // the husband or father, when exactly one man of that name (and of a possible age) lives at this address
+      var c = (men[A[i] + "|" + h] || []).filter(function (j) { var z = year(L[j]); if (j === i) return false; if (!y || !z) return true; return r.fl === "পিতা" || r.g === "পুরুষ" ? y - z >= 14 && y - z <= 65 : Math.abs(y - z) <= 65; });
+      if (c.length === 1) u(i, c[0]);
+      if (r.fl === "স্বামী" || !m) return;
+      var w = (wife[A[i] + "|" + h + "|" + m] || []).filter(function (j) { var z = year(L[j]); return j !== i && (!y || !z || y - z >= 12); });   // the mother, a widow too
+      if (w.length === 1) u(i, w[0]);
+      var k = A[i] + "|" + h + "|" + m; if (sib[k] == null) sib[k] = i; else u(sib[k], i);
+    });
+    var G = new Map(); L.forEach(function (r, i) { var k = f(i); if (!G.has(k)) G.set(k, []); G.get(k).push(r); });
+    return Array.from(G.values());
+  }
+  function order(v) {
+    var size = {}, out = [], areas = []; v.houses.forEach(function (h) { if (size[h.ar] == null) { size[h.ar] = 0; areas.push(h.ar); } size[h.ar] += h.m.length; });
+    var bySex = function (x, y) { return (x.g || "").localeCompare(y.g || "") * -1 || num(x.s) - num(y.s); };
+    areas.forEach(function (ar) {
+      var no = 0, rest = [], put = function (t, name, place, m) { out.push({ t: t, no: ++no, name: name, place: place, ar: ar, m: m }); };
+      v.houses.forEach(function (h) {
+        if (h.ar !== ar) return;
+        var crowd = !h.none && (h.m.length > 25 && !NAMED.test(h.name) || h.m.length > 60 && h.m.length > size[ar] * .25);   // a road, an embankment or the village itself
+        if (h.none === "num") {
+          var N = new Map(); h.m.forEach(function (r) { var k = en(h.nos.get(r)).replace(/[^0-9\/-]+/g, " ").trim() + "|" + key(split(r.a)[1]).k; if (!N.has(k)) N.set(k, []); N.get(k).push(r); });
+          N.forEach(function (m) { if (m.length > 25) rest = rest.concat(m); else put("n", h.nos.get(m[0]), split(m[0].a)[1] || "", m); });
+        } else if (h.none || crowd) rest = rest.concat(h.m);
+        else { no = h.no - 1; put("h", h.name, h.place, h.m); }
+      });
+      var F = families(rest); F.forEach(function (m) { m.sort(bySex); });
+      F.sort(function (a, b) { return (b.length > 1) - (a.length > 1) || bySex(a[0], b[0]); });
+      F.forEach(function (m) { put(m.length > 1 ? "f" : "1", "", split(m[0].a)[0], m); });
+    });
+    return out;
+  }
+  window.VPHOUSE = { build: build, order: order, _key: key };
 })();
