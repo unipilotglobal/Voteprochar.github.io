@@ -592,11 +592,11 @@ label:has(>#cph){min-width:0;overflow:hidden}
       <fieldset class="ord" id="ordbox">
         <legend>স্লিপ কীভাবে সাজাবেন?</legend>
         <label><input type="radio" name="ord" value="sl" checked><span><b>ক্রমিক নম্বর ধরে</b><small>ভোটার তালিকা যেভাবে আছে</small></span></label>
-        <label><input type="radio" name="ord" value="hs"><span><b>বাড়ি ধরে</b><small>এক বাড়ির সবার স্লিপ একসাথে</small></span></label>
+        <label><input type="radio" name="ord" value="hs"><span><b>বাড়ি ধরে</b><small>এক বাড়ির সবার স্লিপ একসাথে। বাড়ির নাম না থাকলে পরিবার ধরে।</small></span></label>
         <div class="hl" id="hlw" hidden><button type="button" class="btn" id="hlgo"><i data-i="print"></i> বাড়ির তালিকা আলাদা প্রিন্ট করুন</button><small>কোন বাড়িতে কে কে, আর স্লিপ দেওয়া হলে টিক দেওয়ার ঘর। এতে স্লিপ থাকে না — ছবি, মার্কা সহ স্লিপের জন্য নিচের লাল বোতাম।</small></div>
         <p class="hint" id="hsum" style="margin:0"></p>
         <details class="hm" id="hmw" hidden><summary id="hmsum"></summary>
-          <p class="hint" style="margin:6px 0">টিক দেওয়া থাকলে দুটিকে <b>একই বাড়ি</b> ধরা হবে। বানান আর পরিবার দুটোই মিললে আগে থেকে টিক দেওয়া আছে — ভুল হলে তুলে দিন। বাকিগুলোতে শুধু নিশ্চিত হলে টিক দিন (যেমন “রনির বাড়ি” আর “রানীর বাড়ি” আলাদা বাড়ি হতে পারে)।</p>
+          <p class="hint" style="margin:6px 0">টিক দিলে দুটিকে <b>একই বাড়ি</b> ধরা হবে। শুধু নিশ্চিত হলে টিক দিন (যেমন “রনির বাড়ি” আর “রানীর বাড়ি” আলাদা বাড়ি হতে পারে)।</p>
           <div id="hmlist"></div><p class="stat ok" id="hmn"></p>
         </details>
       </fieldset>
@@ -649,7 +649,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/slipx.js?v=3"></script>
 <script src="assets/cutout.js?v=1"></script>
 <script src="assets/findname.js?v=1"></script>
-<script src="assets/houselist.js?v=1"></script>
+<script src="assets/houselist.js?v=2"></script>
 <script src="assets/pay.js?v=8"></script>
 <script src="assets/pdfout.js?v=7"></script>
 <script>
@@ -785,168 +785,59 @@ $("cs").addEventListener("change", () => { mkOpen = false; if (!ownImg) { noImg(
 
 function status(t, good) { $("st").textContent = t; $("st").className = "stat " + (good ? "ok" : "bad"); }
 const num = s => parseInt(VL.toEn(s || ""), 10);
-// ---------- house matching ----------
-// In Bangladesh a house (বাড়ি) has a name, not a number: "<owner/title> বাড়ি, <para/village>, …". The census manual
-// writes the house name first and the para/mohalla second, and voter lists follow the same order. The same bari is spelled
-// many ways (phonetic Bangla spelling, old Bijoy fonts, abbreviations), so both parts are turned into a sound-alike key.
-const ABBR = [[/(^|[\s,(])দ[ঃ:.]\s*/g, "$1দক্ষিণ "], [/(^|[\s,(])প[ঃ:.]\s*/g, "$1পশ্চিম "], [/(^|[\s,(])উ[ঃ:.]\s*/g, "$1উত্তর "], [/(^|[\s,(])পূ[ঃ:.]\s*/g, "$1পূর্ব "],
-  [/(^|[\s,(])আঃ\s*/g, "$1আব্দুল "], [/(^|[\s,(])ডাঃ\s*/g, "$1ডাক্তার "], [/(^|[\s,(])মৌঃ\s*/g, "$1মৌলভী "], [/(^|[\s,(])মোঃ\s*/g, "$1মোহাম্মদ "], [/(^|[\s,(])মোছাঃ\s*/g, "$1মোসাম্মত "]];
 // letters that sound the same in names: ি/ী, ু/ূ, স/শ/ষ/ছ, জ/য, ন/ণ, ড়/ঢ়/ড, ং/ঙ, ৎ/ত, ঞ/য়; hasanta and doubled letters are dropped
-const PH = new Map();
+const PH = new Map();   // used by the name search
 function phon(x) { let k = PH.get(x); if (k === undefined) PH.set(x, k = phon0(x)); return k; }
 function phon0(x) {
   return x.replace(/ঞ(?=\u09CD[জঝ])/g, "ন").replace(/ঞ(?=\u09CD[চছ])/g, "ন").replace(/য\u09BC|\u09DF|ঞ/g, "y").replace(/\u09BC/g, "").replace(/ঢ/g, "ড").replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ঈ/g, "ই").replace(/ঊ/g, "উ").replace(/ঁ/g, "")
     .replace(/ৃ/g, "রি").replace(/ঋ/g, "রি").replace(/ণ/g, "ন").replace(/[ষশছ]/g, "স").replace(/\u09CDয/g, "").replace(/য/g, "জ").replace(/ঙ/g, "ং").replace(/ৎ/g, "ত")
     .replace(/ৈ/g, "ই").replace(/ৌ/g, "উ").replace(/ঃ/g, "").replace(/\u09CD/g, "").replace(/([ক-হড])\1+/g, "$1").replace(/াহ$/, "া");
 }
-// common words that say nothing about which bari it is
-const NOISE = /^(বাডি|বাডির|বারি|বাডিঘর|সাহেব|সাহেবের|সাব|সাবের|এর|ের|র|ও|গ্রাম|গ্রামের|সাং|মৌজা|ঠিকানা|জনাব)$/;
-function toks(x) {
-  let t = " " + VL.toEn(String(x || "")).normalize("NFC") + " ";
-  ABBR.forEach(([re, to]) => { t = t.replace(re, to); });
-  return t.toLowerCase().split(/[^\u0980-\u09FFa-z0-9]+/).filter(Boolean).map(w => phon(w)).filter(w => w && !NOISE.test(w)).map(w => w.length > 3 ? w.replace(/(ের|এর)$/, "").replace(/([\u09BE-\u09CC])র$/, "$1") : w).filter(w => w && !NOISE.test(w));
+// ---------- house order of the slips ----------
+// The same matching as the house-wise voter list (assets/houselist.js), so a house has the same number in both files.
+// Voters whose address has no house name are put together by family. The order never silently goes back to the serial order.
+let HO = null;
+function hOrder() {
+  const v = hvBuild(); if (HO && HO.v === v) return HO;
+  const G = VPHOUSE.order(v), of = new Map(), c = t => G.filter(g => g.t === t); G.forEach(g => g.m.forEach(r => of.set(r, g)));
+  const sum = L => L.reduce((a, g) => a + g.m.length, 0), h = c("h").concat(c("n")).filter(g => g.m.length), f = c("f");
+  return HO = { v: v, G: G, of: of, h: h, f: f, inF: sum(f), one: c("1").length, ok: sum(h.filter(g => g.m.length > 1)) + sum(f) > 0 };
 }
-const CN = new Map(), canon = x => { let k = CN.get(x); if (k === undefined) CN.set(x, k = toks(x).sort().join("")); return k; };
-function addrParts(a) {
-  const p = String(a || "").split(/[,;।]+/).map(x => x.trim()).filter(Boolean);
-  return { h: canon(p[0] || ""), p: canon(p[1] || "") };
-}
-const HK = new WeakMap();   // kept beside the row, never saved with it
-const hkey = r => { let k = HK.get(r); if (k === undefined) { const x = addrParts(r.a); HK.set(r, k = (r.ar || "") + "|" + x.h + "|" + x.p); } return k; };
-const TITLE = /^(মৃত|মরহুম|মোহামমদ|মুহামমদ|মোহামদ|মোসামমত|মোসামত|মোসা|মো|মোস|আলহাজ|আলহাজজ|হাজি|ডাকতার|মাওলানা|মৌলভি|শেখ|md|mohammad|mohammed|mst|late)$/;
-const nameKey = n => toks(n).filter(w => !TITLE.test(w)).join(" ");
-function lev(a, b) {
-  if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return Math.max(m, n);
-  let prev = Array.from({ length: n + 1 }, (_, j) => j), cur = new Array(n + 1);
-  for (let i = 1; i <= m; i++) { cur[0] = i; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); [prev, cur] = [cur, prev]; }
-  return prev[n];
-}
-const digits = t => (t.match(/[0-9]+/g) || []).join(",");
-// consonant skeleton: drop vowel signs, independent vowels and the common word "বাড়ি/বাড়ির", so only real spelling of the name is compared
-const skel = t => t.replace(/[\u0981-\u0983\u09BE-\u09CC\u09D7\u0985-\u0994y ]/g, "");
-const BIG = 25;   // more people than this under an address WITHOUT a house name (e.g. "বেড়িবাঁধ") = many families, not one house
-const NAMED = /বা(ড|ড়|ড\u09BC)[িী]|বা(র|ট)[িী](?=$|[\s)])|বাসা|বাসভবন|ভিলা|ম(ঞ্জি|নজি|ঞ্জী)ল|নিবাস|কুটির|কুঠির|হাউ[জস]|ভবন|ভিটা|কটেজ/;
-const named = a => NAMED.test(String(a || "").normalize("NFC").split(/[,;।]/)[0]);
-const crowd = h => h.m.length > BIG && !named(h.a);
-let HM = null;    // {groups, pairs, rows}: computed once per list
-const UF = {};
-const root = k => { while (UF[k] && UF[k] !== k) k = UF[k]; return k; };
-function hmCompute() {
-  if (HM && HM.rows === rows) return HM;
-  Object.keys(UF).forEach(k => delete UF[k]);
-  const g = new Map();
-  rows.forEach(r => { if (!r.a) return; const k = hkey(r); if (!g.has(k)) g.set(k, { k: k, a: r.a, ar: r.ar || "", m: [], sp: new Set() }); const G = g.get(k); G.m.push(r); G.sp.add(r.a.split(/[,;।]/)[0].trim()); });
-  const groups = [...g.values()], pairs = [], seen = new Set();
-  // 1) almost the same spelling: compare house names inside the same voter area, using shared 2-letter pieces to find candidates fast
-  const byArea = {};
-  groups.forEach(x => (byArea[x.ar] = byArea[x.ar] || []).push(x));
-  Object.values(byArea).forEach(list => {
-    const idx = {};
-    list.forEach((x, i) => { const s = x.k.split("|"); x.hp = s[1]; x.pp = s[2]; const bg = new Set(); for (let j = 0; j < x.hp.length - 1; j++) bg.add(x.hp.substr(j, 2)); x.bg = bg; bg.forEach(b => (idx[b] = idx[b] || []).push(i)); });
-    list.forEach((x, i) => {
-      if (crowd(x) || x.hp.length < 3) return;
-      const cnt = {};
-      x.bg.forEach(b => idx[b].forEach(j => { if (j > i) cnt[j] = (cnt[j] || 0) + 1; }));
-      Object.entries(cnt).forEach(([j, c]) => {
-        const y = list[j]; if (crowd(y) || c < Math.min(x.bg.size, y.bg.size) * 0.5) return;
-        // house numbers must be exactly the same; otherwise only vowel-sign spelling may differ (আলাম/আলম, বাড়ী/বাড়ির)
-        if (digits(x.hp) !== digits(y.hp) || digits(x.pp) !== digits(y.pp)) return;
-        const sh = skel(x.hp) === skel(y.hp), sp = skel(x.pp) === skel(y.pp) || lev(skel(x.pp), skel(y.pp)) <= 1 && skel(x.pp).length >= 6;
-        if (!sp) return;
-        // never joined without asking: রনির/রানীর or কামাল/কমল differ by a vowel sign only, yet are different people
-        if (!sh && !(skel(x.hp).length >= 5 && skel(y.hp).length >= 5 && lev(skel(x.hp), skel(y.hp)) <= 1)) return;
-        const key = x.k + "#" + y.k; if (!seen.has(key)) { seen.add(key); pairs.push({ x: x, y: y, why: "spell", on: false }); }
-      });
-    });
-  });
-  // 2) family link with a completely different house name: wife/son's husband/father is a voter in the other "house", same area and same place
-  const byName = {};
-  groups.forEach(x => { if (crowd(x)) return; x.m.forEach(r => { const n = nameKey(r.n); if (n.length > 4) (byName[x.ar + "|" + n] = byName[x.ar + "|" + n] || new Set()).add(x); }); });
-  groups.forEach(x => {
-    if (crowd(x)) return;
-    x.m.forEach(r => {
-      const f = nameKey(r.f); if (f.length <= 4) return;
-      const hit = byName[x.ar + "|" + f]; if (!hit || hit.size !== 1) return;   // the father's name must point to exactly one house
-      const y = [...hit][0]; if (y === x || y.pp !== x.pp) return;
-      const key = [x.k, y.k].sort().join("#");
-      if (seen.has(key) || seen.has(x.k + "#" + y.k) || seen.has(y.k + "#" + x.k)) {
-        // almost the same house name AND the husband/father lives there: two proofs, so it starts ticked
-        const p = pairs.find(p => p.why === "spell" && (p.x === x && p.y === y || p.x === y && p.y === x)); if (p) { p.on = true; p.who = r.n + " → " + r.f; }
-        return;
-      }
-      seen.add(key); pairs.push({ x: x, y: y, why: "family", who: r.n + " → " + r.f, on: false });
-    });
-  });
-  pairs.sort((a, b) => b.on - a.on || (a.why === "spell" ? 0 : 1) - (b.why === "spell" ? 0 : 1));
-  HM = { rows: rows, groups: groups, pairs: pairs };
-  applyMerges();
-  return HM;
-}
-function applyMerges() {
-  Object.keys(UF).forEach(k => delete UF[k]);
-  HM.pairs.forEach(p => { if (p.on) { const a = root(p.x.k), b = root(p.y.k); if (a !== b) UF[b] = a; } });
-}
-// the address must tell houses apart for most voters; an address shared by a crowd (e.g. "বেড়িবাঁধ") stays together and is marked
-function houseInfo() {
-  const withA = rows.filter(r => r.a);
-  if (!rows.length || withA.length < rows.length * 0.9) return { ok: false, why: "noaddr" };
-  const hm = hmCompute(), c = {};
-  withA.forEach(r => { const k = root(hkey(r)); (c[k] = c[k] || { a: "", m: [] }).m.push(r); if (!named(c[k].a)) c[k].a = r.a; });
-  const sizes = Object.values(c), bigs = sizes.filter(crowd), inBig = bigs.reduce((a, b) => a + b.m.length, 0);
-  if (inBig > withA.length * 0.5) return { ok: false, why: "coarse", big: Math.max(...bigs.map(h => h.m.length)) };
-  return { ok: true, n: sizes.length, bigN: bigs.length, inBig: inBig, auto: hm.groups.length, pairs: hm.pairs };
-}
-const hasAddr = () => houseInfo().ok;
-// house order: houses in the order they first appear in the list; people in a house by gender then serial
+const hasAddr = () => rows.length > 0 && hOrder().ok;
+// the houses of these voters, in the order they are printed; the numbers are those of the whole list
 function houses(list) {
-  if (rows.length) hmCompute();
-  const map = new Map(), out = [];
-  list.forEach((r, i) => {
-    const k = r.a ? root(hkey(r)) : "__" + i;
-    if (!map.has(k)) { const h = { k: k, a: r.a || "", ar: r.ar || "", m: [] }; map.set(k, h); out.push(h); }
-    const H = map.get(k); H.m.push(r); if (!named(H.a) && named(r.a)) H.a = r.a;
-  });
-  const no = {};
-  out.forEach(h => {
-    h.big = crowd(h);
-    h.m.sort((x, y) => (x.g || "").localeCompare(y.g || "") * -1 || (num(x.s) || 0) - (num(y.s) || 0));
-    if (h.big) h.m.sort((x, y) => (x.g || "").localeCompare(y.g || "") || (num(x.s) || 0) - (num(y.s) || 0));
-    no[h.ar] = (no[h.ar] || 0) + 1; h.no = no[h.ar]; h.m.forEach(r => r._h = h.no);
-  });
-  return out;
+  const H = hOrder(), on = new Set(list);
+  return H.G.map(g => Object.assign({}, g, { m: g.m.filter(r => on.has(r)) })).filter(g => g.m.length);
 }
+const gName = g => g.t === "n" ? "নম্বর " + bn(g.name) + (g.place ? ", " + g.place : "") : g.t === "h" ? g.name + (g.place ? ", " + g.place : "") : (g.m[0].n || "") + (g.t === "f" ? "-এর পরিবার" : "") + (g.place ? ", " + g.place : "");
+const mark = g => g.m.forEach(r => { if (g.t !== "1") { r._hs = g.no; r._hf = g.t === "f" ? 1 : 0; } });
 const ordH = () => pick("ord") === "hs" && hasAddr();
 function houseSum() {
   const box = $("hsum"); if (!box) return;
   const hs = pick("ord") === "hs";
   $("hlw").hidden = !hs; $("hmw").hidden = true;
   if (!rows.length || !hs) { box.textContent = ""; return; }   // serial order: no house work at all
-  const hi = houseInfo();
-  if (!hi.ok) {
-    box.className = "hint bad";
-    box.textContent = !hs ? "" : hi.why === "noaddr"
-      ? "এই তালিকায় সবার ঠিকানা নেই, তাই বাড়ি অনুযায়ী সাজানো যাবে না — স্লিপ ক্রমিক নং অনুযায়ী ছাপা হবে। ঠিকানা কলাম থাকলে ১ নম্বর ধাপে মিলিয়ে দিন।"
-      : "এই তালিকার বেশিরভাগ ঠিকানায় বাড়ির নাম নেই (একই ঠিকানায় " + bn(hi.big) + " জন পর্যন্ত), তাই সঠিকভাবে বাড়ি আলাদা করা যাবে না — স্লিপ ক্রমিক নং অনুযায়ী ছাপা হবে।";
-    $("hlw").hidden = true; return;
+  const H = hOrder();
+  if (!H.ok) {
+    // nothing to sort by: say so and show the order that will really be printed
+    document.querySelector('input[name="ord"][value="sl"]').checked = true; $("hlw").hidden = true; box.className = "hint bad";
+    box.textContent = "এই তালিকায় ঠিকানা বা পিতা/স্বামীর নাম মেলেনি, তাই বাড়ি ধরে সাজানো যাবে না। স্লিপ ক্রমিক নম্বর ধরে হবে। ঠিকানা কলাম থাকলে ১ নম্বর ধাপে মিলিয়ে দিন।"; return;
   }
-  if (!hs) { box.textContent = ""; return; }
   box.className = "hint";
-  box.innerHTML = "✓ <b>" + bn(hi.n) + "টি বাড়ি</b> পাওয়া গেছে। বানানের ছোট পার্থক্য (বাড়ী/বাড়ি, দঃ/দক্ষিণ, চর চেঙ্গা/চরচেংগা, মাষ্টার/মাস্টার) নিজে থেকেই মেলানো হয়েছে।" +
-    (hi.bigN ? " <b>" + bn(hi.bigN) + "টি ঠিকানায়</b> বাড়ির নাম নেই (যেমন শুধু “বেড়িবাঁধ”) — সেখানকার " + bn(hi.inBig) + " জনের স্লিপ একসাথে ক্রমিক অনুযায়ী থাকবে।" : "") +
-    " প্রতিটি স্লিপে বাড়ি নম্বর থাকবে।";
-  drawPairs(hi.pairs);
+  const P = [];
+  const nN = H.h.filter(g => g.t === "n");
+  if (H.h.length > nN.length) P.push("✓ <b>" + bn(H.h.length - nN.length) + "টি বাড়ি</b> পাওয়া গেছে। এক বাড়ির সবার স্লিপ একসাথে, বাড়ির নাম অ-আ-ক-খ ধরে।");
+  if (nN.length) P.push((P.length ? "" : "✓ ") + bn(nN.reduce((a, g) => a + g.m.length, 0)) + " জনের ঠিকানায় শুধু বাড়ির নম্বর আছে, তাঁদের স্লিপ নম্বর ধরে একসাথে।");
+  if (H.f.length) P.push((P.length ? "" : "✓ ") + "<b>" + bn(H.inF + H.one) + " জনের</b> ঠিকানায় বাড়ির নাম নেই। তাঁদের স্লিপ পরিবার ধরে সাজানো হয়েছে: স্বামী-স্ত্রী, বাবা-সন্তান, ভাই-বোন একসাথে, <b>" + bn(H.f.length) + "টি পরিবার</b>। নাম দেখে মেলানো, তাই দু-একটি ভুল হতে পারে।");
+  if (H.one) P.push(bn(H.one) + (H.f.length ? " জনের পরিবার মেলেনি" : " জনের ঠিকানায় বাড়ির নাম নেই") + ", তাঁদের স্লিপ সবার শেষে।");
+  box.innerHTML = P.join("<br>") + "<br><b>যেভাবে শুরু হবে:</b> " + houses(chosen()).slice(0, 3).map(g => (g.t === "1" ? "" : (g.t === "f" ? "পরিবার " : "বাড়ি ") + bn(g.no) + ": ") + esc(gName(g)) + " (ক্রমিক " + g.m.slice(0, 4).map(r => bn(r.s || "—")).join(", ") + (g.m.length > 4 ? "…" : "") + ")").join(" → ") + "<br>প্রতিটি স্লিপে বাড়ি বা পরিবারের নম্বর লেখা থাকবে।";
+  drawPairs(H.v.pairs.slice(0, 80));
 }
-function grpLabel(x) { return esc(x.a.split(/[,;।]/)[0] + (x.a.split(/[,;।]/)[1] ? ", " + x.a.split(/[,;।]/)[1].trim() : "")) + " <small>(" + bn(x.m.length) + " জন)</small>"; }
-function drawPairs(pairs) {
-  const w = $("hmw"); if (!pairs.length) { w.hidden = true; return; }
-  w.hidden = false;
-  const sp = pairs.filter(p => p.why === "spell").length, fm = pairs.length - sp;
-  $("hmsum").innerHTML = "বাড়ি মিলিয়ে নিন — <b>" + bn(pairs.length) + "টি</b> সম্ভাব্য মিল" + (sp && fm ? " (বানান প্রায় এক " + bn(sp) + "টি, পরিবার মিলছে " + bn(fm) + "টি)" : "");
-  $("hmlist").innerHTML = pairs.slice(0, 300).map((p, i) => '<label class="hmp"><input type="checkbox" data-i="' + i + '"' + (p.on ? " checked" : "") + '><span><b>' +
-    (p.why === "spell" ? "বানান প্রায় এক" + (p.who ? ", পরিবারও মিলছে: " + esc(p.who) : "") : "পরিবার মিলছে: " + esc(p.who)) + '</b>' + grpLabel(p.x) + '<i>↕</i>' + grpLabel(p.y) + '</span></label>').join("") +
-    (pairs.length > 300 ? '<p class="hint">প্রথম ৩০০টি দেখানো হলো।</p>' : "");
-  $("hmlist").onchange = e => { const i = e.target.dataset.i; if (i == null) return; HM.pairs[+i].on = e.target.checked; applyMerges(); const n = houseInfo().n; $("hmn").textContent = "এখন মোট " + bn(n) + "টি বাড়ি।"; };
-  $("hmn").textContent = "";
+function drawPairs(P) {
+  const w = $("hmw"); w.hidden = !P.length; if (!P.length) return;
+  $("hmsum").innerHTML = "ইচ্ছা হলে: প্রায় একই নামের বাড়ি মিলিয়ে নিন (" + bn(P.length) + "টি)";
+  $("hmlist").innerHTML = P.map((p, i) => '<label class="hmp"><input type="checkbox" data-i="' + i + '"' + (hvJoin[p.key] ? " checked" : "") + "><span>" + [p.x, p.y].map(g => esc(g.label) + " <small>(" + bn(g.n) + " জন)</small>").join("<i>↕</i>") + "</span></label>").join("");
+  $("hmlist").onchange = e => { const p = P[+e.target.dataset.i]; if (!p) return; hvJoin[p.key] = e.target.checked; HV = hvLast = null; DONE.clear(); const at = $("hmlist").scrollTop; houseSum(); hvShow(); plan(); $("hmlist").scrollTop = at; };
 }
 document.querySelectorAll('input[name="ord"]').forEach(x => x.addEventListener("change", houseSum));
 const sortRows = () => rows.sort((a, b) => (a.ar || "").localeCompare(b.ar || "") || (a.g || "").localeCompare(b.g || "") || (num(a.s) || 0) - (num(b.s) || 0));
@@ -963,7 +854,7 @@ $("fixl").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const x = healed.left[+b.dataset.i], v = $("fixl").querySelector('input[data-i="' + b.dataset.i + '"]').value.trim().normalize("NFC");
   let ok = ""; for (const w of x.w) { const p = w.normalize("NFC").split(x.c); if (p.length < 2) continue; const rx = new RegExp("^" + p.map(z => z.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(.{1,8}?)") + "$"), m = v.match(rx); if (m && !VL.isOdd(v)) { ok = m[1]; break; } }
   if (!ok) { $("fxe").textContent = "পুরো শব্দটি লিখুন, শুধু ▢ ঘরের জায়গায় সঠিক অক্ষর বসিয়ে।"; return; }
-  VL.swap(rows, { [x.c]: ok }); healed.left.splice(healed.left.indexOf(x), 1); fixBox(); syncStore(); preview(); report({}); fillAreas(); find(); houseSum();
+  VL.swap(rows, { [x.c]: ok }); healed.left.splice(healed.left.indexOf(x), 1); HV = HO = null; fixBox(); syncStore(); preview(); report({}); fillAreas(); find(); houseSum();
 });
 // every slip needs the voter number
 const noV = l => l.filter(r => !String(r.v || "").trim());
@@ -975,7 +866,7 @@ function vnBox() {
 function setRows(r, t, info) {
   tab = t || null; rows = r; one = null; $("onebar").hidden = true; placePv(); rows.forEach(x => ["n", "f", "m", "a"].forEach(k => { if (x[k]) x[k] = VL.lakshmi(x[k]); })); healed = VL.heal(rows); PHR(); migrated = (info && info.migrated) || []; one = null; $("onebar").hidden = true; sortRows(); showFiles();
   $("mapw").hidden = !rows.length && !tab;
-  drawMap(); preview(); report(info || {}); fillAreas(); find(); houseSum(); hvJoin = {}; cenList();
+  HV = HO = null; hvJoin = {}; drawMap(); preview(); report(info || {}); fillAreas(); find(); houseSum(); cenList();
   const areas = new Set(rows.map(x => x.ar).filter(Boolean)).size;
   status(rows.length ? "✓ " + bn(rows.length) + " জন ভোটার পাওয়া গেছে" + (areas > 1 ? " — " + bn(areas) + "টি এলাকা" : "") : "কোনো ভোটার পাওয়া যায়নি — ফাইলটি দেখে আবার চেষ্টা করুন", rows.length > 0);
 }
@@ -1034,7 +925,7 @@ function fillAreas() {
 // ---- reading (several files join one list) ----
 // The list stays on this phone or computer, apart from the tracker's list, so the page can be opened again and searched at once.
 let keepT, keepOn = false;   // nothing is written until the saved list has been looked for
-const bare = x => { const o = Object.assign({}, x); ["__k", "_hs", "_h", "_ak"].forEach(k => delete o[k]); return o; };
+const bare = x => { const o = Object.assign({}, x); ["__k", "_hs", "_hf", "_h", "_ak"].forEach(k => delete o[k]); return o; };
 function keepList() {
   if (!keepOn) return; clearTimeout(keepT);
   keepT = setTimeout(() => {
@@ -1282,8 +1173,8 @@ function slipHTML0(r, dsOver, szOver) {
   if (w) info.push(["ওয়ার্ড", bn(w)]);
   if (c) info.push(["কেন্দ্র", c]);
   if ($("cd").value.trim()) info.push(["ভোটের তারিখ", $("cd").value.trim()]);
-  if (r._hs && NEWD.includes(ds)) info.splice(2, 0, ["বাড়ি নং", bn(r._hs)]);
-  const hno = r._hs ? '<b class="hno">বাড়ি ' + bn(r._hs) + '</b>' : '';
+  if (r._hs && NEWD.includes(ds)) info.splice(2, 0, [r._hf ? "পরিবার নং" : "বাড়ি নং", bn(r._hs)]);
+  const hno = r._hs ? '<b class="hno">' + (r._hf ? "পরিবার " : "বাড়ি ") + bn(r._hs) + '</b>' : '';
   const printer = 'মুদ্রণে: ' + esc([endClean($("pn").value), endClean($("pa").value), $("pm").value.trim() && bn(endClean($("pm").value))].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value);
   const qr = qrImg ? '<div class="q"><img alt="" src="' + short(qrImg) + '">স্ক্যান করুন</div>' : '';
   if (NEWD.includes(ds)) return newSlip(ds, sz, r, s, info, sym, sImg, printer, vno);
@@ -1528,13 +1419,13 @@ function prtSum() {
   const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
   el.innerHTML = "<b>" + bn(rows.length) + "টি স্লিপ</b> ছাপা হবে — এক পাতায় " + bn(per) + "টি করে, মোট " + bn(Math.ceil(rows.length / per)) + " পাতা।";
 }
-function houseMates(r) { return r && r.a ? (hmCompute(), rows.filter(x => x.a && root(hkey(x)) === root(hkey(r)))) : []; }
-function houseBtn() { const n = houseMates(one).length, b = $("onehouse"), ok = n > 1 && hasAddr(); b.hidden = !ok; if (ok) b.innerHTML = 'এই বাড়ির সবার স্লিপ (' + bn(n) + ' জন)' + (VPPAY.on() ? '<small> · ১টি ডাউনলোড</small>' : ''); }
+function houseMates(r) { const g = r && rows.length && hOrder().of.get(r); return g ? g.m : []; }
+function houseBtn() { const L = houseMates(one), n = L.length, b = $("onehouse"), ok = n > 1; b.hidden = !ok; if (ok) b.innerHTML = (hOrder().of.get(one).t === "f" ? "এই পরিবারের" : "এই বাড়ির") + ' সবার স্লিপ (' + bn(n) + ' জন)' + (VPPAY.on() ? '<small> · ১টি ডাউনলোড</small>' : ''); }
 $("onehouse").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; $("wzer").textContent = "এই স্লিপ নিতে " + m; return; }
   $("onest").textContent = ""; if (VPPDF.blocked() || busy) return;
-  rows.forEach(r => delete r._hs);
-  const list = houses(houseMates(one))[0].m.slice();
+  rows.forEach(r => { delete r._hs; delete r._hf; });
+  const list = houseMates(one).slice(); mark(hOrder().of.get(one));
   const job = ["house", list.length, list[0].s, list[0].ar || "", listSum(list), lookOf()].join("|");
   countMake(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")], { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
 });
@@ -1576,8 +1467,8 @@ function chosen() {
   return rows.filter(r => { const s = num(r.s); return (!fa || r.ar === fa) && (!fg || r.g === fg) && (isNaN(a) || isNaN(s) || s >= a) && (isNaN(b) || isNaN(s) || s <= b); });
 }
 function ordered(list) {
-  rows.forEach(r => delete r._hs);
-  if (ordH()) { const hs = houses(list); list.length = 0; hs.forEach(h => h.m.forEach(r => { r._hs = h.no; list.push(r); })); }
+  rows.forEach(r => { delete r._hs; delete r._hf; });
+  if (ordH()) { const hs = houses(list); list.length = 0; hs.forEach(h => { mark(h); list.push(...h.m); }); }
   return list;
 }
 // What one paid download covers: this list of voters, for this post and symbol, in this design and size.
@@ -1588,7 +1479,7 @@ const jobOf = list => [list.length, list[0].s, list[list.length - 1].s, list[0].
 // one file holds 500 slips; a short rest (under 50) goes into the last file instead of becoming one more file
 const FILE = 500;
 function filesOf(n) { const out = []; for (let i = 0; i < n; i += FILE) out.push([i, Math.min(n, i + FILE)]); if (out.length > 1 && n - out[out.length - 1][0] < 50) { out.pop(); out[out.length - 1][1] = n; } return out; }
-const info = (a, b, i, n) => ({ name: "Voter-Slip-" + (a + 1) + "-" + b + ".pdf", label: (n > 1 ? "ফাইল " + bn(i + 1) + ": " : "") + "স্লিপ " + bn(a + 1) + "–" + bn(b) });
+const info = (a, b, i, n) => ({ name: "Voter-Slip-" + (ordH() ? "House-Order-" : "") + (a + 1) + "-" + b + ".pdf", label: (n > 1 ? "ফাইল " + bn(i + 1) + ": " : "") + "স্লিপ " + bn(a + 1) + "–" + bn(b) + (ordH() ? " · বাড়ি ধরে" : " · ক্রমিক ধরে") });
 let okBad = false, okNoV = 0;
 function readyList() {
   takeOwn();
@@ -1619,7 +1510,7 @@ function printPart(i) {
 }
 const DONE = new Set();
 let madeOf = "";
-const nowOf = () => [$("cd").value.trim(), cenSig(), $("ow").value.trim(), rows.length, rows.length ? listSum(rows) : 0, $("cn").value.trim(), $("cu").value.trim(), lookOf(), photo.length + photo.slice(-32), symImg.length + symImg.slice(-32)].join("|");
+const nowOf = () => [pick("ord"), Object.keys(hvJoin).filter(k => hvJoin[k]).length, $("cd").value.trim(), cenSig(), $("ow").value.trim(), rows.length, rows.length ? listSum(rows) : 0, $("cn").value.trim(), $("cu").value.trim(), lookOf(), photo.length + photo.slice(-32), symImg.length + symImg.slice(-32)].join("|");
 $("go").addEventListener("click", () => VPPDF.phone ? makeAll() : printPart(0));
 $("wzstop").addEventListener("click", () => { stopIt = true; $("wzpn").textContent = "এই ফাইলটি শেষ হলে থামবে।"; });
 $("parts").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) printPart(+b.dataset.i); });
@@ -1665,12 +1556,12 @@ function houseSheet(list) {
   let last = null, body = "";
   hs.forEach(h => {
     if (areas > 1 && h.ar !== last) { last = h.ar; body += '<tr class="ar"><th colspan="3">ভোটার এলাকা: ' + esc(areaName(h.ar) || "—") + '</th></tr>'; }
-    const top = place(h.a), sp = [...new Set(h.m.map(r => place(r.a)))].filter(x => x && x !== top);
+    const top = gName(h), sp = h.t === "h" ? [...new Set(h.m.map(r => place(r.a)))].filter(x => x && x !== top).slice(0, 6) : [];
     body += '<tr' + (h.m.length < 40 ? ' class="kp"' : '') + '><td class="n">' + bn(h.no) + '<small>' + bn(h.m.length) + ' জন</small></td><td class="ad"><b>' + esc(top || "ঠিকানা নেই") + '</b>' +
-      (h.big ? '<small>বাড়ির নাম নেই, অনেক পরিবার — ক্রমিক অনুযায়ী</small>' : '') + (sp.length ? '<small>অন্য বানান: ' + sp.map(esc).join(" · ") + '</small>' : '') +
+      (h.t === "f" ? '<small>ঠিকানায় বাড়ির নাম নেই, পরিবার ধরে</small>' : '') + (sp.length ? '<small>অন্য বানান: ' + sp.map(esc).join(" · ") + '</small>' : '') +
       '</td><td><div class="vs">' + h.m.map(r => '<span><i class="bx"></i>' + bn(r.s || "") + '. ' + esc(r.n || "") + (sexes && r.g ? ' <small>(' + esc(r.g) + ')</small>' : '') + '</span>').join("") + '</div></td></tr>';
   });
-  return '<div class="pg hsheet"><h2>বাড়ির তালিকা — ' + esc($("cn").value.trim()) + '</h2><p>' + bn(hs.length) + 'টি বাড়ি, ' + bn(list.length) + ' জন ভোটার। স্লিপেও একই বাড়ি নম্বর আছে। স্লিপ দেওয়া হলে নামের পাশের ঘরে টিক দিন।</p>' +
+  return '<div class="pg hsheet"><h2>বাড়ির তালিকা — ' + esc($("cn").value.trim()) + '</h2><p>' + bn(hs.filter(h => h.t !== "1").length) + 'টি বাড়ি ও পরিবার, ' + bn(list.length) + ' জন ভোটার। স্লিপেও একই নম্বর আছে। স্লিপ দেওয়া হলে নামের পাশের ঘরে টিক দিন।</p>' +
     '<table><thead><tr><th>বাড়ি</th><th>ঠিকানা</th><th>ভোটার (ক্রমিক · নাম)</th></tr></thead><tbody>' + body + '</tbody></table></div>';
 }
 $("hlgo").addEventListener("click", () => {
