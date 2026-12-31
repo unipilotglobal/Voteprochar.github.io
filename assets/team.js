@@ -88,7 +88,7 @@
     }
     async function getList(into) {
       var x = await fetchParts("list"), rows = []; x.p.forEach(function (b) { if (b.areas) { areas = b.areas; h.setCand(b.cand || {}, b.x || {}); } rows = rows.concat(b.rows || []); });
-      if (!rows.length && !x.p.length) return; h.setRows(rows); handRows(); T.lv = x.ver; T.sig = sig(); into.r = 1;
+      if (!x.p.length) return false; h.setRows(rows); handRows(); T.lv = x.ver; T.sig = sig(); into.r = 1; return true;   // rows can be empty here: a list written only by hand comes with the marks
     }
 
     // ---- one round: send what waits, take what is new ----
@@ -160,7 +160,7 @@
       await h.store.set("before-team", { rows: oldRows.map(h.clean), marks: mine, at: Date.now() });
       h.reset(); T = Object.assign({ cur: 0, off: 0 }, inv); S = {}; Q = []; areas = []; key = await keyOf(T.key);
       var into = { k: {}, r: 0 };
-      try { await getList(into); if (!h.rows().length) throw { code: "gone" }; var sn = await fetchParts("snap"); sn.p.forEach(function (l) { apply(l, "", into); }); T.cur = sn.base; }
+      try { if (!await getList(into)) throw { code: "gone" }; var sn = await fetchParts("snap"); sn.p.forEach(function (l) { apply(l, "", into); }); T.cur = sn.base; }
       catch (e) { T = null; h.reset(mine, oldRows); throw e; }
       handRows(); var M = h.marks(), ok = {}; h.rows().forEach(function (r) { ok[h.key(r)] = 1; });
       if (inv.role !== "boss") { for (var k in mine) if (ok[k]) { var o = flat(k, mine[k]), f, m = Object.assign({}, M[k]), ch = 0; for (f in o) { var c = S[k] && S[k][f], ts = mine[k].t || 0; if (!c || ts > c[0]) { put(k, f, ts, o[f]); m[f] = o[f]; ch = 1; } } if (ch) { m.t = Math.max(m.t || 0, mine[k].t || 0); M[k] = m; S[k]._t = m.t; } } }
