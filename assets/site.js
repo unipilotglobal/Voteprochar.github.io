@@ -102,6 +102,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
     ["index.html", "home", "home", "হোম"],
     ["index.html#video", "video", "video", "প্রচার ভিডিও"],
     ["profile.html", "profile", "user", "আমার প্রোফাইল"],
+    ["package.html", "package", "wallet", "প্যাকেজ ও দাম"],
     ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
     ["hisab.html", "hisab", "users", "ভোটার হিসাব"],
     ["votedin.html", "votedin", "vote", "এজেন্ট ও ফল"],
@@ -152,7 +153,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   // one menu with every page, grouped the way a candidate thinks
   var G = [
     ["আমার", [["profile.html", "user", "আমার প্রোফাইল", "নাম, মার্কা, ছবি একবার লিখুন, সব জায়গায় বসবে"]]],
-    ["প্রচারের ভিডিও", [[home + "#demo", "play", "নমুনা ভিডিও", "আগে দেখে নিন"], [home + "#pack", "wallet", "প্যাকেজ ও দাম", ""], [home + "#order", "video", "ভিডিও অর্ডার করুন", "ছবি ও মার্কা পাঠান"]]],
+    ["প্রচারের ভিডিও", [[home + "#demo", "play", "নমুনা ভিডিও", "আগে দেখে নিন"], ["package.html", "wallet", "প্যাকেজ ও দাম", "ভিডিও, স্লিপ ও হিসাব একসাথে"], [home + "#order", "video", "ভিডিও অর্ডার করুন", "ছবি ও মার্কা পাঠান"]]],
     ["প্রচারের কাজ", [["slip.html", "receipt", "ভোটার স্লিপ", "তালিকা দিন, স্লিপ প্রিন্ট বা শেয়ার"], ["slip.html#bari", "home", "বাড়ি অনুযায়ী ভোটার তালিকা", "পুরো তালিকা বাড়ির নাম ধরে সাজানো"], ["hisab.html", "users", "ভোটার হিসাব", "বাড়ি ধরে ভোটার, জয়ের হিসাব"], ["votedin.html", "vote", "এজেন্ট ও ফল গণনা", "পোলিং এজেন্ট, ভোটের রাতের হিসাব"], ["poster.html", "image", "পোস্টার ও লিফলেট", "ডিজিটাল পোস্টার, সাদা-কালো লিফলেট"], ["tools.html", "grid", "সব ফ্রি টুল", "খরচ, মাইক, ব্যানার, লেখা, QR"]]],
     ["তথ্য ও নিয়ম", [["khujun.html", "calendar", "ভোট কবে", "আপনার ইউনিয়নের ধাপ ও তারিখ"], ["niyom.html", "pen", "মনোনয়ন ও নিয়ম", "ফরম, কাগজপত্র, আচরণবিধি"], ["protik.html", "tag", "প্রতীক", "৪২টি প্রতীক"], ["koushol.html", "target", "জয়ের কৌশল", "দিনভিত্তিক প্রচার পরিকল্পনা"]]]
   ];
