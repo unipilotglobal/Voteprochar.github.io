@@ -3,7 +3,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:12px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "SolaimanLipi","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .wrap{max-width:900px;margin:auto;padding:0 14px}
@@ -357,7 +357,7 @@ h2.tg{margin-top:34px}
 
 /* ================= THEME v4 — clean & professional ================= */
 :root{--g:#0b6b4f;--gd:#0a3d2e;--gl:#e9f5ef;--r:#d9263a;--gold:#e9ad1f;--gold2:#f6c445;--ink:#14231c;--mut:#5b6b63;--line:#e1e8e4;--bg:#f5f7f6;--card:#fff;--y:#fff7e0}
-body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.6;background:var(--bg);-webkit-font-smoothing:antialiased}
+body{font-family:"SolaimanLipi","Noto Sans Bengali",system-ui,sans-serif;font-size:17px;line-height:1.6;background:var(--bg);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font-family:inherit}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
 h1{font-weight:800;letter-spacing:-.2px}
@@ -500,14 +500,14 @@ header:not(.vp-bar)>*,.pagehead>*{position:relative}
 
 /* =====================================================================
    THEME v5 — "ballot paper": printed-poster ink, ruled paper, flag green
-   and red, one violet ballot-seal stamp. Kalpurush headings, Hind body.
+   and red, one violet ballot-seal stamp. SolaimanLipi headings, Hind body.
    ===================================================================== */
 :root{
   --paper:#ffffff; --rule:#e7ebe9; --ink:#1b2420; --mut:#5c6862; --line:#d5dcd8;
   --g:#006a4e; --gd:#00513b; --gl:#e8f3ee; --r:#d9213a; --rd:#b5172d;
   --seal:#5b3f9e; --gold2:#f2c230; --y:#fff6d6; --bg:#f6f7f6; --card:#fff;
-  --hd:"Kalpurush","Noto Serif Bengali",serif;
-  --bd:"VP Digits","Hind Siliguri","Noto Sans Bengali",sans-serif;
+  --hd:"SolaimanLipi","Noto Sans Bengali",sans-serif;
+  --bd:"SolaimanLipi","Noto Sans Bengali",sans-serif;
 }
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--bd);font-weight:400;font-size:17.5px;line-height:1.65;color:var(--ink);background:var(--paper)}

@@ -188,7 +188,7 @@
   }
   var H1 = '"Noto Serif Bengali","Anek Bangla",serif', H2 = '"Baloo Da 2","Anek Bangla",sans-serif';
   var FSTY = {
-    poster: ['"Kalpurush","Noto Sans Bengali",serif', '"SolaimanLipi","Hind Siliguri",sans-serif', '"SolaimanLipi","Noto Sans Bengali",sans-serif'],
+    poster: ['"SolaimanLipi","Noto Sans Bengali",sans-serif', '"SolaimanLipi","Noto Sans Bengali",sans-serif', '"SolaimanLipi","Noto Sans Bengali",sans-serif'],
     heavy: ['"Noto Sans Bengali","Hind Siliguri",sans-serif', '"Hind Siliguri","Noto Sans Bengali",sans-serif'],
     classic: ['"Noto Serif Bengali","Anek Bangla",serif', '"Baloo Da 2","Anek Bangla",sans-serif'],
     round: ['"Baloo Da 2","Anek Bangla",sans-serif', '"Baloo Da 2","Anek Bangla",sans-serif'],

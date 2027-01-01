@@ -10,9 +10,9 @@
 <meta property="og:description" content="APK ফাইল লাগে না। একটি বোতাম চাপলেই ভোটার স্লিপ, ভোটার হিসাব ও প্রচারের সব কাজ মোবাইলের হোম স্ক্রিনে।">
 <meta property="og:image" content="https://voteprochar.com/assets/icons/icon-512.png">
 <meta name="description" content="ভোট প্রচার (voteprochar.com) কীভাবে অ্যাপ হিসেবে মোবাইলে রাখবেন: Android ও iPhone, ছবি দেখে ধাপে ধাপে। APK ফাইল লাগে না, ইন্টারনেট ছাড়াও চলে।">
-<link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/site.css?v=21">
 <style>
 main.ap{max-width:760px}
 .get{border:2px solid var(--g);border-radius:12px;background:#fff;padding:18px 16px;display:grid;gap:12px;margin-top:16px;justify-items:center;text-align:center}
@@ -67,7 +67,7 @@ main.ap{max-width:760px}
   var $ = function (id) { return document.getElementById(id); }, A = VP.app;
   // small drawn phones: the place to tap is ringed in red
   var ring = function (x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="7" fill="none" stroke="#e8243a" stroke-width="3.5"/>'; };
-  var T = function (x, y, t, s, o) { return '<text x="' + x + '" y="' + y + '" font-size="' + (s || 10) + '" ' + (o || 'fill="#222"') + ' font-family="Hind Siliguri,Noto Sans Bengali,sans-serif">' + t + "</text>"; };
+  var T = function (x, y, t, s, o) { return '<text x="' + x + '" y="' + y + '" font-size="' + (s || 10) + '" ' + (o || 'fill="#222"') + ' font-family="SolaimanLipi,Noto Sans Bengali,sans-serif">' + t + "</text>"; };
   var ph = function (b) { return '<svg viewBox="0 0 132 170" aria-hidden="true"><rect x="3" y="3" width="126" height="164" rx="14" fill="#fff" stroke="#222" stroke-width="3"/>' + b + "</svg>"; };
   var page = '<rect x="12" y="46" width="108" height="26" rx="4" fill="#006a4e"/><rect x="12" y="80" width="108" height="8" rx="3" fill="#dfe6e2"/><rect x="12" y="94" width="80" height="8" rx="3" fill="#dfe6e2"/><rect x="12" y="110" width="108" height="24" rx="4" fill="#eef3f0"/>';
   var url = '<rect x="12" y="16" width="86" height="20" rx="10" fill="#eceff1"/>' + T(20, 30, "voteprochar.com", 9);

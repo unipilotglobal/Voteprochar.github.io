@@ -7,9 +7,9 @@
 <link rel="canonical" href="https://voteprochar.com/hisab">
 <meta property="og:url" content="https://voteprochar.com/hisab">
 <meta name="description" content="ইসির ভোটার তালিকা দিন — কে এলাকায় আছেন, কে বিদেশে, কোন পাড়ায় কতজনের বাড়িতে যাওয়া হলো, জিততে আর কত ভোট লাগবে — সব হিসাব এক জায়গায়। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
-<link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/site.css?v=21">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop b{font-size:20px}
@@ -106,7 +106,7 @@
 @media print{html,body{padding:0!important;margin:0!important;min-height:0!important;background:#fff!important}
   @page{size:A4;margin:10mm}
   body>*:not(#sheet){display:none!important}
-  #sheet,body:not(#vp-x)>#sheet{display:block!important;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#000}
+  #sheet,body:not(#vp-x)>#sheet{display:block!important;font-family:"SolaimanLipi","Noto Sans Bengali",sans-serif;color:#000}
   #sheet h2{font-size:15pt;margin:0 0 4px}
   #sheet h3{font-size:12pt;margin:10px 0 4px}
   #sheet table{border-collapse:collapse;width:100%;font-size:10pt}
@@ -1869,7 +1869,7 @@ function appShow() {
 $("appb").addEventListener("click", e => { if (VP.app && VP.app.prompt) { e.preventDefault(); VP.app.get(); } });
 addEventListener("vp-app", appShow); addEventListener("appinstalled", () => setTimeout(appShow, 50));
 
-const TUT = VP.tutor($("tut"), { t: "ভোটার হিসাব শিখুন", s: "আসল স্ক্রিনে দেখিয়ে", d: 107, v: "v/tut-hisab.mp4", p: "v/tut-hisab.jpg", ch: [[0, "তালিকা দিন"], [16.2, "দল গঠন"], [32, "কর্মীর কাজ"], [53.3, "হিসাব মেলে যেভাবে"], [69.2, "অন্য মোবাইল"], [92, "অ্যাপ"]] });
+const TUT = VP.tutor($("tut"), { t: "ভোটার হিসাব শিখুন", s: "আসল স্ক্রিনে দেখিয়ে", d: 107, v: "v/tut-hisab.mp4?v=2", p: "v/tut-hisab.jpg?v=2", ch: [[0, "তালিকা দিন"], [16.2, "দল গঠন"], [32, "কর্মীর কাজ"], [53.3, "হিসাব মেলে যেভাবে"], [69.2, "অন্য মোবাইল"], [92, "অ্যাপ"]] });
 $("teamh").after(TUT.button(1, "▶ দল গঠনের ভিডিও")); if (DEMO) $("tut").hidden = true;
 // ================= the first three steps =================
 function guide() {
