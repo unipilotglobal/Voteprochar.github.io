@@ -32,19 +32,30 @@
 
   // storage: { codes: { "VP-XXXX-YYYY": {left: 10} } }
   function load() { try { return JSON.parse(localStorage.getItem("vp-pay2") || "{}"); } catch (e) { return {}; } }
-  function save(d) { try { localStorage.setItem("vp-pay2", JSON.stringify(d)); } catch (e) {} }
+  // true only when the new balance is really stored; a full phone must not give files for nothing
+  function save(d) {
+    var t = JSON.stringify(d), put = function () { try { localStorage.setItem("vp-pay2", t); return localStorage.getItem("vp-pay2") === t; } catch (e) { return false; } };
+    if (put()) return true; ["vp-slip-photo", "vp-symimg", "vp-pay-log"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); return put();   // those pictures are also kept in the page's own database
+  }
+  // the last uses, so a customer sees where the downloads went
+  function log(n, what) { try { var l = JSON.parse(localStorage.getItem("vp-pay-log") || "[]"); l.unshift({ t: Date.now(), n: n, w: what || "", l: left() }); localStorage.setItem("vp-pay-log", JSON.stringify(l.slice(0, 30))); } catch (e) {} }
+  function past() { try { return JSON.parse(localStorage.getItem("vp-pay-log") || "[]"); } catch (e) { return []; } }
   function left() { var d = load(), n = 0; Object.keys(d.codes || {}).forEach(function (x) { n += d.codes[x].left; }); return n; }
   function add(code) {
     var d = load(); d.codes = d.codes || {};
     var x = clean(code); x = "VP-" + x.slice(0, 4) + "-" + x.slice(4);
     if (d.codes[x]) return false;                // already used on this device
-    d.codes[x] = { left: CFG.uses }; save(d); return true;
+    d.codes[x] = { left: CFG.uses }; if (!save(d)) return null; log(CFG.uses, "কোড " + x); return true;
   }
   function spend() {
     var d = load(), codes = d.codes || {};
     var x = Object.keys(codes).filter(function (y) { return codes[y].left > 0; })[0];
     if (!x) return false;
-    codes[x].left--; save(d); return true;
+    codes[x].left--; return save(d);
+  }
+
+  function back(n) {   // a send that was cancelled: the downloads come back
+    var d = load(), c = d.codes || {}; Object.keys(c).forEach(function (x) { while (n > 0 && c[x].left < CFG.uses) { c[x].left++; n--; } }); save(d);
   }
 
   // ---- the popup ----
@@ -63,8 +74,8 @@
     var text = "আসসালামু আলাইকুম, ভোটার স্লিপ / তালিকা ডাউনলোড চালু করতে চাই।\nনাম: \nউপজেলা: \nবিকাশ TrxID: ";
     var m = document.createElement("div"); m.className = "vppay"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
     m.innerHTML = '<div class="vppay-box"><button type="button" class="x" aria-label="বন্ধ করুন">×</button>' +
-      '<h3>ফাইল নিতে কোড লাগবে</h3>' +
-      (left() ? '<div class="who">এই কাজে ' + bn(n || 1) + 'টি ডাউনলোড লাগবে। আপনার আছে ' + bn(left()) + 'টি।</div>' : '') +
+      '<h3>' + (n === 0 ? 'ডাউনলোড কিনুন বা কোড দিন' : 'ফাইল নিতে কোড লাগবে') + '</h3>' +
+      (n === 0 ? '<div class="who">এখন বাকি আছে <b>' + bn(left()) + 'টি</b> ডাউনলোড।</div>' : left() ? '<div class="who">এই কাজে ' + bn(n || 1) + 'টি ডাউনলোড লাগবে। আপনার আছে ' + bn(left()) + 'টি।</div>' : '') +
       '<div><b>৳' + bn(CFG.price) + '</b> দিলে <b>' + bn(CFG.uses) + 'টি ডাউনলোড</b> পাবেন। ১টি ডাউনলোডে ১টি ফাইল: ৫০০টি স্লিপ, অথবা বাড়ি অনুযায়ী পুরো একটি ভোটার তালিকা।</div>' +
       '<ol><li>বিকাশ অ্যাপে <b>Send Money</b> করুন এই নম্বরে:<br><span class="bkn">' + bn(CFG.bkash) + '</span></li>' +
       '<li>নিচের সবুজ বোতাম চেপে হোয়াটসঅ্যাপে TrxID পাঠান।</li>' +
@@ -80,7 +91,8 @@
     m.addEventListener("click", function (e) { if (e.target === m) close(); });
     m.querySelector(".go").onclick = function () {
       if (!check(inp.value)) { msg.className = "msg bad"; msg.textContent = "কোডটি মিলছে না — আবার দেখে লিখুন।"; return; }
-      if (!add(inp.value)) { msg.className = "msg bad"; msg.textContent = "এই কোড এই ফোনে আগেই ব্যবহার হয়েছে। নতুন ডাউনলোডের জন্য নতুন কোড নিন।"; return; }
+      var ad = add(inp.value); if (ad === null) { msg.className = "msg bad"; msg.textContent = "ফোনের জায়গা ভরা, তাই কোড সেভ হলো না। কিছু ছবি বা ভিডিও মুছে আবার দিন। কোডটি নষ্ট হয়নি।"; return; }
+      if (!ad) { msg.className = "msg bad"; msg.textContent = "এই কোড এই ফোনে আগেই ব্যবহার হয়েছে। নতুন ডাউনলোডের জন্য নতুন কোড নিন।"; return; }
       msg.className = "msg ok"; msg.textContent = "✓ চালু হয়েছে — " + bn(CFG.uses) + "টি ডাউনলোড পেয়েছেন।";
       setTimeout(function () { close(); window.dispatchEvent(new Event("vp-left")); go(); }, 900);
     };
@@ -93,18 +105,20 @@
     on: function () { return !!CFG.bkash; },
     // phones: a file is made first; each save and each send takes one download
     need: function (go, n) { n = n || 1; if (!CFG.bkash || left() >= n) return go(); if (!document.querySelector(".vppay")) popup(function () { VPPAY.need(go, n); }, n); },
-    spend: function (n) { n = n || 1; var ok = !CFG.bkash || left() >= n; if (ok && CFG.bkash) while (n--) spend(); window.dispatchEvent(new Event("vp-left")); return ok; },
+    spend: function (n, what) { n = n || 1; var ok = !CFG.bkash || left() >= n, k = 0; if (ok && CFG.bkash) { while (k < n && spend()) k++; if (k < n) { if (k) back(k); ok = false; alert("ফোনের জায়গা ভরা, তাই হিসাব রাখা যাচ্ছে না। কিছু ছবি বা ভিডিও মুছে আবার চেষ্টা করুন।"); } else log(-n, what); } window.dispatchEvent(new Event("vp-left")); return ok; },
+    refund: function (n, what) { if (!CFG.bkash) return; back(n); log(n, what || "পাঠানো হয়নি, ফেরত"); window.dispatchEvent(new Event("vp-left")); },
+    buy: function () { if (CFG.bkash && !document.querySelector(".vppay")) popup(function () {}, 0); }, log: past,
     cfg: CFG, make: make, check: check, left: left, bn: bn,
     // the same job was paid for in the last 30 minutes
     had: function (job) { try { var l = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); return !!(l && l.k === job && Date.now() - l.t < 30 * 60000); } catch (e) { return false; } },
     // run go() if a download is allowed (and count it); otherwise show the payment box
     // job: what is being downloaded. The same job again within 30 minutes (a second tap, a cancelled
     // print dialog, a retry) is not counted again.
-    gate: function (go, job) {
+    gate: function (go, job, what) {
       if (!CFG.bkash) return go();
       var last = null; try { last = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); } catch (e) {}
-      if (job && last && last.k === job && Date.now() - last.t < 30 * 60000) return go();
-      function ok() { try { localStorage.setItem("vp-pay-last", JSON.stringify({ k: job || "", t: Date.now() })); } catch (e) {} go(); }
+      if (job && last && last.k === job && Date.now() - last.t < 30 * 60000) { window.dispatchEvent(new CustomEvent("vp-again")); return go(); }
+      function ok() { try { localStorage.setItem("vp-pay-last", JSON.stringify({ k: job || "", t: Date.now() })); } catch (e) {} log(-1, what); window.dispatchEvent(new Event("vp-left")); go(); }
       if (spend()) return ok();
       if (document.querySelector(".vppay")) return;   // payment box already open
       popup(function () { if (spend()) ok(); });

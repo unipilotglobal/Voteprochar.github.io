@@ -383,6 +383,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 .wzback{border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:8px;min-height:56px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.wzback[hidden]{display:none}
 .tabbar,.dock{display:none!important}body[data-page=slip]{padding-bottom:0!important}
 @media(min-width:900px){main .form,.wzs{max-width:820px;margin-left:auto!important;margin-right:auto!important}}
+.crd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:2px solid var(--g);border-radius:12px;background:#eef7f2;padding:8px 10px;margin-top:10px}.crd[hidden]{display:none}.crd.z{border-color:#c98a00;background:#fff8e6}.crd #crdb{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer;min-height:44px}.crd #crdb:disabled{cursor:default;opacity:1}.crd #crdb b{display:block;font-size:18px;line-height:1.3}.crd #crdb small{display:block;font-size:14px;color:var(--mut);line-height:1.35}.crd .btn{min-height:44px;padding:8px 14px;font-size:16px}.crd #crdl{grid-column:1/-1;border-top:1px solid var(--line);padding-top:6px;font-size:14.5px}.crd #crdl[hidden]{display:none}.crd table{width:100%;border-collapse:collapse}.crd td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}.crd td.m{color:#b3121f;font-weight:700;white-space:nowrap}.crd td.p{color:#0b7d3e;font-weight:700;white-space:nowrap}.crd td:last-child,.crd td:first-child{white-space:nowrap;color:var(--mut)}.crd p{margin:6px 0 0;color:var(--mut)}
 /* ---------- extra option: the whole voter list, house by house (not slips) ---------- */
 .hv{border:2px solid var(--g);border-radius:12px;padding:14px;display:grid;gap:10px;background:#fff;scroll-margin-top:90px}.hv h4{margin:0;font-size:21px;line-height:1.35}.hv p{margin:0;font-size:17px;line-height:1.5}.hv .btn small{color:inherit;opacity:.95;font-weight:400}.hv #hvgo{min-height:64px;font-size:20px;display:grid;justify-items:center;line-height:1.3;padding:8px 12px}
 .hv .new{justify-self:start;background:#fff7dd;border:1px solid #c98a00;color:#5b3f00;border-radius:6px;font-size:14px;font-weight:700;padding:1px 10px}.hv [hidden]{display:none!important}
@@ -404,6 +405,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 
 
   <ol class="wzs" id="wzs"><li><button type="button" data-go="1" class="on"><i>১</i>তালিকা</button></li><li><button type="button" data-go="2" disabled><i>২</i>প্রার্থী</button></li><li><button type="button" data-go="3" disabled><i>৩</i>ছাপাখানা</button></li><li><button type="button" data-go="4" disabled><i>৪</i>নকশা</button></li><li><button type="button" data-go="5" disabled><i>৫</i>ফাইল</button></li></ol>
+  <div class="crd" id="crd" hidden><button type="button" id="crdb" aria-expanded="false"><span>💳</span><span><b id="crdt"></b><small id="crds"></small></span></button><button type="button" class="btn" id="crdy">কোড দিন / কিনুন</button><div id="crdl" hidden></div></div>
   <div class="form" style="margin-top:12px">
     <button type="button" class="wzback" id="wzfind" hidden>🔍 ভোটার খুঁজুন</button>
     <button type="button" class="wzback" id="wzfiles" hidden></button>
@@ -532,11 +534,11 @@ label:has(>#cph){min-width:0;overflow:hidden}
     <div class="box wzb" data-s="3">
       <h3><i>৩</i>কোথায় ছাপাবেন?</h3>
       <button type="button" class="lis" data-v="3">🔊 শুনুন</button>
-      <p class="hint" style="margin:0">ছাপাখানার (দোকানের) নাম ও নম্বর স্লিপে থাকা নিয়মে বাধ্যতামূলক।</p>
+      <p class="hint" style="margin:0"><b>জানা না থাকলে খালি রেখে “পরের ধাপ” চাপুন।</b> স্লিপে ফাঁকা দাগ থাকবে, দোকান পরে লিখে বা সিল দিয়ে নিতে পারবে। নির্বাচনের নিয়মে ছাপাখানার নাম ও নম্বর থাকতে হয়, তাই জানা থাকলে লিখে দিন।</p>
       <div class="two">
-        <label class="f">ছাপাখানার নাম <span class="req">*</span><input type="text" id="pn" placeholder="যেমন: মা প্রিন্টার্স"></label>
-        <label class="f">ঠিকানা <span class="req">*</span><input type="text" id="pa" placeholder="যেমন: বাজার রোড, চান্দিনা"></label>
-        <label class="f">মোবাইল নম্বর <span class="req">*</span><input type="text" id="pm" inputmode="tel"></label>
+        <label class="f">ছাপাখানার নাম <small>(জানা থাকলে)</small><input type="text" id="pn" placeholder="যেমন: মা প্রিন্টার্স"></label>
+        <label class="f">ঠিকানা <small>(জানা থাকলে)</small><input type="text" id="pa" placeholder="যেমন: বাজার রোড, চান্দিনা"></label>
+        <label class="f">মোবাইল নম্বর <small>(জানা থাকলে)</small><input type="text" id="pm" inputmode="tel"></label>
         <label class="f">ছাপার তারিখ<input type="text" id="pd"></label>
       </div>
       <details class="more"><summary>স্লিপের নিয়ম জেনে নিন</summary><p class="hint">আচরণবিধি অনুযায়ী ভোটার স্লিপে ছাপাখানার নাম, ঠিকানা, নম্বর ও ছাপার তারিখ থাকতে হয়। স্লিপ সর্বোচ্চ ৫×৩ ইঞ্চি, আর ভোটকেন্দ্রের ৪০০ গজের মধ্যে বিতরণ করা যাবে না।</p></details>
@@ -650,8 +652,8 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/cutout.js?v=1"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/houselist.js?v=2"></script>
-<script src="assets/pay.js?v=8"></script>
-<script src="assets/pdfout.js?v=7"></script>
+<script src="assets/pay.js?v=9"></script>
+<script src="assets/pdfout.js?v=8"></script>
 <script>
 {
 var mkOpen = false;
@@ -716,13 +718,14 @@ function usePhoto(src, whole) {
     const c = document.createElement("canvas"), k = Math.min(1, 1000 / Math.max(im.naturalWidth || 1000, im.naturalHeight || 1000)); c.width = Math.max(1, Math.round((im.naturalWidth || 1000) * k)); c.height = Math.max(1, Math.round((im.naturalHeight || 1000) * k));
     const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, c.width, c.height);
     let done = clearPart(c);   // a photo that was cut out before
-    if (done) { phNote = ""; photo = await shrink(c.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { phSrc = ""; phCut = 1; phSet("1"); drawSample(); } return true; }
+    if (done) { const u = await shrink(c.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { phNote = ""; photo = u; phSrc = ""; phCut = 1; phSet("1"); keepPh(photo); drawSample(); } return true; }   // only the newest choice may change the photo
     x.globalCompositeOperation = "destination-over"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); if (!done) done = whiteBack(c);   // nothing to cut: a studio photo on white
     phSrc = c.toDataURL("image/jpeg", .92); const first = await shrink(phSrc, 400, true); if (job !== phJob) return true;
-    photo = first; phCut = done ? 1 : 0; drawSample(); if (done || whole) { phNote = ""; phSet(whole && !done ? "0" : "1"); return true; }
+    photo = first; phCut = done ? 1 : 0; keepPh(photo); drawSample();   // kept at once, not only after the background is cut
+    if (done || whole) { phNote = ""; phSet(whole && !done ? "0" : "1"); return true; }
     phNote = ""; cutting++; showPh();
     try {
-      const r = await VPCUT.cut(c, { max: 900 }), u = await shrink(r.canvas.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { photo = u; phCut = 1; }
+      const r = await VPCUT.cut(c, { max: 900 }), u = await shrink(r.canvas.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { photo = u; phCut = 1; keepPh(photo); }
     } catch (e) { if (job === phJob) phNote = /no person/.test(e && e.message) ? "ছবিতে মানুষ স্পষ্ট বোঝা যায়নি, তাই পুরো ছবি রাখা হলো।" : "পেছনের অংশ কাটা যায়নি। ইন্টারনেট চালু রেখে নিচের বোতাম চাপুন।"; }
     finally { cutting--; }
     if (job === phJob) { phSet("1"); drawSample(); showPh(); } return true;
@@ -959,8 +962,8 @@ const ask2 = (h, t, a, a2, b, b2) => new Promise(ok => {
 // everything that belongs to one candidate is emptied; the printing shop stays
 function newCand() {
   ["cn", "cu", "ow", "oc", "cso", "cph", "qlink", "cd"].forEach(k => $(k).value = ""); cdOth = false; cdShow(); $("cp").value = ""; noImg(); phJob++; phSrc = ""; photo = ""; keepPh("none"); showPh(); CEN = { m: "", v: {}, a: CEN.a }; cenKeep(); cenShow();
-  try { ["vp-symimg", "vp-sym", "vp-commit-link"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
-  mkOpen = false; fillSyms(""); updateQR(); drawSample(); save();
+  VL.store.del("slip-sym"); try { ["vp-symimg", "vp-sym", "vp-commit-link"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  phTouched = true; mkOpen = false; fillSyms(""); updateQR(); drawSample(); save();
 }
 async function oldList() {
   if (!restored || !rows.length) return;
@@ -1025,23 +1028,34 @@ Promise.all([VL.store.get("list"), VL.store.get("sliplist")].map(x => Promise.re
 $("wipeall").addEventListener("click", async () => {
   if (!confirm("এই ফোন বা কম্পিউটার থেকে ভোটার তালিকা, প্রার্থীর তথ্য ও ছবি, আর তৈরি করা সব ফাইল মুছে যাবে।" + (synced ? " ভোটার হিসাব পাতার তালিকাও মুছবে।" : "") + "\n\nকেনা ডাউনলোড মুছবে না।\n\nমুছবেন?")) return;
   removeEventListener("pagehide", save); keepOn = false; clearTimeout(keepT);
-  await Promise.all([VL.store.del("sliplist"), VPPDF.clear(), synced ? VL.store.get("list").then(l => VL.store.set("list", Object.assign({}, l || {}, { rows: [], at: Date.now() }))) : null].map(x => Promise.resolve(x).catch(() => {})));
+  await Promise.all([VL.store.del("sliplist"), VL.store.del("slip-ph"), VL.store.del("slip-sym"), VPPDF.clear(), synced ? VL.store.get("list").then(l => VL.store.set("list", Object.assign({}, l || {}, { rows: [], at: Date.now() }))) : null].map(x => Promise.resolve(x).catch(() => {})));
   try { ["vp-slip", "vp-slip-photo", "vp-slip-photo-t", "vp-slip-cut", "vp-photo", "vp-photo-cut", "vp-symimg", "vp-sym", "vp-cand", "vp-slip-cen"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   location.href = location.pathname;
 });
 
 // ---- photo, symbol, QR ----
-$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); usePhoto(u).then(ok => { URL.revokeObjectURL(u); keepPh(photo || "none"); showPh(); if (!ok) $("cphs").textContent = "এই ছবিটি খোলা যায়নি। অন্য একটি ছবি দিন।"; }); });
+let phTouched = false;
+// the same file name chosen again (an edited photo) must count as a new choice
+["cph", "ci"].forEach(k => $(k).addEventListener("click", e => { e.target.value = ""; }));
+$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; phTouched = true; const u = URL.createObjectURL(f); usePhoto(u).then(ok => { URL.revokeObjectURL(u); if (!photo) keepPh("none"); showPh(); if (STEP === 5) plan(); if (!ok) $("cphs").textContent = "এই ছবিটি খোলা যায়নি। অন্য একটি ছবি দিন।"; }); });
 // a photo prepared later with the poster or background tool is newer than the one kept here
 const toolPh = () => { try { const p = localStorage.getItem("vp-photo") || ""; return p.length + p.slice(-24); } catch (e) { return ""; } };
-const keepPh = v => { try { localStorage.setItem("vp-slip-photo", v); localStorage.setItem("vp-slip-photo-t", toolPh()); } catch (e) {} };
+// Kept in two places: the small store of the browser can be full, and then the photo of the candidate before must not come back.
+function keepPh(v) {
+  const t = toolPh(); VL.store.set("slip-ph", { v: v, t: t }).catch(() => {});
+  try { localStorage.setItem("vp-slip-photo", v); localStorage.setItem("vp-slip-photo-t", t); } catch (e) { try { localStorage.removeItem("vp-slip-photo"); localStorage.setItem("vp-slip-photo-t", t); } catch (x) {} }
+}
+VL.store.get("slip-ph").then(m => {
+  if (!m || phTouched || m.t !== toolPh()) return; const v = m.v === "none" ? "" : m.v; if (v === photo) return;
+  phJob++; photo = v; phNote = ""; phCut = 1; showPh(); drawSample();
+}).catch(() => {});
 function showPh() {
   $("cphs").textContent = !photo ? "" : cutting ? "⏳ ছবির পেছনের অংশ কাটা হচ্ছে…" : phNote || (phCut ? "✓ ছবি দেওয়া হয়েছে, পেছনের অংশ কাটা হয়েছে" : "✓ ছবি দেওয়া হয়েছে"); $("cphx").hidden = !photo;
   $("cphb").hidden = !photo || !phSrc || !!cutting; $("cphb").textContent = phCut ? "পেছনের অংশসহ পুরো ছবি চাই" : "ছবির পেছনের অংশ কাটুন";
 }
-$("cphb").addEventListener("click", () => { const w = !!phCut; usePhoto(phSrc, w).then(() => { keepPh(photo || "none"); showPh(); }); showPh(); });
+$("cphb").addEventListener("click", () => { phTouched = true; const w = !!phCut; usePhoto(phSrc, w).then(() => { keepPh(photo || "none"); showPh(); }); showPh(); });
 $("cph").addEventListener("click", () => VPCUT.warm().catch(() => {}), { once: true });
-$("cphx").addEventListener("click", () => { phJob++; phSrc = ""; photo = ""; $("cph").value = ""; keepPh("none"); showPh(); drawSample(); });
+$("cphx").addEventListener("click", () => { phTouched = true; phJob++; phSrc = ""; photo = ""; $("cph").value = ""; keepPh("none"); showPh(); drawSample(); });
 try { const p1 = localStorage.getItem("vp-slip-photo-t") === toolPh() && localStorage.getItem("vp-slip-photo"), p0 = localStorage.getItem("vp-photo"); if (p1 && p1 !== "none") { photo = p1; showPh(); if (localStorage.getItem("vp-slip-cut") == null) usePhoto(p1).then(() => { keepPh(photo || p1); showPh(); }); } else if (p0 && !p1) usePhoto(p0).then(showPh); } catch (e) {}
 function qrText() { const m = pick("qm"); if (m === "commit") { try { return JSON.parse(localStorage.getItem("vp-commit-link")) || ""; } catch (e) { return ""; } } if (m === "link") return $("qlink").value.trim(); return ""; }
 function updateQR() {
@@ -1061,8 +1075,9 @@ document.querySelectorAll('input[name="qm"]').forEach(r => r.addEventListener("c
 $("qlink").addEventListener("input", updateQR);
 document.querySelectorAll('input[name="sz"]').forEach(r => r.addEventListener("change", updateQR));
 try { const si = localStorage.getItem("vp-symimg"), sn = localStorage.getItem("vp-sym"); if (si && (!$("cs").value || $("cs").value === sn)) { symImg = si; if (!$("cs").value) fillSyms(sn); setTimeout(drawSample, 0); } } catch (e) {}
+VL.store.get("slip-sym").then(m => { if (m && !symImg && m.n && $("cs").value === m.n) { symImg = m.v; $("cis").textContent = "✓ ছবি দেওয়া হয়েছে"; drawSample(); } }).catch(() => {});
 $("ci").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); shrink(u, 900, false).catch(() => u).then(x => {
-  symImg = x; if (x !== u) URL.revokeObjectURL(u);
+  symImg = x; if (x !== u) URL.revokeObjectURL(u); try { localStorage.removeItem("vp-symimg"); } catch (e) {}   // the picture before must not come back
   // the picture alone does not say which symbol it is: the symbol of last time must not stay beside it
   if ($("cso").value.trim()) takeOwn(); else { ownImg = true; fillSyms(""); setSel("cs", ""); ownImg = false; $("cis").textContent = "✓ ছবি দেওয়া হয়েছে। এখন ওপরে মার্কার নাম লিখুন।"; $("cso").classList.add("missing"); $("cso").focus(); }
   drawSample(); }); });
@@ -1175,7 +1190,7 @@ function slipHTML0(r, dsOver, szOver) {
   if ($("cd").value.trim()) info.push(["ভোটের তারিখ", $("cd").value.trim()]);
   if (r._hs && NEWD.includes(ds)) info.splice(2, 0, [r._hf ? "পরিবার নং" : "বাড়ি নং", bn(r._hs)]);
   const hno = r._hs ? '<b class="hno">' + (r._hf ? "পরিবার " : "বাড়ি ") + bn(r._hs) + '</b>' : '';
-  const printer = 'মুদ্রণে: ' + esc([endClean($("pn").value), endClean($("pa").value), $("pm").value.trim() && bn(endClean($("pm").value))].filter(Boolean).join(", ") || "[ছাপাখানার তথ্য]") + ' · তারিখ: ' + esc($("pd").value);
+  const printer = 'মুদ্রণে: ' + esc([endClean($("pn").value), endClean($("pa").value), $("pm").value.trim() && bn(endClean($("pm").value))].filter(Boolean).join(", ") || "..............................") + ' · তারিখ: ' + esc($("pd").value);
   const qr = qrImg ? '<div class="q"><img alt="" src="' + short(qrImg) + '">স্ক্যান করুন</div>' : '';
   if (NEWD.includes(ds)) return newSlip(ds, sz, r, s, info, sym, sImg, printer, vno);
   if (info.length > 5 && ds !== "big") info = arrange(info);
@@ -1399,7 +1414,7 @@ $("qmore").addEventListener("click", () => { shown += 50; find(true); });
 let fT; $("q").addEventListener("input", () => { clearTimeout(fT); fT = setTimeout(() => find(), 180); }); VP.voice($("q"));
 $("oneclr").addEventListener("click", () => { one = null; $("q").value = ""; $("onebar").hidden = true; find(); placePv(); drawSample(); $("q").focus(); });
 function needInfo(only) {
-  const need = [["cn", "প্রার্থীর নাম", 2], ["cp", "পদ", 2], ["cs", "মার্কা", 2], ["cd", "ভোটের তারিখ", 2], ["pn", "ছাপাখানার নাম", 3], ["pa", "ছাপাখানার ঠিকানা", 3], ["pm", "ছাপাখানার মোবাইল নম্বর", 3]].filter(x => !only || x[2] === only);
+  const need = [["cn", "প্রার্থীর নাম", 2], ["cp", "পদ", 2], ["cs", "মার্কা", 2], ["cd", "ভোটের তারিখ", 2]].filter(x => !only || x[2] === only);
   document.querySelectorAll(".missing").forEach(x => x.classList.remove("missing"));
   const miss = need.filter(([id]) => !$(id).value.trim());
   if (!miss.length) return "";
@@ -1506,11 +1521,11 @@ function printPart(i) {
   const list = readyList(); if (!list) return;
   const P = filesOf(list.length); if (!P[i]) return; const [a, b] = P[i], part = list.slice(a, b); noAsk = false;
   if (madeOf && nowOf() !== madeOf) { madeOf = ""; DONE.clear(); }
-  VPPAY.gate(() => { showLeft(); printList(part, perNow(), Object.assign(info(a, b, i, P.length), { done: () => { DONE.add(a + "-" + b); madeOf = nowOf(); plan(); } })); }, jobOf(part));
+  VPPAY.gate(() => { showLeft(); printList(part, perNow(), Object.assign(info(a, b, i, P.length), { done: () => { DONE.add(a + "-" + b); madeOf = nowOf(); plan(); } })); }, jobOf(part), "প্রিন্ট: " + info(a, b, i, P.length).label);
 }
 const DONE = new Set();
 let madeOf = "";
-const nowOf = () => [pick("ord"), Object.keys(hvJoin).filter(k => hvJoin[k]).length, $("cd").value.trim(), cenSig(), $("ow").value.trim(), rows.length, rows.length ? listSum(rows) : 0, $("cn").value.trim(), $("cu").value.trim(), lookOf(), photo.length + photo.slice(-32), symImg.length + symImg.slice(-32)].join("|");
+const nowOf = () => [pick("ord"), Object.keys(hvJoin).filter(k => hvJoin[k]).length, $("cd").value.trim(), cenSig(), $("ow").value.trim(), rows.length, rows.length ? listSum(rows) : 0, $("cn").value.trim(), $("cu").value.trim(), lookOf(), ["ct", "cl", "pn", "pa", "pm", "pd"].map(k => $(k).value.trim()).join("~"), pick("st"), picks("sh"), qrImg.length + qrImg.slice(-32), photo.length + photo.slice(-32), symImg.length + symImg.slice(-32)].join("|");
 $("go").addEventListener("click", () => VPPDF.phone ? makeAll() : printPart(0));
 $("wzstop").addEventListener("click", () => { stopIt = true; $("wzpn").textContent = "এই ফাইলটি শেষ হলে থামবে।"; });
 $("parts").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) printPart(+b.dataset.i); });
@@ -1544,9 +1559,18 @@ function setBusy(on) {
 window.addEventListener("afterprint", () => setTimeout(() => setBusy(false), 500));
 function showLeft() {
   const el = $("payleft"); if (!VPPAY.on()) { el.hidden = true; return; }
-  const n = VPPAY.left(); el.hidden = false;
-  el.hidden = true; if (window.vpStep) plan();
+  el.hidden = true; crdShow(); if (window.vpStep) plan();
 }
+// how many downloads are left, on every step; a tap shows where they went
+function crdShow() {
+  const n = VPPAY.left(), L = VPPAY.log(); $("crd").hidden = false; $("crd").className = "crd" + (n ? "" : " z");
+  $("crdt").textContent = n ? "বাকি আছে " + bn(n) + "টি ডাউনলোড" : "এখন কোনো ডাউনলোড নেই"; $("crds").textContent = L.length ? "কোথায় কত গেছে দেখতে চাপুন" : "৳" + bn(VPPAY.cfg.price) + " = " + bn(VPPAY.cfg.uses) + "টি ফাইল, এক ফাইলে ৫০০ স্লিপ"; $("crdb").disabled = !L.length;
+  const d = t => { const x = new Date(t); return bn(x.getDate()) + "/" + bn(x.getMonth() + 1) + " " + bn(x.getHours() % 12 || 12) + ":" + bn(String(x.getMinutes()).padStart(2, "0")) + (x.getHours() < 12 ? " AM" : " PM"); };
+  $("crdl").innerHTML = "<table>" + L.slice(0, 12).map(x => "<tr><td>" + d(x.t) + "</td><td>" + esc(x.w || "ডাউনলোড") + '</td><td class="' + (x.n > 0 ? "p" : "m") + '">' + (x.n > 0 ? "+" : "−") + bn(Math.abs(x.n)) + "</td><td>বাকি " + bn(x.l) + "</td></tr>").join("") + "</table><p>এই হিসাব শুধু এই ফোন বা কম্পিউটারের। অন্য যন্ত্রে এটি দেখা যাবে না।</p>";
+}
+$("crdb").addEventListener("click", () => { const o = $("crdl").hidden; $("crdl").hidden = !o; $("crdb").setAttribute("aria-expanded", o); });
+$("crdy").addEventListener("click", () => VPPAY.buy());
+addEventListener("vp-again", () => { $("er").textContent = ""; $("prtsum").hidden = false; $("prtsum").className = "stat ok"; $("prtsum").textContent = "একই ফাইল ৩০ মিনিটের মধ্যে আবার নিলেন, তাই ডাউনলোড কমেনি।"; });
 showLeft();
 const perNow = () => ({ sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")]);
 const place = a => String(a || "").split(/[,;।]/).slice(0, 2).map(x => x.trim()).filter(Boolean).join(", ");
@@ -1699,6 +1723,7 @@ function takeOwn() {
   const v = $("cso").value.trim(); if (!v) return; const had = $("cs").value === v;
   if (!had) { fillSyms(v); ownImg = true; setSel("cs", v); ownImg = false; }
   $("cis").textContent = symImg ? "✓ ছবি দেওয়া হয়েছে" : VPSYM.has(v) ? "" : "মার্কার ছবি না দিলে স্লিপে শুধু নাম থাকবে।";
+  if (symImg) VL.store.set("slip-sym", { v: symImg, n: v }).catch(() => {}); else if (!had) VL.store.del("slip-sym");
   try { if (symImg) { localStorage.setItem("vp-symimg", symImg); localStorage.setItem("vp-sym", v); } else if (!had) { localStorage.removeItem("vp-symimg"); localStorage.removeItem("vp-sym"); } } catch (e) {}
 }
 $("cso").addEventListener("change", () => setTimeout(takeOwn, 300));   // not at once: the page must not move under a finger that is tapping "next"

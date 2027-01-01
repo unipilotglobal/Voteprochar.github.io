@@ -132,22 +132,26 @@
         return '<div class="one' + (fresh[f.id] ? " new" : "") + '" data-id="' + f.id + '"><img alt="" src="' + f.pic + '"><div><b>' + esc(f.label) + "</b><small>" + bn(f.n) + " পাতা · " + bn(Math.max(.1, f.blob.size / 1048576).toFixed(1)) + " MB · " + when(f.id) + "</small>" + (f.sub ? "<small>" + esc(f.sub) + "</small>" : "") + "<small>" + esc(f.name) + '</small></div><div class="bt">' +
           (send ? '<button type="button" class="go" data-send="1">WhatsApp-এ পাঠান' + cost(f) + "</button>" : "") + '<button type="button"' + (send ? "" : ' class="go"') + ' data-save="1">ফোনে সেভ করুন' + cost(f) + '</button></div><div class="ok" aria-live="polite">' + (note && note.id === f.id ? note.t : "") + '</div><button type="button" class="rm" data-rm="1">তালিকা থেকে মুছুন</button></div>';
       };
-    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "আগে তৈরি করা ফাইল") + "</h3><p>ফাইল এই পেজেই থাকবে।" + (nw.length ? "" : " ছবি, মার্কা বা তালিকা বদলালে নতুন করে ফাইল তৈরি করুন।") + (pay() ? " <b>১টি ফাইল সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে।</b> " + (VPPAY.left() ? "বাকি আছে " + bn(VPPAY.left()) + "টি।" : "৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড।") : "") + "</p>" +
+    box.innerHTML = "<h3>" + (nw.length ? "✓ ফাইল তৈরি হয়েছে" : "নতুন ফাইল এখনো তৈরি হয়নি") + "</h3><p>" + (nw.length ? "ফাইল এই পেজেই থাকবে।" : "ছবি, মার্কা বা কোনো তথ্য বদলালে ওপরের লাল বোতামে নতুন করে ফাইল তৈরি করুন।") + (pay() && nw.length ? " <b>১টি ফাইল সেভ করলে বা পাঠালে ১টি ডাউনলোড কমবে।</b> " + (VPPAY.left() ? "বাকি আছে " + bn(VPPAY.left()) + "টি।" : "৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড।") : "") + "</p>" +
       groups().map(function (g, i, all) { return '<button type="button" class="go" data-all="' + i + '">' + (all.length > 1 ? esc(bn(g.length)) + "টি ফাইল একসাথে পাঠান (" + bn(i + 1) + "/" + bn(all.length) + ")" : "সব " + bn(g.length) + "টি ফাইল একসাথে পাঠান") + cost(g[0], g.length) + "</button>"; }).join("") +
-      sorted.filter(function (f) { return !nw.length || fresh[f.id]; }).map(card).join("") +
-      (nw.length && nw.length < files.length ? '<details class="oldf"' + (note && !fresh[note.id] ? " open" : "") + "><summary>আগে তৈরি করা " + bn(files.length - nw.length) + "টি ফাইল</summary>" + sorted.filter(function (f) { return !fresh[f.id]; }).map(card).join("") + "</details>" : "") +
+      sorted.filter(function (f) { return fresh[f.id]; }).map(card).join("") +
+      (nw.length < files.length ? '<details class="oldf"' + (note && !fresh[note.id] ? " open" : "") + "><summary>📁 আগের " + bn(files.length - nw.length) + "টি পুরোনো ফাইল</summary><p><b>সাবধান:</b> এগুলোতে আগের ছবি ও তথ্য আছে। এখন যা বদলেছেন তা এখানে নেই।</p>" + sorted.filter(function (f) { return !fresh[f.id]; }).map(card).join("") + "</details>" : "") +
       "<p><b>দোকানে ছাপাতে:</b> দোকানের WhatsApp নম্বরে ফাইলটি পাঠান। A4 কাগজে, ১০০% মাপে (Actual size) ছাপাতে বলুন।</p>";
   }
   var wait = false;
   function got(l, k) { l.forEach(function (f) { f[k] = (f[k] || 0) + 1; tx("readwrite", function (o) { return o.put(f); }).catch(function () {}); }); }
-  // counted only when the file really left: closing the share menu costs nothing
+  // Counted before the share menu opens: once WhatsApp is in front, the phone may stop or close this page and the count would be lost.
+  // Closing the menu, or a send that fails, gives the download back.
   function send(l) {
     if (wait) return;
     var go = function () {
-      wait = true;
-      navigator.share({ files: l.map(asFile) }).then(function () { if (!free(l[0]) && pay()) VPPAY.spend(l.length); got(l, "sent"); show({ id: l[0].id, t: "✓ পাঠানো হয়েছে।" }); })
-        .catch(function (e) { if (!e || e.name !== "AbortError") show({ id: l[0].id, t: "পাঠানো যায়নি, ডাউনলোড কমেনি। আবার চাপুন, অথবা “ফোনে সেভ করুন” চাপুন।" }); })
-        .then(function () { wait = false; });
+      var paid = !free(l[0]) && pay(), n = l.length, over = false, rest = function () { return paid ? " " + bn(n) + "টি ডাউনলোড কমেছে, বাকি " + bn(VPPAY.left()) + "টি।" : ""; };
+      if (paid && !VPPAY.spend(n, "WhatsApp: " + l[0].label + (n > 1 ? " ও আরও " + bn(n - 1) + "টি" : ""))) return;
+      wait = true; var end = function () { over = true; wait = false; document.removeEventListener("visibilitychange", seen); };
+      var seen = function () { if (!document.hidden) setTimeout(function () { if (!over) { end(); show({ id: l[0].id, t: "✓ WhatsApp-এ গেছে।" + rest() }); } }, 4000); };   // some phones never say that the sending is over: the buttons must not stay dead
+      document.addEventListener("visibilitychange", seen);
+      navigator.share({ files: l.map(asFile) }).then(function () { if (over) return; end(); got(l, "sent"); show({ id: l[0].id, t: "✓ পাঠানো হয়েছে।" + rest() }); })
+        .catch(function (e) { if (over) return; end(); if (paid) VPPAY.refund(n); show({ id: l[0].id, t: e && e.name === "AbortError" ? "পাঠানো হয়নি, ডাউনলোড কমেনি।" : "পাঠানো যায়নি, ডাউনলোড কমেনি। আবার চাপুন, অথবা “ফোনে সেভ করুন” চাপুন।" }); });
     };
     if (free(l[0]) || !pay()) go(); else VPPAY.need(go, l.length);
   }
@@ -156,11 +160,11 @@
     var paid = !free(f) && pay(), go = function () {
       if (paid && f.saved && !confirm("এই ফাইল আগেও সেভ করেছেন। ফোনের Downloads ফোল্ডারে " + f.name + " খুঁজে দেখুন।\n\nআবার সেভ করলে আরও ১টি ডাউনলোড কমবে। আবার সেভ করবেন?")) return;
       VP.adGate(function () {
-        if (paid && !VPPAY.spend()) return;
+        if (paid && !VPPAY.spend(1, "সেভ: " + f.label)) return;
         wait = true; setTimeout(function () { wait = false; }, 2500);   // a double tap is one save
         var a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); setTimeout(function () { a.remove(); }, 60000);
         got([f], "saved");
-        show({ id: f.id, t: "সেভ হচ্ছে। পরে পাবেন: " + (IOS ? "<b>Files</b> অ্যাপ" : "ফোনের <b>Files / My Files</b> (ফাইল) অ্যাপ") + " → <b>Downloads</b> → " + esc(f.name) });
+        show({ id: f.id, t: (paid ? "✓ ১টি ডাউনলোড কমেছে, বাকি " + bn(VPPAY.left()) + "টি।<br>" : "") + "সেভ হচ্ছে। পরে পাবেন: " + (IOS ? "<b>Files</b> অ্যাপ" : "ফোনের <b>Files / My Files</b> (ফাইল) অ্যাপ") + " → <b>Downloads</b> → " + esc(f.name) });
       });
     };
     if (paid) VPPAY.need(go); else go();

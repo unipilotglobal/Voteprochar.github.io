@@ -104,6 +104,8 @@
       if (r.snap) { var sn = await fetchParts("snap"); collect(); sn.p.forEach(function (l) { apply(l, "", into); }); T.cur = sn.base; again = true; }
       else { var got = []; for (var i = 0; i < (r.r || []).length; i++) { try { got.push(await open(key, T.id, r.r[i])); } catch (e) {} } collect(); got.forEach(function (b) { apply(b.o, b.v, into); }); T.cur = r.cur; if (!r.more) delete T.own; if (r.more || Q.length) again = true; T.cnt = (T.cnt || 0) + (r.r || []).length + ops.length; }
       if (T.role !== "boss" && (r.lv !== T.lv || T.sig !== sig())) await getList(into);
+      // the candidate on a second device: a file added on the other one comes here too; files added on both are put together
+      else if (T.role === "boss" && r.lv && r.lv !== T.lv) { var mine = T.sig !== sig() ? h.rows().filter(function (x) { return !x.hid; }) : null; if (await getList(into) && mine) { var there = {}; h.rows().forEach(function (x) { there[h.key(x)] = 1; }); mine = mine.filter(function (x) { return !there[h.key(x)]; }); if (mine.length) h.setRows(h.rows().concat(mine)); } }
       if (into.r) handRows();
       last = Date.now(); err = "";
       if (send.length || Object.keys(into.k).length || into.r || r.snap) { if (into.r) await h.saveList(); await keep(); idle = 0; h.changed(into.k, !!into.r, !!into.hx); } else { idle++; if (T.cur !== T.kc) { T.kc = T.cur; keepSoon(); } }
@@ -120,7 +122,7 @@
       }).then(function () { busy = null; if (!T) return; if (again) return sync(); plan(); h.state(); });
       return busy;
     }
-    function plan() { clearTimeout(timer); if (!T || document.hidden) return; var b = T.role === "boss" ? 40 : 75; timer = setTimeout(sync, 1000 * (err ? 20 : Math.min(240, b * Math.pow(1.35, Math.max(0, idle - 3))))); }
+    function plan() { clearTimeout(timer); if (!T || document.hidden) return; var b = T.role === "boss" ? 20 : 75; timer = setTimeout(sync, 1000 * (err ? 20 : Math.min(240, b * Math.pow(1.35, Math.max(0, idle - 3))))); }
     var soonT = 0;
     self.touch = function () { if (!T) return; setTimeout(function () { if (T && collect()) h.state(); }, 0); clearTimeout(soonT); soonT = setTimeout(sync, 3500); };   // called after every change on this phone
     self.sync = function () { idle = 0; return sync(); };

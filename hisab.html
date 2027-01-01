@@ -199,7 +199,7 @@
 .tpk button{font:inherit;border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px 4px;display:grid;gap:2px;text-align:center;cursor:pointer;color:inherit;min-height:84px}.tpk button b{font-size:21px}.tpk button small{font-size:15px;color:var(--mut)}.tpk button[aria-pressed=true]{border-color:#006a4e;background:#eef7f1}
 .tbuy ol{margin:0;padding-left:22px;display:grid;gap:6px}.tbuy .bk{font-size:23px;font-weight:700;color:#c2115d;letter-spacing:.5px;user-select:all}.tagree{display:flex;gap:12px;align-items:flex-start;font-size:17px;border:2px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;cursor:pointer}.tagree input{width:26px;height:26px;flex:none;margin:2px 0 0;accent-color:#006a4e}
 .tsteps{margin:0 0 12px;padding-left:22px;font-size:17px;display:grid;gap:6px}
-#joinbox:not([hidden])~#loadbox,#joinbox:not([hidden])~#privn,body.worker #loadbox,body.worker #handadd,body.worker #whobox .fv,body.worker #menubox [data-go=stratbox],body.worker #menubox [data-go=sumbox],body.worker #menubox [data-go=pagebox],body.worker #menubox [data-go=relbox],body.worker #menubox [data-go=repbox],body.worker #sumbox,body.worker #areabox,body.worker #segbox,body.worker #stratbox,body.worker #repbox,body.worker #pagebox,body.worker #relbox,body.worker #sharebox,body.worker #hvid,body.worker #wipe,body.worker .bulk #fprint{display:none!important}
+#joinbox:not([hidden])~#loadbox,#joinbox:not([hidden])~#privn,body.worker #loadbox,body.worker #handadd,body.worker #whobox .fv,body.worker #morebox [data-go=stratbox],body.worker #morebox [data-go=sumbox],body.worker #morebox [data-go=pagebox],body.worker #morebox [data-go=relbox],body.worker #morebox [data-go=repbox],body.worker #sumbox,body.worker #areabox,body.worker #segbox,body.worker #stratbox,body.worker #repbox,body.worker #pagebox,body.worker #relbox,body.worker #sharebox,body.worker #hvid,body.worker #wipe,body.worker .bulk #fprint{display:none!important}
 .wgo{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:16px;background:var(--g);color:#fff;padding:16px;margin-bottom:12px;cursor:pointer;font:inherit}
 .wgo span{font-size:34px;line-height:1}.wgo b{display:block;font-size:20px;line-height:1.25}.wgo small{font-size:15px;color:#fff!important}
 #walk{position:fixed;inset:0;z-index:9000;background:#f4f7f5;display:flex;flex-direction:column}
@@ -230,6 +230,20 @@
 .hlst button{min-width:44px;min-height:44px;border:0;background:none;color:var(--r);font-size:18px;cursor:pointer}
 .hf{display:grid;gap:10px}.hf input[type=text]{width:100%;box-sizing:border-box;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:18px}
 .hf label.l{display:grid;gap:4px;font-weight:600}
+body.has .pagehead p,body.has .pagehead .eyebrow{display:none}body.has .pagehead .wrap{padding-top:12px;padding-bottom:12px}
+.box.fold.closed{display:none}.box.fold>h3::after{content:"✕ বন্ধ করুন"!important;font-size:15px!important;font-weight:600;white-space:nowrap}
+.gd{border:2px solid var(--g);border-radius:14px;background:#fff;padding:14px;display:grid;gap:10px}.gd[hidden]{display:none}.gd h3{margin:0;font-size:20px}.gd button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;color:#111;padding:10px 12px;font:inherit;min-height:62px;cursor:pointer}.gd button i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:19px;background:var(--line);color:#111}.gd button b{display:block;font-size:18px;line-height:1.3}.gd button small{display:block;font-size:15px;color:var(--mut);line-height:1.35}.gd button.now{border-color:var(--g);background:var(--gl)}.gd button.now i{background:#c81e32;color:#fff}.gd button.ok i{background:var(--g);color:#fff}.gd button.ok b{font-weight:600}.gd .lnk{justify-self:center}
+#joinbox:not([hidden])~#guide{display:none}
+body.has #guide,body.has #joinbox,body.has #handbox,body.has #tbar,body.has #menubox,body.has #teambox,body.has #safe,body.has #appc{order:-1}
+.fnd{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;border:2px solid var(--g);border-radius:14px;background:#fff;color:#46534d;font:inherit;font-size:17px;text-align:left;padding:8px 14px;cursor:pointer}.fnd span{font-size:22px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.mini button{border:1px solid var(--line);border-radius:12px;background:#fff;color:#111;font:inherit;padding:8px 4px;text-align:center;cursor:pointer;min-height:64px}.mini b{display:block;font-size:21px;line-height:1.2}.mini small{font-size:13.5px;color:var(--mut);line-height:1.25;display:block}
+#teambox{border:2px solid var(--g)}#teambox>h3{font-size:21px}.tpic{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gl);border-radius:12px;padding:10px;font-size:15px;text-align:center;line-height:1.3}.tpic span{display:grid;justify-items:center;gap:2px}.tpic i{font-style:normal;font-size:30px;line-height:1.1}.tpic em{font-style:normal;font-size:24px;color:var(--g);font-weight:700}
+.qrb{display:grid;justify-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.qrb img{width:210px;height:210px;image-rendering:pixelated}.qrb p{margin:0;text-align:center}
+.safe.calm{border-color:var(--line);background:#fff}.safe h3{margin:0;font-size:20px}.safe ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.appc{display:flex;align-items:center;gap:12px;border:2px solid #f2b632;border-radius:14px;background:#fffaf0;padding:12px}.appc[hidden]{display:none}.appc img{width:52px;height:52px;border-radius:12px}.appc div{flex:1;min-width:0}.appc b{display:block;font-size:18px;line-height:1.3}.appc small{display:block;font-size:14.5px;color:var(--mut);line-height:1.35}.appc .btn{min-height:48px;white-space:nowrap}
+.morb{width:100%;min-height:62px;font-size:18px}
+.sw2{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;border:2px solid var(--g);border-radius:12px;overflow:hidden}.sw2 button{border:0!important;border-radius:0!important;background:#fff;color:var(--gd);font:inherit;font-weight:700;font-size:16px;min-height:44px;cursor:pointer}.sw2 button[aria-pressed=true]{background:var(--g);color:#fff}
+body.worker #guide,body.worker #safe,body.worker #morebox [data-go=areabox],body.worker #morebox [data-go=segbox],body.worker #morebox [data-go=sharebox]{display:none!important}
 .safe{border:2px solid #e0a800;background:#fff8e6;border-radius:12px;padding:14px;display:grid;gap:10px;font-size:17px;line-height:1.45}.safe[hidden]{display:none}.safe b{font-size:19px}.safe p{margin:0}.safe p b{font-size:inherit}.safe .btns{margin:0;display:grid;grid-template-columns:1fr}.safe .btns .light{min-height:44px;padding:8px}
 .bkup{border-left:5px solid #e0a800;background:#fff8e6;border-radius:10px;padding:12px;margin-top:12px;display:grid;gap:8px}
 .fam>.vb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fam>.vb button{padding:0 4px!important;font-size:15px;min-height:48px}.fam>.vb .cm{grid-column:1/-1}
@@ -282,10 +296,12 @@
 
   <div class="demo" id="demobar" hidden><span><b>👀 এটা নমুনা।</b> সব নাম, বাড়ি ও সংখ্যা কাল্পনিক। যা খুশি চেপে দেখুন — কিছুই সেভ হবে না, আপনার আসল তালিকাও ঠিক থাকবে।</span><a class="btn" href="hisab.html">নমুনা বন্ধ করে নিজের তালিকা দিন</a></div>
 
+  <div id="tut" hidden></div>
   <div class="form" style="margin-top:16px">
     <div class="box joinc" id="joinbox" hidden></div>
+    <div class="gd" id="guide" hidden></div>
     <div class="box" id="loadbox">
-      <h3><i>১</i>ভোটার তালিকা</h3>
+      <h3>📂 ভোটার তালিকা</h3>
       <div id="whobox" hidden>
         <div class="who"><div><b id="wn"></b><div class="hint" id="wd" style="margin:0"></div></div><span class="wpill" id="wt"></span></div>
       </div>
@@ -328,35 +344,44 @@
     </div>
 
     <button type="button" class="tbar" id="tbar" hidden><span id="tbi">☁️</span><span><b id="tbt"></b><small id="tbs"></small></span></button>
-    <div class="safe" id="safe" role="status" hidden></div>
-    <div class="box ub" id="ubox" hidden></div>
     <div class="box" id="menubox" hidden>
-      <button type="button" class="wgo" id="wgo"><span>🚶</span><i style="font-style:normal"><b>বাড়ি বাড়ি যাওয়া শুরু করুন</b><small id="wgot">একটা একটা করে বাড়ি আসবে, শুধু রঙে চাপ দিন</small></i></button>
-      <button type="button" class="wgo l2" id="lgo"><span>📋</span><i style="font-style:normal"><b>ভোটার তালিকা দেখুন</b><small>বাড়ির নাম, পাড়া, রং, বয়স দিয়ে বাছুন</small></i></button>
+      <button type="button" class="wgo" id="wgo"><span>🏠</span><i style="font-style:normal"><b>ভোটারদের কাছে যান</b><small id="wgot">বাড়ি ধরে ভোটার আসবে। কথা বলে রঙে চাপ দিন।</small></i></button>
+      <button type="button" class="fnd" id="lgo"><span>🔍</span>নাম, বাড়ি বা ক্রমিক দিয়ে খুঁজুন</button>
+      <div class="mini" id="mini"></div>
       <div class="rem" id="rem"></div>
-      <h3 style="font-size:20px">আর কী করতে চান?</h3>
-      <div class="menu">
-        <button type="button" data-go="teambox" id="tgo" hidden><span>👥</span><b>কর্মীদের দল</b><small>সবার চিহ্ন নিজে থেকে এক হিসাবে</small></button>
-        <button type="button" data-go="fambox"><span>🏠</span><b>বাড়ি ধরে ভোটার</b><small>কোন বাড়িতে কতজন, কে প্রধান</small></button>
-        <button type="button" data-go="stratbox"><span>📋</span><b>আজ কী করবেন</b><small>কোথায় আগে যাবেন</small></button>
-        <button type="button" data-go="sumbox"><span>🎯</span><b>জিততে কত ভোট</b><small>লক্ষ্য ও অগ্রগতি</small></button>
-        <button type="button" data-go="daybox"><span>🗳️</span><b>ভোটের দিন</b><small>কে ভোট দিলেন</small></button>
-        <button type="button" data-go="pagebox"><span>👥</span><b>পাতা প্রধান</b><small>প্রতি ৩০ জনে একজন কর্মী</small></button>
-        <button type="button" data-go="relbox"><span>🤝</span><b>আত্মীয় দিয়ে বলান</b><small>সমর্থকের মাধ্যমে পরিবার</small></button>
-        <button type="button" data-go="issbox"><span>📢</span><b>এলাকার দাবি</b><small>মানুষ কী চায়</small></button>
-        <button type="button" data-go="repbox"><span>📨</span><b>আজকের রিপোর্ট</b><small>হোয়াটসঅ্যাপে পাঠান, কপি রাখুন</small></button>
-        <button type="button" id="hopen2"><span>✍️</span><b>হাতে ভোটার যোগ</b><small>তালিকায় নেই এমন কেউ</small></button>
-      </div>
     </div>
 
-    <div class="box fold closed" id="teambox" hidden>
-      <h3>👥 কর্মীদের দল — সবার কাজ এক হিসাবে</h3>
+    <div class="box" id="teambox" hidden>
+      <h3 id="teamh">👥 কর্মীদের দল গঠন করুন</h3>
       <div id="tbody"></div>
       <p class="stat" id="tst" role="status"></p>
     </div>
+    <div class="safe" id="safe" hidden></div>
+    <div class="appc" id="appc" hidden><img src="assets/icons/icon-192.png" alt="" width="52" height="52"><div><b>অ্যাপের মতো মোবাইলে রাখুন</b><small id="appt">APK লাগে না। এক চাপে খুলবে, ইন্টারনেট ছাড়াও চলবে।</small></div><a class="btn" id="appb" href="app.html">অ্যাপ নিন</a></div>
+    <div class="box ub" id="ubox" hidden></div>
 
-    <div class="box" id="sumbox" hidden>
-      <h3><i>২</i>আসল ভোটার ও জয়ের লক্ষ্য</h3>
+    <button type="button" class="btn light morb" id="moreb" aria-expanded="false" hidden>📊 লক্ষ্য, কৌশল, রিপোর্ট ও আরও কাজ ▾</button>
+    <div class="box" id="morebox" hidden>
+      <div class="menu">
+        <button type="button" data-go="teambox" id="tgo" style="display:none"></button>
+        <button type="button" data-go="sumbox"><span>🎯</span><b>জিততে কত ভোট</b><small>লক্ষ্য ও অগ্রগতি</small></button>
+        <button type="button" data-go="stratbox"><span>📋</span><b>আজ কী করবেন</b><small>কোথায় আগে যাবেন</small></button>
+        <button type="button" data-go="repbox"><span>📨</span><b>আজকের রিপোর্ট</b><small>হোয়াটসঅ্যাপে পাঠান</small></button>
+        <button type="button" data-go="daybox"><span>🗳️</span><b>ভোটের দিন</b><small>কে ভোট দিলেন</small></button>
+        <button type="button" data-go="areabox"><span>📍</span><b>এলাকার অগ্রগতি</b><small>কোন এলাকা পিছিয়ে</small></button>
+        <button type="button" data-go="segbox"><span>💬</span><b>কাকে কী বলবেন</b><small>কোথায় সমর্থন কম</small></button>
+        <button type="button" data-go="fambox"><span>🏠</span><b>বাড়ি ও পরিবার</b><small>কে প্রধান, কে আত্মীয়</small></button>
+        <button type="button" data-go="relbox"><span>🤝</span><b>আত্মীয় দিয়ে বলান</b><small>সমর্থকের মাধ্যমে পরিবার</small></button>
+        <button type="button" data-go="issbox"><span>📢</span><b>এলাকার দাবি</b><small>মানুষ কী চায়</small></button>
+        <button type="button" data-go="pagebox"><span>🧑‍🤝‍🧑</span><b>পাতা প্রধান</b><small>প্রতি ৩০ জনে একজন কর্মী</small></button>
+        <button type="button" id="hopen2"><span>✍️</span><b>হাতে ভোটার যোগ</b><small>তালিকায় নেই এমন কেউ</small></button>
+        <button type="button" data-go="sharebox"><span>📁</span><b>ফাইল দিয়ে ভাগ</b><small>ইন্টারনেট ছাড়া</small></button>
+        <button type="button" data-go="endbox"><span>🔒</span><b>নিয়ম ও মুছে ফেলা</b><small>তথ্যের নিরাপত্তা</small></button>
+      </div>
+    </div>
+
+    <div class="box fold closed" id="sumbox" hidden>
+      <h3>আসল ভোটার ও জয়ের লক্ষ্য</h3>
       <div class="kpis" id="kpis"></div>
       <div class="two" style="margin-top:12px">
         <label class="f">কতজন প্রার্থী? <small>(আপনার পদে)</small><input type="text" inputmode="numeric" id="nc" value="৩"></label>
@@ -374,20 +399,20 @@
     <div id="hvid" hidden></div>
 
     <div class="box fold closed" id="areabox" hidden>
-      <h3><i>৩</i>এলাকাভিত্তিক অগ্রগতি</h3>
+      <h3>এলাকাভিত্তিক অগ্রগতি</h3>
       <div class="areas"><table id="areas"></table></div>
       <div class="legend" style="margin-top:8px"><span>🟢 নিশ্চিত সমর্থক</span><span>🟡 ঠিক করেননি</span><span>🔴 অন্যের সমর্থক</span></div>
     </div>
 
     <div class="box fold closed" id="segbox" hidden>
-      <h3><i>৪</i>কোথায় সমর্থন কম — কাকে কী বলবেন</h3>
+      <h3>কোথায় সমর্থন কম — কাকে কী বলবেন</h3>
       <p class="hint" style="margin-top:0">বয়স, নারী-পুরুষ আর পেশা ধরে হিসাব। “সবুজ” ভাগ = যাঁদের বাড়িতে যাওয়া হয়েছে, তাঁদের মধ্যে কতজন নিশ্চিত সমর্থক।</p>
       <ul class="tips" id="tips"></ul>
       <div class="areas" style="margin-top:10px"><table id="seg"></table></div>
     </div>
 
     <div class="box fold closed" id="stratbox" hidden>
-      <h3><i>৫</i>আজকের কৌশল</h3>
+      <h3>আজকের কৌশল</h3>
       <p class="hint" style="margin-top:0">আপনার তালিকা আর কর্মীদের দেওয়া চিহ্ন দেখে নিজে থেকে তৈরি — প্রতিদিন বদলায়। “দেখুন” চাপলে সেই ভোটার বা বাড়িগুলো খুলবে।</p>
       <ul class="tips strat" id="strat"></ul>
     </div>
@@ -402,7 +427,7 @@
     </div>
 
     <div class="box fold closed" id="fambox" hidden>
-      <h3><i>৬</i>বাড়ি, পরিবার ও প্রভাবশালী ভোটার</h3>
+      <h3>বাড়ি, পরিবার ও প্রভাবশালী ভোটার</h3>
       <p class="hint" style="margin-top:0">ঠিকানার প্রথম অংশ থেকে <b>বাড়ির নাম</b>, আর পিতা/স্বামী ও মাতার নাম মিলিয়ে <b>কে কার বাবা-মা, স্বামী-স্ত্রী, ভাই-বোন</b> বের করা হয়। বানান আলাদা হলেও (বাড়ী/বাড়ি, মাষ্টার/মাস্টার, আঃ/আব্দুল) একই বাড়ি ও একই মানুষ ধরা হয়। একই বাড়ি দুই নামে লেখা মনে হলে আপনাকে জিজ্ঞেস করা হয় — আপনি “হ্যাঁ” বা “না” বলুন। <b>গোষ্ঠী</b> (একই বংশের আলাদা বাড়ি) ধরা হয় শুধু তালিকায় যাচাই করা যায় এমন প্রমাণে — যাঁর নামে বাড়ি তিনি অন্য বাড়ির কারও পিতা, দুই বাড়িতে বাবা-ছেলে বা ভাই, অথবা দুই বাড়ি যাঁদের নামে তাঁরা ভাই। শুধু একই উপাধি (মিয়া, সওদাগর) থাকলে গোষ্ঠী ধরা হয় না। কোনো ভুল দেখলে বাড়ির নিচের লেখায় চাপ দিয়ে ঠিক করুন।</p>
       <div class="tools2">
         <select id="fv" aria-label="কীভাবে দেখাবে">
@@ -429,7 +454,7 @@
     </div>
 
     <div class="box fold closed" id="pagebox" hidden>
-      <h3><i>৭</i>পাতা প্রধান — প্রতি ৩০ জনে একজন কর্মী</h3>
+      <h3>পাতা প্রধান — প্রতি ৩০ জনে একজন কর্মী</h3>
       <p class="hint" style="margin-top:0">পুরো তালিকা ছোট ছোট “পাতায়” ভাগ হয় — প্রতি পাতায় প্রায় ৩০ জন ভোটার, একই বাড়ির সবাই এক পাতায়। প্রতিটি পাতার দায়িত্ব একজন কর্মীকে দিন; তিনি ওই ৩০ জনকে চেনেন, বারবার যান, আর ভোটের দিন কেন্দ্রে নিয়ে আসেন। যে পাতায় কাজ কম, সেটি লাল দেখাবে।</p>
       <div class="tools2">
         <select id="pga" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
@@ -441,7 +466,7 @@
     </div>
 
     <div class="box fold closed" id="relbox" hidden>
-      <h3><i>৮</i>আত্মীয় দিয়ে বলান</h3>
+      <h3>আত্মীয় দিয়ে বলান</h3>
       <p class="hint" style="margin-top:0">মানুষ সবচেয়ে বেশি শোনে নিজের পরিবারের কথা। যিনি আপনার পক্ষে (সবুজ), তাঁর যে আত্মীয়রা এখনো সবুজ নন — তাঁদের সাথে কথা বলতে তাঁকেই অনুরোধ করুন। ফোন নম্বর থাকলে এক চাপে হোয়াটসঅ্যাপ বার্তা যায়।</p>
       <p class="hint" id="rlc" style="margin:0"></p>
       <div class="fams" id="rels"></div>
@@ -449,14 +474,14 @@
     </div>
 
     <div class="box fold closed" id="issbox" hidden>
-      <h3><i>৯</i>এলাকার দাবি — মানুষ কী চায়</h3>
+      <h3>এলাকার দাবি — মানুষ কী চায়</h3>
       <p class="hint" style="margin-top:0">বাড়িতে গিয়ে শুধু ভোট চাইবেন না — জিজ্ঞেস করুন “এলাকার সবচেয়ে বড় সমস্যা কী?” বাড়ির কার্ডে বা ভোটারের “আরও”-তে দাবি চিহ্ন দিন। এখানে দেখাবে কোন পাড়ায় কোন দাবি সবচেয়ে বেশি — সেটাই হবে আপনার প্রতিশ্রুতি আর বক্তব্যের মূল কথা।</p>
       <div class="tools2"><select id="isa" aria-label="এলাকা"><option value="">সব এলাকা</option></select></div>
       <div id="iss"></div>
     </div>
 
     <div class="box fold closed" id="daybox" hidden>
-      <h3><i>১০</i>ভোটের দিন</h3>
+      <h3>ভোটের দিন</h3>
       <p class="hint" style="margin-top:0">কেন্দ্রের বাইরের ক্যাম্পে বসে ক্রমিক নং লিখুন — কে ভোট দিয়ে এলেন চিহ্ন দিন। সবুজ ভোটারদের মধ্যে কে এখনো আসেননি, সাথে সাথে দেখা যাবে।</p>
       <div class="pad">
         <select id="da" aria-label="এলাকা"><option value="">সব এলাকা</option></select>
@@ -470,7 +495,7 @@
     </div>
 
     <div class="box fold closed" id="sharebox" hidden>
-      <h3><i>১১</i>ফাইল দিয়ে ভাগ করুন (ইন্টারনেট ছাড়া)</h3>
+      <h3>ফাইল দিয়ে ভাগ করুন (ইন্টারনেট ছাড়া)</h3>
       <p class="hint" style="margin-top:0">প্রতিটি পাড়ার কর্মী নিজের মোবাইলে চিহ্ন দেবেন, তারপর ফাইল পাঠাবেন। আপনি ফাইলগুলো “যোগ করুন” দিলে সবার কাজ এক হিসাবে মিলে যাবে — যার চিহ্ন পরে দেওয়া, সেটি থাকবে।</p>
       <div class="two">
         <label class="f">কোন এলাকার জন্য<select class="sel" id="xa" style="min-height:46px;border:2px solid var(--line);border-radius:10px;font-size:16px"><option value="">সব এলাকা</option></select></label>
@@ -489,7 +514,7 @@
     </div>
 
     <div class="box fold closed" id="endbox" hidden>
-      <h3><i>১২</i>নিয়ম ও তথ্যের নিরাপত্তা</h3>
+      <h3>নিয়ম ও তথ্যের নিরাপত্তা</h3>
       <ul style="margin:0;padding-left:20px;font-size:17px;display:grid;gap:6px">
         <li>ভোটার তালিকা বা কারো রং-চিহ্ন ফেসবুক বা কোনো গ্রুপে প্রকাশ করবেন না।</li>
         <li>লাল চিহ্ন মানে শুধু “অন্যের সমর্থক” — সম্মান দেখান, চাপ বা ভয় দেখানো আইনত অপরাধ।</li>
@@ -504,7 +529,7 @@
 <div id="vp-end"></div>
 <div id="wait" hidden role="status"><span></span><b>বাড়ি ধরে সাজানো হচ্ছে… একটু দাঁড়ান</b></div>
 <div id="lst" class="ov" hidden role="dialog" aria-modal="true" aria-label="ভোটার তালিকা">
-  <div class="wh"><div><button type="button" id="lx">← ফিরুন</button><span class="ttl">ভোটার তালিকা</span></div>
+  <div class="wh"><div class="sw2" role="group" aria-label="কীভাবে দেখবেন"><button type="button" aria-pressed="false" id="toWalk">🏠 বাড়ি ধরে</button><button type="button" aria-pressed="true">📋 পুরো তালিকা</button></div><div><button type="button" id="lx">✕ শেষ</button><span class="ttl">ভোটার তালিকা</span></div>
     <div><input type="search" id="q" placeholder="নাম, পিতার নাম, বাড়ি বা ক্রমিক" autocomplete="off" aria-label="ভোটার খুঁজুন"></div>
     <div><button type="button" class="pl" id="fhb">🏠 সব বাড়ি ▾</button><select id="fp" aria-label="পাড়া"></select><button type="button" class="mo" id="mob" aria-expanded="false">আরও ▾</button></div></div>
   <div class="wb" id="lbd"><div>
@@ -549,7 +574,7 @@
   <div class="wb" id="pbd"><div id="plst"></div></div>
 </div>
 <div id="walk" hidden role="dialog" aria-modal="true" aria-label="বাড়ি বাড়ি যাওয়া">
-  <div class="wh"><div><button type="button" id="wx" aria-label="বন্ধ করুন">✕ শেষ</button><button type="button" class="pl" id="wfind">🔍 বাড়ির নাম দিয়ে খুঁজুন</button></div><div><select id="wa" aria-label="এলাকা বা পাড়া"></select><select id="wm" aria-label="কোন বাড়ি"><option value="u">যাওয়া বাকি</option><option value="y">🟡 হলুদ আছে</option><option value="">সব বাড়ি</option></select></div><div><span id="wc"></span></div><div class="wpr" style="display:block"><i id="wpi"></i></div></div>
+  <div class="wh"><div class="sw2" role="group" aria-label="কীভাবে দেখবেন"><button type="button" aria-pressed="true">🏠 বাড়ি ধরে</button><button type="button" aria-pressed="false" id="toList">📋 পুরো তালিকা</button></div><div><button type="button" id="wx" aria-label="বন্ধ করুন">✕ শেষ</button><button type="button" class="pl" id="wfind">🔍 বাড়ির নাম দিয়ে খুঁজুন</button></div><div><select id="wa" aria-label="এলাকা বা পাড়া"></select><select id="wm" aria-label="কোন বাড়ি"><option value="u">যাওয়া বাকি</option><option value="y">🟡 হলুদ আছে</option><option value="">সব বাড়ি</option></select></div><div><span id="wc"></span></div><div class="wpr" style="display:block"><i id="wpi"></i></div></div>
   <div class="wb" id="wbd"><div id="wbo"></div></div>
   <div class="wf"><button type="button" class="btn light" id="wp">← আগের</button><button type="button" class="btn" id="wn2">পরের বাড়ি →</button></div>
 </div>
@@ -559,8 +584,11 @@
 <script src="assets/voterrel.js?v=9"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/fflate.js?v=1"></script>
-<script src="assets/pay.js?v=8"></script>
-<script src="assets/team.js?v=5"></script>
+<script src="assets/pay.js?v=9"></script>
+<script src="assets/qrcode.js"></script>
+<script src="assets/vpqr.js?v=3"></script>
+<script src="assets/tutor.js?v=1"></script>
+<script src="assets/team.js?v=6"></script>
 <script>
 {
 // one section open at a time, so the page stays short; closed ones are one tap away
@@ -569,6 +597,7 @@ function ovOpen(el, onClose) { if (OV.some(o => o.el === el)) return; OV.push({ 
 function ovBack() { const o = OV.pop(); if (!o) return; o.el.hidden = true; if (!OV.length) document.documentElement.style.overflow = ""; if (o.onClose) o.onClose(); }
 window.addEventListener("popstate", ovBack);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && OV.length) history.back(); });
+function moreOpen(o) { $("morebox").hidden = !o; $("moreb").setAttribute("aria-expanded", o); $("moreb").textContent = "📊 লক্ষ্য, কৌশল, রিপোর্ট ও আরও কাজ " + (o ? "▴" : "▾"); board(); }
 function goBox(id) { document.querySelectorAll(".box.fold").forEach(b => b.classList.toggle("closed", b.id !== id)); $(id).classList.remove("closed"); $(id).scrollIntoView({ behavior: "smooth", block: "start" }); }
 let rows = [], marks = {}, cand = {}, shown = 30;
 const DEMO = /[?&]demo\b/.test(location.search);
@@ -627,13 +656,13 @@ async function init0() {
 function render() {
   G = null;
   const has = rows.length > 0;
-  ["menubox","sumbox","areabox","segbox","stratbox","repbox","fambox","pagebox","relbox","issbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
+  ["menubox","moreb","sumbox","areabox","segbox","stratbox","repbox","fambox","pagebox","relbox","issbox","daybox","sharebox","endbox"].forEach(id => $(id).hidden = !has);
   $("teambox").hidden = !has || !(TON || TM.on()); $("whobox").hidden = !has; $("start2").hidden = $("demogo").hidden = has; $("addf").hidden = !has; $("loadbox").classList.toggle("slim", has); $("privn").hidden = has || DEMO; if (has && !handOpen) $("handbox").hidden = true;
   $("dropb").textContent = has ? "আরও ফাইল যোগ করুন (পুরুষ / মহিলা / অন্য এলাকা)" : "ইসির ভোটার তালিকার PDF বা Excel দিন";
   VL.fileBox($("vfiles"), rows,
     async src => { rows = rows.filter(x => (x.src || "") !== src); await VL.store.set("list", { rows: rows.map(clean), at: Date.now(), cand }).catch(() => {}); status("st", "✓ ফাইলটি বাদ দেওয়া হয়েছে — মোট " + fmt(rows.length) + " জন", true); render(); },
     async () => { rows = []; await VL.store.del("list").catch(() => {}); status("st", "তালিকা মুছে ফেলা হয়েছে — নতুন ফাইল দিন। (বাড়িতে যাওয়ার চিহ্নগুলো থেকে গেছে)", true); render(); });
-  if (!has) return;
+  if (!has) { document.body.classList.remove("has"); guide(); safeShow(); return; }
   $("wn").textContent = cand.n ? cand.n + (cand.p ? " — " + cand.p : "") : "আপনার ভোটার তালিকা";
   const areas = [...new Set(rows.map(r => r.ar).filter(Boolean))];
   $("wd").textContent = [cand.s && "মার্কা: " + cand.s, areas.length ? bn(areas.length) + "টি এলাকা" : ""].filter(Boolean).join(" · ");
@@ -641,7 +670,7 @@ function render() {
   const opts = '<option value="">সব এলাকা</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join("");
   ["fa","xa","ffa","da","pga","isa"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
   if (WS !== "" && !(groups() && GRP.keys.includes(WS.slice(1)))) WS = "";
-  board(); workers(); safeShow(); fshown = 6; sections(); if (!$("lst").hidden) list(); videoIdea(); idle(remind);
+  document.body.classList.toggle("has", has); board(); workers(); safeShow(); guide(); fshown = 6; sections(); if (!$("lst").hidden) list(); videoIdea(); idle(remind);
 }
 const idle = f => setTimeout(f, 60);
 // A closed section is not drawn; it is drawn when it is opened. With 20,000 voters this is what keeps the page quick.
@@ -654,8 +683,14 @@ function sections() {
 new MutationObserver(l => l.forEach(m => { const id = m.target.id; if (STALE.has(id) && rows.length && !m.target.classList.contains("closed")) { STALE.delete(id); whenReady(LZ[id]); } })).observe(document.querySelector("main"), { subtree: true, attributes: true, attributeFilter: ["class"] });
 
 // ---- the union at a glance: one tile per ward; a tap makes everything below about that ward ----
+// four numbers under the main button; a tap opens those voters
+function mini() {
+  const c = { g: 0, y: 0, r: 0, u: 0 }; WR().forEach(r => { const m = mk(r); if (!isAway(m)) c[m.c || "u"]++; });
+  $("mini").innerHTML = [["left", "বাকি", c.u, "🚪"], ["g", "আমার", c.g, "🟢"], ["y", "ভাবছে", c.y, "🟡"], ["r", "কঠিন", c.r, "🔴"]].map(x => '<button type="button" data-f="' + x[0] + '"><b>' + fmt(x[2]) + "</b><small>" + x[3] + " " + x[1] + "</small></button>").join("");
+}
+$("mini").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { resetF(); $("fl").value = b.dataset.f; listOpen(); } });
 function board() {
-  const e = $("ubox"), g = groups(); e.hidden = !g; if (!g) return;
+  mini(); const e = $("ubox"), g = groups(); e.hidden = !g || (g.by !== "w" && $("morebox").hidden); if (e.hidden) return;   // a whole union sees its wards at once; one ward finds its areas under "more"
   const t0 = today0(), S = {}, N = () => ({ n: 0, real: 0, g: 0, y: 0, r: 0, u: 0, td: 0, vt: 0, gv: 0, m: 0, f: 0, w: {} }), T = N(); g.keys.forEach(k => S[k] = N());
   rows.forEach(r => { const o = S[gkey(r)], m = mk(r), a = isAway(m), td = m.seen >= t0 && m.c && !a; [o, T].forEach(o => { o.n++; if (r.g === "নারী") o.f++; else if (r.g === "পুরুষ") o.m++; if (a) return; o.real++; if (m.c === "g") o.g++; else if (m.c === "y") o.y++; else if (m.c === "r") o.r++; else o.u++; if (td) { o.td++; const w = m.by || m.w; if (w) o.w[w] = (o.w[w] || 0) + 1; } if (m.vt) { o.vt++; if (m.c === "g") o.gv++; } }); });
   const pc = o => o.real ? Math.round((o.real - o.u) * 100 / o.real) : 0, left = daysTo(PH[phase()].vote), vd = left === 0 || T.vt > T.real * 0.01, avg = pc(T), ks = g.keys.filter(k => S[k].real), low = ks.slice().sort((a, b) => pc(S[a]) - pc(S[b]))[0], slow = k => !vd && avg >= 5 && pc(S[k]) < avg * 0.6;
@@ -874,7 +909,7 @@ function list(keep) {
 }
 function resetF() { FH = ""; ["q","fp","fg","fage","fa","fw"].forEach(id => $(id).value = ""); $("fl").value = "all"; }
 function listOpen() { whenReady(() => { ovOpen($("lst")); list(); }); }
-$("lgo").addEventListener("click", listOpen);
+$("lgo").addEventListener("click", () => { resetF(); listOpen(); setTimeout(() => $("q").focus(), 120); });
 ["lx","px","wx"].forEach(id => $(id).addEventListener("click", () => history.back()));
 $("frs").addEventListener("click", () => { resetF(); list(); });
 $("mob").addEventListener("click", () => { $("mpan").hidden = !$("mpan").hidden; $("mob").setAttribute("aria-expanded", !$("mpan").hidden); list(); });
@@ -991,7 +1026,7 @@ function houseApart(a, b) { const x = hx(); x.t = Date.now(); const gr = graph()
   else { ra.forEach((p, i) => ra.forEach((q, j) => { if (i < j) x.apart.push([p, q]); })); x.merge = x.merge.filter(m => !(ra.includes(m[0]) && ra.includes(m[1]))); }
   G = null; saveMarks(); renderAll(); }
 // what the user is looking at first, the rest a moment later so a tap answers at once
-let raT; function renderAll() { clearTimeout(raT); raT = setTimeout(() => { sections(); board(); remind(); safeShow(); if (!$("lst").hidden) list(true); }, 60); }
+let raT; function renderAll() { clearTimeout(raT); raT = setTimeout(() => { sections(); board(); remind(); safeShow(); guide(); if (!$("lst").hidden) list(true); }, 60); }
 const stc = r => { const m = mk(r); return isAway(m) ? "a" : (m.c || ""); };
 const dot = r => '<span class="dot ' + stc(r) + '"></span>';
 const hm = key => { if (marks["h|" + key]) return marks["h|" + key]; const h = G && G.houseMap[key]; if (h) for (const k of h.raw) if (marks["h|" + k]) return marks["h|" + k]; return {}; };
@@ -1260,7 +1295,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-jump
 // what is waiting: people to go back to today, and problems not solved yet
 function remind() {
   const n = WR().filter(r => FLT.next(r, mk(r))).length, p = WR().filter(r => FLT.prob(r, mk(r))).length;
-  $("rem").innerHTML = (n ? '<button type="button" data-l="next">⏰ আজ ফেরার কথা <b>' + bn(n) + ' জন</b></button>' : '') + '<button type="button" data-l="prob">🛠️ সমস্যার সমাধান বাকি <b>' + bn(p) + ' জন</b></button>';
+  $("rem").innerHTML = (n ? '<button type="button" data-l="next">⏰ আজ ফেরার কথা <b>' + bn(n) + ' জন</b></button>' : '') + (p ? '<button type="button" data-l="prob">🛠️ সমস্যার সমাধান বাকি <b>' + bn(p) + ' জন</b></button>' : '');
 }
 $("rem").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { resetF(); $("fl").value = b.dataset.l; listOpen(); } });
 // links shown inside each voter's "আরও"
@@ -1468,10 +1503,13 @@ $("wipe").addEventListener("click", async () => {
 // ---- simple menu and folding sections (less-used parts stay closed until tapped) ----
 document.querySelectorAll(".box.fold>h3").forEach(h => {
   h.setAttribute("role", "button"); h.tabIndex = 0;
-  const go = () => { if (h.parentNode.classList.contains("closed")) goBox(h.parentNode.id); else h.parentNode.classList.add("closed"); };
+  const go = () => { if (h.parentNode.classList.contains("closed")) goBox(h.parentNode.id); else { h.parentNode.classList.add("closed"); moreOpen(true); $("moreb").scrollIntoView({ behavior: "smooth", block: "start" }); } };
   h.addEventListener("click", go); h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
-document.querySelectorAll("#menubox [data-go]").forEach(b => b.addEventListener("click", () => goBox(b.dataset.go)));
+$("moreb").addEventListener("click", () => moreOpen($("morebox").hidden));
+$("toList").addEventListener("click", () => { const un = !$("lst").hidden; history.back(); if (!un) setTimeout(() => { resetF(); listOpen(); }, 80); });
+$("toWalk").addEventListener("click", () => $("lwalk").hidden ? walkOpen("") : $("lwalk").click());
+document.querySelectorAll("#morebox [data-go]").forEach(b => b.addEventListener("click", () => goBox(b.dataset.go)));
 
 
 // ================= গোষ্ঠী on a house card =================
@@ -1788,32 +1826,63 @@ $("wbo").addEventListener("click", e => {
 // ================= the data must not get lost =================
 function lsG(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
 function lsS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-var kept = false, sfBusy = false;   // var: the drawing code above may ask before this line has run
+var kept = false, sfBusy = false, sfOpen = false, sfQR = "";   // var: the drawing code above may ask before this line has run
+// One card for three wishes: several phones, a computer or another browser at the same time, and nothing lost with the phone.
 function safeShow() {
-  const e = $("safe"), day = new Date().toDateString(); if (sfBusy) return;
-  if (DEMO || !rows.length) { e.hidden = true; return; }
+  const e = $("safe"); appShow(); if (sfBusy || (e.contains(document.activeElement) && document.activeElement.type === "checkbox")) return;
+  if (DEMO || !rows.length || (TM && TM.on() && !TM.boss())) { e.hidden = true; return; }
   if (!kept) { kept = true; try { navigator.storage.persist().catch(() => {}); } catch (x) {} }   // ask the browser not to clear this page's data when the phone is full
-  const later = lsG("vp-hisab-later");
-  if (TM && TM.on()) {   // the candidate's own link brings everything back on a new phone; a worker only needs the invite again
-    const t = TM.peek().T; if (!TM.boss() || lsG("vp-hisab-self") === t.id || later === "t" + day) { e.hidden = true; return; }
-    e.innerHTML = '<b>🔑 আগে এই কাজটি করুন</b><p>মোবাইল হারালে বা নষ্ট হলে এই <b>গোপন লিংক</b> দিয়ে নতুন মোবাইলে পুরো হিসাব আর দল ফিরে পাবেন। লিংক না রাখলে আমরাও ফিরিয়ে দিতে পারব না।</p><div class="btns"><button type="button" class="btn" data-sf="self">নিজের WhatsApp-এ লিংক রাখুন</button><button type="button" class="btn light" data-sf="later">পরে</button></div><p class="tiny">লিংকটি কর্মী বা অন্য কাউকে দেবেন না।</p>';
-    e.hidden = false; return;
+  e.hidden = false; const H = '<h3>📱💻 একই হিসাব অন্য মোবাইল বা কম্পিউটারেও</h3>', tick = $("dok") && $("dok").checked;
+  if (TM && TM.on()) {
+    const t = TM.peek().T, sv = lsG("vp-hisab-self") === t.id, op = sfOpen || !sv; e.className = "safe" + (sv ? " calm" : "");
+    if (!sfQR) try { sfQR = VPQR.make(TM.bossLink()).url; } catch (x) {}
+    e.innerHTML = H + (sv ? '<p>✓ চালু আছে। সব যন্ত্রে একসাথে কাজ করতে পারবেন।</p>' : '<p>আপনার <b>গোপন লিংক</b> যে মোবাইল, কম্পিউটার বা ব্রাউজারে খুলবেন, সেখানেই এই হিসাব চলবে। মোবাইল হারালেও এই লিংকে সব ফিরে পাবেন।</p>') +
+      (op ? '<div class="btns"><button type="button" class="btn" data-sf="self">নিজের WhatsApp-এ লিংক রাখুন</button></div><div class="qrb">' + (sfQR ? '<img alt="আপনার গোপন লিংকের QR" src="' + sfQR + '">' : "") + '<p><b>পাশে অন্য মোবাইল আছে?</b> তার ক্যামেরা দিয়ে এটি স্ক্যান করুন।</p></div><ol><li><b>কম্পিউটারে:</b> WhatsApp Web খুলে নিজের পাঠানো লিংকে চাপুন।</li><li>“আমার হিসাব আনুন” চাপুন। ব্যস।</li></ol><p class="tiny">⚠️ এই লিংক বা QR কাউকে দেবেন না। কর্মীর জন্য ওপরে আলাদা লিংক আছে।</p>' : '<div class="btns"><button type="button" class="btn light" data-sf="open">আরেকটি যন্ত্রে খুলুন</button></div>') + '<p class="stat" id="sfs"></p>';
+    return;
   }
-  const bk = +lsG("vp-hisab-bk") || 0, nw = Object.values(marks).filter(m => m && (m.t || 0) > bk).length;
-  if ((bk && nw < 50) || later === "c" + day) { e.hidden = true; return; }
-  e.innerHTML = '<b>💾 হিসাব শুধু এই মোবাইলে আছে</b><p>' + (bk ? 'শেষ কপির পর <b>' + fmt(nw) + 'টি নতুন চিহ্ন</b> হয়েছে। আবার একটি কপি রাখুন।' : 'মোবাইল হারালে বা নষ্ট হলে সব চিহ্ন হারাবে। একটি কপি নিজের WhatsApp-এ রাখুন।') + '</p><div class="btns"><button type="button" class="btn" data-sf="copy">নিজের WhatsApp-এ কপি রাখুন</button><button type="button" class="btn light" data-sf="later">পরে</button></div><p class="stat" id="sfs"></p>';
-  e.hidden = false;
+  const bk = +lsG("vp-hisab-bk") || 0, nw = Object.values(marks).filter(m => m && (m.t || 0) > bk).length; e.className = "safe" + (bk && nw < 50 ? " calm" : "");
+  e.innerHTML = H + '<p>এখন হিসাব <b>শুধু এই মোবাইলে</b> আছে। মোবাইল হারালে ' + (nw ? '<b>' + fmt(nw) + 'টি চিহ্ন</b>' : 'সব চিহ্ন') + ' হারাবে।' + (TON ? ' চালু করলে কয়েকটি মোবাইল, কম্পিউটার ও ব্রাউজারে <b>একসাথে</b> কাজ করতে পারবেন, হারানোর ভয়ও থাকবে না।</p>' + terms("dok") + '<div class="btns"><button type="button" class="btn" data-sf="on">ফ্রি চালু করুন</button>' : '</p><div class="btns">') +
+    '<button type="button" class="btn light" data-sf="copy">' + (TON ? "শুধু একটি কপি WhatsApp-এ রাখুন" : "একটি কপি WhatsApp-এ রাখুন") + '</button></div><p class="stat" id="sfs"></p>';
+  if (tick && $("dok")) $("dok").checked = true;
 }
 async function keepSelf(out) {   // remembered only when the link was really shared or copied
   const l = TM.bossLink(), t = "ভোটার হিসাব — আমার নিজের গোপন লিংক (কাউকে দেবেন না):\n" + l; let ok = false;
   if (navigator.share) { try { await navigator.share({ text: t }); ok = true; } catch (x) { if (x && x.name !== "AbortError") ok = await copyT(l); } } else ok = await copyT(l);
-  if (ok) { lsS("vp-hisab-self", TM.peek().T.id); status(out, "✓ লিংকটি নিজের কাছে রাখুন। কাউকে দেবেন না।", true); } safeShow();
+  if (ok) { lsS("vp-hisab-self", TM.peek().T.id); sfOpen = true; } safeShow(); if (ok) status(out, "✓ হয়েছে। এখন অন্য যন্ত্রে লিংকটি খুলুন।", true);
 }
 $("safe").addEventListener("click", async e => {
-  const b = e.target.closest("[data-sf]"); if (!b) return;
-  if (b.dataset.sf === "later") { lsS("vp-hisab-later", (TM.on() ? "t" : "c") + new Date().toDateString()); safeShow(); }
-  else if (b.dataset.sf === "self") keepSelf("tst");
+  const b = e.target.closest("[data-sf]"); if (!b) return; const k = b.dataset.sf;
+  if (k === "open") { sfOpen = true; safeShow(); }
+  else if (k === "self") keepSelf("sfs");
+  else if (k === "on") {
+    if (!$("dok").checked) { status("sfs", "ওপরের ঘরে টিক দিন, তারপর আবার চাপুন।", false); $("dok").focus(); return; }
+    b.disabled = true; sfBusy = true; const ok = await teamMake("sfs"); sfBusy = false; b.blur(); if (ok) { sfOpen = true; sfQR = ""; teamShow(); render(); $("safe").scrollIntoView({ behavior: "smooth", block: "start" }); } else b.disabled = false; }
   else { sfBusy = true; const ok = await sendFile("", "", true, "sfs"); if (ok) { lsS("vp-hisab-bk", String(Date.now())); report(); await new Promise(r => setTimeout(r, 3500)); } sfBusy = false; safeShow(); }
+});
+// the page as an app: one tap when the browser offers it, otherwise the page with pictures
+function appShow() {
+  const A = VP.app; if (!A || DEMO) return; $("appc").hidden = A.in || A.done || !rows.length && !document.body.classList.contains("worker");
+  if (A.inapp && A.android) { $("appb").href = A.chrome("hisab"); $("appb").textContent = "Chrome-এ খুলুন"; $("appt").textContent = "ফেসবুকের ভেতরে অ্যাপ বসে না, তালিকাও হারাতে পারে।"; }
+  else if (A.ios) $("appt").textContent = "আগে ওপরের গোপন লিংক রাখুন। iPhone-এ অ্যাপের ভেতরে লিংকটি খুললে হিসাব আসবে।";
+}
+$("appb").addEventListener("click", e => { if (VP.app && VP.app.prompt) { e.preventDefault(); VP.app.get(); } });
+addEventListener("vp-app", appShow); addEventListener("appinstalled", () => setTimeout(appShow, 50));
+
+// ================= the first three steps =================
+function guide() {
+  const e = $("guide"); if (!e || DEMO) return; const on = TM && TM.on();
+  const a = rows.length > 0, solo = lsG("vp-hisab-solo") === "1", b = !!(on && TW.length) || solo, c = Object.values(marks).some(m => m && m.c);
+  if ((on && !TM.boss()) || (a && b && c) || !$("joinbox").hidden) { e.hidden = true; return; } e.hidden = false; let now = true;
+  const st = (n, ok, id, t, s2) => { const cls = ok ? "ok" : now ? "now" : ""; if (!ok) now = false; return '<button type="button" class="' + cls + '" data-g="' + id + '"><i>' + (ok ? "✓" : bn(n)) + "</i><span><b>" + t + "</b><small>" + s2 + "</small></span></button>"; };
+  e.innerHTML = "<h3>৩ ধাপে শুরু করুন</h3>" + st(1, a, "drop", "ভোটার তালিকা দিন", a ? fmt(rows.length) + " জন ভোটার পাওয়া গেছে" : "নির্বাচন অফিসের PDF বা Excel ফাইল") + st(2, b, "teambox", "কর্মীদের দল গঠন করুন", solo && !on ? "একা করছেন। পরে চাইলে দল গঠন করতে পারবেন।" : b ? bn(TW.length) + " জন কর্মী আছেন" : "কর্মীর নাম লিখে লিংক পাঠান, ১ জন ফ্রি") + st(3, c, "wgo", "বাড়ি বাড়ি গিয়ে রঙে চাপ দিন", "🟢 আমার · 🟡 ভাবছে · 🔴 কঠিন") + (a && !b ? '<button type="button" class="lnk" data-g="solo" style="border:0;background:none;min-height:44px;width:auto;text-decoration:underline;color:var(--gd)">এখন একাই করব</button>' : "");
+}
+$("guide").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b) return; const g = b.dataset.g;
+  if (g === "solo") { lsS("vp-hisab-solo", "1"); guide(); return; }
+  if (g !== "drop" && !rows.length) { status("st", "আগে ভোটার তালিকা দিন।", false); $("loadbox").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if (g === "drop") { $(rows.length ? "loadbox" : "drop").scrollIntoView({ behavior: "smooth", block: "center" }); if (!rows.length) $("file").click(); }
+  else if (g === "wgo") $("wgo").click();
+  else { const t = $("teambox"); if (t.hidden) { status("st", "দল গঠনের জন্য ইন্টারনেট চালু করুন।", false); return; } t.scrollIntoView({ behavior: "smooth", block: "start" }); if ($("tn1")) setTimeout(() => $("tn1").focus({ preventScroll: true }), 500); }
 });
 
 // ================= কর্মীদের দল: one hisab on many phones (assets/team.js) =================
@@ -1852,12 +1921,15 @@ $("tbar").addEventListener("click", () => { if (TM.on()) { TM.sync(); if (TM.bos
 const areaGroups = () => { groups(); const L = {}, of = {}; rows.forEach(r => { const a = r.ar || ""; if (!(a in of)) of[a] = gkey(r); }); TM.areas().forEach((a, i) => { const k = of[a] == null ? a : of[a]; (L[k] = L[k] || []).push(i + 1); }); return (GRP ? GRP.keys : []).filter(k => L[k]).map(k => [k, L[k]]).concat(Object.keys(L).filter(k => !GRP || !GRP.keys.includes(k)).map(k => [k, L[k]])); };
 const scopeText = sc => { const s = new Set(sc.split(",").map(Number)); return areaGroups().filter(g => g[1].some(i => s.has(i))).map(g => glabel(g[0]) + (g[1].every(i => s.has(i)) ? "" : " (অংশ)")).join(", "); };
 const areaPick = () => { const a = areaGroups(); return a.length > 1 ? '<fieldset><legend>কোন এলাকার দায়িত্বে? <small>(শুধু সেখানকার ভোটার দেখবেন; না বাছলে সব)</small></legend><div class="chips">' + a.map(x => '<label><input type="checkbox" name="tsc" data-g="' + esc(x[0]) + '" value="' + x[1].join(",") + '"><span>' + esc(glabel(x[0])) + '</span></label>').join("") + '</div></fieldset>' : ""; };
+const terms = id => '<label class="tagree"><input type="checkbox" id="' + id + '"><span>আমি <a href="shorto.html" target="_blank" rel="noopener">শর্তাবলি</a> ও <a href="privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি</a> মানছি। ভোটারের মত বা ফোন নম্বর লেখার আগে আমি ও আমার কর্মীরা <b>তাঁর অনুমতি নেব</b>।</span></label>';
 function teamShow() {
   safeShow();
   const on = TM.on(), boss = TM.boss(); $("tgo").hidden = !(TON || on); if (rows.length) $("teambox").hidden = !(TON || on); teamBar();
-  if (!on) $("tbody").innerHTML = '<ol class="tsteps"><li>নিচের বোতাম চাপুন — দল তৈরি হবে।</li><li>কর্মীর নাম লিখে লিংকটি তাঁর হোয়াটসঅ্যাপে পাঠান।</li><li>কর্মী লিংক খুলে বাড়ি বাড়ি চিহ্ন দেবেন — আপনার হিসাবে <b>নিজে থেকেই</b> চলে আসবে।</li></ol><p class="hint">ইন্টারনেট না থাকলেও কর্মী কাজ করতে পারবেন, ইন্টারনেট এলে চিহ্ন নিজে থেকে যাবে।</p><p class="hint">আপনি আর <b>১ জন কর্মী: ফ্রি</b>। বেশি কর্মী লাগলে পরে ভেতর থেকে নিতে পারবেন। অনলাইনের কপি <b>সর্বোচ্চ ৩ মাস</b> থাকে, তারপর মুছে যায়।</p><label class="tagree"><input type="checkbox" id="tok"><span>আমি <a href="shorto.html" target="_blank" rel="noopener">শর্তাবলি</a> ও <a href="privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি</a> পড়েছি ও মানছি। ভোটারের মত বা ফোন নম্বর লিখে রাখার আগে আমি ও আমার কর্মীরা <b>তাঁর অনুমতি নেব</b>।</span></label><button type="button" class="btn" id="tnew">দল চালু করুন</button><p class="tiny">🔒 তালিকা আর চিহ্ন আপনার মোবাইলেই তালাবদ্ধ (এনক্রিপ্ট) হয়ে অনলাইনে যায়। চাবি থাকে শুধু আপনার আর কর্মীর লিংকে — আমরা পড়তে পারি না।</p>';
+  $("teamh").textContent = !on ? "👥 কর্মীদের দল গঠন করুন" : boss ? "👥 আপনার কর্মীদের দল" : "👥 আপনার দল";
+  if (!on) $("tbody").innerHTML = '<div class="tpic"><span><i>🤵</i>আপনি</span><em>⇄</em><span><i>📱</i>এক হিসাব</span><em>⇄</em><span><i>🚶🚶‍♀️🚶</i>কর্মীরা</span></div><p>কর্মী নিজের মোবাইলে চিহ্ন দেবেন, আপনার মোবাইলে <b>নিজে থেকেই</b> চলে আসবে। ইন্টারনেট না থাকলেও কাজ চলবে, পরে মিলে যাবে।</p>' +
+    '<label class="l" for="tn1">প্রথম কর্মীর নাম লিখুন</label><input type="text" id="tn1" class="tn1" placeholder="যেমন: রফিক" maxlength="40" autocomplete="off">' + terms("tok") + '<button type="button" class="btn" id="tnew" style="width:100%;min-height:60px;font-size:20px">দল গঠন করুন</button><p class="tiny">আপনি আর <b>১ জন কর্মী ফ্রি</b>, ৩ মাস। 🔒 তালিকা আপনার মোবাইলেই তালাবদ্ধ হয়ে যায়, আমরা পড়তে পারি না।</p>';
   else if (boss) { $("tbody").innerHTML = '<div id="tplan"></div><form id="tadd" class="hf" autocomplete="off"><label class="l">নতুন কর্মীর নাম<input type="text" id="tn" placeholder="যেমন: রফিক" maxlength="40" required></label>' + areaPick() + '<button type="submit" class="btn">＋ কর্মীর লিংক বানান</button></form><div class="twl" id="twl"><p class="hint">কর্মীদের তালিকা আসছে…</p></div><div id="tbuy"></div><div class="btns" style="margin-top:12px"><button type="button" class="btn light" id="txls">📊 পুরো হিসাব Excel-এ নামান</button></div>' +
-    '<details class="fold2" style="margin-top:14px"><summary>আমার মোবাইল হারালে / দল বন্ধ করতে</summary><p>নিচের <b>নিজের গোপন লিংক</b> নিজের হোয়াটসঅ্যাপে রেখে দিন। নতুন মোবাইলে এটি খুললে পুরো হিসাব ফিরে আসবে। এই লিংক <b>কাউকে দেবেন না</b>।</p><div class="btns"><button type="button" class="btn light" id="tself">নিজের গোপন লিংক রাখুন</button><button type="button" class="btn red" id="tclose">দল বন্ধ করুন</button></div></details>'; TWat = 0; planShow(); teamWorkers(); }
+    '<details class="fold2" style="margin-top:14px"><summary>দল বন্ধ করতে</summary><div class="btns"><button type="button" class="btn red" id="tclose">দল বন্ধ করুন</button></div></details>'; TWat = 0; planShow(); teamWorkers(); }
   else $("tbody").innerHTML = '<p><b>' + esc(TM.name()) + '</b>, আপনি এই দলের কর্মী। আপনার দেওয়া প্রতিটি চিহ্ন নিজে থেকেই প্রার্থীর হিসাবে চলে যায়, আর অন্য কর্মীদের চিহ্নও আপনার এখানে আসে।</p><p class="hint">তালিকা কাউকে দেবেন না। কাজ শেষ হলে বা মোবাইল বদলালে দল ছেড়ে দিন — এই মোবাইল থেকে তালিকা মুছে যাবে।</p><button type="button" class="btn red" id="tleave">দল ছেড়ে দিন</button>';
 }
 // ---- free, paid, until when ----
@@ -1893,13 +1965,18 @@ async function teamWorkers() {
   if (!TM.boss() || !$("twl")) return;
   if (Date.now() - TWat > 45000) { TWat = Date.now(); try { TW = await TM.workers(); workers(); } catch (e) { if (!TW.length) { TWat = 0; $("twl").innerHTML = '<p class="hint">ইন্টারনেট এলে কর্মীদের তালিকা দেখা যাবে।</p>'; return; } } }
   if (!$("twl")) return;
-  planShow();
+  planShow(); guide();
   const t0 = today0(), n = {}; rows.forEach(r => { const m = mk(r); if (!m.by || !(m.c || m.st)) return; const x = n[m.by] = n[m.by] || { a: 0, d: 0, g: 0, y: 0, r: 0 }; x.a++; if ((m.seen || 0) >= t0) x.d++; if (m.c && !m.st) x[m.c]++; });
   const A = TM.areas();
   const did = TW.filter(w => n[w.n] && n[w.n].d).length, all = TW.reduce((a, w) => a + (n[w.n] ? n[w.n].d : 0), 0);
   $("twl").innerHTML = TW.length ? (TW.length > 1 ? '<p class="tsum">আজ <b>' + bn(TW.length) + ' জনের মধ্যে ' + bn(did) + ' জন</b> কাজ করেছেন, মোট <b>' + fmt(all) + ' জন</b> ভোটার</p>' : '') + TW.map((w, i) => [w, i]).sort((a, b) => ((n[b[0].n] || {}).d || 0) - ((n[a[0].n] || {}).d || 0)).map(([w, i]) => { const x = n[w.n] || { a: 0, d: 0, g: 0, y: 0, r: 0 }, on = w.devs && w.ago != null && w.ago < 5 * 6e4;
     const lazy = w.devs && !x.d; return '<div class="tw' + (lazy ? " idle" : "") + '" data-i="' + i + '"><div class="t"><b>' + esc(w.n) + '</b><span class="n' + (on ? " on" : "") + '">' + (!w.devs ? "এখনো লিংক খোলেননি" : on ? "● এখন কাজ করছেন" : "শেষ দেখা " + mins(w.ago)) + '</span></div>' + (w.scope ? '<p class="n">📍 ' + esc(scopeText(w.scope)) + '</p>' : "") +
       '<p>আজ <b>' + bn(x.d) + '</b> জন · মোট <b>' + bn(x.a) + '</b> জন &nbsp; 🟢 ' + bn(x.g) + ' 🟡 ' + bn(x.y) + ' 🔴 ' + bn(x.r) + '</p><div class="btns"><button type="button" class="btn ' + (w.devs ? "light" : "wa") + '" data-tw="s">' + (w.devs ? "আবার লিংক পাঠান" : "হোয়াটসঅ্যাপে লিংক পাঠান") + '</button><button type="button" class="btn light" data-tw="c">লিংক কপি</button>' + (lazy ? '<button type="button" class="btn wa" data-tw="n">💬 আজ কাজ হয়নি, মনে করান</button>' : '') + '<button type="button" class="btn light" data-tw="x">বাদ দিন</button></div></div>'; }).join("") : '<p class="hint">এখনো কোনো কর্মী নেই। ওপরে নাম লিখে প্রথম কর্মীর লিংক বানান।</p>';
+}
+async function teamMake(out) {   // the shared copy: for workers, and for the candidate's own other devices
+  status(out, "তালিকা তালাবদ্ধ করে পাঠানো হচ্ছে। পাতাটি বন্ধ করবেন না।", true);
+  try { await TM.create(TERMS); status(out, "", true); return true; }
+  catch (x) { status(out, x && x.code === "many" ? "আজ এই ইন্টারনেট থেকে অনেক দল খোলা হয়েছে। কাল আবার চেষ্টা করুন।" : "হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", false); return false; }
 }
 const invite = w => "আসসালামু আলাইকুম " + w.n + ",\n" + (cand.n ? cand.n + "-এর " : "আমাদের ") + "ভোটার হিসাবের দলে আপনাকে যোগ করা হয়েছে। নিচের লিংকে চাপ দিন, তারপর “দলে যোগ দিন” চাপুন:\n\n" + TM.link(w) + "\n\nএই লিংক শুধু আপনার জন্য — অন্য কাউকে দেবেন না।";
 const copyT = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { prompt("লিংকটি কপি করুন:", t); return false; } };
@@ -1917,12 +1994,15 @@ $("teambox").addEventListener("submit", async e => {
 });
 $("teambox").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.id === "tnew") { if (!$("tok").checked) { status("tst", "আগে ওপরের ঘরে টিক দিন — শর্ত না মানলে দল চালু করা যায় না।", false); $("tok").focus(); return; } b.disabled = true; b.textContent = "তৈরি হচ্ছে…"; status("tst", "তালিকা তালাবদ্ধ করে পাঠানো হচ্ছে — পাতাটি বন্ধ করবেন না।", true);
-    try { await TM.create(TERMS); status("tst", "✓ দল তৈরি হয়েছে। এবার প্রথম কর্মীর নাম লিখুন।", true); teamShow(); render(); } catch (x) { status("tst", x && x.code === "many" ? "আজ এই ইন্টারনেট থেকে অনেক দল খোলা হয়েছে। কাল আবার চেষ্টা করুন।" : "দল তৈরি হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", false); teamShow(); } return; }
+  if (b.id === "tnew") {
+    const n = $("tn1").value.replace(/\s+/g, " ").trim(); if (!n) { status("tst", "আগে প্রথম কর্মীর নাম লিখুন।", false); $("tn1").focus(); return; }
+    if (!$("tok").checked) { status("tst", "ওপরের ঘরে টিক দিন, তারপর আবার চাপুন।", false); $("tok").focus(); return; }
+    b.disabled = true; b.textContent = "তৈরি হচ্ছে…"; if (!await teamMake("tst")) { teamShow(); return; }
+    teamShow(); render(); try { await TM.addWorker(n === "প্রার্থী" ? "কর্মী ১" : n, ""); TWat = 0; await teamWorkers(); status("tst", "✓ দল তৈরি। এবার নিচের সবুজ বোতামে " + n + "-কে লিংক পাঠান।", true); } catch (x) { status("tst", "দল তৈরি হয়েছে। এবার কর্মীর নাম লিখে লিংক বানান।", true); }
+    $("teambox").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (b.id === "tmore") { TBO = true; planShow(); return; }
   if (b.dataset.tp) { TP = +b.dataset.tp; planShow(); return; }
   if (b.id === "txls") { b.disabled = true; await teamExcel(); b.disabled = false; return; }
-  if (b.id === "tself") { await keepSelf("tst"); return; }
   if (b.id === "tclose") { if (!confirm("দল বন্ধ করলে কর্মীদের মোবাইল থেকে তালিকা মুছে যাবে, আর অনলাইনের কপিও মুছে যাবে। আপনার নিজের হিসাব এই মোবাইলে থেকে যাবে। বন্ধ করবেন?")) return; try { await TM.close(); TW = []; teamShow(); status("tst", "✓ দল বন্ধ হয়েছে। আপনার হিসাব এই মোবাইলে আছে।", true); } catch (x) { status("tst", "ইন্টারনেট নেই। আবার চেষ্টা করুন।", false); } return; }
   if (b.id === "tleave") { const i = TM.info(); if (!confirm((i.voters ? "সাবধান: " + bn(i.voters) + " জনের চিহ্ন এখনো যায়নি! " : "") + "দল ছাড়লে এই মোবাইল থেকে তালিকা ও চিহ্ন মুছে যাবে। ছাড়বেন?")) return; await TM.leave(); teamShow(); return; }
   const c = b.closest(".tw"); if (!c || !b.dataset.tw) return; const w = TW[+c.dataset.i];
@@ -1947,7 +2027,7 @@ async function teamJoin(inv, on) {
   if (on && TM.boss()) { e.innerHTML = '<div style="font-size:48px">✋</div><h3>এটি কর্মীর লিংক</h3><p>এই মোবাইলে আপনার নিজের দল চলছে। লিংকটি কর্মীর মোবাইলে খুলতে বলুন।</p><button type="button" class="btn" id="jx">ঠিক আছে</button>'; $("jx").onclick = () => e.hidden = true; return; }
   try { inv = await TM.look(inv); } catch (x) {
     e.innerHTML = '<div style="font-size:48px">' + (x.net ? "📴" : "🔒") + '</div><h3>' + (x.net ? "ইন্টারনেট নেই" : x.code === "used" ? "এই লিংক অন্য মোবাইলে ব্যবহার হয়েছে" : "লিংকটি আর চালু নেই") + '</h3><p>' + (x.net ? "ইন্টারনেট চালু করে আবার চেষ্টা করুন।" : "প্রার্থীর কাছে নতুন লিংক চান।") + '</p>' + (x.net ? '<button type="button" class="btn" id="jr">আবার চেষ্টা করুন</button>' : ""); if ($("jr")) $("jr").onclick = () => teamJoin(inv, on); return; }
-  e.innerHTML = '<div style="font-size:48px">👥</div><h3>' + (inv.role === "boss" ? "আপনার হিসাব ফিরিয়ে আনুন" : esc(inv.name) + ", দলে স্বাগতম!") + '</h3><p>' + (inv.role === "boss" ? "পুরো তালিকা ও চিহ্ন এই মোবাইলে চলে আসবে।" : "ভোটার তালিকা আপনার মোবাইলে আসবে। বাড়ি বাড়ি গিয়ে শুধু রঙে চাপ দিন — হিসাব নিজে থেকেই প্রার্থীর কাছে চলে যাবে।<br><br><b>ভোটারের মত বা নম্বর লেখার আগে তাঁর অনুমতি নিন।</b> যোগ দিলে আপনি <a href=\"shorto.html\" target=\"_blank\">শর্তাবলি</a> মানছেন।") + '</p>' + (rows.length ? '<p class="hint">⚠️ এই মোবাইলে আগে থেকেই একটি তালিকা আছে। যোগ দিলে তার জায়গায় দলের তালিকা আসবে' + (inv.role === "boss" ? "।" : "; একই ভোটারের চিহ্নগুলো দলের হিসাবে যোগ হবে।") + '</p>' : "") + '<button type="button" class="btn" id="jgo">' + (inv.role === "boss" ? "ফিরিয়ে আনুন" : "দলে যোগ দিন") + '</button><p class="hint" id="jpg"></p><p class="tiny">ভোটার তালিকা শুধু দলের কাজের জন্য — কাউকে দেবেন না বা প্রকাশ করবেন না।</p>';
+  e.innerHTML = '<div style="font-size:48px">👥</div><h3>' + (inv.role === "boss" ? "এই যন্ত্রে আপনার হিসাব আনুন" : esc(inv.name) + ", দলে স্বাগতম!") + '</h3><p>' + (inv.role === "boss" ? "পুরো তালিকা, চিহ্ন ও দল এখানে চলে আসবে। আগের মোবাইলেও একসাথে চলবে, সব নিজে থেকে মিলবে।" : "ভোটার তালিকা আপনার মোবাইলে আসবে। বাড়ি বাড়ি গিয়ে শুধু রঙে চাপ দিন — হিসাব নিজে থেকেই প্রার্থীর কাছে চলে যাবে।<br><br><b>ভোটারের মত বা নম্বর লেখার আগে তাঁর অনুমতি নিন।</b> যোগ দিলে আপনি <a href=\"shorto.html\" target=\"_blank\">শর্তাবলি</a> মানছেন।") + '</p>' + (rows.length ? '<p class="hint">⚠️ এই মোবাইলে আগে থেকেই একটি তালিকা আছে। যোগ দিলে তার জায়গায় দলের তালিকা আসবে' + (inv.role === "boss" ? "।" : "; একই ভোটারের চিহ্নগুলো দলের হিসাবে যোগ হবে।") + '</p>' : "") + '<button type="button" class="btn" id="jgo">' + (inv.role === "boss" ? "আমার হিসাব আনুন" : "দলে যোগ দিন") + '</button><p class="hint" id="jpg"></p><p class="tiny">ভোটার তালিকা শুধু দলের কাজের জন্য — কাউকে দেবেন না বা প্রকাশ করবেন না।</p>';
   $("jgo").onclick = async () => { const b = $("jgo"); b.disabled = true; $("jpg").textContent = "তালিকা আসছে…";
     try { if (TM.on()) { await TM.sync(); if (TM.info().voters) throw { net: 1 }; await VL.store.del("team"); } await TM.join(inv); if (inv.role === "boss") lsS("vp-hisab-self", inv.id); e.hidden = true; teamShow(); render(); status("st", "", true); $("menubox").scrollIntoView(); if (TM.name() && !TM.boss()) alert("✓ " + TM.name() + ", আপনি দলে যোগ দিয়েছেন।\n\n“বাড়ি বাড়ি যাওয়া শুরু করুন” চেপে কাজ শুরু করুন।"); }
     catch (x) { b.disabled = false; $("jpg").textContent = "আনা গেল না — ইন্টারনেট দেখে আবার চাপুন।"; render(); } };
