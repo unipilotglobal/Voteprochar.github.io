@@ -1785,7 +1785,7 @@ document.querySelectorAll(".lis").forEach(b => b.addEventListener("click", () =>
   if (b.classList.contains("on")) return quiet(); quiet();
   sound = new Audio("assets/voice/slip-" + (b.dataset.v === "5" ? (VPPDF.phone ? "5p" : "5c") : b.dataset.v) + ".mp3?v=2"); b.classList.add("on"); b.textContent = "⏸ থামান"; sound.onended = quiet; sound.play().catch(quiet);
 }));
-const TUT = VP.tutor($("tut"), { t: "স্লিপ বানানো শিখুন", s: "ধাপে ধাপে, স্ক্রিনে দেখিয়ে", d: 127, v: "v/tut-slip.mp4?v=2", p: "v/tut-slip.jpg?v=2", ch: [[0, "১ তালিকা"], [22.2, "২ প্রার্থী"], [47.9, "৩ ছাপাখানা"], [65.8, "৪ নকশা"], [79.8, "💳 ডাউনলোড কেনা"], [97.7, "৫ ফাইল"]] });
+const TUT = VP.tutor($("tut"), { t: "স্লিপ বানানো শিখুন", s: "ধাপে ধাপে, স্ক্রিনে দেখিয়ে", d: 141, v: "v/tut-slip.mp4?v=3", p: "v/tut-slip.jpg?v=3", ch: [[0, "১ তালিকা"], [22.2, "২ প্রার্থী"], [50.6, "৩ ছাপাখানা"], [68.5, "৪ নকশা"], [86.5, "💳 ডাউনলোড কেনা"], [112.1, "৫ ফাইল"]] });
 document.querySelectorAll(".lis").forEach(b => { if (b.dataset.v === "1") return; const d = document.createElement("div"); d.className = "tutr"; b.before(d); d.append(b, TUT.button([0, 0, 1, 2, 3, 5][+b.dataset.v], "▶ ভিডিও")); });
 window.vpStep = function (n, back) {
   TUT.tuck(n > 1);
