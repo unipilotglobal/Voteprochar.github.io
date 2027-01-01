@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>ডাউনলোড কোড বানান — ভোট প্রচার</title>
 <link rel="preload" href="assets/fonts/hind-siliguri-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
@@ -15,11 +16,12 @@ input{font:inherit;padding:10px;border:2px solid #bbb;border-radius:10px;width:1
 button,.wa{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px;background:#0a7c3e;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
 .wa{background:#25d366;display:block}
 .code{font-size:30px;font-weight:700;letter-spacing:2px;text-align:center;background:#f1f7f3;border-radius:12px;padding:14px;user-select:all}
-small{color:#555;font-weight:400}
+small{color:#555;font-weight:400}.it{border-top:1px solid #ddd;padding:10px 0;display:grid;gap:2px}.it button{justify-self:start;background:#eee;color:#a11;padding:6px 12px;font-size:15px}main+main{margin-top:14px}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<main>
+<main id="no" hidden><h1>এই পাতা খোলা যাবে না</h1><p>আপনার নিজের গোপন লিংক দিয়ে একবার খুলুন। তারপর থেকে এই মোবাইলে এমনিতেই খুলবে।</p></main>
+<main id="mk" hidden>
   <h1>ডাউনলোড কোড বানান</h1>
   <small>শুধু আপনার জন্য — এই পাতার লিংক কাউকে দেবেন না। বিকাশে টাকা এসেছে দেখে তারপর কোড দিন।</small>
   <label>গ্রাহকের নাম<input id="n" placeholder="গ্রাহকের নাম"></label>
@@ -28,17 +30,31 @@ small{color:#555;font-weight:400}
   <label>গ্রাহকের হোয়াটসঅ্যাপ নম্বর<input id="w" inputmode="tel" placeholder="01XXXXXXXXX"></label>
   <button type="button" id="go">কোড বানান</button>
   <div id="out" hidden><div class="code" id="c"></div><p id="t"></p><a class="wa" id="send" target="_blank" rel="noopener" hidden>হোয়াটসঅ্যাপে কোড পাঠান</a></div>
+<p id="e" role="status"></p>
 </main>
+<main id="ls" hidden><h1>আগের কোড</h1><div id="l"></div></main>
 <script src="assets/upazilas.js?v=1"></script>
-<script src="assets/pay.js?v=10"></script>
+<script src="assets/pay.js?v=11"></script>
 <script>
 (function () {
 const $ = id => document.getElementById(id);
 const ord = n => VPPAY.bn(n) + ({ 1: "ম", 2: "য়", 3: "য়", 4: "র্থ", 6: "ষ্ঠ" }[n] || (n <= 10 ? "ম" : "তম"));
 $("ul").innerHTML = (window.UPAZILAS || []).map(u => '<option value="' + u + '">').join("");
-$("go").addEventListener("click", () => {
+const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), show = c => "VP-" + c.slice(0, 4) + "-" + c.slice(4), day = t => new Date(t).toLocaleDateString("bn-BD", { day: "numeric", month: "long" });
+let key = ""; const mm = /^#k=([\w-]{20,60})$/.exec(location.hash);
+try { if (mm) { localStorage.setItem("vp-dolk", mm[1]); history.replaceState(null, "", location.pathname); } key = localStorage.getItem("vp-dolk") || ""; } catch (e) { key = mm ? mm[1] : ""; }
+const ask = async q => (await fetch("/api/credit", { method: "POST", body: JSON.stringify(Object.assign({ key }, q)) })).json();
+async function list() {
+  let x; try { x = await ask({ op: "codes" }); } catch (e) { $("mk").hidden = false; $("e").textContent = "ইন্টারনেট নেই। একটু পরে পাতাটি আবার খুলুন।"; return; }
+  if (!x.ok) { $("no").hidden = false; return; } $("mk").hidden = $("ls").hidden = false;
+  $("l").innerHTML = x.l.length ? x.l.map(o => '<div class="it"><b>' + show(o.c) + '</b><span>' + esc(o.note) + '</span><small>' + day(o.made) + ' · ' + (o.off ? "বন্ধ করা" : !o.first ? "এখনো ব্যবহার হয়নি" : "বাকি " + VPPAY.bn(o.l) + "টি" + (o.d > 1 ? " · " + VPPAY.bn(o.d) + "টি মোবাইল/কম্পিউটারে" : "")) + '</small><button type="button" data-c="' + o.c + '" data-on="' + (o.off ? 1 : "") + '">' + (o.off ? "আবার চালু করুন" : "বন্ধ করুন") + '</button></div>').join("") : "এখনো কোনো কোড বানানো হয়নি।";
+}
+$("l").addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; const on = !!b.dataset.on; if (on || confirm(show(b.dataset.c) + " বন্ধ করবেন? গ্রাহক এই কোডে আর ফাইল নিতে পারবেন না।")) { await ask({ op: "rm", c: show(b.dataset.c), on }); list(); } });
+list();
+$("go").addEventListener("click", async () => {
   const name = $("n").value.trim(), up = $("u").value.trim(), n = +$("b").value || 1;
-  const code = VPPAY.make();
+  $("go").disabled = true; $("e").textContent = ""; let x; try { x = await ask({ op: "mk", note: [name || "গ্রাহক", up, ord(n) + " কেনা"].filter(Boolean).join(" · ") }); } catch (e) {} $("go").disabled = false;
+  if (!x || !x.ok) { $("e").textContent = "কোড বানানো গেল না। ইন্টারনেট দেখে আবার চাপুন।"; return; } const code = show(x.c); list();
   $("out").hidden = false; $("c").textContent = code;
   $("t").textContent = (name || "গ্রাহক") + (up ? " · " + up : "") + " · " + ord(n) + " কেনা — " + VPPAY.bn(VPPAY.cfg.uses) + "টি ডাউনলোড।";
   const msg = "ধন্যবাদ" + (name ? ", " + name : "") + "! আপনার ডাউনলোড কোড: " + code + "\n\nকোড কোথায় লিখবেন:\n১. voteprochar.com/slip খুলুন\n২. ফাইল নেওয়ার বোতাম চাপুন (স্লিপের জন্য শেষ ধাপে, বাড়ি অনুযায়ী তালিকার জন্য প্রথম ধাপেই)\n৩. কোডটি লিখে সবুজ বোতাম চাপুন\n\nএই কোডে " + VPPAY.bn(VPPAY.cfg.uses) + "টি ডাউনলোড পাবেন। ১টি ডাউনলোডে ১টি ফাইল: ৫০০টি স্লিপ, অথবা বাড়ি অনুযায়ী পুরো একটি ভোটার তালিকা।";
