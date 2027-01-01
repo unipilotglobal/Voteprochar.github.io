@@ -31,8 +31,8 @@
     var who = function () { return T.role === "boss" ? { id: T.id, adm: T.adm, dev: T.dev } : { id: T.id, mid: T.mid, tok: T.tok, dev: T.dev }; };
     var ask = function (o, alive) { return call(Object.assign(who(), o), alive); };
     function take(r) { if (r.max) { if (T.until !== r.until || T.max !== r.max) keepSoon(); T.max = r.max; T.until = r.until; T.paid = r.paid || 0; } }   // how many workers, until when
-    async function keep() { clearTimeout(saveT); saveT = 0; if (!T) return; await h.save(); await h.store.set("team", { T: T, S: S, Q: Q, areas: areas }); }   // marks first, then what is known to be sent
-    function keepSoon() { if (!saveT) saveT = setTimeout(function () { keep().catch(function () {}); }, 1200); }
+    async function keep() { clearTimeout(saveT); saveT = 0; if (!T) return; await h.store.sets({ marks: h.marks(), team: { T: T, S: S, Q: Q, areas: areas } }); }   // marks and what is known to be sent, always together: a page closed in between must not leave them different
+    function keepSoon() { if (!saveT) saveT = setTimeout(function () { keep().catch(h.nospace || function () {}); }, 400); }
     function put(k, f, ts, v) { var o = [k, f, ts, v === undefined ? null : v]; (S[k] = S[k] || {})[f] = [ts, T.dev, o[3]]; Q.push(o); }
 
     // ---- what changed on this phone since last time ----
@@ -126,6 +126,7 @@
     self.sync = function () { idle = 0; return sync(); };
     self.on = function () { return !!T; }; self.boss = function () { return !!T && T.role === "boss"; }; self.name = function () { return T ? T.name || "" : ""; };
     self.info = function () { return T && { wait: Q.length, voters: Object.keys(Q.reduce(function (o, x) { o[x[0]] = 1; return o; }, {})).length, last: last, err: err, busy: !!busy, role: T.role, name: T.name, scope: T.scope, max: T.max, until: T.until, paid: T.paid }; };
+    self.save = keepSoon;
     self.areas = function () { return areas; }; self.collect = collect;
     self.peek = function () { return { T: T, S: S, Q: Q }; };
 
@@ -133,6 +134,9 @@
       var s = await h.store.get("team"); if (!s || !s.T) return false;
       if (navigator.locks && !held) { var got = await new Promise(function (ok) { navigator.locks.request("vp-team", { ifAvailable: true }, function (l) { ok(!!l); return l ? new Promise(function () {}) : null; }).catch(function () { ok(true); }); }); if (!got) { h.twice(); return false; } held = true; }
       T = s.T; S = s.S || {}; Q = s.Q || []; areas = s.areas || []; key = await keyOf(T.key);
+      // The page may have been closed after a mark was sent but before this phone saved it: ask for this phone's own pieces too.
+      // Once a day everything is read again from the start, so a phone that missed something puts itself right.
+      T.own = 1; if (T.full !== new Date().toDateString()) { T.cur = 0; T.full = new Date().toDateString(); }
       if (!wired) { wired = true;
       ["online", "focus"].forEach(function (e) { window.addEventListener(e, function () { idle = 0; sync(); }); });
       document.addEventListener("visibilitychange", function () { if (!T) return; if (document.hidden) { collect(); keep().catch(function () {}); if (Q.length) sync(Q.length < 150); } else { idle = 0; sync(); } }); }

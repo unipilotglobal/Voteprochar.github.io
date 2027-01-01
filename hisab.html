@@ -230,6 +230,7 @@
 .hlst button{min-width:44px;min-height:44px;border:0;background:none;color:var(--r);font-size:18px;cursor:pointer}
 .hf{display:grid;gap:10px}.hf input[type=text]{width:100%;box-sizing:border-box;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:18px}
 .hf label.l{display:grid;gap:4px;font-weight:600}
+.safe{border:2px solid #e0a800;background:#fff8e6;border-radius:12px;padding:14px;display:grid;gap:10px;font-size:17px;line-height:1.45}.safe[hidden]{display:none}.safe b{font-size:19px}.safe p{margin:0}.safe p b{font-size:inherit}.safe .btns{margin:0;display:grid;grid-template-columns:1fr}.safe .btns .light{min-height:44px;padding:8px}
 .bkup{border-left:5px solid #e0a800;background:#fff8e6;border-radius:10px;padding:12px;margin-top:12px;display:grid;gap:8px}
 .fam>.vb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fam>.vb button{padding:0 4px!important;font-size:15px;min-height:48px}.fam>.vb .cm{grid-column:1/-1}
 .fold2,.fam .iss,.fam .simh{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px}
@@ -327,6 +328,7 @@
     </div>
 
     <button type="button" class="tbar" id="tbar" hidden><span id="tbi">☁️</span><span><b id="tbt"></b><small id="tbs"></small></span></button>
+    <div class="safe" id="safe" role="status" hidden></div>
     <div class="box ub" id="ubox" hidden></div>
     <div class="box" id="menubox" hidden>
       <button type="button" class="wgo" id="wgo"><span>🚶</span><i style="font-style:normal"><b>বাড়ি বাড়ি যাওয়া শুরু করুন</b><small id="wgot">একটা একটা করে বাড়ি আসবে, শুধু রঙে চাপ দিন</small></i></button>
@@ -480,7 +482,7 @@
       </div>
       <div class="btns" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn" id="xp"><i data-i="share"></i> ফাইল পাঠান / সেভ করুন</button>
-        <label class="btn light" style="cursor:pointer"><i data-i="download"></i> কর্মীর ফাইল যোগ করুন<input type="file" id="xi" accept=".json,application/json" multiple hidden></label>
+        <label class="btn light" style="cursor:pointer"><i data-i="download"></i> কর্মীর ফাইল যোগ করুন<input type="file" id="xi" accept=".json,.txt,application/json,text/plain" multiple hidden></label>
         <button type="button" class="btn light" id="pr"><i data-i="print"></i> ভোটের দিনের সবুজ তালিকা প্রিন্ট</button>
       </div>
       <p class="stat" id="xst"></p>
@@ -553,12 +555,12 @@
 </div>
 <div id="sheet"></div>
 <script src="assets/site.js?v=27"></script>
-<script src="assets/voterlist.js?v=13"></script>
+<script src="assets/voterlist.js?v=14"></script>
 <script src="assets/voterrel.js?v=9"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/fflate.js?v=1"></script>
 <script src="assets/pay.js?v=8"></script>
-<script src="assets/team.js?v=4"></script>
+<script src="assets/team.js?v=5"></script>
 <script>
 {
 // one section open at a time, so the page stays short; closed ones are one tap away
@@ -593,7 +595,8 @@ const gkey = r => GRP && GRP.by === "w" ? wardOf(r) : r.ar || "", glabel = k => 
 const inW = r => WS === "" || "=" + gkey(r) === WS, hW = h => WS === "" || inW(rows[h.list[0]]), uW = x => WS === "" || inW(x.m[0]), wname = () => WS === "" ? "" : glabel(WS.slice(1));   // WS: "" = everything, otherwise "=" and the group
 function WR() { if (WS === "") return rows; const k = WS + rows.length; if (WRk !== k || WRc.from !== rows) { WRc = rows.filter(inW); WRc.from = rows; WRk = k; } return WRc; }
 let saveT;
-function saveMarks() { TM.touch(); clearTimeout(saveT); saveT = setTimeout(() => VL.store.set("marks", marks).catch(() => status("st", "চিহ্ন সেভ করা গেল না — ব্রাউজারের জায়গা দেখুন।", false)), 250); }
+const noSpace = () => status("st", "চিহ্ন সেভ করা গেল না — ব্রাউজারের জায়গা দেখুন।", false);
+function saveMarks() { if (TM.on()) { TM.touch(); TM.save(); return; } clearTimeout(saveT); saveT = setTimeout(() => VL.store.set("marks", marks).catch(noSpace), 250); }
 
 async function init() {
   await init0(); if (!DEMO) teamInit();
@@ -638,7 +641,7 @@ function render() {
   const opts = '<option value="">সব এলাকা</option>' + areas.map(a => '<option>' + esc(a) + '</option>').join("");
   ["fa","xa","ffa","da","pga","isa"].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; if (areas.includes(v)) $(id).value = v; });
   if (WS !== "" && !(groups() && GRP.keys.includes(WS.slice(1)))) WS = "";
-  board(); workers(); fshown = 6; sections(); if (!$("lst").hidden) list(); videoIdea(); idle(remind);
+  board(); workers(); safeShow(); fshown = 6; sections(); if (!$("lst").hidden) list(); videoIdea(); idle(remind);
 }
 const idle = f => setTimeout(f, 60);
 // A closed section is not drawn; it is drawn when it is opened. With 20,000 voters this is what keeps the page quick.
@@ -988,7 +991,7 @@ function houseApart(a, b) { const x = hx(); x.t = Date.now(); const gr = graph()
   else { ra.forEach((p, i) => ra.forEach((q, j) => { if (i < j) x.apart.push([p, q]); })); x.merge = x.merge.filter(m => !(ra.includes(m[0]) && ra.includes(m[1]))); }
   G = null; saveMarks(); renderAll(); }
 // what the user is looking at first, the rest a moment later so a tap answers at once
-let raT; function renderAll() { clearTimeout(raT); raT = setTimeout(() => { sections(); board(); remind(); if (!$("lst").hidden) list(true); }, 60); }
+let raT; function renderAll() { clearTimeout(raT); raT = setTimeout(() => { sections(); board(); remind(); safeShow(); if (!$("lst").hidden) list(true); }, 60); }
 const stc = r => { const m = mk(r); return isAway(m) ? "a" : (m.c || ""); };
 const dot = r => '<span class="dot ' + stc(r) + '"></span>';
 const hm = key => { if (marks["h|" + key]) return marks["h|" + key]; const h = G && G.houseMap[key]; if (h) for (const k of h.raw) if (marks["h|" + k]) return marks["h|" + k]; return {}; };
@@ -1404,6 +1407,8 @@ $("file").addEventListener("change", async e => {
 // ---- share with workers ----
 const clean = r => { const o = {}; for (const k in r) if (k.slice(0, 2) !== "__" && r[k]) o[k] = r[k]; return o; };
 $("xp").addEventListener("click", () => sendFile($("xa").value, $("xwk").value, pick("xw") === "l", "xst"));
+const canShare = f => !!(navigator.canShare && navigator.canShare({ files: [f] }));
+const shareable = (blob, name) => { const f = new File([blob], name, { type: "application/json" }); return canShare(f) ? f : new File([blob], name.replace(".json", ".txt"), { type: "text/plain" }); };   // Chrome on Android shares .txt but not .json
 async function sendFile(xa, xw, full, out) {
   const part = rows.filter(r => (!xa || r.ar === xa) && (!xw || mk(r).w === xw)), keys = new Set(part.map(K)), mm = {};
   if (!part.length) { status(out, "এই বাছাইয়ে কোনো ভোটার নেই।", false); return false; }
@@ -1414,7 +1419,7 @@ async function sendFile(xa, xw, full, out) {
   if (full) { data.rows = part.map(clean); data.cand = cand; }
   const d = new Date(), stamp = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getHours() + d.getMinutes();
   const name = "vote-hisab-" + (xa ? "area" + ([...new Set(rows.map(r => r.ar).filter(Boolean))].indexOf(xa) + 1) + "-" : "") + (xw ? "worker-" : "") + stamp + ".json";
-  const blob = new Blob([JSON.stringify(data)], { type: "application/json" }), file = new File([blob], name, { type: "application/json" });
+  const blob = new Blob([JSON.stringify(data)], { type: "application/json" }), file = shareable(blob, name);
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার হিসাব" }); status(out, "✓ ফাইল পাঠানো হয়েছে", true); }
     else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); status(out, "✓ ফাইল সেভ হয়েছে — হোয়াটসঅ্যাপে পাঠাতে পারেন", true); }
@@ -1554,7 +1559,7 @@ async function sharePage(p) {
   Object.keys(marks).forEach(k => { if (keys.has(k)) mm[k] = marks[k]; }); if (marks.hx) mm.hx = marks.hx;
   const data = { t: "voteprochar-hisab", v: 1, at: Date.now(), area: p.ar, marks: mm, rows: p.list.map(clean), cand };
   const name = "vote-hisab-pata-" + p.no + (p.w ? "-" + VL.toEn(p.w).replace(/[^\w\u0980-\u09FF]+/g, "") : "") + ".json";
-  const blob = new Blob([JSON.stringify(data)], { type: "application/json" }), file = new File([blob], name, { type: "application/json" });
+  const blob = new Blob([JSON.stringify(data)], { type: "application/json" }), file = shareable(blob, name);
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "ভোটার হিসাব — পাতা " + bn(p.no) }); status("pgc", "✓ পাতা " + bn(p.no) + " পাঠানো হয়েছে — কর্মী ফাইলটি ভোটার হিসাব পাতায় খুলবেন", true); }
     else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); status("pgc", "✓ ফাইল সেভ হয়েছে — হোয়াটসঅ্যাপে কর্মীকে পাঠান", true); }
@@ -1780,6 +1785,37 @@ $("wbo").addEventListener("click", e => {
   saveMarks(); walkShow();
 });
 
+// ================= the data must not get lost =================
+function lsG(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function lsS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+var kept = false, sfBusy = false;   // var: the drawing code above may ask before this line has run
+function safeShow() {
+  const e = $("safe"), day = new Date().toDateString(); if (sfBusy) return;
+  if (DEMO || !rows.length) { e.hidden = true; return; }
+  if (!kept) { kept = true; try { navigator.storage.persist().catch(() => {}); } catch (x) {} }   // ask the browser not to clear this page's data when the phone is full
+  const later = lsG("vp-hisab-later");
+  if (TM && TM.on()) {   // the candidate's own link brings everything back on a new phone; a worker only needs the invite again
+    const t = TM.peek().T; if (!TM.boss() || lsG("vp-hisab-self") === t.id || later === "t" + day) { e.hidden = true; return; }
+    e.innerHTML = '<b>🔑 আগে এই কাজটি করুন</b><p>মোবাইল হারালে বা নষ্ট হলে এই <b>গোপন লিংক</b> দিয়ে নতুন মোবাইলে পুরো হিসাব আর দল ফিরে পাবেন। লিংক না রাখলে আমরাও ফিরিয়ে দিতে পারব না।</p><div class="btns"><button type="button" class="btn" data-sf="self">নিজের WhatsApp-এ লিংক রাখুন</button><button type="button" class="btn light" data-sf="later">পরে</button></div><p class="tiny">লিংকটি কর্মী বা অন্য কাউকে দেবেন না।</p>';
+    e.hidden = false; return;
+  }
+  const bk = +lsG("vp-hisab-bk") || 0, nw = Object.values(marks).filter(m => m && (m.t || 0) > bk).length;
+  if ((bk && nw < 50) || later === "c" + day) { e.hidden = true; return; }
+  e.innerHTML = '<b>💾 হিসাব শুধু এই মোবাইলে আছে</b><p>' + (bk ? 'শেষ কপির পর <b>' + fmt(nw) + 'টি নতুন চিহ্ন</b> হয়েছে। আবার একটি কপি রাখুন।' : 'মোবাইল হারালে বা নষ্ট হলে সব চিহ্ন হারাবে। একটি কপি নিজের WhatsApp-এ রাখুন।') + '</p><div class="btns"><button type="button" class="btn" data-sf="copy">নিজের WhatsApp-এ কপি রাখুন</button><button type="button" class="btn light" data-sf="later">পরে</button></div><p class="stat" id="sfs"></p>';
+  e.hidden = false;
+}
+async function keepSelf(out) {   // remembered only when the link was really shared or copied
+  const l = TM.bossLink(), t = "ভোটার হিসাব — আমার নিজের গোপন লিংক (কাউকে দেবেন না):\n" + l; let ok = false;
+  if (navigator.share) { try { await navigator.share({ text: t }); ok = true; } catch (x) { if (x && x.name !== "AbortError") ok = await copyT(l); } } else ok = await copyT(l);
+  if (ok) { lsS("vp-hisab-self", TM.peek().T.id); status(out, "✓ লিংকটি নিজের কাছে রাখুন। কাউকে দেবেন না।", true); } safeShow();
+}
+$("safe").addEventListener("click", async e => {
+  const b = e.target.closest("[data-sf]"); if (!b) return;
+  if (b.dataset.sf === "later") { lsS("vp-hisab-later", (TM.on() ? "t" : "c") + new Date().toDateString()); safeShow(); }
+  else if (b.dataset.sf === "self") keepSelf("tst");
+  else { sfBusy = true; const ok = await sendFile("", "", true, "sfs"); if (ok) { lsS("vp-hisab-bk", String(Date.now())); report(); await new Promise(r => setTimeout(r, 3500)); } sfBusy = false; safeShow(); }
+});
+
 // ================= কর্মীদের দল: one hisab on many phones (assets/team.js) =================
 var TON = false, TW = [], TWat = 0, twT = 0;   // var: the drawing code above may ask before this line has run
 const setList = (k, v) => VL.store.set(k, v);
@@ -1794,7 +1830,7 @@ var TM = new VPTeam({
   progress: n => { const e = $("jpg"); if (e) e.textContent = "তালিকা আসছে… " + bn(n) + "%"; },
   twice: () => { $("tbar").hidden = false; $("tbar").className = "tbar e"; $("tbi").textContent = "⚠️"; $("tbt").textContent = "ভোটার হিসাব আরেকটি ট্যাবে খোলা আছে"; $("tbs").textContent = "এখানে কাজ করবেন না — এই ট্যাবটি বন্ধ করুন, আগেরটিতে কাজ করুন।"; $("menubox").hidden = true; },
   gone: why => { teamShow(); if (why === "bossend" || why === "bossgone") { status("tst", why === "bossend" ? "⏰ ৩ মাস শেষ, তাই দল বন্ধ হয়েছে আর অনলাইনের কপি মুছে গেছে। আপনার পুরো হিসাব এই মোবাইলে ঠিক আছে। চাইলে আবার দল চালু করতে পারেন।" : "দলের অনলাইন কপি আর নেই। আপনার পুরো হিসাব এই মোবাইলে ঠিক আছে।", false); return; } const e = $("joinbox"); e.hidden = false; e.innerHTML = '<div style="font-size:48px">🔒</div><h3>' + (why === "gone" || why === "end" ? "দলটি বন্ধ হয়েছে" : "আপনি এই দলে আর নেই") + '</h3><p>তালিকা ও চিহ্ন এই মোবাইল থেকে মুছে ফেলা হয়েছে। ভুল হলে প্রার্থীর কাছে নতুন লিংক চান।</p>'; },
-  state: teamBar, changed: teamChanged
+  state: teamBar, changed: teamChanged, nospace: noSpace
 });
 function teamChanged(keys, rowsNew, hxNew) {
   if (rowsNew || hxNew) G = null;
@@ -1817,6 +1853,7 @@ const areaGroups = () => { groups(); const L = {}, of = {}; rows.forEach(r => { 
 const scopeText = sc => { const s = new Set(sc.split(",").map(Number)); return areaGroups().filter(g => g[1].some(i => s.has(i))).map(g => glabel(g[0]) + (g[1].every(i => s.has(i)) ? "" : " (অংশ)")).join(", "); };
 const areaPick = () => { const a = areaGroups(); return a.length > 1 ? '<fieldset><legend>কোন এলাকার দায়িত্বে? <small>(শুধু সেখানকার ভোটার দেখবেন; না বাছলে সব)</small></legend><div class="chips">' + a.map(x => '<label><input type="checkbox" name="tsc" data-g="' + esc(x[0]) + '" value="' + x[1].join(",") + '"><span>' + esc(glabel(x[0])) + '</span></label>').join("") + '</div></fieldset>' : ""; };
 function teamShow() {
+  safeShow();
   const on = TM.on(), boss = TM.boss(); $("tgo").hidden = !(TON || on); if (rows.length) $("teambox").hidden = !(TON || on); teamBar();
   if (!on) $("tbody").innerHTML = '<ol class="tsteps"><li>নিচের বোতাম চাপুন — দল তৈরি হবে।</li><li>কর্মীর নাম লিখে লিংকটি তাঁর হোয়াটসঅ্যাপে পাঠান।</li><li>কর্মী লিংক খুলে বাড়ি বাড়ি চিহ্ন দেবেন — আপনার হিসাবে <b>নিজে থেকেই</b> চলে আসবে।</li></ol><p class="hint">ইন্টারনেট না থাকলেও কর্মী কাজ করতে পারবেন, ইন্টারনেট এলে চিহ্ন নিজে থেকে যাবে।</p><p class="hint">আপনি আর <b>১ জন কর্মী: ফ্রি</b>। বেশি কর্মী লাগলে পরে ভেতর থেকে নিতে পারবেন। অনলাইনের কপি <b>সর্বোচ্চ ৩ মাস</b> থাকে, তারপর মুছে যায়।</p><label class="tagree"><input type="checkbox" id="tok"><span>আমি <a href="shorto.html" target="_blank" rel="noopener">শর্তাবলি</a> ও <a href="privacy.html" target="_blank" rel="noopener">গোপনীয়তা নীতি</a> পড়েছি ও মানছি। ভোটারের মত বা ফোন নম্বর লিখে রাখার আগে আমি ও আমার কর্মীরা <b>তাঁর অনুমতি নেব</b>।</span></label><button type="button" class="btn" id="tnew">দল চালু করুন</button><p class="tiny">🔒 তালিকা আর চিহ্ন আপনার মোবাইলেই তালাবদ্ধ (এনক্রিপ্ট) হয়ে অনলাইনে যায়। চাবি থাকে শুধু আপনার আর কর্মীর লিংকে — আমরা পড়তে পারি না।</p>';
   else if (boss) { $("tbody").innerHTML = '<div id="tplan"></div><form id="tadd" class="hf" autocomplete="off"><label class="l">নতুন কর্মীর নাম<input type="text" id="tn" placeholder="যেমন: রফিক" maxlength="40" required></label>' + areaPick() + '<button type="submit" class="btn">＋ কর্মীর লিংক বানান</button></form><div class="twl" id="twl"><p class="hint">কর্মীদের তালিকা আসছে…</p></div><div id="tbuy"></div><div class="btns" style="margin-top:12px"><button type="button" class="btn light" id="txls">📊 পুরো হিসাব Excel-এ নামান</button></div>' +
@@ -1885,7 +1922,7 @@ $("teambox").addEventListener("click", async e => {
   if (b.id === "tmore") { TBO = true; planShow(); return; }
   if (b.dataset.tp) { TP = +b.dataset.tp; planShow(); return; }
   if (b.id === "txls") { b.disabled = true; await teamExcel(); b.disabled = false; return; }
-  if (b.id === "tself") { const t = "ভোটার হিসাব — আমার নিজের গোপন লিংক (কাউকে দেবেন না):\n" + TM.bossLink(); if (navigator.share) { try { await navigator.share({ text: t }); } catch (x) {} } else if (await copyT(TM.bossLink())) status("tst", "✓ কপি হয়েছে — নিজের কাছে রাখুন।", true); return; }
+  if (b.id === "tself") { await keepSelf("tst"); return; }
   if (b.id === "tclose") { if (!confirm("দল বন্ধ করলে কর্মীদের মোবাইল থেকে তালিকা মুছে যাবে, আর অনলাইনের কপিও মুছে যাবে। আপনার নিজের হিসাব এই মোবাইলে থেকে যাবে। বন্ধ করবেন?")) return; try { await TM.close(); TW = []; teamShow(); status("tst", "✓ দল বন্ধ হয়েছে। আপনার হিসাব এই মোবাইলে আছে।", true); } catch (x) { status("tst", "ইন্টারনেট নেই। আবার চেষ্টা করুন।", false); } return; }
   if (b.id === "tleave") { const i = TM.info(); if (!confirm((i.voters ? "সাবধান: " + bn(i.voters) + " জনের চিহ্ন এখনো যায়নি! " : "") + "দল ছাড়লে এই মোবাইল থেকে তালিকা ও চিহ্ন মুছে যাবে। ছাড়বেন?")) return; await TM.leave(); teamShow(); return; }
   const c = b.closest(".tw"); if (!c || !b.dataset.tw) return; const w = TW[+c.dataset.i];
@@ -1912,7 +1949,7 @@ async function teamJoin(inv, on) {
     e.innerHTML = '<div style="font-size:48px">' + (x.net ? "📴" : "🔒") + '</div><h3>' + (x.net ? "ইন্টারনেট নেই" : x.code === "used" ? "এই লিংক অন্য মোবাইলে ব্যবহার হয়েছে" : "লিংকটি আর চালু নেই") + '</h3><p>' + (x.net ? "ইন্টারনেট চালু করে আবার চেষ্টা করুন।" : "প্রার্থীর কাছে নতুন লিংক চান।") + '</p>' + (x.net ? '<button type="button" class="btn" id="jr">আবার চেষ্টা করুন</button>' : ""); if ($("jr")) $("jr").onclick = () => teamJoin(inv, on); return; }
   e.innerHTML = '<div style="font-size:48px">👥</div><h3>' + (inv.role === "boss" ? "আপনার হিসাব ফিরিয়ে আনুন" : esc(inv.name) + ", দলে স্বাগতম!") + '</h3><p>' + (inv.role === "boss" ? "পুরো তালিকা ও চিহ্ন এই মোবাইলে চলে আসবে।" : "ভোটার তালিকা আপনার মোবাইলে আসবে। বাড়ি বাড়ি গিয়ে শুধু রঙে চাপ দিন — হিসাব নিজে থেকেই প্রার্থীর কাছে চলে যাবে।<br><br><b>ভোটারের মত বা নম্বর লেখার আগে তাঁর অনুমতি নিন।</b> যোগ দিলে আপনি <a href=\"shorto.html\" target=\"_blank\">শর্তাবলি</a> মানছেন।") + '</p>' + (rows.length ? '<p class="hint">⚠️ এই মোবাইলে আগে থেকেই একটি তালিকা আছে। যোগ দিলে তার জায়গায় দলের তালিকা আসবে' + (inv.role === "boss" ? "।" : "; একই ভোটারের চিহ্নগুলো দলের হিসাবে যোগ হবে।") + '</p>' : "") + '<button type="button" class="btn" id="jgo">' + (inv.role === "boss" ? "ফিরিয়ে আনুন" : "দলে যোগ দিন") + '</button><p class="hint" id="jpg"></p><p class="tiny">ভোটার তালিকা শুধু দলের কাজের জন্য — কাউকে দেবেন না বা প্রকাশ করবেন না।</p>';
   $("jgo").onclick = async () => { const b = $("jgo"); b.disabled = true; $("jpg").textContent = "তালিকা আসছে…";
-    try { if (TM.on()) { await TM.sync(); if (TM.info().voters) throw { net: 1 }; await VL.store.del("team"); } await TM.join(inv); e.hidden = true; teamShow(); render(); status("st", "", true); $("menubox").scrollIntoView(); if (TM.name() && !TM.boss()) alert("✓ " + TM.name() + ", আপনি দলে যোগ দিয়েছেন।\n\n“বাড়ি বাড়ি যাওয়া শুরু করুন” চেপে কাজ শুরু করুন।"); }
+    try { if (TM.on()) { await TM.sync(); if (TM.info().voters) throw { net: 1 }; await VL.store.del("team"); } await TM.join(inv); if (inv.role === "boss") lsS("vp-hisab-self", inv.id); e.hidden = true; teamShow(); render(); status("st", "", true); $("menubox").scrollIntoView(); if (TM.name() && !TM.boss()) alert("✓ " + TM.name() + ", আপনি দলে যোগ দিয়েছেন।\n\n“বাড়ি বাড়ি যাওয়া শুরু করুন” চেপে কাজ শুরু করুন।"); }
     catch (x) { b.disabled = false; $("jpg").textContent = "আনা গেল না — ইন্টারনেট দেখে আবার চাপুন।"; render(); } };
 }
 

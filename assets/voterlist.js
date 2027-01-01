@@ -491,6 +491,8 @@
   var store = {
     get: function (k) { return db().then(function (d) { return new Promise(function (ok) { var q = d.transaction("kv").objectStore("kv").get(k); q.onsuccess = function () { ok(q.result); }; q.onerror = function () { ok(undefined); }; }); }).catch(function () { return undefined; }); },
     set: function (k, v) { return db().then(function (d) { return new Promise(function (ok, no) { var t = d.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = ok; t.onerror = function () { no(t.error); }; }); }); },
+    // several things in one go: all of them are saved, or none
+    sets: function (o) { return db().then(function (d) { return new Promise(function (ok, no) { var t = d.transaction("kv", "readwrite"), s = t.objectStore("kv"), k; for (k in o) s.put(o[k], k); t.oncomplete = ok; t.onerror = t.onabort = function () { no(t.error); }; }); }); },
     del: function (k) { return db().then(function (d) { return new Promise(function (ok) { var t = d.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); t.oncomplete = ok; t.onerror = ok; }); }); }
   };
   // a stable key for a voter across devices: voter number, else area + gender + serial
