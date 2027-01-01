@@ -405,6 +405,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 
 
   <ol class="wzs" id="wzs"><li><button type="button" data-go="1" class="on"><i>১</i>তালিকা</button></li><li><button type="button" data-go="2" disabled><i>২</i>প্রার্থী</button></li><li><button type="button" data-go="3" disabled><i>৩</i>ছাপাখানা</button></li><li><button type="button" data-go="4" disabled><i>৪</i>নকশা</button></li><li><button type="button" data-go="5" disabled><i>৫</i>ফাইল</button></li></ol>
+  <div id="tut" style="margin:12px 0" hidden></div>
   <div class="crd" id="crd" hidden><button type="button" id="crdb" aria-expanded="false"><span>💳</span><span><b id="crdt"></b><small id="crds"></small></span></button><button type="button" class="btn" id="crdy">কোড দিন / কিনুন</button><div id="crdl" hidden></div></div>
   <div class="form" style="margin-top:12px">
     <button type="button" class="wzback" id="wzfind" hidden>🔍 ভোটার খুঁজুন</button>
@@ -652,7 +653,8 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/cutout.js?v=1"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/houselist.js?v=2"></script>
-<script src="assets/pay.js?v=9"></script>
+<script src="assets/pay.js?v=10"></script>
+<script src="assets/tutor.js?v=1"></script>
 <script src="assets/pdfout.js?v=8"></script>
 <script>
 {
@@ -1760,9 +1762,12 @@ function placePv() {   // the search box and the sample slip go where they are n
 function quiet() { if (sound) { sound.pause(); sound = null; } document.querySelectorAll(".lis.on").forEach(b => { b.classList.remove("on"); b.textContent = "🔊 শুনুন"; }); }
 document.querySelectorAll(".lis").forEach(b => b.addEventListener("click", () => {
   if (b.classList.contains("on")) return quiet(); quiet();
-  sound = new Audio("assets/voice/slip-" + (b.dataset.v === "5" ? (VPPDF.phone ? "5p" : "5c") : b.dataset.v) + ".mp3"); b.classList.add("on"); b.textContent = "⏸ থামান"; sound.onended = quiet; sound.play().catch(quiet);
+  sound = new Audio("assets/voice/slip-" + (b.dataset.v === "5" ? (VPPDF.phone ? "5p" : "5c") : b.dataset.v) + ".mp3?v=2"); b.classList.add("on"); b.textContent = "⏸ থামান"; sound.onended = quiet; sound.play().catch(quiet);
 }));
+const TUT = VP.tutor($("tut"), { t: "স্লিপ বানানো শিখুন", s: "ধাপে ধাপে, স্ক্রিনে দেখিয়ে", d: 127, v: "v/tut-slip.mp4", p: "v/tut-slip.jpg", ch: [[0, "১ তালিকা"], [22.2, "২ প্রার্থী"], [47.9, "৩ ছাপাখানা"], [65.8, "৪ নকশা"], [79.8, "💳 ডাউনলোড কেনা"], [97.7, "৫ ফাইল"]] });
+document.querySelectorAll(".lis").forEach(b => { if (b.dataset.v === "1") return; const d = document.createElement("div"); d.className = "tutr"; b.before(d); d.append(b, TUT.button([0, 0, 1, 2, 3, 5][+b.dataset.v], "▶ ভিডিও")); });
 window.vpStep = function (n, back) {
+  TUT.tuck(n > 1);
   n = Math.max(1, Math.min(5, n)); quiet(); const same = n === STEP; STEP = n; $("wzer").textContent = "";
   document.querySelectorAll(".wzb").forEach(b => b.classList.toggle("on", +b.dataset.s === n));
   document.querySelectorAll("#wzs button").forEach((b, i) => { b.className = i + 1 === n ? "on" : i + 1 < n ? "ok" : ""; b.disabled = i + 1 > n; });

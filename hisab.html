@@ -584,7 +584,7 @@ body.worker #guide,body.worker #safe,body.worker #morebox [data-go=areabox],body
 <script src="assets/voterrel.js?v=9"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/fflate.js?v=1"></script>
-<script src="assets/pay.js?v=9"></script>
+<script src="assets/pay.js?v=10"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/tutor.js?v=1"></script>
@@ -1832,7 +1832,7 @@ function safeShow() {
   const e = $("safe"); appShow(); if (sfBusy || (e.contains(document.activeElement) && document.activeElement.type === "checkbox")) return;
   if (DEMO || !rows.length || (TM && TM.on() && !TM.boss())) { e.hidden = true; return; }
   if (!kept) { kept = true; try { navigator.storage.persist().catch(() => {}); } catch (x) {} }   // ask the browser not to clear this page's data when the phone is full
-  e.hidden = false; const H = '<h3>📱💻 একই হিসাব অন্য মোবাইল বা কম্পিউটারেও</h3>', tick = $("dok") && $("dok").checked;
+  e.hidden = false; const H = '<h3>📱💻 একই হিসাব অন্য মোবাইল বা কম্পিউটারেও</h3><button type="button" class="lnk" data-sf="film" style="border:0;background:none;padding:6px 0;min-height:40px;text-align:left;color:#a5152a;font-weight:700;font-size:16px">▶ ভিডিওতে দেখুন</button>', tick = $("dok") && $("dok").checked;
   if (TM && TM.on()) {
     const t = TM.peek().T, sv = lsG("vp-hisab-self") === t.id, op = sfOpen || !sv; e.className = "safe" + (sv ? " calm" : "");
     if (!sfQR) try { sfQR = VPQR.make(TM.bossLink()).url; } catch (x) {}
@@ -1852,7 +1852,8 @@ async function keepSelf(out) {   // remembered only when the link was really sha
 }
 $("safe").addEventListener("click", async e => {
   const b = e.target.closest("[data-sf]"); if (!b) return; const k = b.dataset.sf;
-  if (k === "open") { sfOpen = true; safeShow(); }
+  if (k === "film") TUT.open(4);
+  else if (k === "open") { sfOpen = true; safeShow(); }
   else if (k === "self") keepSelf("sfs");
   else if (k === "on") {
     if (!$("dok").checked) { status("sfs", "ওপরের ঘরে টিক দিন, তারপর আবার চাপুন।", false); $("dok").focus(); return; }
@@ -1868,6 +1869,8 @@ function appShow() {
 $("appb").addEventListener("click", e => { if (VP.app && VP.app.prompt) { e.preventDefault(); VP.app.get(); } });
 addEventListener("vp-app", appShow); addEventListener("appinstalled", () => setTimeout(appShow, 50));
 
+const TUT = VP.tutor($("tut"), { t: "ভোটার হিসাব শিখুন", s: "আসল স্ক্রিনে দেখিয়ে", d: 107, v: "v/tut-hisab.mp4", p: "v/tut-hisab.jpg", ch: [[0, "তালিকা দিন"], [16.2, "দল গঠন"], [32, "কর্মীর কাজ"], [53.3, "হিসাব মেলে যেভাবে"], [69.2, "অন্য মোবাইল"], [92, "অ্যাপ"]] });
+$("teamh").after(TUT.button(1, "▶ দল গঠনের ভিডিও")); if (DEMO) $("tut").hidden = true;
 // ================= the first three steps =================
 function guide() {
   const e = $("guide"); if (!e || DEMO) return; const on = TM && TM.on();
@@ -2029,7 +2032,7 @@ async function teamJoin(inv, on) {
     e.innerHTML = '<div style="font-size:48px">' + (x.net ? "📴" : "🔒") + '</div><h3>' + (x.net ? "ইন্টারনেট নেই" : x.code === "used" ? "এই লিংক অন্য মোবাইলে ব্যবহার হয়েছে" : "লিংকটি আর চালু নেই") + '</h3><p>' + (x.net ? "ইন্টারনেট চালু করে আবার চেষ্টা করুন।" : "প্রার্থীর কাছে নতুন লিংক চান।") + '</p>' + (x.net ? '<button type="button" class="btn" id="jr">আবার চেষ্টা করুন</button>' : ""); if ($("jr")) $("jr").onclick = () => teamJoin(inv, on); return; }
   e.innerHTML = '<div style="font-size:48px">👥</div><h3>' + (inv.role === "boss" ? "এই যন্ত্রে আপনার হিসাব আনুন" : esc(inv.name) + ", দলে স্বাগতম!") + '</h3><p>' + (inv.role === "boss" ? "পুরো তালিকা, চিহ্ন ও দল এখানে চলে আসবে। আগের মোবাইলেও একসাথে চলবে, সব নিজে থেকে মিলবে।" : "ভোটার তালিকা আপনার মোবাইলে আসবে। বাড়ি বাড়ি গিয়ে শুধু রঙে চাপ দিন — হিসাব নিজে থেকেই প্রার্থীর কাছে চলে যাবে।<br><br><b>ভোটারের মত বা নম্বর লেখার আগে তাঁর অনুমতি নিন।</b> যোগ দিলে আপনি <a href=\"shorto.html\" target=\"_blank\">শর্তাবলি</a> মানছেন।") + '</p>' + (rows.length ? '<p class="hint">⚠️ এই মোবাইলে আগে থেকেই একটি তালিকা আছে। যোগ দিলে তার জায়গায় দলের তালিকা আসবে' + (inv.role === "boss" ? "।" : "; একই ভোটারের চিহ্নগুলো দলের হিসাবে যোগ হবে।") + '</p>' : "") + '<button type="button" class="btn" id="jgo">' + (inv.role === "boss" ? "আমার হিসাব আনুন" : "দলে যোগ দিন") + '</button><p class="hint" id="jpg"></p><p class="tiny">ভোটার তালিকা শুধু দলের কাজের জন্য — কাউকে দেবেন না বা প্রকাশ করবেন না।</p>';
   $("jgo").onclick = async () => { const b = $("jgo"); b.disabled = true; $("jpg").textContent = "তালিকা আসছে…";
-    try { if (TM.on()) { await TM.sync(); if (TM.info().voters) throw { net: 1 }; await VL.store.del("team"); } await TM.join(inv); if (inv.role === "boss") lsS("vp-hisab-self", inv.id); e.hidden = true; teamShow(); render(); status("st", "", true); $("menubox").scrollIntoView(); if (TM.name() && !TM.boss()) alert("✓ " + TM.name() + ", আপনি দলে যোগ দিয়েছেন।\n\n“বাড়ি বাড়ি যাওয়া শুরু করুন” চেপে কাজ শুরু করুন।"); }
+    try { if (TM.on()) { await TM.sync(); if (TM.info().voters) throw { net: 1 }; await VL.store.del("team"); } await TM.join(inv); if (inv.role === "boss") lsS("vp-hisab-self", inv.id); e.hidden = true; teamShow(); render(); status("st", "", true); $("menubox").scrollIntoView(); if (TM.name() && !TM.boss()) alert("✓ " + TM.name() + ", আপনি দলে যোগ দিয়েছেন।\n\n“ভোটারদের কাছে যান” চেপে কাজ শুরু করুন।"); }
     catch (x) { b.disabled = false; $("jpg").textContent = "আনা গেল না — ইন্টারনেট দেখে আবার চাপুন।"; render(); } };
 }
 

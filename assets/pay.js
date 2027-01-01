@@ -93,7 +93,7 @@
       if (!check(inp.value)) { msg.className = "msg bad"; msg.textContent = "কোডটি মিলছে না — আবার দেখে লিখুন।"; return; }
       var ad = add(inp.value); if (ad === null) { msg.className = "msg bad"; msg.textContent = "ফোনের জায়গা ভরা, তাই কোড সেভ হলো না। কিছু ছবি বা ভিডিও মুছে আবার দিন। কোডটি নষ্ট হয়নি।"; return; }
       if (!ad) { msg.className = "msg bad"; msg.textContent = "এই কোড এই ফোনে আগেই ব্যবহার হয়েছে। নতুন ডাউনলোডের জন্য নতুন কোড নিন।"; return; }
-      msg.className = "msg ok"; msg.textContent = "✓ চালু হয়েছে — " + bn(CFG.uses) + "টি ডাউনলোড পেয়েছেন।";
+      msg.className = "msg ok"; msg.textContent = "✓ চালু হয়েছে — " + bn(CFG.uses) + "টি ডাউনলোড পেয়েছেন।"; window.dispatchEvent(new Event("vp-left"));
       setTimeout(function () { close(); window.dispatchEvent(new Event("vp-left")); go(); }, 900);
     };
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") m.querySelector(".go").click(); });
