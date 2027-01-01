@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
 <link rel="stylesheet" href="assets/site.css?v=22">
-<link rel="stylesheet" href="assets/slipx.css?v=5">
+<link rel="stylesheet" href="assets/slipx.css?v=6">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop.on{background:#c9e8d6}
@@ -275,6 +275,10 @@ details.more[open]{padding-bottom:10px}
 .slip.mn.tight .c>.symw img,.slip.mn.tight .c>img:not(.ph){width:.34in!important;height:.34in!important}
 .slip .c img{margin:0!important}.slip .sy .sym,.slip .c img:not(.ph){filter:none!important}.slip .c>div{flex:1}.slip .c .m{font-size:1.2em}
 #sheet{display:none}
+/* no line of a slip ever breaks; squeeze() fits a long one */
+.slip,.slip *{white-space:nowrap!important;overflow-wrap:normal!important}
+.slip b,.slip i,.slip span,.slip small,.slip strong,.slip div{min-width:0}.slip b,.slip i,.slip small,.slip .pl,.slip .sk,.slip .c>div,.slip .cn,.slip .hh>div{max-width:100%}
+.sd-poster .badge{max-width:1.25in}.sd-poster .sg{grid-column:1/-1;text-align:center;font-weight:700;font-size:.95em;padding:1px 8px 0}.slip.sd-poster:has(.sg){grid-template-rows:auto auto auto auto 1fr auto}.slip.sd-poster.tight:has(.sg){grid-template-rows:auto auto auto 1fr auto}.sd-split .fw2{grid-column:1/-1;border-top:1.5px solid #000;padding:1px 6px}
 .cen{border:2px solid var(--g);background:#eef7f2;border-radius:12px;padding:14px;margin:14px 0;display:grid;gap:12px}.cen[hidden]{display:none}.cen h4{margin:0;font-size:22px;line-height:1.35}.cen>p{margin:0;font-size:17px;line-height:1.5}.cen [hidden]{display:none!important}.cen #cenl{display:grid;gap:14px}.cen .ce{display:grid;gap:4px;justify-items:start}.cen .ce label{width:100%}.cen.need{border-color:#c98a00;background:#fff7dd}.cen .lnk2{min-height:44px;margin:0}
 .fixl{border:2px solid #c98a00;background:#fff7dd;border-radius:10px;padding:12px 14px}.fixl[hidden]{display:none}.fixl h4{margin:0 0 4px;font-size:20px}.fixl p{margin:0 0 8px;font-size:17px;line-height:1.5}.fixl p:last-child{margin:0}.fx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;margin:0 0 10px}.fx b{grid-column:1/-1;font-size:18px}.fx input{min-width:0;min-height:48px;font-size:18px}
 .ord{border:2px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:10px 0;display:grid;gap:8px;background:#fff}
@@ -289,7 +293,6 @@ details.more[open]{padding-bottom:10px}
 .hmp input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:2px}.hmp span{display:grid;gap:2px}.hmp i{font-style:normal;color:var(--mut,#5c6862)}.hmp b{font-size:14px;color:var(--gd)}
 .ord .hl{display:grid;gap:4px}.ord .hl[hidden]{display:none}.ord .hl small{font-size:14px}
 .slip{position:relative}
-.slip .hno{border:1px solid currentColor;border-radius:4px;padding:0 3px;font-weight:700;white-space:nowrap;font-size:1.15em}
 .hsheet{font-family:"SolaimanLipi","Noto Sans Bengali",sans-serif;color:#000;font-size:10pt}
 .hsheet h2{font-size:15pt;margin:0 0 2px;font-family:"SolaimanLipi","Noto Sans Bengali",sans-serif}
 .hsheet p{margin:0 0 6px;font-size:9pt}
@@ -655,7 +658,7 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=14"></script>
-<script src="assets/slipx.js?v=4"></script>
+<script src="assets/slipx.js?v=5"></script>
 <script src="assets/cutout.js?v=1"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/houselist.js?v=2"></script>
@@ -810,7 +813,7 @@ function phon0(x) {
     .replace(/ৈ/g, "ই").replace(/ৌ/g, "উ").replace(/ঃ/g, "").replace(/\u09CD/g, "").replace(/([ক-হড])\1+/g, "$1").replace(/াহ$/, "া");
 }
 // ---------- house order of the slips ----------
-// The same matching as the house-wise voter list (assets/houselist.js), so a house has the same number in both files.
+// The same matching as the house-wise voter list (assets/houselist.js), so both files have the same order. The voter list has no house numbers; never print a number of our own.
 // Voters whose address has no house name are put together by family. The order never silently goes back to the serial order.
 let HO = null;
 function hOrder() {
@@ -826,7 +829,6 @@ function houses(list) {
   return H.G.map(g => Object.assign({}, g, { m: g.m.filter(r => on.has(r)) })).filter(g => g.m.length);
 }
 const gName = g => g.t === "n" ? "নম্বর " + bn(g.name) + (g.place ? ", " + g.place : "") : g.t === "h" ? g.name + (g.place ? ", " + g.place : "") : (g.m[0].n || "") + (g.t === "f" ? "-এর পরিবার" : "") + (g.place ? ", " + g.place : "");
-const mark = g => g.m.forEach(r => { if (g.t !== "1") { r._hs = g.no; r._hf = g.t === "f" ? 1 : 0; } });
 const ordH = () => pick("ord") === "hs" && hasAddr();
 function houseSum() {
   const box = $("hsum"); if (!box) return;
@@ -846,7 +848,7 @@ function houseSum() {
   if (nN.length) P.push((P.length ? "" : "✓ ") + bn(nN.reduce((a, g) => a + g.m.length, 0)) + " জনের ঠিকানায় শুধু বাড়ির নম্বর আছে, তাঁদের স্লিপ নম্বর ধরে একসাথে।");
   if (H.f.length) P.push((P.length ? "" : "✓ ") + "<b>" + bn(H.inF + H.one) + " জনের</b> ঠিকানায় বাড়ির নাম নেই। তাঁদের স্লিপ পরিবার ধরে সাজানো হয়েছে: স্বামী-স্ত্রী, বাবা-সন্তান, ভাই-বোন একসাথে, <b>" + bn(H.f.length) + "টি পরিবার</b>। নাম দেখে মেলানো, তাই দু-একটি ভুল হতে পারে।");
   if (H.one) P.push(bn(H.one) + (H.f.length ? " জনের পরিবার মেলেনি" : " জনের ঠিকানায় বাড়ির নাম নেই") + ", তাঁদের স্লিপ সবার শেষে।");
-  box.innerHTML = P.join("<br>") + "<br><b>যেভাবে শুরু হবে:</b> " + houses(chosen()).slice(0, 3).map(g => (g.t === "1" ? "" : (g.t === "f" ? "পরিবার " : "বাড়ি ") + bn(g.no) + ": ") + esc(gName(g)) + " (ক্রমিক " + g.m.slice(0, 4).map(r => bn(r.s || "—")).join(", ") + (g.m.length > 4 ? "…" : "") + ")").join(" → ") + "<br>প্রতিটি স্লিপে বাড়ি বা পরিবারের নম্বর লেখা থাকবে।";
+  box.innerHTML = P.join("<br>") + "<br><b>যেভাবে শুরু হবে:</b> " + houses(chosen()).slice(0, 3).map(g => esc(gName(g)) + " (ক্রমিক " + g.m.slice(0, 4).map(r => bn(r.s || "—")).join(", ") + (g.m.length > 4 ? "…" : "") + ")").join(" → ") + "";
   drawPairs(H.v.pairs.slice(0, 80));
 }
 function drawPairs(P) {
@@ -1202,20 +1204,18 @@ function slipHTML0(r, dsOver, szOver) {
   if (w) info.push(["ওয়ার্ড", bn(w)]);
   if (c) info.push(["কেন্দ্র", c]);
   if ($("cd").value.trim()) info.push(["ভোটের তারিখ", $("cd").value.trim()]);
-  if (r._hs && NEWD.includes(ds)) info.splice(2, 0, [r._hf ? "পরিবার নং" : "বাড়ি নং", bn(r._hs)]);
-  const hno = r._hs ? '<b class="hno">' + (r._hf ? "পরিবার " : "বাড়ি ") + bn(r._hs) + '</b>' : '';
   const printer = 'মুদ্রণে: ' + esc([endClean($("pn").value), endClean($("pa").value), $("pm").value.trim() && bn(endClean($("pm").value))].filter(Boolean).join(", ") || "..............................") + ' · তারিখ: ' + esc($("pd").value);
   const qr = qrImg ? '<div class="q"><img alt="" src="' + short(qrImg) + '">স্ক্যান করুন</div>' : '';
   if (NEWD.includes(ds)) return newSlip(ds, sz, r, s, info, sym, sImg, printer, vno);
   if (info.length > 5 && ds !== "big") info = arrange(info);
   const cls = "slip " + (sz === "lg" ? "lg " : mini ? "mn " : "") + (ds === "card" ? "sc-card" : ds === "big" ? "sc-big" : "") + (info.length > 6 ? " dense" : "");
-  const who = esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (($("cp").value.trim() || $("cu").value.trim()) ? ', ' + esc([$("cp").value.trim(), mini ? "" : endClean($("cu").value)].filter(Boolean).join(", ")) : '');
+  const who = '<div>' + esc($("cn").value.trim() || "[প্রার্থীর নাম]") + (mini ? ($("cp").value.trim() ? ", " : "") : '</div>') + ($("cp").value.trim() || $("cu").value.trim() ? (mini ? "" : '<div>') + esc([$("cp").value.trim(), mini ? "" : endClean($("cu").value)].filter(Boolean).join(", ")) + '</div>' : '');
   return '<div class="' + cls + '">' +
-    '<div class="h"><span>ভোটার স্লিপ' + (hno ? ' ' + hno : '') + '</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
-    (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span>' + hno + '</div>' : '') +
+    '<div class="h"><span>ভোটার স্লিপ</span><span>ক্রমিক নং: ' + esc(s ? bn(s) : "—") + '</span></div>' +
+    (ds === "big" ? '<div class="nb"><small>ক্রমিক নং</small><strong>' + esc(s ? bn(s) : "—") + '</strong><span>ভোটার স্লিপ</span></div>' : '') +
     '<div class="b"><div class="i">' + info.map(x => '<div' + prA(x[0]) + (info.length > 5 && ds !== "big" && SHORTK.includes(x[0]) && (x[0] + x[1]).replace(/[\u0981-\u0983\u09BC-\u09CD\u09D7]/g, "").length < (qr ? 18 : 24) ? ' class="s"' : '') + '><b>' + x[0] + ':</b> ' + hlv(x[0], x[1]) + '</div>').join("") + '</div></div>' + qr +
     '<div class="c">' + (sImg ? symWrap('<img alt="" src="' + short(sImg) + '">') : '') +
-      '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div><div>' + who + '</div></div>' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + '</div>' +
+      '<div><div class="m">' + esc(sym) + ' মার্কায় ভোট দিন</div>' + who + '</div>' + (photo ? '<img class="ph" alt="" src="' + short(photo) + '">' : '') + '</div>' +
     '<div class="p">' + printer + '</div>' +
   '</div>';
 }
@@ -1244,7 +1244,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer, vno) {
       '<div class="tp">' + (top ? '<small>' + top + '</small>' : '') + elec + '</div>' +
       '<div class="phw">' + sy() + '</div>' +
       '<div class="nm bk one">' + nameK + '</div>' +
-      '<div class="mk' + np + '">' + pb() + '<div style="min-width:0"><b>' + esc(sym) + ' মার্কায়</b><i class="xt">' + slogan + '</i></div><div class="badge">' + post + '</div></div>' +
+      '<div class="mk' + np + '">' + pb() + '<div style="min-width:0"><b>' + esc(sym) + ' মার্কায়</b></div><div class="badge">' + post + '</div></div>' + (slogan ? '<div class="sg xt">' + slogan + '</div>' : '') +
       '<div class="lw"><div class="ln">' + lines.map(x => dl(x[0], x[1])).join("") + '</div>' + qq + '</div>' +
       '<div class="ft bk pp"><span class="one">' + printer + '</span><span class="xt" style="flex:none">স্লিপটি সাথে রাখুন</span></div></div>';
   }
@@ -1259,12 +1259,14 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer, vno) {
   }
   if (ds === "split") {
     const cen = info.find(x => x[0] === "কেন্দ্র");
-    const lines = [["ক্রমিক", bn(s || "—")]].concat(keep(info.filter(x => x[0] !== "কেন্দ্র")));
+    const far = x => vis(x[0]) + vis(x[1]) > (sz === "lg" ? 27 : 24) && x[0] !== "ভোটার নং", fw = info.filter(far), kc = cen && !far(cen);
+    const lines = [["ক্রমিক", bn(s || "—")]].concat(info.filter(x => x[0] !== "কেন্দ্র" && !far(x)));
     return '<div class="' + cls + '"><div class="l' + np + '">' +
       '<div class="t1 one">' + (top || elec) + '</div><div class="po one">' + post + '</div>' +
       pb() + sy() + '<div class="nm bk one">' + nameK + '</div><div class="vd one">' + esc(sym) + ' মার্কায় ভোট দিন</div></div>' +
-      '<div class="r"><div class="kc one">' + (cen ? 'কেন্দ্র: ' + esc(cen[1]) : 'ভোটার স্লিপ') + '</div>' +
+      '<div class="r"><div class="kc one">' + (kc ? 'কেন্দ্র: ' + esc(cen[1]) : 'ভোটার স্লিপ') + '</div>' +
       lines.map(x => dl(x[0], x[1])).join("") + qq + '</div>' +
+      (fw.length ? '<div class="fw2">' + fw.map(x => dl(x[0], x[1])).join("") + '</div>' : '') +
       '<div class="pp">' + printer + '</div></div>';
   }
   if (ds === "ticket") {
@@ -1284,6 +1286,18 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer, vno) {
     '<div class="pp">' + printer + '</div></div>';
 }
 // Make every slip's text fit inside its fixed box: shrink the font step by step (read all, then write all, so it stays quick).
+// No line of a slip ever breaks (owner's rule). A line that is too long for its place gets smaller letters, only that line.
+const LINES = "b,i,span,small,div,strong,p";
+function squeeze(list) {
+  list.forEach(el => { (el._sq || []).forEach(x => x.style.fontSize = ""); el._sq = []; });
+  let leaf = null;
+  for (let n = 0; n < 4; n++) {
+    if (!leaf) { leaf = []; list.forEach(el => el.querySelectorAll(LINES).forEach(x => { if (!x.clientWidth || x.parentNode.className === "dg" || x.closest(".dg p") || ![...x.childNodes].some(c => c.nodeType === 3 && c.data.trim() || c.nodeType === 1 && !c.clientWidth && c.textContent.trim())) return; if (![...x.children].some(c => c.clientWidth && !c.classList.contains("hl") && c.tagName !== "IMG")) leaf.push([el, x]); })); }
+    const todo = []; leaf.forEach(([el, x]) => { const w = x.scrollWidth, c = x.clientWidth; if (w > c) todo.push([el, x, parseFloat(getComputedStyle(x).fontSize) * Math.max(.4, c / w - .004)]); });
+    if (!todo.length) break;
+    todo.forEach(([el, x, f]) => { x.style.fontSize = f.toFixed(2) + "px"; if (!el._sq.includes(x)) el._sq.push(x); });
+  }
+}
 const PARTS = ".lft,.hd4,.cp2,.mr,.ar,.gr,.gi,.ce,.nmt,.duo,.dk,.who,.vt,.bx,.bb,.xcd,.cn,.tx,.fo,.cl,.mk1,.hd2,.hd3,.rb,.mv,.vt,.dg,.tb1,.in,.rt,.rw,.lf,.rg,.b,.i,.ii,.ln,.tb,.r,.l,.hd,.ws,.pp,.p,.ft,.sl,.c,.mk,.bn,.rc,.st,.hh,.tp,.lw,.tw";
 function over(el) {
   if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) return true;
@@ -1299,10 +1313,11 @@ function over(el) {
 }
 const MINPX = 8.4;   // about 6.3 pt — smaller is hard to read on paper
 function sizeIn(el, lo, hi) {   // the largest size between lo and hi that fits; false when even lo is too big
-  el.style.fontSize = hi + "px"; if (!over(el)) return true;
-  el.style.fontSize = lo + "px"; if (over(el)) return false;
-  for (let i = 0; i < 6; i++) { const mid = (lo + hi) / 2; el.style.fontSize = mid + "px"; if (over(el)) hi = mid; else lo = mid; }
-  el.style.fontSize = lo + "px"; return true;
+  const bad = f => { el.style.fontSize = f + "px"; squeeze([el]); return over(el); };
+  if (!bad(hi)) return true;
+  if (bad(lo)) return false;
+  for (let i = 0; i < 6; i++) { const mid = (lo + hi) / 2; if (bad(mid)) hi = mid; else lo = mid; }
+  bad(lo); return true;
 }
 function fitEl(el) {
   el.style.fontSize = ""; el.classList.remove("tight"); el.querySelectorAll("[data-p]").forEach(x => x.hidden = false);
@@ -1328,6 +1343,7 @@ function fitSlips(root) {
   groups.forEach(g => g.sort((a, b) => b.textContent.length - a.textContent.length));   // the longest one decides, so the others fit too
   const firsts = [...groups.values()].map(g => g[0]); fitOne(firsts);
   groups.forEach(g => { const f = g[0].style.fontSize, t = g[0].classList.contains("tight"); g.forEach((el, i) => { if (i) { el.style.fontSize = f; el.classList.toggle("tight", t); } }); });   // a line left out on one slip is not left out on the others
+  const rest = new Set(firsts); squeeze(all.filter(el => !rest.has(el)));
   const still = all.filter(over); if (still.length) fitOne(still);
 }
 function fitSheet() {
@@ -1352,7 +1368,7 @@ async function fitPages(sh, say) {
     const first = new Set([...groups.values()].map(g => g[0]));
     for (let i = 0; i < pages.length; i += 4) {
       const now = pages.slice(i, i + 4); now.forEach(p => p.style.display = "");
-      now.flatMap(p => [...p.querySelectorAll(".slip")]).filter(el => !first.has(el)).filter(over).forEach(fitEl);
+      const L = now.flatMap(p => [...p.querySelectorAll(".slip")]).filter(el => !first.has(el)); squeeze(L); L.filter(over).forEach(fitEl);
       now.forEach(p => p.style.display = "none");
       say(Math.min(pages.length, i + 4), pages.length); await breathe();
     }
@@ -1459,8 +1475,7 @@ function houseBtn() { const L = houseMates(one), n = L.length, b = $("onehouse")
 $("onehouse").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; $("wzer").textContent = "এই স্লিপ নিতে " + m; return; }
   $("onest").textContent = ""; if (VPPDF.blocked() || busy) return;
-  rows.forEach(r => { delete r._hs; delete r._hf; });
-  const list = houseMates(one).slice(); mark(hOrder().of.get(one));
+  const list = houseMates(one).slice();
   const job = ["house", list.length, list[0].s, list[0].ar || "", listSum(list), lookOf()].join("|");
   countMake(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, perNow(), { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
 });
@@ -1502,8 +1517,7 @@ function chosen() {
   return rows.filter(r => { const s = num(r.s); return (!fa || r.ar === fa) && (!fg || r.g === fg) && (isNaN(a) || isNaN(s) || s >= a) && (isNaN(b) || isNaN(s) || s <= b); });
 }
 function ordered(list) {
-  rows.forEach(r => { delete r._hs; delete r._hf; });
-  if (ordH()) { const hs = houses(list); list.length = 0; hs.forEach(h => { mark(h); list.push(...h.m); }); }
+  if (ordH()) { const hs = houses(list); list.length = 0; hs.forEach(h => { list.push(...h.m); }); }
   return list;
 }
 // What one paid download covers: this list of voters, for this post and symbol, in this design and size.
@@ -1604,12 +1618,12 @@ function houseSheet(list) {
   hs.forEach(h => {
     if (areas > 1 && h.ar !== last) { last = h.ar; body += '<tr class="ar"><th colspan="3">ভোটার এলাকা: ' + esc(areaName(h.ar) || "—") + '</th></tr>'; }
     const top = gName(h), sp = h.t === "h" ? [...new Set(h.m.map(r => place(r.a)))].filter(x => x && x !== top).slice(0, 6) : [];
-    body += '<tr' + (h.m.length < 40 ? ' class="kp"' : '') + '><td class="n">' + bn(h.no) + '<small>' + bn(h.m.length) + ' জন</small></td><td class="ad"><b>' + esc(top || "ঠিকানা নেই") + '</b>' +
+    body += '<tr' + (h.m.length < 40 ? ' class="kp"' : '') + '><td class="n">' + bn(h.m.length) + ' জন</td><td class="ad"><b>' + esc(top || "ঠিকানা নেই") + '</b>' +
       (h.t === "f" ? '<small>ঠিকানায় বাড়ির নাম নেই, পরিবার ধরে</small>' : '') + (sp.length ? '<small>অন্য বানান: ' + sp.map(esc).join(" · ") + '</small>' : '') +
       '</td><td><div class="vs">' + h.m.map(r => '<span><i class="bx"></i>' + bn(r.s || "") + '. ' + esc(r.n || "") + (sexes && r.g ? ' <small>(' + esc(r.g) + ')</small>' : '') + '</span>').join("") + '</div></td></tr>';
   });
-  return '<div class="pg hsheet"><h2>বাড়ির তালিকা — ' + esc($("cn").value.trim()) + '</h2><p>' + bn(hs.filter(h => h.t !== "1").length) + 'টি বাড়ি ও পরিবার, ' + bn(list.length) + ' জন ভোটার। স্লিপেও একই নম্বর আছে। স্লিপ দেওয়া হলে নামের পাশের ঘরে টিক দিন।</p>' +
-    '<table><thead><tr><th>বাড়ি</th><th>ঠিকানা</th><th>ভোটার (ক্রমিক · নাম)</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  return '<div class="pg hsheet"><h2>বাড়ির তালিকা — ' + esc($("cn").value.trim()) + '</h2><p>' + bn(hs.filter(h => h.t !== "1").length) + 'টি বাড়ি ও পরিবার, ' + bn(list.length) + ' জন ভোটার। স্লিপও এই একই ক্রমে সাজানো। স্লিপ দেওয়া হলে নামের পাশের ঘরে টিক দিন।</p>' +
+    '<table><thead><tr><th>ভোটার</th><th>বাড়ি / ঠিকানা</th><th>ভোটার (ক্রমিক · নাম)</th></tr></thead><tbody>' + body + '</tbody></table></div>';
 }
 $("hlgo").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("er").textContent = m; return; }
@@ -1679,7 +1693,7 @@ function hvShow() {
   const v = hvBuild(), named = v.houses.filter(h => !h.none), rest = v.n - named.reduce((a, h) => a + h.m.length, 0);
   t.innerHTML = "<b>" + bn(v.n) + " জন ভোটার, " + bn(named.length) + "টি বাড়ি।</b> এক বাড়ির সবাই একসাথে, বাড়ির নাম অ-আ-ক-খ ধরে সাজানো। একই বাড়ির আলাদা বানান (যেমন ব্যাপারী / বেপারী / ব্যাঃ) মেলানো হয়েছে।" + (rest ? " " + bn(rest) + " জনের ঠিকানায় বাড়ির নাম নেই, তাঁরা তালিকার শেষে আছেন।" : "");
   const top = named.filter(h => h.m.length > 2).slice(0, 2);
-  $("hvprev").innerHTML = "<table>" + (top.length ? top : v.houses.slice(0, 2)).map(h => '<tr class="h"><th colspan="4">' + bn(h.no) + ". " + esc(hvName(h)) + " (" + bn(h.m.length) + " জন)</th></tr>" + h.m.slice(0, 3).map(r => "<tr><td>" + bn(r.s || "") + "</td><td>" + esc(r.n) + "</td><td>" + esc(r.f || "") + "</td><td>" + bn(r.v || "") + "</td></tr>").join("")).join("") + '<tr><td colspan="4">… নমুনা। পুরো তালিকা ফাইলে পাবেন।</td></tr></table>';
+  $("hvprev").innerHTML = "<table>" + (top.length ? top : v.houses.slice(0, 2)).map(h => '<tr class="h"><th colspan="4">' + esc(hvName(h)) + " (" + bn(h.m.length) + " জন)</th></tr>" + h.m.slice(0, 3).map(r => "<tr><td>" + bn(r.s || "") + "</td><td>" + esc(r.n) + "</td><td>" + esc(r.f || "") + "</td><td>" + bn(r.v || "") + "</td></tr>").join("")).join("") + '<tr><td colspan="4">… নমুনা। পুরো তালিকা ফাইলে পাবেন।</td></tr></table>';
   const P = v.pairs.slice(0, 80); $("hvm").hidden = !P.length;
   $("hvms").innerHTML = "ইচ্ছা হলে: প্রায় একই নামের বাড়ি মিলিয়ে নিন (" + bn(P.length) + "টি)";
   $("hvpairs").innerHTML = P.map((p, i) => '<label class="hmp"><input type="checkbox" data-i="' + i + '"' + (hvJoin[p.key] ? " checked" : "") + "><span>" + [p.x, p.y].map(g => esc(g.label) + " <small>(" + bn(g.n) + " জন)</small>").join("<i>↕</i>") + "</span></label>").join("");
@@ -1693,7 +1707,7 @@ async function hvPages(v) {
   const sum = C.reduce((a, c) => a + c[1], 0), N = C.length;
   const cols = "<colgroup>" + C.map(c => '<col style="width:' + (c[1] * 1085 / sum).toFixed(1) + 'px">').join("") + "</colgroup>", th = "<thead><tr>" + C.map(c => "<th>" + c[0] + "</th>").join("") + "</tr></thead>";
   const w = [...new Set(rows.map(r => r.w).filter(Boolean))], g = [...new Set(rows.map(r => r.g).filter(Boolean))], ars = [...new Set(rows.map(r => areaName(r.ar)).filter(Boolean))];
-  const hd = (h, on) => '<tr class="hh"><th colspan="' + N + '">' + (on ? "" : "<i>" + bn(h.m.length) + " জন</i>") + bn(h.no) + ". " + esc(hvName(h)) + (on ? " <small>(আগের পাতার পর)</small>" : h.also.length ? "<br><small>তালিকায় এভাবেও লেখা: " + h.also.slice(0, 5).map(esc).join(" · ") + (h.also.length > 5 ? " · আরও " + bn(h.also.length - 5) + " রকম" : "") + "</small>" : "") + "</th></tr>";
+  const hd = (h, on) => '<tr class="hh"><th colspan="' + N + '">' + (on ? "" : "<i>" + bn(h.m.length) + " জন</i>") + esc(hvName(h)) + (on ? " <small>(আগের পাতার পর)</small>" : h.also.length ? "<br><small>তালিকায় এভাবেও লেখা: " + h.also.slice(0, 5).map(esc).join(" · ") + (h.also.length > 5 ? " · আরও " + bn(h.also.length - 5) + " রকম" : "") + "</small>" : "") + "</th></tr>";
   const L = []; let n = 0, last = null;
   v.houses.forEach(h => { if (h.ar !== last) { last = h.ar; n = 0; if (areas > 1) L.push({ k: "a", t: '<tr class="aa"><th colspan="' + N + '">ভোটার এলাকা: ' + esc(areaName(h.ar) || "—") + "</th></tr>" }); }
     L.push({ k: "h", h: h, t: hd(h) }); h.m.forEach(r => { n++; L.push({ k: "r", h: h, t: "<tr>" + C.map(c => "<td" + (c[3] ? ' class="' + c[3] + '"' : "") + ">" + c[2](r, n, h) + "</td>").join("") + "</tr>" }); }); });
