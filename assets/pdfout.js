@@ -114,7 +114,7 @@
     '.vpf button i{display:block;font-style:normal;font-weight:400;font-size:14px;line-height:1.3;opacity:.92}.vpf button.go{background:#0b7d3e;border-color:#0b7d3e;color:#fff}.vpf .one .ok b{display:inline;font-size:inherit;line-height:inherit}.vpf .oldf{border-top:1px solid #cfd8d3;padding-top:8px}.vpf .oldf summary{font-size:17px;font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:#46534d}.vpf .oldf .one{margin-top:10px}.vpf button.rm{grid-column:1/-1;background:none;border:0;min-height:40px;font-weight:400;font-size:15px;color:#8a1c22;text-decoration:underline;justify-self:start;padding:0 4px}.vpf .ok{grid-column:1/-1;background:#fff7dd;border-radius:6px;padding:8px 10px;font-size:16px;line-height:1.5}.vpf .ok:empty{display:none}';
   var free = function (f) { return /^Voter-Slip-No-/.test(f.name); };   // one voter's slip is always free
   var pay = function () { return !!(window.VPPAY && VPPAY.on()); };
-  var cost = function (f, n) { return !pay() ? "" : free(f) ? "<i>ফ্রি</i>" : "<i>" + bn(n || 1) + "টি ডাউনলোড কমবে</i>"; };
+  var cost = function (f, n) { return !pay() ? "" : free(f) ? "<i>ফ্রি</i>" : VPPAY.unl() ? "" : "<i>" + bn(n || 1) + "টি ডাউনলোড কমবে</i>"; };
   // files made just now, in sets a phone can send in one go (Chrome: at most 10 files and 50 MB)
   function groups() {
     var out = [], g = [], mb = 0;
@@ -145,7 +145,7 @@
   function send(l) {
     if (wait) return;
     var go = function () {
-      var paid = !free(l[0]) && pay(), n = l.length, over = false, rest = function () { return paid ? " " + bn(n) + "টি ডাউনলোড কমেছে, বাকি " + bn(VPPAY.left()) + "টি।" : ""; };
+      var paid = !free(l[0]) && pay(), n = l.length, over = false, rest = function () { return paid && !VPPAY.unl() ? " " + bn(n) + "টি ডাউনলোড কমেছে, বাকি " + bn(VPPAY.left()) + "টি।" : ""; };
       if (paid && !VPPAY.spend(n, "WhatsApp: " + l[0].label + (n > 1 ? " ও আরও " + bn(n - 1) + "টি" : ""))) return;
       wait = true; var end = function () { over = true; wait = false; document.removeEventListener("visibilitychange", seen); };
       var seen = function () { if (!document.hidden) setTimeout(function () { if (!over) { end(); show({ id: l[0].id, t: "✓ WhatsApp-এ গেছে।" + rest() }); } }, 4000); };   // some phones never say that the sending is over: the buttons must not stay dead
@@ -158,13 +158,13 @@
   function save(f) {
     if (wait) return;
     var paid = !free(f) && pay(), go = function () {
-      if (paid && f.saved && !confirm("এই ফাইল আগেও সেভ করেছেন। ফোনের Downloads ফোল্ডারে " + f.name + " খুঁজে দেখুন।\n\nআবার সেভ করলে আরও ১টি ডাউনলোড কমবে। আবার সেভ করবেন?")) return;
+      if (paid && f.saved && !VPPAY.unl() && !confirm("এই ফাইল আগেও সেভ করেছেন। ফোনের Downloads ফোল্ডারে " + f.name + " খুঁজে দেখুন।\n\nআবার সেভ করলে আরও ১টি ডাউনলোড কমবে। আবার সেভ করবেন?")) return;
       VP.adGate(function () {
         if (paid && !VPPAY.spend(1, "সেভ: " + f.label)) return;
         wait = true; setTimeout(function () { wait = false; }, 2500);   // a double tap is one save
         var a = document.createElement("a"); a.href = URL.createObjectURL(f.blob); a.download = f.name; document.body.append(a); a.click(); setTimeout(function () { a.remove(); }, 60000);
         got([f], "saved");
-        show({ id: f.id, t: (paid ? "✓ ১টি ডাউনলোড কমেছে, বাকি " + bn(VPPAY.left()) + "টি।<br>" : "") + "সেভ হচ্ছে। পরে পাবেন: " + (IOS ? "<b>Files</b> অ্যাপ" : "ফোনের <b>Files / My Files</b> (ফাইল) অ্যাপ") + " → <b>Downloads</b> → " + esc(f.name) });
+        show({ id: f.id, t: (paid && !VPPAY.unl() ? "✓ ১টি ডাউনলোড কমেছে, বাকি " + bn(VPPAY.left()) + "টি।<br>" : "") + "সেভ হচ্ছে। পরে পাবেন: " + (IOS ? "<b>Files</b> অ্যাপ" : "ফোনের <b>Files / My Files</b> (ফাইল) অ্যাপ") + " → <b>Downloads</b> → " + esc(f.name) });
       });
     };
     if (paid) VPPAY.need(go); else go();

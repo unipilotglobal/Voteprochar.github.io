@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমার প্রোফাইল | ভোট প্রচার</title>
+<link rel="canonical" href="https://voteprochar.com/profile">
+<meta property="og:url" content="https://voteprochar.com/profile">
+<meta property="og:title" content="আমার প্রোফাইল — ভোট প্রচার">
+<meta property="og:description" content="নাম, পদ, মার্কা, ছবি ও ইউনিয়ন একবার লিখুন। ভোটার স্লিপ, পোস্টার, ভোটার হিসাব — সব জায়গায় নিজে থেকে বসবে।">
+<meta property="og:image" content="https://voteprochar.com/assets/icons/icon-512.png">
+<meta name="description" content="প্রার্থীর প্রোফাইল: নাম, পদ, মার্কা, ছবি, ইউনিয়ন ও ওয়ার্ড একবার লিখুন। ভোটার স্লিপ, পোস্টার, লিফলেট ও ভোটার হিসাবে নিজে থেকে বসবে। ফ্রি, লগইন লাগে না।">
+<link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=22">
+<style>
+main.pf{max-width:760px}
+.idc{background:var(--gd);color:#fff;border-radius:16px;padding:16px;display:grid;grid-template-columns:92px minmax(0,1fr) 84px;gap:6px 14px;align-items:center;margin-top:18px}
+.idc .ph{width:92px;height:108px;border-radius:10px;background:#dfeee6;display:grid;place-items:end center;overflow:hidden;color:#6f9a86;border:2px solid #fff;padding:0;cursor:pointer;font:inherit}
+.idc .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}.idc .ph .ic{width:72px;height:72px;stroke-width:1.2}
+.idc .nm{font-size:25px;font-weight:700;line-height:1.25;overflow-wrap:break-word}.idc .ln{font-size:17px;line-height:1.45;opacity:.95}
+.idc .mk1{background:#fff;color:#10201a;border-radius:10px;width:84px;min-height:84px;display:grid;justify-items:center;align-content:center;font-size:15px;font-weight:700;line-height:1.2;padding:5px 2px;text-align:center}.idc .mk1 img{width:56px;height:56px;object-fit:contain}
+.idc .pg{grid-column:1/-1;display:grid;gap:5px;font-size:16px;margin-top:8px}.idc .pg i{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.22);overflow:hidden}.idc .pg i b{display:block;height:100%;background:var(--gold2)}
+@media(max-width:560px){.idc{grid-template-columns:1fr 1fr;justify-items:center;text-align:center}.idc .ph{order:1}.idc .mk1{order:2;width:92px;min-height:108px}.idc .mk1 img{width:72px;height:72px}.idc>div:nth-child(2){order:3;grid-column:1/-1}.idc .pg{order:4;justify-self:stretch;text-align:left}}
+.saved{margin:10px 2px 0;font-size:16px;color:var(--gd);font-weight:700;min-height:1.5em}
+.go4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}@media(min-width:640px){.go4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.go4 a{display:grid;justify-items:center;gap:4px;text-align:center;border:2px solid var(--g);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;padding:12px 6px;font-weight:700;font-size:18px;line-height:1.3}.go4 a small{font-weight:400;font-size:15px;color:var(--mut)}.go4 a .ic{width:30px;height:30px;color:var(--g)}
+.pk{display:grid;gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.pk.d{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.pk button{min-height:56px;border:2px solid #b9c3be;border-radius:8px;background:#fff;font:inherit;font-size:19px;font-weight:600;color:var(--ink);text-align:left;padding:6px 14px;cursor:pointer}.pk button small{display:block;font-weight:400;font-size:15px}
+.pk button[aria-pressed=true]{border-color:var(--g);background:var(--g);color:#fff}.pk button[aria-pressed=true] small{color:#fff}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}@media(min-width:640px){.mk{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.mk button{border:2px solid #cfd8d3;border-radius:8px;background:#fff;font:inherit;font-size:16px;font-weight:600;line-height:1.25;color:var(--ink);display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;cursor:pointer;min-height:108px}.mk img{width:60px;height:60px;object-fit:contain}.mk button[aria-pressed=true]{border:3px solid var(--g);background:var(--gl)}
+.mk.one{grid-template-columns:130px minmax(0,1fr);align-items:center}.mk.one .ch{min-height:54px;align-content:center;border-color:var(--g);color:var(--gd);font-size:18px}
+.ulist{display:grid;gap:6px;margin-top:8px}.ulist[hidden]{display:none}.ulist button{font:inherit;text-align:left;border:1.5px solid #b9c3be;border-radius:8px;background:#fff;color:var(--ink);padding:9px 12px;cursor:pointer;font-size:18px;line-height:1.35}.ulist button small{display:block;font-size:15px;color:var(--mut)}.ulist p{margin:0;font-size:16px}
+.found{background:var(--gl);border-radius:10px;padding:10px 12px;font-size:17px;line-height:1.5;margin:0}.found.w{background:#fff7dd}.found[hidden]{display:none}
+.phr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.phr .btn{min-height:54px;position:relative;overflow:hidden}.phr input{position:absolute;opacity:0;width:1px;height:1px}.phs{font-size:16px;margin:0}
+.lk{border:0;background:none;color:var(--gd);text-decoration:underline;font:inherit;font-size:17px;min-height:44px;padding:0 4px;cursor:pointer;justify-self:start}.lk.r{color:#8a1c22}
+.crdp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px solid #cfd8d3;border-radius:12px;padding:12px 14px;font-size:18px}.crdp div{flex:1 1 200px}.crdp b{display:block;font-size:20px}
+.prl{display:grid;gap:10px;margin:12px 0}.prl article{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid #cfd8d3;border-radius:12px;padding:10px 12px}.prl article.on{border-color:var(--g);background:var(--gl)}
+.prl img,.prl .no{width:54px;height:54px;border-radius:50%;background:#dfeee6;display:grid;place-items:center;color:#4b7f69;object-fit:cover}.prl b{display:block;font-size:19px;line-height:1.3;overflow-wrap:break-word}.prl small{display:block;font-size:15px;color:var(--mut);line-height:1.4}.prl .ac{display:grid;gap:4px;justify-items:stretch}.prl .ac .btn{min-height:44px;font-size:16px;padding:0 14px}.prl .ac .lk{font-size:15px;justify-self:center}
+details.more{border:1px solid var(--line);border-radius:12px;background:#fff}details.more>summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--gd);list-style:none}details.more>summary::before{content:"＋ ";font-weight:700}details.more[open]>summary::before{content:"－ "}details.more>*:not(summary){margin-left:12px;margin-right:12px}details.more[open]{padding-bottom:12px}
+.sub2{font-size:17px;line-height:1.5;margin:6px 0 10px;color:var(--mut)}
+#imp{border:2px solid var(--g);background:var(--gl);border-radius:12px;padding:14px;display:grid;gap:10px;margin-top:16px;font-size:18px}#imp[hidden]{display:none}#imp p{margin:0}
+</style>
+</head>
+<body data-page="profile">
+<header class="pagehead"><div class="wrap">
+  <h1>আমার <span class="acc">প্রোফাইল</span></h1>
+  <p>নাম, মার্কা, ছবি আর ইউনিয়ন একবার লিখুন। স্লিপ, পোস্টার, ভোটার হিসাব — সব জায়গায় নিজে থেকে বসবে।</p>
+</div></header>
+<main class="wrap pf">
+  <div id="imp" hidden></div>
+  <section class="idc" id="card" aria-label="প্রোফাইল"></section>
+  <p class="saved" id="sv" role="status"></p>
+
+  <form class="form" id="f" autocomplete="off" onsubmit="return false">
+    <div class="box">
+      <h3><i>১</i>আপনি কে?</h3>
+      <label class="f">নাম<input type="text" id="n" placeholder="যেমন: মোঃ রহিম উদ্দিন" maxlength="80"></label>
+      <div class="f"><b>কোন পদে?</b><div class="pk" id="post" role="group" aria-label="পদ"></div></div>
+      <div class="f"><b>ছবি</b>
+        <div class="phr"><label class="btn light" tabindex="0"><input type="file" id="ph" accept="image/*"><i data-i="image"></i> <span id="pht">ছবি বেছে নিন</span></label><button type="button" class="lk r" id="phx" hidden>ছবি বাদ দিন</button></div>
+        <p class="phs" id="phs" role="status"></p></div>
+    </div>
+    <div class="box">
+      <h3><i>২</i>কোন এলাকায়?</h3>
+      <label class="f">ইউনিয়ন <small>(কয়েকটি অক্ষর লিখুন, তালিকা আসবে)</small><input type="text" id="u" placeholder="যেমন: পাঁচথুবী" maxlength="80"></label>
+      <div class="ulist" id="ul" hidden></div>
+      <p class="found" id="fd" hidden></p>
+      <label class="f" id="ww" hidden><span id="wl">ওয়ার্ড নং</span><input type="text" id="w" inputmode="numeric" maxlength="20" placeholder="যেমন: ৩"></label>
+      <div class="two"><label class="f">উপজেলা<input type="text" id="z" maxlength="50"></label><label class="f">জেলা<input type="text" id="j" maxlength="50"></label></div>
+      <div class="f"><b>ভোটের তারিখ</b><div class="pk d" id="dt" role="group" aria-label="ভোটের তারিখ"></div><input type="text" id="d" aria-label="ভোটের তারিখ লিখুন" placeholder="যেমন: ৪ ফেব্রুয়ারি ২০২৭" maxlength="40" style="margin-top:8px" hidden></div>
+    </div>
+    <div class="box">
+      <h3><i>৩</i>মার্কা (প্রতীক)</h3>
+      <p class="hint" style="margin:0">এখনো না পেলে খালি রাখুন। পেলে এসে বসিয়ে দিন।</p>
+      <div class="mk" id="mk" role="group" aria-label="মার্কা"></div>
+      <details class="more" id="ox"><summary>আমার মার্কা এখানে নেই, বা আসল ছবি দেব</summary>
+        <label class="f">মার্কার নাম<input type="text" id="so" maxlength="40" placeholder="যেমন: আনারস"></label>
+        <div class="phr" style="margin-top:10px"><label class="btn light" tabindex="0"><input type="file" id="si" accept="image/*"><i data-i="image"></i> মার্কার ছবি দিন</label><button type="button" class="lk r" id="sx" hidden>এই ছবি বাদ দিন</button></div>
+        <p class="phs" id="ss" role="status"></p></details>
+    </div>
+    <div class="box">
+      <h3><i>৪</i>ইচ্ছা হলে</h3>
+      <div class="two"><label class="f">মোবাইল নম্বর<input type="tel" id="h" maxlength="20" placeholder="০১XXXXXXXXX"></label><label class="f">ডাকনাম<input type="text" id="k" maxlength="40" placeholder="যেমন: আলম ভাই"></label></div>
+      <label class="f">স্লোগান<input type="text" id="l" maxlength="120" placeholder="যেমন: কথায় নয়, কাজে পরিচয়"></label>
+    </div>
+  </form>
+
+  <h2>এবার কী বানাবেন?</h2>
+  <p class="sub2">আপনার তথ্য এসব জায়গায় বসানো আছে।</p>
+  <div class="go4">
+    <a href="slip.html"><i data-i="receipt"></i>ভোটার স্লিপ<small>নাম, ছবি, মার্কাসহ</small></a>
+    <a href="poster.html"><i data-i="image"></i>পোস্টার<small>৬৫টির বেশি নকশা</small></a>
+    <a href="hisab.html"><i data-i="users"></i>ভোটার হিসাব<small>বাড়ি ধরে ভোটার</small></a>
+    <a href="index.html#order"><i data-i="video"></i>প্রচার ভিডিও<small>অর্ডার ফরম পূরণ করা</small></a>
+  </div>
+  <div class="crdp" id="crd"><div><b id="cr1"></b><span id="cr2"></span></div><button type="button" class="btn light" id="cr3">কোড দিন / কিনুন</button></div>
+
+  <h2 id="list">অন্য প্রার্থী</h2>
+  <p class="sub2">দোকানদার বা কর্মী হলে অনেক প্রার্থীর প্রোফাইল রাখুন, এক চাপে বদলান। ভোটার তালিকা এতে বদলায় না।</p>
+  <div class="prl" id="prl"></div>
+  <button type="button" class="btn light" id="add" style="width:100%">＋ নতুন প্রার্থী যোগ করুন</button>
+
+  <h2>অন্য মোবাইল বা কম্পিউটারে নিন</h2>
+  <p class="sub2">লিংকটি খুললে সেখানেও এই প্রোফাইল বসবে। ছবি লিংকে যায় না, ওখানে আবার দিতে হবে।</p>
+  <div class="two"><a class="btn wa" id="mv" target="_blank" rel="noopener">হোয়াটসঅ্যাপে লিংক পাঠান</a><button type="button" class="btn light" id="mc">লিংক কপি করুন</button></div>
+
+  <p class="hint" style="margin:26px 0 0">🔒 প্রোফাইল শুধু এই মোবাইল বা কম্পিউটারে থাকে, আমাদের কাছে আসে না। লগইন লাগে না।</p>
+  <button type="button" class="lk r" id="wipe">এই প্রোফাইল মুছুন</button>
+</main>
+<div id="vp-end"></div>
+<script src="assets/symbols.js?v=12"></script>
+<script src="assets/site.js?v=28"></script>
+<script src="assets/pay.js?v=12"></script>
+<script src="assets/cutout.js?v=1"></script>
+<script src="assets/profile.js?v=1"></script>
+<script>
+{
+hydrateIcons();
+const LS = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, TX = ["n", "u", "w", "z", "j", "h", "k", "l"];
+let C = VP.cand.get(), mkOpen = false, dOwn = false, UN = null, tm;
+VPROF.lift(); if (LS("vp-photo") && !LS("vp-ava")) VP.ava(LS("vp-photo")).then(card);
+const set = o => { VP.cand.set(o); C = VP.cand.get(); $("sv").textContent = "✓ সেভ হয়েছে"; card(); links(); };
+const pk = () => VP.postKey(C.p, "");
+const symPic = () => LS("vp-symimg") && LS("vp-sym") === C.s ? LS("vp-symimg") : VPSYM.url(C.s) || "";
+function card() {
+  const need = [[C.n, "নাম"], [C.p, "পদ"], [LS("vp-photo"), "ছবি"], [C.u, "ইউনিয়ন"], [pk() === "c" || C.w, "ওয়ার্ড"], [C.d, "ভোটের তারিখ"], [C.s, "মার্কা"]], ok = need.filter(x => x[0]).length, no = need.filter(x => !x[0]).map(x => x[1]), iso = VP.voteISO(C.d), n = iso ? daysTo(iso) : 0, k = pk(), img = LS("vp-photo"), sp = C.s && symPic();
+  $("card").innerHTML = '<button type="button" class="ph" aria-label="ছবি দিন">' + (img ? '<img alt="" src="' + esc(img) + '">' : icon("user")) + '</button><div><div class="nm">' + esc(C.n || "আপনার নাম") + '</div><div class="ln">' + esc([k ? VP.POSTS[k].label : C.p, C.u, C.w && k !== "c" ? bn(en(C.w)) + " নং ওয়ার্ড" : "", C.z].filter(Boolean).join(" · ") || "নিচে লিখলেই এখানে বসবে") + "</div>" + (n > 0 ? '<div class="ln"><b style="color:var(--gold2)">ভোট আর ' + bn(n) + " দিন</b></div>" : "") + '</div><div class="mk1">' + (sp ? '<img alt="" src="' + esc(sp) + '">' : "") + (C.s ? esc(C.s) : "মার্কা বাকি") + '</div><div class="pg"><i><b style="width:' + Math.round(ok * 100 / 7) + '%"></b></i><span>' + (no.length ? "বাকি: " + no.join(", ") : "✓ প্রোফাইল সম্পূর্ণ। এবার যেকোনো কাজ খুলুন।") + "</span></div>";
+  $("phx").hidden = !img; $("pht").textContent = img ? "ছবি বদলান" : "ছবি বেছে নিন";
+}
+function posts() { $("post").innerHTML = Object.keys(VP.POSTS).map(x => '<button type="button" data-v="' + x + '" aria-pressed="' + (pk() === x) + '">' + esc(VP.POSTS[x].name === "সাধারণ সদস্য" ? "মেম্বার (সাধারণ সদস্য)" : VP.POSTS[x].name) + "</button>").join(""); const k = pk(); $("ww").hidden = !k || k === "c"; $("wl").textContent = k === "w" ? "সংরক্ষিত ওয়ার্ড নং (যেমন: ১,২,৩)" : "ওয়ার্ড নং"; }
+function marks() {
+  const k = pk(), cur = C.s || "", own = cur && !VPSYM.has(cur), L = (k ? VP.POSTS[k].syms : Object.values(VP.POSTS).flatMap(p => p.syms)), one = cur && !mkOpen;
+  const t = n => '<button type="button" data-v="' + esc(n) + '" aria-pressed="' + (n === cur) + '">' + ((n === cur ? symPic() : VPSYM.url(n)) ? '<img alt="" loading="lazy" src="' + esc(n === cur ? symPic() : VPSYM.url(n)) + '">' : "") + esc(n) + "</button>";
+  $("mk").className = "mk" + (one ? " one" : ""); $("mk").innerHTML = one ? t(cur) + '<button type="button" class="ch" data-o="1">মার্কা বদলান</button>' : (own ? [cur] : []).concat(L).map(t).join("");
+  const im = LS("vp-symimg") && LS("vp-sym") === cur && cur; $("sx").hidden = !im; $("ss").textContent = im ? "✓ “" + cur + "” মার্কার আপনার দেওয়া ছবি ব্যবহার হচ্ছে।" : ""; if (document.activeElement !== $("so")) $("so").value = own ? cur : "";
+}
+const dStr = p => bdate(p.vote) + " " + bn(p.vote.slice(0, 4));
+function dates() {
+  const iso = VP.voteISO(C.d), oth = dOwn || (C.d && !iso);
+  $("dt").innerHTML = PH.filter(p => daysTo(p.vote) >= 0 || p.vote === iso).map(p => '<button type="button" data-d="' + dStr(p) + '" aria-pressed="' + (!oth && iso === p.vote) + '">' + bdate(p.vote) + "<small>" + p.n + "</small></button>").join("") + '<button type="button" data-d="" aria-pressed="' + !!oth + '">অন্য তারিখ<small>নিজে লিখুন</small></button>';
+  $("d").hidden = !oth; if (oth && document.activeElement !== $("d")) $("d").value = C.d || "";
+}
+function fill() { TX.forEach(k => $(k).value = C[k] || ""); dOwn = false; posts(); marks(); dates(); card(); links(); credit(); }
+TX.forEach(k => $(k).addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => set({ [k]: $(k).value.trim() }), 250); if (k === "u") find(); }));
+addEventListener("pagehide", () => { const o = {}; TX.forEach(k => { const v = $(k).value.trim(); if (v !== (C[k] || "")) o[k] = v; }); if (Object.keys(o).length) VP.cand.set(o); });
+$("post").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.v, was = VP.postKey("", C.s); set({ p: VP.POSTS[k].label, s: was && was !== k ? "" : C.s || "" }); mkOpen = false; posts(); marks(); card(); });
+$("mk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.o) { mkOpen = true; marks(); return; } const s = b.dataset.v, k = VP.postKey("", s); mkOpen = false; set(Object.assign({ s: s }, !C.p && k ? { p: VP.POSTS[k].label } : {})); posts(); marks(); $("mk").scrollIntoView({ block: "center" }); });
+$("so").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { const s = $("so").value.trim(); if (s || C.s && !VPSYM.has(C.s)) { if (LS("vp-sym") === C.s && LS("vp-symimg") && s) try { localStorage.setItem("vp-sym", s); } catch (e) {} set({ s: s }); marks(); } }, 500); });
+$("dt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; dOwn = !b.dataset.d; set({ d: b.dataset.d }); dates(); if (dOwn) $("d").focus(); });
+$("d").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => set({ d: $("d").value.trim() }), 250); });
+$("card").addEventListener("click", e => { if (e.target.closest(".ph")) $("ph").click(); });
+document.querySelectorAll("label.btn").forEach(l => l.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); l.querySelector("input").click(); } }));
+// ---- photo: made small, and the background cut away once for every page ----
+const canvasOf = (im, max) => { const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, s = Math.min(1, max / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s)); const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, c.width, c.height); return c; };
+const openIm = f => new Promise((ok, no) => { const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 5000); }; i.onerror = no; i.src = u; });
+const clear = c => { const d = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 64) if (d[i] < 20) n++; return n > d.length / 64 * .04; };
+const webp = c => { const u = c.toDataURL("image/webp", .9); return u.indexOf("data:image/webp") === 0 ? u : c.toDataURL("image/png"); };
+let job = 0; ["ph", "si"].forEach(k => $(k).addEventListener("click", e => { e.target.value = ""; })); $("ph").addEventListener("click", () => VPCUT.warm().catch(() => {}), { once: true });
+$("ph").addEventListener("change", async e => {
+  const f = e.target.files[0], me = ++job; if (!f) return; $("phs").textContent = "⏳ ছবি খোলা হচ্ছে…";
+  try {
+    const c = canvasOf(await openIm(f), 1000), put = async (u, cut) => { if (me !== job) return false; const ok = await VPROF.photo(u, cut); set({}); if (!ok) $("phs").textContent = "ফোনের জায়গা ভরা, ছবি সেভ হলো না। কিছু ছবি বা ভিডিও মুছে আবার দিন।"; return ok; };
+    if (clear(c)) { if (await put(webp(c), true)) $("phs").textContent = "✓ ছবি বসেছে।"; return; }
+    const w = document.createElement("canvas"); w.width = c.width; w.height = c.height; const x = w.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w.width, w.height); x.drawImage(c, 0, 0);
+    if (!await put(w.toDataURL("image/jpeg", .9), false)) return; $("phs").textContent = "⏳ ছবির পেছনের অংশ কাটা হচ্ছে…";
+    try { const r = await VPCUT.cut(w, { max: 900 }); if (await put(webp(VPCUT.crop(r.canvas)), true)) $("phs").textContent = "✓ ছবি বসেছে, পেছনের অংশ কাটা হয়েছে।"; }
+    catch (err) { if (me === job) $("phs").textContent = "✓ ছবি বসেছে। পেছনের অংশ কাটা যায়নি, পুরো ছবিই থাকবে।"; }
+  } catch (err) { if (me === job) $("phs").textContent = "এই ছবিটি খোলা যায়নি। অন্য একটি ছবি দিন।"; }
+});
+$("phx").addEventListener("click", async () => { job++; await VPROF.photo("", false); ["vp-slip-photo", "vp-slip-photo-t"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); $("phs").textContent = ""; set({}); });
+$("si").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; const s = $("so").value.trim() || C.s; if (!s) { $("ss").textContent = "আগে মার্কার নাম লিখুন বা ওপরে মার্কা বেছে নিন।"; $("so").focus(); return; }
+  try { const c = canvasOf(await openIm(f), 600); localStorage.setItem("vp-symimg", webp(c)); localStorage.setItem("vp-sym", s); set({ s: s }); marks(); } catch (err) { $("ss").textContent = "ছবিটি বসানো গেল না। অন্য ছবি দিন।"; } });
+$("sx").addEventListener("click", () => { try { localStorage.removeItem("vp-symimg"); localStorage.removeItem("vp-sym"); } catch (e) {} marks(); card(); });
+// ---- union: a few letters are enough; upazila, district and voting day come by themselves ----
+const nrm = s => String(s || "").normalize("NFC").toLowerCase().replace(/ইউনিয়ন|পরিষদ|নং|[০-৯0-9]/g, "").replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ণ/g, "ন").replace(/ঁ|়|্|ঃ/g, "").replace(/[ষশ]/g, "স").replace(/য/g, "জ").replace(/[\s\-.।,()]/g, "");
+const loadU = () => UN = UN || fetch("data/unions.json").then(r => r.json()).then(l => l.map(r => ({ r: r, a: nrm(r[0]), b: nrm(r[1]), e: String(r[5] || "").toLowerCase() }))).catch(() => { UN = null; return []; });
+let hits = [], fq = 0;
+async function find() {
+  const t = $("u").value.trim(), me = ++fq, q = nrm(VP.uni(t)), q2 = t.toLowerCase(); if (q.length < 2 && !/[a-z]{3}/.test(q2)) { $("ul").hidden = true; return; }
+  const L = await loadU(); if (me !== fq) return; const sc = x => q && x.a === q ? 0 : q && x.a.startsWith(q) ? 1 : /[a-z]/.test(q2) && x.e.startsWith(q2) ? 1 : q && x.a.includes(q) ? 2 : q && x.b.startsWith(q) ? 3 : 9;
+  hits = L.map(x => [sc(x), x]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1].r);
+  $("ul").hidden = false; $("ul").innerHTML = hits.length ? hits.map((r, i) => '<button type="button" data-i="' + i + '"><b>' + esc(r[0]) + "</b><small>" + esc(r[1]) + " উপজেলা, " + esc(r[2]) + " জেলা</small></button>").join("") : "<p>তালিকায় পাওয়া যায়নি। যেমন লিখেছেন তেমনই থাকবে।</p>";
+}
+function take(r) {
+  const no = (/^\s*[০-৯0-9]+\s*(?:নং|নম্বর)/.exec($("u").value) || [""])[0].trim(), P = String(r[4] || "").split("").map(Number).filter(Boolean), held = VP.held(r[0], r[1]), one = P.length === 1 && !held;
+  const u = (no ? bn(en(no)) + " " : "") + r[0] + (/ইউনিয়ন/.test(String(r[0]).normalize("NFC")) ? "" : " ইউনিয়ন"); dOwn = false;
+  set(Object.assign({ u: u, z: r[1], j: r[2] }, one ? { d: dStr(PH[P[0] - 1]) } : { d: "" })); ["u", "z", "j"].forEach(k => $(k).value = C[k]); $("ul").hidden = true; dates();
+  const f = $("fd"); f.hidden = false; f.className = "found" + (one ? "" : " w");
+  f.textContent = held ? "⚠ এই ইউনিয়নের ২১ জানুয়ারির ভোট স্থগিত (" + held + ")। নতুন তারিখ জানলে নিচে বসান।" : one ? "✓ " + PH[P[0] - 1].n + ", ভোট " + dStr(PH[P[0] - 1]) + "। তারিখ নিজে থেকেই বসেছে।" : P.length ? "এই উপজেলায় দুই ধাপে ভোট: " + P.map(p => bdate(PH[p - 1].vote)).join(" অথবা ") + "। আপনারটি নিচে বেছে নিন।" : "এই ইউনিয়নের তারিখ এখনো পাওয়া যায়নি। জানলে নিচে বসান।";
+}
+$("ul").addEventListener("click", e => { const b = e.target.closest("button"); if (b) take(hits[+b.dataset.i]); });
+$("u").addEventListener("focus", loadU, { once: true });
+// ---- what this phone has bought ----
+function credit() { $("cr1").textContent = "স্লিপ ডাউনলোড: " + (VPPAY.unl() ? "আনলিমিটেড" : VPPAY.left() ? "বাকি " + VPPAY.word() : "নেই"); $("cr2").textContent = VPPAY.unl() ? "যত খুশি ফাইল নিন।" : "৳" + bn(VPPAY.cfg.price) + " = " + bn(VPPAY.cfg.uses) + "টি ফাইল · ৳" + bn(VPPAY.cfg.price2) + " = যত খুশি ফাইল"; }
+$("cr3").addEventListener("click", () => VPPAY.buy()); addEventListener("vp-left", credit);
+// ---- other candidates on this device ----
+async function others() {
+  let L = []; try { L = await VPROF.list(); } catch (e) {} const me = C.id; L = L.filter(x => x.id !== me);
+  const row = (c, ava, on, id) => '<article class="' + (on ? "on" : "") + '">' + (ava ? '<img alt="" src="' + esc(ava) + '">' : '<span class="no">' + icon("user") + "</span>") + "<div><b>" + esc(c.n || "নাম লেখা হয়নি") + "</b><small>" + esc([c.p, c.s, c.u].filter(Boolean).join(" · ")) + '</small></div><div class="ac">' + (on ? "<b>✓ চলছে</b>" : '<button type="button" class="btn" data-u="' + esc(id) + '">এটি নিন</button><button type="button" class="lk r" data-x="' + esc(id) + '">মুছুন</button>') + "</div></article>";
+  $("prl").innerHTML = (L.length || VPROF.full() ? row(C, LS("vp-ava"), true) : "") + L.map(x => row(x.c, x.k["vp-ava"], false, x.id)).join("");
+}
+const again = async () => { C = VP.cand.get(); mkOpen = false; VP.strip(); $("fd").hidden = $("ul").hidden = true; $("phs").textContent = $("sv").textContent = ""; fill(); await others(); scrollTo({ top: 0, behavior: "smooth" }); };
+$("prl").addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.u) { await VPROF.use(b.dataset.u); await again(); $("sv").textContent = "✓ এখন " + (C.n || "এই প্রার্থী") + "-এর প্রোফাইল চলছে।"; } else if (confirm("এই প্রোফাইলটি মুছবেন?")) { await VPROF.drop(b.dataset.x); others(); } });
+$("add").addEventListener("click", async () => { await VPROF.fresh(); await again(); $("n").focus(); });
+$("wipe").addEventListener("click", async () => { if (!confirm("এই প্রোফাইলের নাম, ছবি, মার্কা সব মুছে যাবে। ভোটার তালিকা ও কেনা ডাউনলোড থাকবে। মুছবেন?")) return; await VPROF.wipe(); await again(); });
+// ---- take it to another phone: the link itself carries the words (after #, so it is never sent to our server) ----
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), ub64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)));
+const link = () => { const o = {}; VPROF.ALL.forEach(k => { if (C[k]) o[k] = C[k]; }); return location.origin + "/profile#p=" + b64(JSON.stringify(o)); };
+function links() { $("mv").href = waLink("ভোট প্রচারে আমার প্রোফাইল। অন্য মোবাইল বা কম্পিউটারে এই লিংক খুলুন:\n" + link()); }
+$("mc").addEventListener("click", () => copyText(link(), $("mc")));
+function incoming() {
+  const m = /^#p=([\w-]{4,4000})$/.exec(location.hash); if (!m) return; let o; try { o = JSON.parse(ub64(m[1])); } catch (e) { return; } history.replaceState(null, "", location.pathname);
+  const x = {}; VPROF.ALL.forEach(k => { if (typeof o[k] === "string" && o[k]) x[k] = o[k].slice(0, 120); }); if (!x.n && !x.u && !x.s) return;
+  $("imp").hidden = false; $("imp").innerHTML = "<p><b>লিংকে একটি প্রোফাইল আছে:</b><br>" + esc([x.n, x.p, x.s, x.u].filter(Boolean).join(" · ")) + '</p><div class="two"><button type="button" class="btn" id="iy">এই মোবাইলে নিন</button><button type="button" class="btn light" id="ino">থাক</button></div>';
+  $("iy").onclick = async () => { if (VPROF.full()) await VPROF.fresh(); VP.cand.set(x); $("imp").hidden = true; await again(); $("sv").textContent = "✓ প্রোফাইল বসেছে। এবার ছবি দিন।"; }; $("ino").onclick = () => { $("imp").hidden = true; };
+}
+VPROF.id(); C = VP.cand.get(); fill(); others(); incoming(); addEventListener("hashchange", incoming);
+// from "when is my vote": the union chosen there
+{ const q = new URLSearchParams(location.search), u = q.get("union"); if (u) { history.replaceState(null, "", location.pathname); loadU().then(L => { const f = L.find(x => x.r[0] === u && x.r[1] === q.get("upazila")); if (f) { take(f.r); $("fd").scrollIntoView({ block: "center" }); } }); } }
+}
+</script>
+</body>
+</html>

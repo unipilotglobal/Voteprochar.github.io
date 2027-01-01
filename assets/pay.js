@@ -1,4 +1,4 @@
-/* ভোট প্রচার — one payment unlocks 10 full-list slip downloads.
+/* ভোট প্রচার — ৳100 unlocks 10 slip files; ৳500 (৳200 with the voter hisab package) unlocks any number of files on 3 phones or computers.
    Codes are made on kode.html and kept by the server (functions/api/credit.js): 10 downloads per code in all, on every phone and computer together. Payment is OFF while CFG.bkash is empty. */
 (function () {
   "use strict";
@@ -6,7 +6,10 @@
     bkash: "01731473100",     // bKash number that customers pay to, e.g. "01XXXXXXXXX" — empty = payment off
     wa: "",          // WhatsApp number for sending the TrxID (8801XXXXXXXXX); empty = use VP.WHATSAPP
     price: 100,      // taka
-    uses: 10         // downloads per code
+    uses: 10,        // downloads per code
+    price2: 500,     // unlimited
+    price3: 200,     // unlimited, for who bought the voter hisab package
+    devs: 3          // phones and computers of one unlimited code
   };
   var BN = "০১২৩৪৫৬৭৮৯";
   function en(s) { return String(s || "").replace(/[০-৯]/g, function (d) { return BN.indexOf(d); }); }
@@ -23,9 +26,11 @@
     if (put()) return true; ["vp-slip-photo", "vp-symimg", "vp-pay-log"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); return put();   // those pictures are also kept in the page's own database
   }
   // the last uses, so a customer sees where the downloads went
-  function log(n, what) { try { var l = JSON.parse(localStorage.getItem("vp-pay-log") || "[]"); l.unshift({ t: Date.now(), n: n, w: what || "", l: left() }); localStorage.setItem("vp-pay-log", JSON.stringify(l.slice(0, 30))); } catch (e) {} }
+  function log(n, what) { try { var l = JSON.parse(localStorage.getItem("vp-pay-log") || "[]"); l.unshift({ t: Date.now(), n: n, w: what || "", l: unl() ? -1 : left() }); localStorage.setItem("vp-pay-log", JSON.stringify(l.slice(0, 30))); } catch (e) {} }
   function past() { try { return JSON.parse(localStorage.getItem("vp-pay-log") || "[]"); } catch (e) { return []; } }
-  function left() { var d = load(), n = 0; Object.keys(d.codes || {}).forEach(function (x) { n += d.codes[x].left; }); return n; }
+  var MANY = 1000000;
+  function unl() { var c = load().codes || {}; return Object.keys(c).filter(function (x) { return c[x].u; })[0] || ""; }   // the unlimited code of this device
+  function left() { if (unl()) return MANY; var d = load(), n = 0; Object.keys(d.codes || {}).forEach(function (x) { n += d.codes[x].left; }); return n; }
   // ---- the server side. A code marked s:1 is counted on the server; codes entered before 2 Jan 2027 stay as they were on this device.
   function rid() { var a = new Uint8Array(12), r = ""; crypto.getRandomValues(a); for (var i = 0; i < 12; i++) r += (a[i] + 256).toString(16).slice(1); return r; }
   function dev() { var d = ""; try { d = localStorage.getItem("vp-pay-dev") || ""; if (!d) { d = rid(); localStorage.setItem("vp-pay-dev", d); } } catch (e) {} return d || rid(); }
@@ -36,8 +41,8 @@
     if (!cs.length || busy) return busy || Promise.resolve(); var was = left();
     busy = ask({ op: "sync", u: u, codes: cs }).then(function (r) {
       if (!r || !r.ok) return; var n = load(), sent = {}; u.forEach(function (o) { sent[o.i] = 1; }); n.q = (n.q || []).filter(function (o) { return !sent[o.i]; });
-      cs.forEach(function (x) { var l = r.l[x.replace(/^VP/, "").replace(/-/g, "")]; if (l == null || !n.codes[x]) return; n.q.forEach(function (o) { if (o.c === x) l -= o.n; }); n.codes[x].left = Math.max(0, Math.min(CFG.uses, l)); });
-      save(n); var now = left(); if (now < was) log(now - was, "অন্য মোবাইল বা কম্পিউটারে খরচ"); if (now !== was) window.dispatchEvent(new Event("vp-left"));
+      cs.forEach(function (x) { var l = r.l[x.replace(/^VP/, "").replace(/-/g, "")]; if (l == null || !n.codes[x]) return; if (l < 0) { n.codes[x].left = 0; n.codes[x].u = 1; return; } delete n.codes[x].u; n.q.forEach(function (o) { if (o.c === x) l -= o.n; }); n.codes[x].left = Math.max(0, Math.min(CFG.uses, l)); });
+      save(n); var now = left(); if (now < was && was < MANY) log(now - was, "অন্য মোবাইল বা কম্পিউটারে খরচ"); if (now !== was) window.dispatchEvent(new Event("vp-left"));
       if (n.q.length) setTimeout(sync, 50);
     }).catch(function () {}).then(function () { busy = null; }); return busy;
   }
@@ -49,18 +54,18 @@
     if (c) return sync().then(function () { return "here"; });
     return ask({ op: "add", code: x }).then(function (r) {
       if (!r.ok) return r.e || "net"; if (!r.left) return "empty";
-      var d = load(); d.codes = d.codes || {}; d.codes[x] = { left: r.left, s: 1 }; if (!save(d)) return "full"; log(r.left, "কোড " + x); return r.left;
+      var d = load(); d.codes = d.codes || {}; d.codes[x] = r.left < 0 ? { left: 0, s: 1, u: 1 } : { left: r.left, s: 1 }; if (!save(d)) return "full"; log(r.left < 0 ? 0 : r.left, (r.left < 0 ? "আনলিমিটেড কোড " : "কোড ") + x); return r.left;
     }).catch(function () { return "net"; });
   }
   function spend() {
-    var d = load(), codes = d.codes || {};
+    var d = load(), codes = d.codes || {}, U = unl(); if (U) { (d.q = d.q || []).push({ i: rid(), c: U, n: 1 }); soon(); return save(d); }   // nothing to count down; the use is only noted
     var x = Object.keys(codes).filter(function (y) { return codes[y].left > 0; })[0];
     if (!x) return false;
     codes[x].left--; if (codes[x].s) { (d.q = d.q || []).push({ i: rid(), c: x, n: 1 }); soon(); } return save(d);
   }
 
   function back(n) {   // a send that was cancelled: the downloads come back
-    var d = load(), c = d.codes || {}; Object.keys(c).forEach(function (x) { while (n > 0 && c[x].left < CFG.uses) { c[x].left++; n--; if (c[x].s) { (d.q = d.q || []).push({ i: rid(), c: x, n: -1 }); soon(); } } }); save(d);
+    var d = load(), c = d.codes || {}, U = unl(); if (U) { while (n-- > 0) (d.q = d.q || []).push({ i: rid(), c: U, n: -1 }); soon(); save(d); return; } Object.keys(c).forEach(function (x) { while (n > 0 && c[x].left < CFG.uses) { c[x].left++; n--; if (c[x].s) { (d.q = d.q || []).push({ i: rid(), c: x, n: -1 }); soon(); } } }); save(d);
   }
 
 
@@ -69,6 +74,7 @@
     '.vppay-box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:20px 18px;display:grid;gap:12px;position:relative;font-size:16px;line-height:1.5}' +
     '.vppay h3{margin:0;font-size:21px}.vppay .who{background:#f1f7f3;border-radius:10px;padding:8px 10px;font-size:14px}' +
     '.vppay ol{margin:0;padding-left:22px;display:grid;gap:6px}.vppay .bkn{font-size:22px;font-weight:700;letter-spacing:.5px;color:#e2136e}' +
+    '.vppay .pks{display:grid;gap:8px}.vppay .pks button{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;border:2px solid #cfd8d3;border-radius:12px;background:#fff;color:#111;padding:8px 12px;cursor:pointer;min-height:58px}.vppay .pks button[aria-pressed=true]{border-color:#006a4e;background:#eef7f2;box-shadow:0 0 0 1px #006a4e}.vppay .pks b{font-size:23px;min-width:64px;color:#00513b}.vppay .pks strong{display:block;font-size:18px;line-height:1.3}.vppay .pks small{display:block;font-size:14px;line-height:1.35;color:#46534d}' +
     '.vppay input{font:inherit;font-size:20px;padding:10px 12px;border:2px solid #bbb;border-radius:10px;width:100%;box-sizing:border-box;text-transform:uppercase;letter-spacing:1px}' +
     '.vppay .go{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:12px;padding:12px;background:#0a7c3e;color:#fff;cursor:pointer}' +
     '.vppay .wa{display:block;text-align:center;font-weight:700;border-radius:12px;padding:11px;background:#25d366;color:#fff;text-decoration:none}' +
@@ -77,19 +83,27 @@
   function popup(go, n) {
     if (!document.getElementById("vppay-css")) { var st = document.createElement("style"); st.id = "vppay-css"; st.textContent = css; document.head.append(st); }
     var wa = CFG.wa || (window.VP && VP.WHATSAPP) || "";
-    var text = "আসসালামু আলাইকুম, ভোটার স্লিপ / তালিকা ডাউনলোড চালু করতে চাই।\nনাম: \nউপজেলা: \nবিকাশ TrxID: ";
+    var PK = [{ p: CFG.price, t: bn(CFG.uses) + "টি ফাইল", s: "নিজের জন্য। ১টি ফাইলে ৫০০ স্লিপ" }, { p: CFG.price2, t: "আনলিমিটেড", s: "যত খুশি ফাইল, যত খুশি প্রার্থী। " + bn(CFG.devs) + "টি মোবাইল বা কম্পিউটারে" }, { p: CFG.price3, t: "আনলিমিটেড", s: "শুধু যাঁরা ভোটার হিসাবের প্যাকেজ কিনেছেন। পুরো ইউনিয়নের স্লিপ" }], cur = 0;
     var m = document.createElement("div"); m.className = "vppay"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
     m.innerHTML = '<div class="vppay-box"><button type="button" class="x" aria-label="বন্ধ করুন">×</button>' +
       '<h3>' + (n === 0 ? 'ডাউনলোড কিনুন বা কোড দিন' : 'ফাইল নিতে কোড লাগবে') + '</h3>' +
-      (n === 0 ? '<div class="who">এখন বাকি আছে <b>' + bn(left()) + 'টি</b> ডাউনলোড।</div>' : left() ? '<div class="who">এই কাজে ' + bn(n || 1) + 'টি ডাউনলোড লাগবে। আপনার আছে ' + bn(left()) + 'টি।</div>' : '') +
-      '<div><b>৳' + bn(CFG.price) + '</b> দিলে <b>' + bn(CFG.uses) + 'টি ডাউনলোড</b> পাবেন। ১টি ডাউনলোডে ১টি ফাইল: ৫০০টি স্লিপ, অথবা বাড়ি অনুযায়ী পুরো একটি ভোটার তালিকা।</div>' +
-      '<ol><li>বিকাশ অ্যাপে <b>Send Money</b> করুন এই নম্বরে:<br><span class="bkn">' + bn(CFG.bkash) + '</span></li>' +
+      (n === 0 ? '<div class="who">এখন বাকি আছে <b>' + word() + '</b> ডাউনলোড।</div>' : left() ? '<div class="who">এই কাজে ' + bn(n || 1) + 'টি ডাউনলোড লাগবে। আপনার আছে ' + word() + '।</div>' : '') +
+      '<div class="pks" role="group" aria-label="প্যাকেজ">' + PK.map(function (k, i) { return '<button type="button" data-k="' + i + '" aria-pressed="' + !i + '"><b>৳' + bn(k.p) + '</b><span><strong>' + k.t + '</strong><small>' + k.s + '</small></span></button>'; }).join("") + '</div>' +
+      '<ol><li>বিকাশ অ্যাপে <b class="amt"></b> <b>Send Money</b> করুন:<br><span class="bkn">' + bn(CFG.bkash) + '</span></li>' +
       '<li>নিচের সবুজ বোতাম চেপে হোয়াটসঅ্যাপে TrxID পাঠান।</li>' +
       '<li>আমরা একটি কোড পাঠাব — সেটি এখানে লিখুন।</li></ol>' +
-      (wa ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + wa.replace(/\D/g, "") + '?text=' + encodeURIComponent(text) + '">হোয়াটসঅ্যাপে TrxID পাঠান</a>' : "") +
+      (wa ? '<a class="wa" target="_blank" rel="noopener">হোয়াটসঅ্যাপে TrxID পাঠান</a>' : "") +
       '<input type="text" class="code" placeholder="কোড, যেমন VP-AB23-CD45" autocomplete="off" autocapitalize="characters">' +
       '<button type="button" class="go">কোড দিয়ে চালু করুন</button><div class="msg" aria-live="polite"></div>' +
-      '<small>একই কোড আপনার মোবাইল ও কম্পিউটার দুটোতেই দেওয়া যায়, মোট ' + bn(CFG.uses) + 'টি ডাউনলোড। একজন ভোটারের স্লিপ সবসময় ফ্রি।</small></div>';
+      '<small class="nt"></small></div>';
+    var c0 = window.VP && VP.cand ? VP.cand.get() : {};
+    var choose = function (i) {
+      cur = i; var k = PK[i]; [].forEach.call(m.querySelectorAll(".pks button"), function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
+      m.querySelector(".amt").textContent = "৳" + bn(k.p);
+      if (wa) m.querySelector(".wa").href = "https://wa.me/" + wa.replace(/\D/g, "") + "?text=" + encodeURIComponent("আসসালামু আলাইকুম, ভোটার স্লিপ ডাউনলোড চালু করতে চাই।\nপ্যাকেজ: ৳" + bn(k.p) + " — " + k.t + (i === 2 ? " (ভোটার হিসাবের প্যাকেজ আছে)" : "") + "\nনাম: " + (c0.n || "") + "\nউপজেলা: " + (c0.z || "") + "\nবিকাশ TrxID: ");
+      m.querySelector(".nt").textContent = (i ? "একই কোড সর্বোচ্চ " + bn(CFG.devs) + "টি মোবাইল বা কম্পিউটারে দেওয়া যায়। ফাইলের কোনো সীমা নেই।" : "একই কোড আপনার মোবাইল ও কম্পিউটার দুটোতেই দেওয়া যায়, মোট " + bn(CFG.uses) + "টি ডাউনলোড।") + " একজন ভোটারের স্লিপ সবসময় ফ্রি।";
+    };
+    m.querySelector(".pks").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) choose(+b.dataset.k); }); choose(window.VPPAY.pre || 0);
     document.body.append(m);
     var inp = m.querySelector(".code"), msg = m.querySelector(".msg");
     function close() { m.remove(); }
@@ -100,14 +114,15 @@
       if (b.disabled) return; if (!check(inp.value)) return bad("কোডটি মিলছে না। আবার দেখে লিখুন।");
       b.disabled = true; msg.className = "msg"; msg.textContent = "কোড দেখা হচ্ছে…";
       add(inp.value).then(function (r) {
-        if (typeof r !== "number") return bad({ here: "এই কোড এখানে আগেই চালু আছে। বাকি আছে " + bn(left()) + "টি ডাউনলোড।", empty: "এই কোডের সব ডাউনলোড শেষ। নতুন ডাউনলোডের জন্য নতুন কোড নিন।", nocode: "কোডটি মিলছে না। হোয়াটসঅ্যাপ থেকে আবার দেখে লিখুন।", off: "এই কোড বন্ধ করা হয়েছে। হোয়াটসঅ্যাপে আমাদের জানান।", old: "এটি পুরোনো ধরনের কোড। হোয়াটসঅ্যাপে জানান, আমরা নতুন কোড দেব।", many: "অনেকবার ভুল কোড দেওয়া হয়েছে। কাল আবার চেষ্টা করুন, বা হোয়াটসঅ্যাপে জানান।", full: "ফোনের জায়গা ভরা, তাই কোড সেভ হলো না। কিছু ছবি বা ভিডিও মুছে আবার দিন। কোডটি নষ্ট হয়নি।" }[r] || "ইন্টারনেট পাওয়া যাচ্ছে না। একটু পরে আবার চাপুন। কোডটি নষ্ট হয়নি।");
-        msg.className = "msg ok"; msg.textContent = "✓ চালু হয়েছে — " + bn(r) + "টি ডাউনলোড আছে।"; window.dispatchEvent(new Event("vp-left"));
+        if (typeof r !== "number") return bad({ here: "এই কোড এখানে আগেই চালু আছে। বাকি আছে " + word() + " ডাউনলোড।", empty: "এই কোডের সব ডাউনলোড শেষ। নতুন ডাউনলোডের জন্য নতুন কোড নিন।", nocode: "কোডটি মিলছে না। হোয়াটসঅ্যাপ থেকে আবার দেখে লিখুন।", off: "এই কোড বন্ধ করা হয়েছে। হোয়াটসঅ্যাপে আমাদের জানান।", old: "এটি পুরোনো ধরনের কোড। হোয়াটসঅ্যাপে জানান, আমরা নতুন কোড দেব।", many: "অনেকবার ভুল কোড দেওয়া হয়েছে। কাল আবার চেষ্টা করুন, বা হোয়াটসঅ্যাপে জানান।", devs: "এই কোড আগেই " + bn(CFG.devs) + "টি মোবাইল বা কম্পিউটারে চালু আছে। নতুন ফোন নিলে হোয়াটসঅ্যাপে জানান, আমরা জায়গা খালি করে দেব।", full: "ফোনের জায়গা ভরা, তাই কোড সেভ হলো না। কিছু ছবি বা ভিডিও মুছে আবার দিন। কোডটি নষ্ট হয়নি।" }[r] || "ইন্টারনেট পাওয়া যাচ্ছে না। একটু পরে আবার চাপুন। কোডটি নষ্ট হয়নি।");
+        msg.className = "msg ok"; msg.textContent = r < 0 ? "✓ চালু হয়েছে — এখন যত খুশি ফাইল নিন।" : "✓ চালু হয়েছে — " + bn(r) + "টি ডাউনলোড আছে।"; window.dispatchEvent(new Event("vp-left"));
         setTimeout(function () { close(); go(); }, 900);
       });
     };
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") m.querySelector(".go").click(); });
     setTimeout(function () { inp.focus(); }, 50);
   }
+  function word() { return unl() ? "আনলিমিটেড" : bn(left()) + "টি"; }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
 
   window.VPPAY = {
@@ -116,8 +131,9 @@
     need: function (go, n) { n = n || 1; if (!CFG.bkash || left() >= n) return go(); if (!document.querySelector(".vppay")) popup(function () { VPPAY.need(go, n); }, n); },
     spend: function (n, what) { n = n || 1; var ok = !CFG.bkash || left() >= n, k = 0; if (ok && CFG.bkash) { while (k < n && spend()) k++; if (k < n) { if (k) back(k); ok = false; alert("ফোনের জায়গা ভরা, তাই হিসাব রাখা যাচ্ছে না। কিছু ছবি বা ভিডিও মুছে আবার চেষ্টা করুন।"); } else log(-n, what); } window.dispatchEvent(new Event("vp-left")); return ok; },
     refund: function (n, what) { if (!CFG.bkash) return; back(n); log(n, what || "পাঠানো হয়নি, ফেরত"); window.dispatchEvent(new Event("vp-left")); },
-    buy: function () { if (CFG.bkash && !document.querySelector(".vppay")) popup(function () {}, 0); }, log: past,
-    cfg: CFG, sync: sync, check: check, left: left, bn: bn,
+    pre: 0,   // the package shown first
+    buy: function (k) { if (k != null) VPPAY.pre = k; if (CFG.bkash && !document.querySelector(".vppay")) popup(function () {}, 0); }, log: past,
+    cfg: CFG, add: add, unl: function () { return !!unl(); }, word: word, sync: sync, check: check, left: left, bn: bn,
     // the same job was paid for in the last 30 minutes
     had: function (job) { try { var l = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); return !!(l && l.k === job && Date.now() - l.t < 30 * 60000); } catch (e) { return false; } },
     // run go() if a download is allowed (and count it); otherwise show the payment box

@@ -700,3 +700,11 @@ html.sh-open{overflow:hidden}
 .vplay video{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:12px;background:#000}.vplay div{display:flex;gap:10px}
 .vp-nav a[href$="#video"]{color:var(--r)}
 @media print{.vcard,.vplay{display:none!important}}
+
+/* the strip: profile on the left, days to the vote on the right */
+.vp-strip{display:flex;justify-content:space-between;align-items:stretch;gap:0;padding:0;background:var(--g)}
+.vp-strip a{display:flex;align-items:center;gap:8px;min-height:46px;color:#fff;text-decoration:none;min-width:0;font-size:16px;line-height:1.25}
+.vp-strip .me{flex:1 1 0;padding:4px 10px 4px 14px;background:var(--gd);font-weight:700}.vp-strip .me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vp-strip .me i{font-style:normal;font-weight:400}
+.vp-strip .me img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover;flex:none}.vp-strip .me .ic{width:24px;height:24px}
+.vp-strip .dy{flex:none;justify-content:flex-end;padding:4px 14px 4px 12px}.vp-strip .dy .sy{display:none}
+@media(min-width:900px){.vp-strip a{padding-left:max(14px,calc(50vw - 450px))!important}.vp-strip .dy{padding-left:16px!important;padding-right:max(14px,calc(50vw - 450px))}.vp-strip .dy .sy{display:inline}}

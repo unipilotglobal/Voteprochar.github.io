@@ -101,6 +101,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   var PAGES = [
     ["index.html", "home", "home", "হোম"],
     ["index.html#video", "video", "video", "প্রচার ভিডিও"],
+    ["profile.html", "profile", "user", "আমার প্রোফাইল"],
     ["slip.html", "slip", "receipt", "ভোটার স্লিপ"],
     ["hisab.html", "hisab", "users", "ভোটার হিসাব"],
     ["votedin.html", "votedin", "vote", "এজেন্ট ও ফল"],
@@ -124,10 +125,16 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   nav.innerHTML = "<ul>" + PAGES.filter(function (p) { return MAIN.indexOf(p[1]) >= 0 || p[1] === cur; }).map(function (p) {
     return '<li><a href="' + p[0] + '"' + (p[1] === cur ? ' aria-current="page"' : '') + '>' + icon(p[2]) + '<span>' + p[3] + '</span></a></li>';
   }).join("") + '<li><a href="#vp-sheet" class="allw" role="button">' + icon("grid") + "<span>সব কাজ</span></a></li></ul>";
-  var n = daysTo(PH[0].vote), s = daysTo(PH[0].sym);
-  var strip = document.createElement("a");
-  strip.className = "vp-strip"; strip.href = "khujun.html";
-  strip.innerHTML = icon("calendar") + "<span>" + (n > 0 ? ("১ম ধাপের ভোট " + bdate(PH[0].vote) + " — আর <b>" + bn(n) + " দিন</b>" + (s > 0 ? " · প্রতীক বরাদ্দ " + bn(s) + " দিন পর" : "")) : "আপনার ইউনিয়নের ভোট কবে? দেখুন") + "</span>" + icon("arrow");
+  // the strip: who you are (your profile), and how many days to your own voting day
+  var strip = document.createElement("div"); strip.className = "vp-strip";
+  VP.voteISO = function (d) { var f = function (t) { return bn(en(String(t || ""))).normalize("NFC").replace(/\s+/g, " ").trim(); }, v = f(d), p = v && PH.filter(function (x) { return f(bdate(x.vote) + " " + bn(x.vote.slice(0, 4))) === v; })[0]; return p ? p.vote : ""; };
+  VP.strip = function () {
+    var c = {}, ava = ""; try { c = JSON.parse(localStorage.getItem("vp-cand") || "{}"); ava = localStorage.getItem("vp-ava") || ""; } catch (e) {}
+    var iso = VP.voteISO(c.d), n = daysTo(iso || PH[0].vote), s = iso === PH[0].vote || !iso ? daysTo(PH[0].sym) : 0, nm = String(c.n || "").trim();
+    var day = iso || !nm ? (n > 0 ? (iso ? "ভোট" : '<span class="sy">১ম ধাপের </span>ভোট') + " আর <b>" + bn(n) + " দিন</b>" + (s > 0 ? '<span class="sy"> · প্রতীক ' + bn(s) + " দিন পর</span>" : "") : n === 0 ? "<b>আজ ভোট</b>" : "ভোট কবে?") : "ভোট কবে?";
+    strip.innerHTML = '<a class="me" href="profile.html"' + (cur === "profile" ? ' aria-current="page"' : "") + ">" + (ava && nm ? '<img alt="" src="' + esc(ava) + '">' : icon("user")) + "<span>" + (nm ? esc(nm) + (c.s ? "<i> · " + esc(c.s) + "</i>" : "") : "প্রোফাইল বানান") + '</span></a><a class="dy" href="khujun.html">' + "<span>" + day + "</span>" + icon("arrow") + "</a>";
+  };
+  VP.strip();
   document.body.prepend(top, nav, strip);
   var ai = nav.querySelector('[aria-current="page"]'), ul = nav.querySelector("ul"); if (ai) requestAnimationFrame(function () { ul.scrollLeft = ai.offsetLeft - (ul.clientWidth - ai.offsetWidth) / 2; });
 
@@ -144,6 +151,7 @@ function bdate(s) { var p = s.split("-").map(Number); return bn(p[2]) + " " + BM
   dock.innerHTML = TABS.map(function (t) { return '<a href="' + t[0] + '" class="t-' + t[1] + '"' + (t[1] === cur ? ' aria-current="page"' : '') + '>' + icon(t[2]) + '<span>' + t[3] + '</span></a>'; }).join("");
   // one menu with every page, grouped the way a candidate thinks
   var G = [
+    ["আমার", [["profile.html", "user", "আমার প্রোফাইল", "নাম, মার্কা, ছবি একবার লিখুন, সব জায়গায় বসবে"]]],
     ["প্রচারের ভিডিও", [[home + "#demo", "play", "নমুনা ভিডিও", "আগে দেখে নিন"], [home + "#pack", "wallet", "প্যাকেজ ও দাম", ""], [home + "#order", "video", "ভিডিও অর্ডার করুন", "ছবি ও মার্কা পাঠান"]]],
     ["প্রচারের কাজ", [["slip.html", "receipt", "ভোটার স্লিপ", "তালিকা দিন, স্লিপ প্রিন্ট বা শেয়ার"], ["slip.html#bari", "home", "বাড়ি অনুযায়ী ভোটার তালিকা", "পুরো তালিকা বাড়ির নাম ধরে সাজানো"], ["hisab.html", "users", "ভোটার হিসাব", "বাড়ি ধরে ভোটার, জয়ের হিসাব"], ["votedin.html", "vote", "এজেন্ট ও ফল গণনা", "পোলিং এজেন্ট, ভোটের রাতের হিসাব"], ["poster.html", "image", "পোস্টার ও লিফলেট", "ডিজিটাল পোস্টার, সাদা-কালো লিফলেট"], ["tools.html", "grid", "সব ফ্রি টুল", "খরচ, মাইক, ব্যানার, লেখা, QR"]]],
     ["তথ্য ও নিয়ম", [["khujun.html", "calendar", "ভোট কবে", "আপনার ইউনিয়নের ধাপ ও তারিখ"], ["niyom.html", "pen", "মনোনয়ন ও নিয়ম", "ফরম, কাগজপত্র, আচরণবিধি"], ["protik.html", "tag", "প্রতীক", "৪২টি প্রতীক"], ["koushol.html", "target", "জয়ের কৌশল", "দিনভিত্তিক প্রচার পরিকল্পনা"]]]
@@ -310,8 +318,22 @@ VP.postKey = function (txt, sym) {
 };
 VP.cand = {
   get: function () { try { return JSON.parse(localStorage.getItem("vp-cand") || "{}"); } catch (e) { return {}; } },
-  set: function (patch) { try { var o = VP.cand.get(); for (var k in patch) if (patch[k] != null) o[k] = patch[k]; o.t = Date.now(); localStorage.setItem("vp-cand", JSON.stringify(o)); } catch (e) {} }
+  set: function (patch) { try { var o = VP.cand.get(); for (var k in patch) if (patch[k] != null) o[k] = patch[k]; o.t = Date.now(); localStorage.setItem("vp-cand", JSON.stringify(o)); } catch (e) {} if (VP.strip) VP.strip(); }
 };
+/* what a profile holds: n name, p post, s symbol, u union, w ward, z upazila, j district, d voting day (as written on the slip), h phone, l slogan, k nickname */
+VP.uni = function (u) { return String(u || "").normalize("NFC").replace(new RegExp("\\s*" + "ইউনিয়ন".normalize("NFC") + "(\\s*পরিষদ)?\\s*$"), "").trim(); };   // "৫ নং পাঁচথুবী ইউনিয়ন" → "৫ নং পাঁচথুবী"
+// a thumb-size copy of the photo for the top of every page
+VP.ava = function (url) {
+  return new Promise(function (ok) {
+    if (!url) { try { localStorage.removeItem("vp-ava"); } catch (e) {} VP.strip(); return ok(); }
+    var im = new Image(); im.onerror = ok; im.onload = function () {
+      var c = document.createElement("canvas"), w = im.naturalWidth || 1, h = im.naturalHeight || 1, k = Math.min(w, h); c.width = c.height = 96; var x = c.getContext("2d"); x.fillStyle = "#dfeee6"; x.fillRect(0, 0, 96, 96); x.drawImage(im, (w - k) / 2, h > w ? Math.min(h - k, h * .04) : 0, k, k, 0, 0, 96, 96);
+      try { localStorage.setItem("vp-ava", c.toDataURL("image/jpeg", .82)); } catch (e) {} VP.strip(); ok(); }; im.src = url;
+  });
+};
+// unions whose 21 January vote the EC postponed on 18 and 20 December 2026
+VP.HOLD = { "শাজাহানপুর": [["মাঝিড়া","খরনা","আড়িয়া","খোট্টাপাড়া"], "পৌরসভা গঠনের কাজ চলছে"], "ফুলগাজী": [["ফুলগাজী"], "পৌরসভা গঠনের কাজ চলছে"], "থানচি": [["রেমাক্রী","তিন্দু","থানচি সদর","বলিপাড়া"], "নিরাপত্তা পরিস্থিতি"], "বিলাইছড়ি": [["বড়থলি"], "নিরাপত্তা পরিস্থিতি"] };
+VP.held = function (u, z) { var f = function (t) { return String(t).normalize("NFC").trim(); }; for (var k in VP.HOLD) if (f(k) === f(z) && VP.HOLD[k][0].some(function (x) { return f(x) === f(u); })) return VP.HOLD[k][1]; return ""; };
 
 /* Links tapped inside Facebook / Messenger / Instagram open in that app's own small browser: a list saved there is not
    found again in Chrome, and the site can't be kept on the home screen. Offer to open the page in Chrome. */

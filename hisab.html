@@ -9,7 +9,7 @@
 <meta name="description" content="ইসির ভোটার তালিকা দিন — কে এলাকায় আছেন, কে বিদেশে, কোন পাড়ায় কতজনের বাড়িতে যাওয়া হলো, জিততে আর কত ভোট লাগবে — সব হিসাব এক জায়গায়। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
 <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop b{font-size:20px}
@@ -196,6 +196,7 @@
 .wtag{display:inline-block;background:#fff;color:#006a4e;border-radius:999px;padding:1px 10px;font-weight:700;font-size:15px;margin-left:6px}.tsum{font-size:17px;margin:0 0 4px}.tw.idle{border-color:#e0a800;background:#fffaf0}
 .tplan{border-radius:14px;padding:12px 14px;background:#eef7f1;margin-bottom:12px;font-size:17px;display:grid;gap:4px}.tplan.w{background:#fff3c4}.tplan small{color:var(--mut);font-size:15px}
 .tbuy{border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;display:grid;gap:12px;font-size:17px}.tbuy h4{margin:0;font-size:20px}.tpk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tsl{display:flex;gap:12px;align-items:center;border:2px solid var(--g);border-radius:12px;background:var(--gl);padding:10px 12px;cursor:pointer}.tsl input{width:26px;height:26px;flex:none;accent-color:var(--g)}.tsl small{display:block;font-size:15px;color:var(--mut)}
 .tpk button{font:inherit;border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px 4px;display:grid;gap:2px;text-align:center;cursor:pointer;color:inherit;min-height:84px}.tpk button b{font-size:21px}.tpk button small{font-size:15px;color:var(--mut)}.tpk button[aria-pressed=true]{border-color:#006a4e;background:#eef7f1}
 .tbuy ol{margin:0;padding-left:22px;display:grid;gap:6px}.tbuy .bk{font-size:23px;font-weight:700;color:#c2115d;letter-spacing:.5px;user-select:all}.tagree{display:flex;gap:12px;align-items:flex-start;font-size:17px;border:2px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;cursor:pointer}.tagree input{width:26px;height:26px;flex:none;margin:2px 0 0;accent-color:#006a4e}
 .tsteps{margin:0 0 12px;padding-left:22px;font-size:17px;display:grid;gap:6px}
@@ -579,12 +580,12 @@ body.worker #guide,body.worker #safe,body.worker #morebox [data-go=areabox],body
   <div class="wf"><button type="button" class="btn light" id="wp">← আগের</button><button type="button" class="btn" id="wn2">পরের বাড়ি →</button></div>
 </div>
 <div id="sheet"></div>
-<script src="assets/site.js?v=27"></script>
+<script src="assets/site.js?v=28"></script>
 <script src="assets/voterlist.js?v=14"></script>
 <script src="assets/voterrel.js?v=9"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/fflate.js?v=1"></script>
-<script src="assets/pay.js?v=11"></script>
+<script src="assets/pay.js?v=12"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/tutor.js?v=1"></script>
@@ -1936,7 +1937,8 @@ function teamShow() {
   else $("tbody").innerHTML = '<p><b>' + esc(TM.name()) + '</b>, আপনি এই দলের কর্মী। আপনার দেওয়া প্রতিটি চিহ্ন নিজে থেকেই প্রার্থীর হিসাবে চলে যায়, আর অন্য কর্মীদের চিহ্নও আপনার এখানে আসে।</p><p class="hint">তালিকা কাউকে দেবেন না। কাজ শেষ হলে বা মোবাইল বদলালে দল ছেড়ে দিন — এই মোবাইল থেকে তালিকা মুছে যাবে।</p><button type="button" class="btn red" id="tleave">দল ছেড়ে দিন</button>';
 }
 // ---- free, paid, until when ----
-const TERMS = "2026-12-31", PLANS = [[5, 999], [10, 1499], [20, 1999]]; var TP = 0, TBO = false;
+const TERMS = "2026-12-31", PLANS = [[5, 999], [10, 1499], [20, 1999]]; var TP = 0, TBO = false, TSL = false;
+document.addEventListener("change", e => { if (e.target.id === "tsl") { TSL = e.target.checked; planShow(); $("tsl").focus(); } });
 const tdate = t => new Date(t).toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" }), dleft = t => Math.max(0, Math.ceil((t - Date.now()) / 864e5));
 function planShow() {
   const i = TM.info(), e = $("tplan"); if (!i || !e || !i.until) return; const d = dleft(i.until), full = TW.length >= i.max;
@@ -1944,10 +1946,11 @@ function planShow() {
   e.innerHTML = '<b>' + (i.paid ? "প্যাকেজ: " + bn(i.max) + " জন কর্মী" : "ফ্রি: আপনি + ১ জন কর্মী") + ' · এখন ' + bn(TW.length) + ' জন</b><small>অনলাইন কপি থাকবে ' + tdate(i.until) + ' পর্যন্ত (আর ' + bn(d) + ' দিন)</small>' + (d <= 10 ? '<span>⏰ <b>সময় প্রায় শেষ।</b> সব কর্মীকে ইন্টারনেট চালু করে ভোটার হিসাব একবার খুলতে বলুন, আর Excel ফাইলটি নামিয়ে রাখুন। চালিয়ে যেতে চাইলে নিচে প্যাকেজ নিন।</span>' : "");
   $("tadd").hidden = full; if (full || d <= 10) TBO = true;
   const b = $("tbuy"); if (b.contains(document.activeElement) && document.activeElement.id === "tcode") return;
-  if (!TBO) { b.innerHTML = '<div class="btns" style="margin-top:12px"><button type="button" class="btn light" id="tmore">＋ আরও কর্মী নিন</button></div>'; return; }
-  const can = PLANS.filter(p => !i.paid || p[0] >= i.max), v = $("tcode") ? $("tcode").value : ""; if (!can.some(p => p[0] === TP)) TP = can[0][0]; const pr = PLANS.find(p => p[0] === TP)[1];
-  const wa = "আসসালামু আলাইকুম, ভোটার হিসাবে কর্মীদের দলের প্যাকেজ নিতে চাই।\nপ্যাকেজ: " + bn(TP) + " জন কর্মী, ৩ মাস, ৳" + bn(pr) + "\nনাম: " + (cand.n || "") + "\nইউনিয়ন ও উপজেলা: " + (cand.u || "") + "\nবিকাশ TrxID: ";
+  if (!TBO) { b.innerHTML = '<div class="btns" style="margin-top:12px"><button type="button" class="btn light" id="tmore">＋ আরও কর্মী নিন</button>' + (i.paid && !VPPAY.unl() ? '<button type="button" class="btn light" id="tslip">🧾 পুরো ইউনিয়নের স্লিপ আনলিমিটেড: ৳' + bn(VPPAY.cfg.price3) + "</button>" : "") + '</div>'; return; }
+  const can = PLANS.filter(p => !i.paid || p[0] >= i.max), v = $("tcode") ? $("tcode").value : ""; if (!can.some(p => p[0] === TP)) TP = can[0][0]; const pr = PLANS.find(p => p[0] === TP)[1] + (TSL ? VPPAY.cfg.price3 : 0);
+  const wa = "আসসালামু আলাইকুম, ভোটার হিসাবে কর্মীদের দলের প্যাকেজ নিতে চাই।\nপ্যাকেজ: " + bn(TP) + " জন কর্মী, ৩ মাস" + (TSL ? " + ভোটার স্লিপ আনলিমিটেড" : "") + ", মোট ৳" + bn(pr) + "\nনাম: " + (cand.n || "") + "\nইউনিয়ন ও উপজেলা: " + (cand.u || "") + "\nবিকাশ TrxID: ";
   b.innerHTML = '<div class="tbuy"><h4>' + (full && !i.paid ? "ফ্রি ১ জন কর্মী হয়ে গেছে। আরও কর্মী লাগবে?" : full ? "আপনার " + bn(i.max) + " জন কর্মী পূর্ণ" : "আরও কর্মী বা আরও সময় নিন") + '</h4><div class="tpk" role="group" aria-label="প্যাকেজ">' + can.map(p => '<button type="button" data-tp="' + p[0] + '" aria-pressed="' + (p[0] === TP) + '"><small>' + bn(p[0]) + ' জন পর্যন্ত</small><b>৳' + bn(p[1]) + '</b><small>৩ মাস</small></button>').join("") + '</div>' +
+    (VPPAY.unl() ? "" : '<label class="tsl"><input type="checkbox" id="tsl"' + (TSL ? " checked" : "") + '><span><b>ভোটার স্লিপ আনলিমিটেড: মাত্র ৳' + bn(VPPAY.cfg.price3) + ' বেশি</b><small>পুরো ইউনিয়নের স্লিপ, যত খুশি ফাইল। আলাদা নিলে ৳' + bn(VPPAY.cfg.price2) + '।</small></span></label>') +
     '<ol><li>বিকাশে <b>৳' + bn(pr) + '</b> Send Money করুন:<br><span class="bk">' + bn(VPPAY.cfg.bkash) + '</span></li><li>হোয়াটসঅ্যাপে TrxID পাঠান।</li><li>আমরা একটি কোড পাঠাব, সেটি নিচে লিখুন।</li></ol>' +
     '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/' + VP.WHATSAPP + '?text=' + encodeURIComponent(wa) + '">হোয়াটসঅ্যাপে TrxID পাঠান</a>' +
     '<form id="tcf" class="hf" autocomplete="off"><label class="l">কোড<input type="text" id="tcode" placeholder="VPD-XXXX-XXXX-XXXX" autocapitalize="characters" value="' + esc(v) + '" required></label><button type="submit" class="btn">কোড দিয়ে চালু করুন</button></form><p class="tiny">একবারই টাকা, নিজে থেকে আর কাটে না। কোড দেওয়ার দিন থেকে ৯০ দিন চলবে।' + (i.paid ? " একই প্যাকেজ আবার নিলে আগের সময়ের সাথে ৯০ দিন যোগ হবে।" : "") + '</p></div>';
@@ -1986,7 +1989,7 @@ const copyT = async t => { try { await navigator.clipboard.writeText(t); return 
 $("teambox").addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "tcf") { const b = e.target.querySelector("[type=submit]"), c = $("tcode").value; b.disabled = true;
-    try { const x = await TM.code(c); $("tcode").value = ""; $("tcode").blur(); TBO = false; TWat = 0; await teamWorkers(); planShow(); status("tst", "✓ চালু হয়েছে — " + bn(x.max) + " জন পর্যন্ত কর্মী, " + tdate(x.until) + " পর্যন্ত। এবার কর্মীর নাম লিখুন।", true); }
+    try { const x = await TM.code(c); let sl = ""; if (x.slip) { const r = await VPPAY.add(x.slip); sl = typeof r === "number" || r === "here" ? " ভোটার স্লিপও আনলিমিটেড চালু হয়েছে।" : " ভোটার স্লিপ আনলিমিটেডের কোড: VP-" + x.slip.slice(0, 4) + "-" + x.slip.slice(4) + " (স্লিপ পাতায় লিখুন)।"; TSL = false; } $("tcode").value = ""; $("tcode").blur(); TBO = false; TWat = 0; await teamWorkers(); planShow(); status("tst", "✓ চালু হয়েছে — " + bn(x.max) + " জন পর্যন্ত কর্মী, " + tdate(x.until) + " পর্যন্ত।" + sl + " এবার কর্মীর নাম লিখুন।", true); }
     catch (x) { status("tst", ({ nocode: "কোডটি মিলছে না। হোয়াটসঅ্যাপ থেকে আবার দেখে লিখুন।", used: "এই কোড আগেই ব্যবহার হয়েছে।", done: "এই কোড আপনার দলেই চালু আছে।", small: "আপনার এখন আরও বড় প্যাকেজ চলছে, তাই এই কোড লাগানো যাবে না।", many: "আজ অনেকবার ভুল কোড দেওয়া হয়েছে। কাল আবার চেষ্টা করুন।" })[x && x.code] || "ইন্টারনেট নেই। একটু পরে আবার চেষ্টা করুন।", false); b.disabled = false; }
     return; }
   if (e.target.id !== "tadd") return; const n = $("tn").value.replace(/\s+/g, " ").trim(); if (!n) return;
@@ -2003,6 +2006,7 @@ $("teambox").addEventListener("click", async e => {
     b.disabled = true; b.textContent = "তৈরি হচ্ছে…"; if (!await teamMake("tst")) { teamShow(); return; }
     teamShow(); render(); try { await TM.addWorker(n === "প্রার্থী" ? "কর্মী ১" : n, ""); TWat = 0; await teamWorkers(); status("tst", "✓ দল তৈরি। এবার নিচের সবুজ বোতামে " + n + "-কে লিংক পাঠান।", true); } catch (x) { status("tst", "দল তৈরি হয়েছে। এবার কর্মীর নাম লিখে লিংক বানান।", true); }
     $("teambox").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (b.id === "tslip") { VPPAY.buy(2); return; }
   if (b.id === "tmore") { TBO = true; planShow(); return; }
   if (b.dataset.tp) { TP = +b.dataset.tp; planShow(); return; }
   if (b.id === "txls") { b.disabled = true; await teamExcel(); b.disabled = false; return; }

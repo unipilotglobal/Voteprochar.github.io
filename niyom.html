@@ -9,7 +9,7 @@
 <meta name="description" content="ইউপি নির্বাচন ২০২৭: মনোনয়ন ফরম ক, ক-১, ক-২ ও ফরম-ঢ মোবাইলে পূরণ করুন। সঙ্গে প্রার্থীর যোগ্যতা, কাগজপত্রের চেকলিস্ট, জামানত, ব্যয়সীমা ও আচরণবিধি সহজ ভাষায়।">
 <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 <style>
 .jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:-18px;position:relative}
 .jump a{flex:1 1 130px;text-align:center;background:var(--card);box-shadow:0 2px 10px #0002;border-radius:14px;padding:10px 8px;text-decoration:none;color:var(--gd);font-weight:700;font-size:17px}
@@ -417,7 +417,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important}
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=27"></script>
+<script src="assets/site.js?v=28"></script>
 <script src="assets/dho.js?v=1"></script>
 <script>
 {
@@ -759,6 +759,9 @@ try {
     setPost(); kids = o.kids || []; drawKids(); want = o;
     IDS.forEach(i => { const e = $(i); if (e && i in o) { if (e.type === "checkbox") e.checked = o[i]; else e.value = o[i]; } });
     $("keep").checked = true;
+  } else {   // nothing kept here yet: the profile fills what it knows
+    const c = VP.cand.get(), k = VP.postKey(c.p), r = k && document.querySelector('input[name="post"][value="' + k + '"]'); if (r) { r.checked = true; setPost(); }
+    if (c.n) $("nm").value = c.n; if (c.u) $("uni").value = VP.uni(c.u); if (c.h) $("mob").value = c.h;
   }
 } catch (e) {}
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(lazy);

@@ -9,7 +9,7 @@
 <meta name="description" content="ইউপি নির্বাচনের প্রার্থীদের জন্য ফ্রি ডিজিটাল পোস্টার, সাদা-কালো লিফলেট, ফেস্টুন, ফেসবুক কভার ও প্রোফাইল ফ্রেম — নিজের ছবি আর প্রতীক দিয়ে এক মিনিটে।">
 <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 <style>
 .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:-22px;position:relative}
 @media(max-width:720px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -188,7 +188,7 @@
 </main>
 <div id="printarea"></div>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=27"></script>
+<script src="assets/site.js?v=28"></script>
 <script src="assets/bdpath.js?v=5"></script>
 <script src="assets/symbols.js?v=12"></script>
 <script src="assets/cutout.js?v=1"></script>
@@ -229,8 +229,9 @@ function fillSym() {
 // restore saved
 let saved = {}; try { saved = JSON.parse(get("vp-poster") || "{}"); } catch (e) {}
 // the shared candidate profile (from ভোটার স্লিপ or elsewhere) fills what this page has not saved yet
-{ const cd = VP.cand.get(); if (!saved.name && cd.n) saved.name = cd.n; if (!saved.union && cd.u) saved.union = cd.u; if (!saved.ward && cd.w) saved.ward = cd.w;
-  if (!saved.sym && cd.s) saved.sym = cd.s; if (!saved.post && cd.p) { const k = VP.postKey(cd.p, cd.s); if (k) saved.post = VP.POSTS[k].name; } }
+{ const cd = VP.cand.get(); [["name","n"],["ward","w"],["upazila","z"],["district","j"],["nick","k"],["phone","h"],["slogan","l"],["sym","s"]].forEach(([a, b]) => { if (cd[b]) saved[a] = cd[b]; else if (b in cd && cd.id) saved[a] = ""; });
+  if (cd.u) saved.union = VP.uni(cd.u); else if (cd.id) saved.union = ""; if (cd.p) { const k = VP.postKey(cd.p, cd.s); if (k) saved.post = VP.POSTS[k].name; }
+  const v = VP.voteISO(cd.d), i = PH.findIndex(p => p.vote === v); if (i >= 0) saved.phase = String(i); }
 TXT.forEach(k => { if (saved[k]) $(k).value = saved[k]; });
 if (saved.font) document.querySelectorAll('input[name=font]').forEach(r => r.checked = r.value === saved.font);
 if (saved.post) document.querySelectorAll('input[name=post]').forEach(r => r.checked = r.value === saved.post);
@@ -264,8 +265,12 @@ function collect() {
   o.bw = pick("clr") === "bw";
   return o;
 }
-function persist(o) { const s = Object.assign({}, o); s.commits = $("commits").value; put("vp-poster", JSON.stringify(s));
-  const k = VP.postKey(o.post, o.sym); VP.cand.set({ n: o.name, p: k ? VP.POSTS[k].label : o.post, s: o.sym, u: o.union, w: o.ward }); }
+function persist(o) { const s = Object.assign({}, o); s.commits = $("commits").value; put("vp-poster", JSON.stringify(s)); }
+// what somebody writes or picks here goes into the profile too (not the choices the page starts with)
+function toProfile(id) {
+  const o = collect(), k = VP.postKey(o.post), c = { name: { n: o.name }, union: { u: o.union && !/ইউনিয়ন|পৌরসভা/.test(o.union.normalize("NFC")) ? o.union + " ইউনিয়ন" : o.union }, ward: { w: o.ward }, upazila: { z: o.upazila }, district: { j: o.district }, nick: { k: o.nick }, phone: { h: o.phone }, slogan: { l: o.slogan }, sym: { s: o.sym, p: VP.POSTS[k].label }, post: { p: VP.POSTS[k].label, s: VP.postKey("", VP.cand.get().s) === k ? VP.cand.get().s : "" }, phase: { d: bdate(PH[o.phase].vote) + " " + bn(PH[o.phase].vote.slice(0, 4)) } }[id];
+  if (c) VP.cand.set(c);
+}
 
 // gallery
 const cnt = k => bn(PK.KINDS[k].list.length) + "টি";
@@ -319,6 +324,7 @@ async function boot() {
 }
 function showSym() { $("symnow").hidden = !data.symImg; if (data.symImg) $("symimg").src = data.symImg.src; }
 
+$("f").addEventListener("change", e => toProfile(e.target.id || e.target.name));
 $("f").addEventListener("input", e => update(!["zoom","px","py"].includes(e.target.id)));
 document.querySelectorAll('input[name=post]').forEach(r => r.addEventListener("change", () => { fillSym(); symChanged(); }));
 async function symChanged() { data.symImg = (get("vp-symimg") && get("vp-sym") === $("sym").value) ? await loadImg(get("vp-symimg")) : null; data.symDraw = await VPSYM.img($("sym").value); showSym(); update(); }
@@ -326,7 +332,7 @@ $("sym").addEventListener("change", symChanged);
 let origUrl = null;
 async function setPhoto(url, cut) {
   data.photo = await loadImg(url); $("cut").checked = cut;
-  if (!put("vp-photo", url)) put("vp-photo", null); put("vp-photo-cut", cut ? "1" : "0");
+  if (!put("vp-photo", url)) put("vp-photo", null); put("vp-photo-cut", cut ? "1" : "0"); VP.ava(url);
   $("zoom").value = 1; $("px").value = 0; $("py").value = 0; update();
 }
 function hasClear(im) { const c = document.createElement("canvas"); c.width = c.height = 80; const x = c.getContext("2d"); x.drawImage(im, 0, 0, 80, 80); const d = x.getImageData(0, 0, 80, 80).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 20) n++; return n > 260; }

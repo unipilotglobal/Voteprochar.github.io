@@ -9,7 +9,7 @@
 <meta name="description" content="বাংলাদেশের সব ইউনিয়ন খুঁজুন — কোন ধাপে, কবে ভোট, মনোনয়ন ও প্রতীক বরাদ্দের তারিখ, কত দিন বাকি।">
 <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 <style>
 .sbox{background:var(--card);border-radius:20px;box-shadow:0 2px 12px #0002;padding:16px;display:grid;gap:12px;margin-top:-18px;position:relative}
 .sbox input[type=search]{width:100%;min-height:60px;border:3px solid var(--g);border-radius:30px;padding:0 20px 0 52px;font-size:20px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23006a4e' stroke-width='3'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 18px center;color:var(--ink)}
@@ -130,7 +130,7 @@
   <div class="big-cta"><b>ভোটের আগে হাতে সময় কম</b><span>প্রতীক পাওয়ার দিনই ফেসবুকে ভিডিও ছাড়তে চাইলে এখনই অর্ডার দিন।</span><a class="btn red" href="index.html#order">ভিডিও অর্ডার করুন</a></div>
 </main>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=27"></script>
+<script src="assets/site.js?v=28"></script>
 <script src="assets/bdmap.js?v=5"></script>
 <script>
 {
@@ -193,9 +193,7 @@ function phaseBlock(r) {
   return box;
 }
 // EC postponed these phase-1 unions on 18 and 20 December 2026
-const HOLD = { "শাজাহানপুর": [["মাঝিড়া","খরনা","আড়িয়া","খোট্টাপাড়া"], "পৌরসভা গঠনের কাজ চলছে"], "ফুলগাজী": [["ফুলগাজী"], "পৌরসভা গঠনের কাজ চলছে"], "থানচি": [["রেমাক্রী","তিন্দু","থানচি সদর","বলিপাড়া"], "নিরাপত্তা পরিস্থিতি"], "বিলাইছড়ি": [["বড়থলি"], "নিরাপত্তা পরিস্থিতি"] };
-const nf = s => String(s).normalize("NFC").trim();
-const held = r => { for (const k in HOLD) if (nf(k) === nf(r[1]) && HOLD[k][0].some(u => nf(u) === nf(r[0]))) return HOLD[k][1]; return ""; };
+const held = r => VP.held(r[0], r[1]);
 function card(r) {
   const [u, uz, d, dv] = r, P = phs(r[4]);
   const el = document.createElement("article");
@@ -208,7 +206,7 @@ function card(r) {
   else el.append(h, w, phaseBlock(r));
   const a = document.createElement("div"); a.className = "act";
   const q = "?union=" + encodeURIComponent(u) + "&upazila=" + encodeURIComponent(uz) + "&district=" + encodeURIComponent(d);
-  a.innerHTML = '<a class="btn" href="index.html' + q + '#order">' + icon("film") + ' এই ইউনিয়নের জন্য ভিডিও</a><a class="btn light" href="poster.html' + q + '">' + icon("image") + ' পোস্টার বানান</a><a class="btn light" href="koushol.html#plan">' + icon("calendar") + ' প্রচার পরিকল্পনা</a>';
+  a.innerHTML = '<a class="btn" href="index.html' + q + '#order">' + icon("film") + ' এই ইউনিয়নের জন্য ভিডিও</a><a class="btn light" href="poster.html' + q + '">' + icon("image") + ' পোস্টার বানান</a><a class="btn light" href="profile.html' + q + '">' + icon("user") + ' এটি আমার ইউনিয়ন, প্রোফাইলে রাখুন</a><a class="btn light" href="koushol.html#plan">' + icon("calendar") + ' প্রচার পরিকল্পনা</a>';
   el.append(a);
   return el;
 }

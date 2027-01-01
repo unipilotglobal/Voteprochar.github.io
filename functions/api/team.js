@@ -18,7 +18,10 @@ async function tables(db) {
     "CREATE TABLE IF NOT EXISTS blob(team TEXT, kind TEXT, ver INTEGER, a INTEGER, i INTEGER, d TEXT, PRIMARY KEY(team, kind, ver, a, i))",
     "CREATE TABLE IF NOT EXISTS lim(k TEXT PRIMARY KEY, n INTEGER, at INTEGER)",
     "CREATE TABLE IF NOT EXISTS plan(team TEXT PRIMARY KEY, max INTEGER, until INTEGER, paid INTEGER DEFAULT 0, terms TEXT, at INTEGER)",
-    "CREATE TABLE IF NOT EXISTS code(c TEXT PRIMARY KEY, max INTEGER, note TEXT, made INTEGER, team TEXT, used INTEGER)"
+    "CREATE TABLE IF NOT EXISTS code(c TEXT PRIMARY KEY, max INTEGER, note TEXT, made INTEGER, team TEXT, used INTEGER)",
+    // a package sold with the ৳200 slip option carries an unlimited slip code (the same tables as functions/api/credit.js)
+    "CREATE TABLE IF NOT EXISTS codeslip(c TEXT PRIMARY KEY, s TEXT)",
+    "CREATE TABLE IF NOT EXISTS slipcode(c TEXT PRIMARY KEY, uses INTEGER, note TEXT, made INTEGER, old INTEGER DEFAULT 0, first INTEGER, off INTEGER DEFAULT 0)"
   ].map(s => db.prepare(s)));
   made = true;
 }
@@ -48,10 +51,12 @@ export async function onRequestPost({ request, env }) {
     await tables(db);
     if (q.op === "mk") {
       if (!PLANS[q.max]) return J({ e: "bad" }, 400);
-      const c = newCode(); await db.prepare("INSERT INTO code(c,max,note,made) VALUES(?,?,?,?)").bind(c, +q.max, String(q.note || "").slice(0, 120), Date.now()).run(); return J({ ok: 1, c, max: +q.max });
+      const c = newCode(); await db.prepare("INSERT INTO code(c,max,note,made) VALUES(?,?,?,?)").bind(c, +q.max, String(q.note || "").slice(0, 120), Date.now()).run();
+      let slip = ""; if (q.slip) { slip = "U" + newCode().slice(0, 7); await db.batch([db.prepare("INSERT INTO slipcode(c,uses,note,made) VALUES(?,1000000,?,?)").bind(slip, ("হিসাব প্যাকেজের সাথে · " + String(q.note || "")).slice(0, 120), Date.now()), db.prepare("INSERT INTO codeslip(c,s) VALUES(?,?)").bind(c, slip)]); }
+      return J({ ok: 1, c, max: +q.max, slip });
     }
-    if (q.op === "rm") { const x = await db.prepare("DELETE FROM code WHERE c=? AND team IS NULL").bind(tidy(q.c)).run(); return J({ ok: 1, n: x.meta.changes }); }
-    return J({ ok: 1, now: Date.now(), l: (await db.prepare("SELECT c.c,c.max,c.note,c.made,c.used,p.until,(SELECT COUNT(*) FROM mem WHERE mem.team=c.team) n FROM code c LEFT JOIN plan p ON p.team=c.team ORDER BY c.made DESC LIMIT 300").all()).results });
+    if (q.op === "rm") { await db.prepare("UPDATE slipcode SET off=1 WHERE c IN (SELECT s FROM codeslip WHERE c IN (SELECT c FROM code WHERE c=? AND team IS NULL))").bind(tidy(q.c)).run(); const x = await db.prepare("DELETE FROM code WHERE c=? AND team IS NULL").bind(tidy(q.c)).run(); return J({ ok: 1, n: x.meta.changes }); }
+    return J({ ok: 1, now: Date.now(), l: (await db.prepare("SELECT c.c,c.max,c.note,c.made,c.used,(SELECT s FROM codeslip x WHERE x.c=c.c) slip,p.until,(SELECT COUNT(*) FROM mem WHERE mem.team=c.team) n FROM code c LEFT JOIN plan p ON p.team=c.team ORDER BY c.made DESC LIMIT 300").all()).results });
   }
   if (!ID.test(q.id || "")) return J({ e: "bad" }, 400);
   await tables(db);
@@ -129,7 +134,7 @@ export async function onRequestPost({ request, env }) {
     if (P.paid && x.max < P.max) return J({ e: "small" }, 409);
     if (!(await run("UPDATE code SET team=?, used=? WHERE c=? AND team IS NULL", q.id, now, c)).meta.changes) return J({ e: "used" }, 409);
     const until = (P.paid && x.max === P.max ? P.until : now) + LIFE;
-    await run("UPDATE plan SET max=?, until=?, paid=1 WHERE team=?", x.max, until, q.id); return J({ ok: 1, now, max: x.max, until, paid: 1 });
+    await run("UPDATE plan SET max=?, until=?, paid=1 WHERE team=?", x.max, until, q.id); const sl = await one("SELECT s FROM codeslip WHERE c=?", c); return J({ ok: 1, now, max: x.max, until, paid: 1, slip: sl ? sl.s : "" });
   }
   if (q.op === "mems") return J({ ok: 1, now, m: (await all("SELECT mid,enc,scope,devs,seen FROM mem WHERE team=? ORDER BY rowid", q.id)).map(m => ({ mid: m.mid, enc: m.enc, scope: m.scope, devs: m.devs ? m.devs.split(",").length : 0, seen: m.seen })) });
   if (q.op === "free") { await run("UPDATE mem SET devs='' WHERE team=? AND mid=?", q.id, String(q.m)); return J({ ok: 1 }); }

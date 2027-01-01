@@ -14,7 +14,7 @@ h1{font-size:22px;margin:0}h2{font-size:19px;margin:0}label{display:grid;gap:4px
 input,select{font:inherit;padding:10px;border:2px solid #bbb;border-radius:10px;width:100%;box-sizing:border-box;background:#fff}
 button,.wa{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px;background:#0a7c3e;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
 .wa{background:#1a9c4b;display:block}.code{font-size:24px;font-weight:700;letter-spacing:1px;text-align:center;background:#f1f7f3;border-radius:12px;padding:14px;user-select:all;overflow-wrap:anywhere}
-small{color:#555;font-weight:400}.it{border-top:1px solid #ddd;padding:10px 0;display:grid;gap:2px}.it button{justify-self:start;background:#eee;color:#a11;padding:6px 12px;font-size:15px}[hidden]{display:none!important}
+.ck{display:flex;align-items:center;gap:12px;border:2px solid #bbb;border-radius:10px;padding:10px;cursor:pointer}.ck input{width:26px;height:26px;flex:none;accent-color:#0a7c3e}.ck small{display:block}.ck:has(:checked){border-color:#0a7c3e;background:#f1f7f3}.sum{margin:0;font-weight:700;font-size:19px;color:#00513b}small{color:#555;font-weight:400}.it{border-top:1px solid #ddd;padding:10px 0;display:grid;gap:2px}.it button{justify-self:start;background:#eee;color:#a11;padding:6px 12px;font-size:15px}[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -24,6 +24,8 @@ small{color:#555;font-weight:400}.it{border-top:1px solid #ddd;padding:10px 0;di
     <h1>কর্মীদের দলের কোড বানান</h1>
     <small>শুধু আপনার জন্য — এই পাতার লিংক কাউকে দেবেন না। বিকাশে টাকা এসেছে দেখে তারপর কোড দিন।</small>
     <label>প্যাকেজ<select id="p"><option value="5">৫ জন পর্যন্ত — ৳৯৯৯</option><option value="10">১০ জন পর্যন্ত — ৳১,৪৯৯</option><option value="20">২০ জন পর্যন্ত — ৳১,৯৯৯</option></select></label>
+    <label class="ck"><input type="checkbox" id="sl"> <span>সাথে স্লিপ আনলিমিটেড <b>+৳২০০</b><small>পুরো ইউনিয়নের ভোটার স্লিপ, যত খুশি ফাইল, ৩টি মোবাইল বা কম্পিউটারে</small></span></label>
+    <p class="sum" id="sum"></p>
     <label>কার জন্য <small>(নাম আর TrxID, যাতে পরে চিনতে পারেন)</small><input id="n" maxlength="120" placeholder="যেমন: রহিম, TrxID ABC123"></label>
     <label>গ্রাহকের হোয়াটসঅ্যাপ নম্বর <small>(সেভ হয় না)</small><input id="w" inputmode="tel" placeholder="01XXXXXXXXX"></label>
     <button type="button" id="go">কোড বানান</button>
@@ -43,17 +45,18 @@ async function list() {
   let x; try { x = await ask({ op: "codes" }); } catch (e) { $("mk").hidden = false; $("e").textContent = "ইন্টারনেট নেই — একটু পরে পাতাটি আবার খুলুন।"; return; }
   if (!x.ok) { $("no").hidden = false; return; }
   $("mk").hidden = $("ls").hidden = false;
-  $("l").innerHTML = x.l.length ? x.l.map(o => '<div class="it"><b>' + show(o.c) + '</b><span>' + bn(o.max) + ' জন · ৳' + PR[o.max] + (o.note ? " · " + esc(o.note) : "") + '</span><small>' + day(o.made) + ' বানানো · ' + (o.used ? (o.until ? "চালু আছে, " + bn(o.n) + " জন কর্মী, " + day(o.until) + " পর্যন্ত" : "ব্যবহার হয়েছে, দল এখন নেই") : "এখনো ব্যবহার হয়নি") + '</small>' + (o.used ? "" : '<button type="button" data-c="' + o.c + '">বাতিল করুন</button>') + '</div>').join("") : "এখনো কোনো কোড বানানো হয়নি।";
+  $("l").innerHTML = x.l.length ? x.l.map(o => '<div class="it"><b>' + show(o.c) + '</b><span>' + bn(o.max) + ' জন · ৳' + PR[o.max] + (o.slip ? " + ৳২০০ স্লিপ আনলিমিটেড (VP-" + o.slip.slice(0, 4) + "-" + o.slip.slice(4) + ")" : "") + (o.note ? " · " + esc(o.note) : "") + '</span><small>' + day(o.made) + ' বানানো · ' + (o.used ? (o.until ? "চালু আছে, " + bn(o.n) + " জন কর্মী, " + day(o.until) + " পর্যন্ত" : "ব্যবহার হয়েছে, দল এখন নেই") : "এখনো ব্যবহার হয়নি") + '</small>' + (o.used ? "" : '<button type="button" data-c="' + o.c + '">বাতিল করুন</button>') + '</div>').join("") : "এখনো কোনো কোড বানানো হয়নি।";
 }
 $("l").addEventListener("click", async e => { const c = e.target.dataset.c; if (c && confirm(show(c) + " বাতিল করবেন? এই কোড আর চলবে না।")) { await ask({ op: "rm", c }); list(); } });
 $("go").addEventListener("click", async () => {
   $("go").disabled = true; $("e").textContent = "";
-  try { const x = await ask({ op: "mk", max: +$("p").value, note: $("n").value.trim() }); if (!x.ok) throw 0; const c = show(x.c); $("c").textContent = c; $("out").hidden = false;
-    const t = "ধন্যবাদ! ভোটার হিসাবে কর্মীদের দলের কোড:\n" + c + "\n\nপ্যাকেজ: " + bn(x.max) + " জন পর্যন্ত কর্মী, ৩ মাস\n\nকোড কোথায় লিখবেন:\n১. voteprochar.com/hisab খুলুন\n২. “কর্মীদের দল” চাপুন, দল না থাকলে চালু করুন\n৩. “আরও কর্মী নিন” চেপে কোডটি লিখুন\n\nকোড একবারই চলে, কাউকে দেবেন না। ৩ মাস পরে অনলাইনের কপি মুছে যায়, তার আগে Excel ফাইল নামিয়ে রাখুন।";
+  try { const x = await ask({ op: "mk", max: +$("p").value, slip: $("sl").checked ? 1 : 0, note: $("n").value.trim() }); if (!x.ok) throw 0; const c = show(x.c); $("c").textContent = c; $("out").hidden = false;
+    const t = "ধন্যবাদ! ভোটার হিসাবে কর্মীদের দলের কোড:\n" + c + "\n\nপ্যাকেজ: " + bn(x.max) + " জন পর্যন্ত কর্মী, ৩ মাস" + (x.slip ? "\nসাথে: ভোটার স্লিপ আনলিমিটেড, পুরো ইউনিয়নের জন্য" : "") + "\n\nকোড কোথায় লিখবেন:\n১. voteprochar.com/hisab খুলুন\n২. “কর্মীদের দল” চাপুন, দল না থাকলে চালু করুন\n৩. “আরও কর্মী নিন” চেপে কোডটি লিখুন\n\nকোড একবারই চলে, কাউকে দেবেন না। ৩ মাস পরে অনলাইনের কপি মুছে যায়, তার আগে Excel ফাইল নামিয়ে রাখুন।" + (x.slip ? "\n\nভোটার স্লিপ: ওপরের কোড যে মোবাইলে দেবেন, সেখানে স্লিপ নিজে থেকেই আনলিমিটেড হয়ে যাবে। অন্য মোবাইল বা কম্পিউটারে স্লিপ বানাতে voteprochar.com/slip খুলে “কোড দিন / কিনুন” চেপে এই কোড লিখুন: VP-" + x.slip.slice(0, 4) + "-" + x.slip.slice(4) + " (মোট ৩টি মোবাইল বা কম্পিউটারে চলে)" : "");
     let w = $("w").value.replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, ""); if (w.startsWith("0")) w = "88" + w; $("send").href = "https://wa.me/" + w + "?text=" + encodeURIComponent(t); $("n").value = $("w").value = ""; list(); }
   catch (e) { $("e").textContent = "কোড বানানো গেল না — ইন্টারনেট দেখে আবার চাপুন।"; }
   $("go").disabled = false;
 });
+const sum = () => $("sum").textContent = "মোট নেবেন: ৳" + bn((+PR[$("p").value].replace(/[,]/g, "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)) + ($("sl").checked ? 200 : 0)).toLocaleString("en-IN")); $("p").addEventListener("change", sum); $("sl").addEventListener("change", sum); sum();
 list();
 })();
 </script>

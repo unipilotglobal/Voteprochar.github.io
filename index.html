@@ -14,13 +14,14 @@
 <meta property="og:image" content="https://voteprochar.com/v/00.jpg">
 <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 <style>.due{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin-bottom:14px}.due[hidden]{display:none}.due div{display:grid;gap:2px}.due small{color:var(--mut);font-size:15px}.due b{font-size:20px;line-height:1.3}.due span{color:var(--mut);font-size:16px}.due strong{font-size:38px;line-height:1;color:var(--r);text-align:center}.due strong em{display:block;font-style:normal;font-size:14px;margin-top:4px}.due .btn{grid-column:1/-1}</style>
 <style>.tr{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.tr li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}.tr b{display:block;font-size:17.5px;margin-bottom:2px}.vhook{display:flex;gap:12px;align-items:center;background:#fff3c4;border:2px solid #f2b632;border-radius:14px;padding:10px 14px;margin:0 0 18px;color:#2a2200;text-decoration:none;max-width:52ch}.vhook span{font-size:30px;line-height:1}.vhook i{font-style:normal;font-size:16px;line-height:1.4}.vhook b{display:block;font-size:18px}.vpk{display:flex;gap:8px;margin-bottom:12px}.vpk button{flex:1;min-height:52px;border:2px solid var(--line);background:#fff;color:#111;border-radius:12px;font:inherit;font-weight:600;font-size:17px;cursor:pointer}.vpk button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
 #video{scroll-margin-top:90px}.vrow{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -14px;padding:0 14px 10px}.vrow button{flex:0 0 150px;scroll-snap-align:center;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.vrow .vc-p{display:block;box-sizing:border-box}.vrow .vc-p i{inset:auto 8px 8px auto;margin:0;width:40px;height:40px;font-size:16px;box-shadow:0 0 0 2px #fff}#demo .play{inset:auto auto 12px 12px;translate:none;width:44px;height:44px;box-shadow:0 0 0 2px #fff}#demo .play svg{width:18px;height:18px}.vrow em{display:block;font-style:normal;font-size:14px;color:var(--mute,#5b6b64)}.vrow span{display:block;font-size:15.5px;line-height:1.35;margin-top:6px}
 .v3{list-style:none;counter-reset:a;margin:10px 0 14px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.v3 li{counter-increment:a;position:relative;padding:8px 10px 8px 52px;font-size:16px;line-height:1.4;min-height:40px}.v3 li::before{content:counter(a,bengali);position:absolute;left:6px;top:9px;width:36px;height:36px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-weight:700}.v3 b{display:block;font-size:17.5px}
 .vwhen{background:#fff3c4;border-radius:12px;padding:12px 14px;font-size:16.5px}.vgo{display:grid;gap:8px;margin-bottom:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.vgo .btn{min-height:58px}
 .big4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}@media(min-width:800px){.big4{grid-template-columns:repeat(4,1fr)}}
+.pfh{display:flex;align-items:center;gap:14px;background:var(--gl);border:2px solid var(--g);border-radius:14px;padding:12px 14px;margin-bottom:12px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.4}.pfh .ic{width:34px;height:34px;color:var(--g);flex:none}.pfh .ic:last-child{width:22px;height:22px}.pfh span{flex:1}.pfh strong{display:block;font-size:20px}
 .big4 a{display:grid;justify-items:center;text-align:center;gap:4px;padding:18px 8px 16px;border:2px solid var(--g);border-radius:18px;background:#fff;color:#111;text-decoration:none;align-content:start}
 .big4 b{width:60px;height:60px;border-radius:16px;background:var(--gl);color:var(--g);display:grid;place-items:center;margin-bottom:4px}.big4 b .ic{width:34px;height:34px}.big4 strong{font-family:var(--hd);font-size:21px;line-height:1.25}.big4 span{color:var(--mut);font-size:15px;line-height:1.35}
 .big4 .v{background:var(--r);border-color:var(--r);color:#fff}.big4 .v b{background:#fff;color:var(--r)}.big4 .v span{color:#fff}
@@ -58,6 +59,7 @@
 
 <section class="wrap" id="tasks">
   <h2>কী করতে চান?</h2>
+  <a class="pfh" href="profile.html"><i data-i="user"></i><span><strong>আমার প্রোফাইল</strong>নাম, মার্কা, ছবি, ইউনিয়ন একবার লিখুন। সব জায়গায় নিজে থেকে বসবে।</span><i data-i="arrow"></i></a>
   <div class="big4">
     <a href="#video" class="v"><b><i data-i="video"></i></b><strong>প্রচার ভিডিও</strong><span>নমুনা দেখুন, বানাতে দিন</span></a>
     <a href="slip.html"><b><i data-i="receipt"></i></b><strong>ভোটার স্লিপ</strong><span>তালিকা দিন, স্লিপ নিন</span></a>
@@ -149,10 +151,10 @@
   <h3 class="pkh">ভোটার স্লিপ ও ভোটার হিসাব</h3>
   <div class="pk pk2">
     <div><h3>ভোটার স্লিপ</h3><div class="pr"><span data-pp>৳১০০</span> <small><span data-pu>১০</span>টি ফাইল</small></div>
-      <ul><li>এক ফাইলে ৫০০টি স্লিপ, A4 কাগজে ছাপার জন্য তৈরি</li><li>আপনার ছবি, মার্কা ও ভোটারের ক্রমিক নম্বর সহ</li><li>ভোটার তালিকার PDF দিন, নিজেই বানিয়ে নিন</li><li>একজন ভোটারের স্লিপ সবসময় ফ্রি</li><li>পুরো ভোটার তালিকা বাড়ির নাম ধরে সাজিয়েও নিতে পারবেন (১টি ফাইল)</li></ul>
+      <ul><li>এক ফাইলে ৫০০টি স্লিপ, A4 কাগজে ছাপার জন্য তৈরি</li><li>আপনার ছবি, মার্কা ও ভোটারের ক্রমিক নম্বর সহ</li><li>ভোটার তালিকার PDF দিন, নিজেই বানিয়ে নিন</li><li>একজন ভোটারের স্লিপ সবসময় ফ্রি</li><li><b>৳৫০০ দিলে আনলিমিটেড:</b> যত খুশি ফাইল, ৩টি মোবাইল বা কম্পিউটারে</li><li>পুরো ভোটার তালিকা বাড়ির নাম ধরে সাজিয়েও নিতে পারবেন (১টি ফাইল)</li></ul>
       <a class="pkb" href="slip.html">স্লিপ বানান</a></div>
     <div class="fr0"><span class="badge">ফ্রি</span><h3>ভোটার হিসাব</h3><div class="pr">৳০ <small>প্রার্থী + ১ জন কর্মী</small></div>
-      <ul><li>কোন বাড়িতে কত ভোট, কে আপনার পক্ষে, এক নজরে</li><li>নাম বা বাড়ি দিয়ে ভোটার খুঁজুন</li><li>কর্মীর কাজ রোজ দেখুন। ১ জন কর্মী ফ্রি, বেশি কর্মী ৳৯৯৯ থেকে (৩ মাস)</li><li>ইন্টারনেট ছাড়াও চলে, তালিকা ফোনেই থাকে; দল গঠন করলে তালাবদ্ধ কপি অনলাইনে</li></ul>
+      <ul><li>কোন বাড়িতে কত ভোট, কে আপনার পক্ষে, এক নজরে</li><li>নাম বা বাড়ি দিয়ে ভোটার খুঁজুন</li><li>কর্মীর কাজ রোজ দেখুন। ১ জন কর্মী ফ্রি, বেশি কর্মী ৳৯৯৯ থেকে (৩ মাস)</li><li>প্যাকেজ নিলে মাত্র ৳২০০ বেশি দিয়ে পুরো ইউনিয়নের ভোটার স্লিপ আনলিমিটেড</li><li>ইন্টারনেট ছাড়াও চলে, তালিকা ফোনেই থাকে; দল গঠন করলে তালাবদ্ধ কপি অনলাইনে</li></ul>
       <a class="pkb" href="hisab.html">ফ্রি শুরু করুন</a></div>
   </div>
   <div class="honest"><b>আমাদের কথা পরিষ্কার</b>
@@ -373,8 +375,8 @@
   <div class="bar"><button id="cl">✕ বন্ধ</button><button class="od" id="od">অর্ডার</button><button class="nx" id="nx">পরেরটি ▶</button></div>
 </div>
 
-<script src="assets/pay.js?v=11"></script>
-<script src="assets/site.js?v=27"></script>
+<script src="assets/pay.js?v=12"></script>
+<script src="assets/site.js?v=28"></script>
 <script>
 { // the next phase-1 deadline, with the page that helps with it
   const i = VP.DUE.findIndex(d => daysTo(d[0]) >= 0), d = VP.DUE[i];
@@ -588,6 +590,9 @@ if (VP.FB_PAGE) { const a = document.createElement("a"); a.href = "https://m.me/
 // prefill from union search links: index.html?union=..&upazila=..&district=..#order
 { const q = new URLSearchParams(location.search);
   [["union","un"],["upazila","uz"],["district","ds"],["name","nm"]].forEach(([k,id]) => { if (q.get(k)) $(id).value = q.get(k) + (k === "union" && !/ইউনিয়ন/.test(q.get(k)) ? " ইউনিয়ন" : ""); });
+  { const c = VP.cand.get(), F = (id, v) => { if (v && !$(id).value) $(id).value = v; }; if (!q.get("union")) { F("un", c.u); F("uz", c.z); F("ds", c.j); } F("nm", c.n); F("ph", c.h); F("sl", c.l); if (c.w && VP.postKey(c.p) !== "c") F("wd", bn(en(c.w)) + " নং ওয়ার্ড");
+    const k = VP.postKey(c.p), pv = { c: "চেয়ারম্যান", m: "মেম্বার", w: "সংরক্ষিত" }[k], r = pv && [...document.querySelectorAll('input[name="post"]')].find(x => x.value.startsWith(pv)); if (r) r.checked = true;
+    if (c.s) { document.querySelector('input[name="sym"][value="পেয়েছি"]').checked = true; $("symw").hidden = false; F("sy", c.s); } }   // the profile fills the order form
   if (q.get("symbol")) { const r = document.querySelector('input[name="sym"][value="পেয়েছি"]'); r.checked = true; $("symw").hidden = false; $("sy").value = q.get("symbol"); }
   if (q.get("post")) { const r = [...document.querySelectorAll('input[name="post"]')].find(x => x.value.startsWith(q.get("post"))); if (r) r.checked = true; } }
 

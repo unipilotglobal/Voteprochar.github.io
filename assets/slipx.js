@@ -1,7 +1,8 @@
-/* ভোট প্রচার — markup of the twelve newer voter slip designs (styles: assets/slipx.css). slip.html hands over the ready pieces. */
+/* ভোট প্রচার — markup of the twenty newer voter slip designs (styles: assets/slipx.css). slip.html hands over the ready pieces. */
 (function () {
   "use strict";
   var LIST = [
+    ["right", "ডানে মার্কা"], ["port", "বড় ছবি"], ["arrow", "তীর"], ["bold", "বড় লেখা"], ["water", "জলছাপ"], ["tall", "লম্বা পোস্টার"], ["tower", "লম্বা কার্ড"], ["cells", "ছক"],
     ["wave", "ঢেউ"], ["arch", "গম্বুজ"], ["slash", "কোনাকুনি"], ["mark", "বড় মার্কা"], ["vno", "বড় ভোটার নম্বর"], ["ribbon", "ফিতা"],
     ["night", "কালো-সাদা"], ["side", "পাশের পট্টি"], ["frame", "সনদ"], ["nakshi", "নকশি"], ["sun", "রশ্মি"], ["list", "খাতা (কম কালি)"]
   ];
@@ -29,8 +30,16 @@
     var foot = '<span class="one">' + (p.slogan || vote) + "</span>", pp = '<div class="pp">' + p.pp + "</div>";
     var cd = function (pill) { return '<div class="xcd' + p.np + '">' + p.pb + '<div class="cn"><b>' + p.name + "</b><i>" + p.post + '</i><span class="pl">' + (pill || mk) + "</span></div>" + p.sy + "</div>"; };
     var strip = '<div class="xcd' + p.np + '">' + p.sy + '<div class="cn"><b>' + vote + "</b><i>" + p.name + ", " + p.post + "</i></div>" + p.pb + "</div>";
-    var o = "";
-    if (ds === "wave") o = '<div class="tp">' + W1 + tp + "</div>" + cd() + two(" bul") + '<div class="fo xt">' + W2 + foot + "</div>" + pp;
+    var o = "", ph = p.ph ? '<div class="big">' + p.ph + "</div>" : "", band = '<div class="vt"><b>' + vote + "</b></div>", all = p.L.concat(R);
+    if (ds === "right") o = '<div class="lft"><div class="tp"><small>' + p.elec + '</small></div><div class="hd4"><span class="sk">' + p.post + "</span><b>" + p.name + "</b></div>" + box(all) + pp + '</div><div class="cl">' + (p.pb || '<b class="t0">ভোটার<br>স্লিপ</b>') + p.sy + "<b>" + p.sym + "<br>মার্কায় ভোট দিন</b>" + p.qq + "</div>";
+    else if (ds === "port") o = '<div class="cl">' + (ph || '<div class="big s">' + p.sy + "</div>") + '<div class="cp2"><b>' + p.name + "</b><i>" + p.post + '</i></div></div><div class="rt"><div class="tp"><small>' + p.elec + '</small></div><div class="mr">' + (ph ? p.sy : "") + "<b>" + p.sym + " মার্কায়<br>ভোট দিন</b>" + p.qq + "</div>" + box(all) + pp + "</div>";
+    else if (ds === "arrow") o = '<div class="xcd' + p.np + '">' + p.pb + '<div class="cn"><small>' + p.elec + "</small><b>" + p.name + "</b><i>" + p.post + '</i></div><div class="ar">' + bg('<path d="M0 12H74V0L100 50L74 100V88H0Z"/>') + "<span>" + p.sym + "<br>মার্কায় ভোট</span></div>" + p.sy + "</div>" + two() + '<div class="fo xt">' + foot + "</div>" + pp;
+    else if (ds === "bold") o = '<div class="tp"><small>ভোটার স্লিপ · ' + p.elec + '</small></div><div class="xcd' + p.np + '">' + p.sy + '<div class="cn"><b>' + p.sym + "</b><i>মার্কায় ভোট দিন</i></div>" + p.pb + '</div><div class="vt"><b>' + p.name + "</b> <i>" + p.post + "</i></div>" + two() + pp;
+    else if (ds === "water") o = '<div class="wm">' + p.sy + '</div><div class="xcd' + p.np + '"><div class="cn"><small>' + p.elec + "</small><b>" + p.name + "</b><i>" + p.post + "</i></div>" + p.pb + "</div>" + two() + band + pp;
+    else if (ds === "cells") o = '<div class="xcd' + p.np + '">' + p.sy + '<div class="cn"><small>ভোটার স্লিপ · ' + p.elec + "</small><b>" + p.name + "</b><i>" + p.post + " · <strong>" + vote + "</strong></i></div>" + p.pb + '</div><div class="gr' + (p.qq ? " hq" : "") + '"><div class="gi">' + p.L.concat(p.R).map(function (x) { var k = x[0], n = k === "ক্রমিক নং" ? 3 : k === "ভোটার নং" ? 5 : k === "ওয়ার্ড" || k === "এলাকা" || k === "ভোটের তারিখ" ? 4 : k === "ঠিকানা" || k === "কেন্দ্র" ? 8 : 6; return '<div class="ce c' + n + '"' + p.pr(k) + "><b>" + k + "</b><span" + (k === "ক্রমিক নং" || k === "ভোটার নং" ? ' class="hl"' : "") + ">" + p.esc(x[1]) + "</span></div>"; }).join("") + "</div>" + p.qq + "</div>" + pp;
+    else if (ds === "tall") o = '<div class="tp"><span class="pl">ভোটার স্লিপ</span><small>' + p.elec + '</small></div><div class="nmt"><b>' + p.name + "</b><i>" + p.post + '</i></div><div class="duo">' + ph + p.sy + "</div>" + band + one() + pp;
+    else if (ds === "tower") o = '<div class="dk"><small>' + p.elec + '</small><div class="rg1">' + p.sy + "</div><b>" + p.sym + '</b><i>মার্কায় ভোট দিন</i></div><div class="who">' + p.pb + "<div><b>" + p.name + "</b><i>" + p.post + "</i></div></div>" + one() + pp;
+    else if (ds === "wave") o = '<div class="tp">' + W1 + tp + "</div>" + cd() + two(" bul") + '<div class="fo xt">' + W2 + foot + "</div>" + pp;
     else if (ds === "arch") o = '<div class="tp">' + AR + tp + "</div>" + cd(vote) + two() + '<div class="fo xt">' + foot + "</div>" + pp;
     else if (ds === "slash") o = '<div class="pn">' + SL + '<div class="tx"><small>' + p.elec + "</small><b>" + p.name + "</b><i>" + p.post + "</i></div>" + p.sy + "</div>" + '<div class="mv"><b>' + vote + "</b><span>ভোটার স্লিপ</span></div>" + two() + pp;
     else if (ds === "mark") o = '<div class="rw"><div class="mk1">' + p.sy + '<div class="cp1"><b>' + p.sym + "</b>মার্কায় ভোট দিন</div></div>" + '<div class="rt"><div class="hd3"><div><b>' + p.name + "</b><i>" + p.post + "</i></div>" + p.pb + "</div>" + one() + "</div></div>" + pp;
@@ -47,5 +56,5 @@
     else o = '<div class="tp"><b>ভোটার স্লিপ</b><small>' + p.elec + "</small></div>" + two() + strip + pp;
     return '<div class="' + p.cls + '">' + o + "</div>";
   }
-  window.SLIPX = { list: LIST, html: html };
+  window.SLIPX = { tall: ["tall", "tower"], list: LIST, html: html };
 })();

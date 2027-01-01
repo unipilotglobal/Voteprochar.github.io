@@ -9,8 +9,8 @@
 <meta name="description" content="ভোটার তালিকা (Excel, CSV বা ইসির PDF) দিন — বাড়ির নাম অনুযায়ী পুরো ভোটার তালিকা নিন, নাম বা নম্বর দিয়ে ভোটার খুঁজুন, কয়েক রকম নকশায় সাদা-কালো ভোটার স্লিপ প্রিন্ট বা শেয়ার করুন। ফ্রি, তথ্য আপনার মোবাইলেই থাকে।">
 <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=14">
-<link rel="stylesheet" href="assets/site.css?v=21">
-<link rel="stylesheet" href="assets/slipx.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=22">
+<link rel="stylesheet" href="assets/slipx.css?v=5">
 <style>
 .drop{border:3px dashed var(--g);border-radius:18px;background:var(--gl);padding:22px 14px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer}
 .drop.on{background:#c9e8d6}
@@ -331,6 +331,8 @@ details.more[open]{padding-bottom:10px}
 .slip.dense .c .ph,.slip.dense .c img,.slip.dense .c .symw img{width:.4in;height:.4in}
 .slip.dense .c .m{line-height:1.1}
 .slip .b .i>div{min-width:0}
+.inkc{flex-wrap:nowrap}.inkc label{flex:1}.inkc span{width:100%;display:block!important;padding:8px 12px!important;line-height:1.35}.inkc small{display:block;font-size:14px;color:inherit!important}
+.pfb{display:flex;align-items:center;gap:12px;background:var(--gl);border:2px solid var(--g);border-radius:12px;padding:10px 12px;margin:10px 0}.pfb[hidden]{display:none}.pfb img,.pfb .no{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:#fff;display:grid;place-items:center;color:var(--g)}.pfb div{flex:1;min-width:0;font-size:16px;line-height:1.35}.pfb b{display:block;font-size:18px}.pfb a{color:var(--gd);font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center;flex:none}
 #cph{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
 label:has(>#cph){min-width:0;overflow:hidden}
 .sork{border:2px solid var(--g);border-radius:14px;padding:14px;margin-top:16px;background:#fff}.sork h2{font-size:20px;margin:0 0 4px;border:0;padding:0}.sork p{margin:0 0 10px;font-size:16px}.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.sb .btn{padding:0 8px;font-size:16px;min-height:52px;text-align:center}.sork details{margin-top:10px}.sork summary{cursor:pointer;font-weight:600;color:var(--gd);min-height:36px}.sork ol{margin:6px 0 10px;padding-left:22px;font-size:16px}.sk2{text-align:center;font-weight:600;margin:16px 0 0}
@@ -510,7 +512,8 @@ label:has(>#cph){min-width:0;overflow:hidden}
     <div class="box wzb" data-s="2">
       <h3><i>২</i>প্রার্থীর তথ্য</h3>
       <button type="button" class="lis" data-v="2">🔊 শুনুন</button>
-      <button type="button" class="lnk2" id="newc" hidden>অন্য প্রার্থী? আগের নাম, ছবি ও মার্কা মুছুন</button>
+      <div class="pfb" id="pfb" hidden></div>
+      <button type="button" class="lnk2" id="newc" hidden>অন্য প্রার্থীর স্লিপ? নতুন করে শুরু করুন (আগের জন প্রোফাইলে থাকবেন)</button>
       <div class="two">
         <label class="f">প্রার্থীর নাম <span class="req">*</span><input type="text" id="cn" placeholder="যেমন: মোঃ রহিম উদ্দিন"></label>
         <div class="f">কোন পদে? <span class="req">*</span><select class="sel2" id="cp"><option value="">— পদ বেছে নিন —</option><option value="চেয়ারম্যান পদপ্রার্থী">চেয়ারম্যান</option><option value="মেম্বার পদপ্রার্থী">সাধারণ সদস্য (মেম্বার)</option><option value="সংরক্ষিত নারী সদস্য পদপ্রার্থী">সংরক্ষিত নারী সদস্য</option></select><div class="pk" id="cpk" role="group" aria-label="পদ"></div></div>
@@ -549,6 +552,9 @@ label:has(>#cph){min-width:0;overflow:hidden}
       <h3><i>৪</i>নকশা বেছে নিন</h3>
       <button type="button" class="lis" data-v="4">🔊 শুনুন</button>
       <div id="pvs4"><div id="pvw"><p class="pvt">আপনার স্লিপ এমন হবে:</p><div id="pv"></div><p class="hint" id="dropnote" hidden style="margin:0 0 6px;color:#9a5b00"></p></div></div>
+      <fieldset><legend>ছাপার কালি</legend><div class="chips inkc">
+        <label><input type="radio" name="ink" value="" checked><span>কম কালি <small>ছাপার খরচ কমে</small></span></label>
+        <label><input type="radio" name="ink" value="dark"><span>গাঢ় কালো <small>বেশি কালি</small></span></label></div></fieldset>
       <fieldset><legend>যেটা ভালো লাগে, চাপুন</legend><div class="designs" id="dsx"></div></fieldset>
       <details class="more"><summary>আরও (ইচ্ছা হলে): মাপ, সিলের ছাপ, QR কোড</summary>
       <fieldset><legend>মার্কায় সিলের ছাপ <small>(ইচ্ছা হলে — ভোটার মনে রাখবেন কোথায় সিল দিতে হবে)</small></legend><div class="chips">
@@ -645,17 +651,18 @@ label:has(>#cph){min-width:0;overflow:hidden}
 <div id="vp-end"></div>
 <div id="sheet"></div>
 <script src="assets/symbols.js?v=12"></script>
-<script src="assets/site.js?v=27"></script>
+<script src="assets/site.js?v=28"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/vpqr.js?v=3"></script>
 <script src="assets/voterlist.js?v=14"></script>
-<script src="assets/slipx.js?v=3"></script>
+<script src="assets/slipx.js?v=4"></script>
 <script src="assets/cutout.js?v=1"></script>
 <script src="assets/findname.js?v=1"></script>
 <script src="assets/houselist.js?v=2"></script>
-<script src="assets/pay.js?v=11"></script>
+<script src="assets/pay.js?v=12"></script>
 <script src="assets/tutor.js?v=1"></script>
-<script src="assets/pdfout.js?v=8"></script>
+<script src="assets/pdfout.js?v=9"></script>
+<script src="assets/profile.js?v=1"></script>
 <script>
 {
 var mkOpen = false;
@@ -712,6 +719,8 @@ function shrink(src, max, gray, back) {
 }
 // The photo is shown at once; its background is cut away by itself a moment later (on this phone, nothing is uploaded).
 const BACK = "#d9d9d9";   // light grey behind the person, so a white panjabi does not melt into the paper
+let phCol = "", phColCut = 0;
+const webpOf = c => { const u = c.toDataURL("image/webp", .9); return u.indexOf("data:image/webp") === 0 ? u : c.toDataURL("image/png"); };
 let phSrc = "", phCut = 0, cutting = 0, phNote = "";   // phCut: 1 cut, 0 whole photo
 const loadIm = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
 function usePhoto(src, whole) {
@@ -720,14 +729,14 @@ function usePhoto(src, whole) {
     const c = document.createElement("canvas"), k = Math.min(1, 1000 / Math.max(im.naturalWidth || 1000, im.naturalHeight || 1000)); c.width = Math.max(1, Math.round((im.naturalWidth || 1000) * k)); c.height = Math.max(1, Math.round((im.naturalHeight || 1000) * k));
     const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, c.width, c.height);
     let done = clearPart(c);   // a photo that was cut out before
-    if (done) { const u = await shrink(c.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { phNote = ""; photo = u; phSrc = ""; phCut = 1; phSet("1"); keepPh(photo); drawSample(); } return true; }   // only the newest choice may change the photo
+    if (done) { phCol = webpOf(c); phColCut = 1; const u = await shrink(c.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { phNote = ""; photo = u; phSrc = ""; phCut = 1; phSet("1"); keepPh(photo); drawSample(); } return true; }   // only the newest choice may change the photo
     x.globalCompositeOperation = "destination-over"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); if (!done) done = whiteBack(c);   // nothing to cut: a studio photo on white
-    phSrc = c.toDataURL("image/jpeg", .92); const first = await shrink(phSrc, 400, true); if (job !== phJob) return true;
+    phSrc = phCol = c.toDataURL("image/jpeg", .92); phColCut = 0; const first = await shrink(phSrc, 400, true); if (job !== phJob) return true;
     photo = first; phCut = done ? 1 : 0; keepPh(photo); drawSample();   // kept at once, not only after the background is cut
     if (done || whole) { phNote = ""; phSet(whole && !done ? "0" : "1"); return true; }
     phNote = ""; cutting++; showPh();
     try {
-      const r = await VPCUT.cut(c, { max: 900 }), u = await shrink(r.canvas.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { photo = u; phCut = 1; keepPh(photo); }
+      const r = await VPCUT.cut(c, { max: 900 }), u = await shrink(r.canvas.toDataURL("image/png"), 400, true, BACK); if (job === phJob) { photo = u; phCut = 1; keepPh(photo); phCol = webpOf(r.canvas); phColCut = 1; }
     } catch (e) { if (job === phJob) phNote = /no person/.test(e && e.message) ? "ছবিতে মানুষ স্পষ্ট বোঝা যায়নি, তাই পুরো ছবি রাখা হলো।" : "পেছনের অংশ কাটা যায়নি। ইন্টারনেট চালু রেখে নিচের বোতাম চাপুন।"; }
     finally { cutting--; }
     if (job === phJob) { phSet("1"); drawSample(); showPh(); } return true;
@@ -772,15 +781,17 @@ $("cs").addEventListener("input", () => drawSample());
 const KEEP = ["cn","cp","cu","cs","cd","ct","cl","pn","pa","pm","ow","oc"];
 try { const sv = JSON.parse(localStorage.getItem("vp-slip") || "{}"), cd = VP.cand.get();
   // the shared candidate profile fills what this page has not saved yet
-  ["n:cn", "u:cu", "s:cs", "p:cp"].forEach(x => { const [a, b] = x.split(":"); if (!sv[b] && cd[a]) sv[b] = cd[a]; });
+  // the profile is the newest word on the candidate; details written here go back into it
+  ["n:cn", "u:cu", "s:cs", "p:cp", "d:cd", "l:cl"].forEach(x => { const [a, b] = x.split(":"); if (cd[a] || (cd.id && a in cd)) { sv[b] = cd[a]; if (a === "d") sv.cdok = 1; } });
+  if (sv.cl) $("cl").value = sv.cl; if (cd.w && !sv.ow) sv.ow = cd.w;
   if (!sv.cp && sv.cs) { const k = VP.postKey("", sv.cs); if (k) sv.cp = VP.POSTS[k].label; }
   if (sv.cp) setPost(sv.cp); fillSyms(sv.cs || "");
   if (!sv.cdok) delete sv.cd;   // the first phase's date used to be filled in for everybody: it has to be chosen once
   KEEP.forEach(k => { if (k !== "cp" && k !== "cs" && sv[k] && !$(k).value) $(k).value = sv[k]; });
   if (sv.ds) { const x = document.querySelector('input[name="ds"][value="' + sv.ds + '"]'); if (x) x.checked = true; } } catch (e) {}
 if (q.get("sym")) { const k = VP.postKey("", q.get("sym")); if (k) $("cp").value = VP.POSTS[k].label; fillSyms(q.get("sym")); }   // a symbol chosen on the symbols page
-const save = () => { try { const o = { ds: pick("ds"), st: pick("st"), cdok: 1 }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {}
-  VP.cand.set({ n: $("cn").value.trim(), p: $("cp").value, s: $("cs").value, u: $("cu").value.trim() }); };
+const save = () => { try { const o = { ds: pick("ds"), ink: pick("ink"), st: pick("st"), cdok: 1 }; KEEP.forEach(k => o[k] = $(k).value); localStorage.setItem("vp-slip", JSON.stringify(o)); } catch (e) {}
+  VP.cand.set(Object.assign({ n: $("cn").value.trim(), p: $("cp").value, s: $("cs").value, u: $("cu").value.trim(), d: $("cd").value.trim() }, $("cl").value.trim() !== $("cl").defaultValue ? { l: $("cl").value.trim() } : {})); profBar(); };
 $("cp").addEventListener("change", () => {
   // a symbol of another post does not belong here: clear it, so this post's symbols are shown
   const a = VP.postKey("", $("cs").value), b = VP.postKey($("cp").value); if (a && b && a !== b) mkOpen = false;
@@ -961,8 +972,9 @@ const ask2 = (h, t, a, a2, b, b2) => new Promise(ok => {
   m.innerHTML = "<div><h3>" + esc(h) + "</h3><p>" + esc(t) + "</p><button type='button' class='btn' data-a='0'>" + esc(a) + "<small>" + esc(a2) + "</small></button><button type='button' class='btn light' data-a='1'>" + esc(b) + "<small>" + esc(b2) + "</small></button></div>";
   m.addEventListener("click", e => { const x = e.target.closest("[data-a]"); if (x) { m.remove(); ok(x.dataset.a === "1"); } }); document.body.append(m); m.querySelector("button").focus();
 });
-// everything that belongs to one candidate is emptied; the printing shop stays
-function newCand() {
+// the candidate before stays in the profile list; here everything that belongs to one candidate is emptied, the printing shop stays
+async function newCand() {
+  save(); try { await VPROF.fresh(); } catch (e) {}
   ["cn", "cu", "ow", "oc", "cso", "cph", "qlink", "cd"].forEach(k => $(k).value = ""); cdOth = false; cdShow(); $("cp").value = ""; noImg(); phJob++; phSrc = ""; photo = ""; keepPh("none"); showPh(); CEN = { m: "", v: {}, a: CEN.a }; cenKeep(); cenShow();
   VL.store.del("slip-sym"); try { ["vp-symimg", "vp-sym", "vp-commit-link"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   phTouched = true; mkOpen = false; fillSyms(""); updateQR(); drawSample(); save();
@@ -973,7 +985,7 @@ async function oldList() {
   restored = false; if (!add) { cenNew = true; synced = false; setRows([], null, {}); status("", true); }
   if (!add && ($("cn").value.trim() || $("cs").value || photo)) {
     const same = await ask2("প্রার্থী কি আগের জনই?", [$("cn").value.trim(), $("cs").value].filter(Boolean).join(" · "), "না, অন্য প্রার্থী", "নাম, ছবি ও মার্কা নতুন করে দেবেন", "হ্যাঁ, একই প্রার্থী", "আগের নাম, ছবি ও মার্কা থাকবে");
-    if (!same) newCand();
+    if (!same) await newCand();
   }   // the tracker's own list is left as it is
 }
 async function load(files) {
@@ -1031,7 +1043,7 @@ $("wipeall").addEventListener("click", async () => {
   if (!confirm("এই ফোন বা কম্পিউটার থেকে ভোটার তালিকা, প্রার্থীর তথ্য ও ছবি, আর তৈরি করা সব ফাইল মুছে যাবে।" + (synced ? " ভোটার হিসাব পাতার তালিকাও মুছবে।" : "") + "\n\nকেনা ডাউনলোড মুছবে না।\n\nমুছবেন?")) return;
   removeEventListener("pagehide", save); keepOn = false; clearTimeout(keepT);
   await Promise.all([VL.store.del("sliplist"), VL.store.del("slip-ph"), VL.store.del("slip-sym"), VPPDF.clear(), synced ? VL.store.get("list").then(l => VL.store.set("list", Object.assign({}, l || {}, { rows: [], at: Date.now() }))) : null].map(x => Promise.resolve(x).catch(() => {})));
-  try { ["vp-slip", "vp-slip-photo", "vp-slip-photo-t", "vp-slip-cut", "vp-photo", "vp-photo-cut", "vp-symimg", "vp-sym", "vp-cand", "vp-slip-cen"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { ["vp-slip", "vp-slip-photo", "vp-slip-photo-t", "vp-slip-cut", "vp-photo", "vp-photo-cut", "vp-symimg", "vp-sym", "vp-cand", "vp-ava", "vp-slip-cen"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   location.href = location.pathname;
 });
 
@@ -1039,7 +1051,7 @@ $("wipeall").addEventListener("click", async () => {
 let phTouched = false;
 // the same file name chosen again (an edited photo) must count as a new choice
 ["cph", "ci"].forEach(k => $(k).addEventListener("click", e => { e.target.value = ""; }));
-$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; phTouched = true; const u = URL.createObjectURL(f); usePhoto(u).then(ok => { URL.revokeObjectURL(u); if (!photo) keepPh("none"); showPh(); if (STEP === 5) plan(); if (!ok) $("cphs").textContent = "এই ছবিটি খোলা যায়নি। অন্য একটি ছবি দিন।"; }); });
+$("cph").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; phTouched = true; const u = URL.createObjectURL(f); usePhoto(u).then(async ok => { URL.revokeObjectURL(u); if (ok && phCol) { await VPROF.photo(phCol, !!phColCut); keepPh(photo); profBar(); } if (!photo) keepPh("none"); showPh(); if (STEP === 5) plan(); if (!ok) $("cphs").textContent = "এই ছবিটি খোলা যায়নি। অন্য একটি ছবি দিন।"; }); });
 // a photo prepared later with the poster or background tool is newer than the one kept here
 const toolPh = () => { try { const p = localStorage.getItem("vp-photo") || ""; return p.length + p.slice(-24); } catch (e) { return ""; } };
 // Kept in two places: the small store of the browser can be full, and then the photo of the candidate before must not come back.
@@ -1097,7 +1109,7 @@ const DESIGNS = [
   ["banner", "ব্যানার", "উপরে কালো পট্টি, পাশে প্রতীক"]
 ];
 DESIGNS.splice(1, 0, ...SLIPX.list.map(x => [x[0], x[1], ""]));
-const XD = SLIPX.list.map(x => x[0]), NEWD = ["poster", "table", "split", "ticket", "banner"].concat(XD);
+const UP = SLIPX.tall, XD = SLIPX.list.map(x => x[0]), NEWD = ["poster", "table", "split", "ticket", "banner"].concat(XD);
 // Every chosen line is drawn. Each line carries its importance (data-p: lower = more important);
 // fitting shrinks the text to fill the slip, and only if the text would become too small to read
 // are the least important lines hidden, one at a time.
@@ -1173,7 +1185,7 @@ const endClean = t => String(t || "").trim().replace(/[\s,;।]+$/, "");
 // "গশ্চি (১নং ওয়ার্ড)": the ward has its own place on the slip; a bracket cut off by the PDF is not printed
 const arName = t => { t = String(t || "").trim(); const o = t.lastIndexOf("("); return o > 0 && (t.indexOf(")", o) < 0 || /^\([০-৯0-9]+\s*(?:নং|নম্বর)?\s*(?:ওয়ার্ড)?\s*(?:নং)?\s*[০-৯0-9]*\)$/.test(t.slice(o).normalize("NFC").replace(/য\u09BC/g, "য়"))) ? t.slice(0, o).trim() : t; };
 function slipHTML(r, dsOver, szOver) {
-  return slipHTML0(r, dsOver, szOver);
+  const h = slipHTML0(r, dsOver, szOver); return pick("ink") === "dark" ? h : h.replace('class="slip ', 'class="slip eco ').replace('class="slip"', 'class="slip eco"');
 }
 function slipHTML0(r, dsOver, szOver) {
   const sh = picks("sh").split(", "), ds = dsOver || pick("ds");
@@ -1223,7 +1235,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer, vno) {
   const cls = "slip sd sd-" + ds + (sz === "lg" ? " lg" : "");
   if (XD.includes(ds)) {
     const LL = ["ভোটার নং", "নাম", "পিতা/স্বামী", "মাতা"], yr = (bn(en($("cd").value)).match(/[০-৯]{4}/) || [""])[0];
-    return SLIPX.html(ds, { cls: "slip sd sx sx-" + ds + (sz === "lg" ? " lg" : "") + (["wave", "arch", "ribbon", "nakshi", "sun"].includes(ds) ? " rs" : ""), elec: elec + (yr ? " " + yr : ""), name, post, sym: esc(sym), sy: sy(), pb: pb(), np, qq, slogan, pp: printer, sn: s ? bn(s) : "—", vno, esc, pr: prA,
+    return SLIPX.html(ds, { cls: "slip sd sx sx-" + ds + (UP.includes(ds) ? " up" : sz === "lg" ? " lg" : "") + (["wave", "arch", "ribbon", "nakshi", "sun"].includes(ds) ? " rs" : ""), elec: elec + (yr ? " " + yr : ""), name, post, sym: esc(sym), sy: sy(), pb: pb(), ph: ph(), np, qq, slogan, pp: printer, sn: s ? bn(s) : "—", vno, esc, pr: prA,
       L: [["ক্রমিক নং", s ? bn(s) : "—"]].concat(info.filter(x => LL.includes(x[0]))), R: info.filter(x => !LL.includes(x[0])) });
   }
   if (ds === "poster") {
@@ -1272,7 +1284,7 @@ function newSlip(ds, sz, r, s, info, sym, sImg, printer, vno) {
     '<div class="pp">' + printer + '</div></div>';
 }
 // Make every slip's text fit inside its fixed box: shrink the font step by step (read all, then write all, so it stays quick).
-const PARTS = ".bx,.bb,.xcd,.cn,.tx,.fo,.cl,.mk1,.hd2,.hd3,.rb,.mv,.vt,.dg,.tb1,.in,.rt,.rw,.lf,.rg,.b,.i,.ii,.ln,.tb,.r,.l,.hd,.ws,.pp,.p,.ft,.sl,.c,.mk,.bn,.rc,.st,.hh,.tp,.lw,.tw";
+const PARTS = ".lft,.hd4,.cp2,.mr,.ar,.gr,.gi,.ce,.nmt,.duo,.dk,.who,.vt,.bx,.bb,.xcd,.cn,.tx,.fo,.cl,.mk1,.hd2,.hd3,.rb,.mv,.vt,.dg,.tb1,.in,.rt,.rw,.lf,.rg,.b,.i,.ii,.ln,.tb,.r,.l,.hd,.ws,.pp,.p,.ft,.sl,.c,.mk,.bn,.rc,.st,.hh,.tp,.lw,.tw";
 function over(el) {
   if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) return true;
   for (const x of el.querySelectorAll(PARTS)) {
@@ -1347,7 +1359,7 @@ async function fitPages(sh, say) {
   } finally { pages.forEach(p => p.removeAttribute("style")); sh.style.cssText = ""; }
 }
 const SAMPLE = { s: "১", n: "মোঃ করিম মিয়া", f: "আব্দুল হক", m: "জমিলা খাতুন", v: "১৯০৮১২৩৪৫৬৭৮", d: "১৫/০৪/১৯৭০", o: "কৃষক", a: "চাঁনপুর", ar: "চাঁনপুর" };
-let savedDs = "classic"; try { const sv0 = JSON.parse(localStorage.getItem("vp-slip") || "{}"); savedDs = sv0.ds || "classic"; if (sv0.st) { const r0 = document.querySelector('input[name="st"][value="' + sv0.st + '"]'); if (r0) r0.checked = true; } } catch (e) {}
+let savedDs = "classic"; try { const sv0 = JSON.parse(localStorage.getItem("vp-slip") || "{}"); savedDs = sv0.ds || "classic"; if (sv0.ink === "dark") document.querySelector('input[name="ink"][value="dark"]').checked = true; if (sv0.st) { const r0 = document.querySelector('input[name="st"][value="' + sv0.st + '"]'); if (r0) r0.checked = true; } } catch (e) {}
 $("dsx").innerHTML = DESIGNS.map(d => '<label><input type="radio" name="ds" value="' + d[0] + '"' + (d[0] === savedDs ? " checked" : "") + '><span><b>' + d[1] + '</b><small>' + d[2] + '</small><div class="th" aria-hidden="true"></div></span></label>').join("");
 if (!document.querySelector('input[name="ds"]:checked')) document.querySelector('input[name="ds"]').checked = true;
 let thT;
@@ -1372,15 +1384,21 @@ function drawSample() {
   dropped = [...new Set([...$("pv").querySelectorAll("[data-p][hidden]")].filter(x => x.tagName === "B" || x.querySelector("b")).map(x => (x.tagName === "B" ? x : x.querySelector("b")).textContent.replace(/[:：]\s*$/, "").trim()).filter(Boolean))];
   $("dropnote").hidden = !dropped.length;
   $("dropnote").textContent = "জায়গা কম — " + dropped.join(", ") + " এই স্লিপে আঁটছে না। ";
-  if (dropped.length && pick("sz") !== "lg") { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.style.cssText = "display:block;margin-top:8px;width:100%"; b.textContent = "✓ বড় মাপের স্লিপ নিন"; b.onclick = bigSize; $("dropnote").append(b); }
+  if (dropped.length && pick("sz") !== "lg" && !UP.includes(pick("ds"))) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.style.cssText = "display:block;margin-top:8px;width:100%"; b.textContent = "✓ বড় মাপের স্লিপ নিন"; b.onclick = bigSize; $("dropnote").append(b); }
   else if (dropped.length) $("dropnote").append("অন্য নকশা নিন, বা “আরও অপশন”-এ কম দরকারি তথ্য বাদ দিন।");
   const ds = pick("ds"); $("sznote").hidden = !(NEWD.includes(ds) && pick("sz") === "mn");
   drawThumbs();
 }
 let tyT;
+// says on step 2 that the details came from the profile, or that one can be made
+function profBar() {
+  const e = $("pfb"), c = VP.cand.get(); let a = ""; try { a = localStorage.getItem("vp-ava") || ""; } catch (x) {} if (!e) return; e.hidden = false;
+  e.innerHTML = (a && c.n ? '<img alt="" src="' + esc(a) + '">' : '<span class="no">' + icon("user") + "</span>") + "<div><b>" + esc(c.n || "প্রোফাইল") + "</b>" + (c.n ? "এখানে যা লিখবেন, প্রোফাইলেও সেভ থাকবে।" : "এখানে একবার লিখলেই প্রোফাইলে সেভ থাকবে।") + '</div><a href="profile.html">' + (c.n ? "প্রোফাইল" : "খুলুন") + "</a>";
+}
+profBar();
 addEventListener("pagehide", save);
 document.querySelectorAll(".form input").forEach(i => i.addEventListener("input", () => { clearTimeout(tyT); tyT = setTimeout(() => { drawSample(); save(); }, 220); }));
-document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"],input[name="st"]').forEach(i => i.addEventListener("change", () => { drawSample(); save(); }));
+document.querySelectorAll('input[name="sz"],input[name="sh"],input[name="ds"],input[name="ink"],input[name="st"]').forEach(i => i.addEventListener("change", () => { drawSample(); save(); }));
 
 // ---- find one voter ----
 const norm = s => VL.toEn(String(s || "").normalize("NFC")).toLowerCase().replace(/\s+/g, " ").replace(/^মোঃ\s*|^মো\.\s*/, "");
@@ -1433,18 +1451,18 @@ function prtSum() {
   if (window.vpStep) plan(); return;
   const el = $("prtsum");
   if (!rows.length) { el.textContent = "আগে ১ নম্বর ধাপে ভোটার তালিকা দিন।"; return; }
-  const per = { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
+  const per = perNow();
   el.innerHTML = "<b>" + bn(rows.length) + "টি স্লিপ</b> ছাপা হবে — এক পাতায় " + bn(per) + "টি করে, মোট " + bn(Math.ceil(rows.length / per)) + " পাতা।";
 }
 function houseMates(r) { const g = r && rows.length && hOrder().of.get(r); return g ? g.m : []; }
-function houseBtn() { const L = houseMates(one), n = L.length, b = $("onehouse"), ok = n > 1; b.hidden = !ok; if (ok) b.innerHTML = (hOrder().of.get(one).t === "f" ? "এই পরিবারের" : "এই বাড়ির") + ' সবার স্লিপ (' + bn(n) + ' জন)' + (VPPAY.on() ? '<small> · ১টি ডাউনলোড</small>' : ''); }
+function houseBtn() { const L = houseMates(one), n = L.length, b = $("onehouse"), ok = n > 1; b.hidden = !ok; if (ok) b.innerHTML = (hOrder().of.get(one).t === "f" ? "এই পরিবারের" : "এই বাড়ির") + ' সবার স্লিপ (' + bn(n) + ' জন)' + (VPPAY.on() && !VPPAY.unl() ? '<small> · ১টি ডাউনলোড</small>' : ''); }
 $("onehouse").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; $("wzer").textContent = "এই স্লিপ নিতে " + m; return; }
   $("onest").textContent = ""; if (VPPDF.blocked() || busy) return;
   rows.forEach(r => { delete r._hs; delete r._hf; });
   const list = houseMates(one).slice(); mark(hOrder().of.get(one));
   const job = ["house", list.length, list[0].s, list[0].ar || "", listSum(list), lookOf()].join("|");
-  countMake(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")], { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
+  countMake(() => { showLeft(); adOnce(() => { VPPDF.old(); printList(list, perNow(), { name: "Voter-Slip-House-" + (en(list[0].s || "") || "1") + ".pdf", label: "এক বাড়ির স্লিপ — " + (place(list[0].a) || bn(list.length) + " জন"), el: $("onest") }); }); }, job);
 });
 $("oneprint").addEventListener("click", () => {
   const m = needInfo(); if (m) { $("onest").textContent = m; $("onest").className = "stat bad"; $("wzer").textContent = "এই স্লিপ নিতে " + m; return; }
@@ -1527,7 +1545,7 @@ function printPart(i) {
 }
 const DONE = new Set();
 let madeOf = "";
-const nowOf = () => [pick("ord"), Object.keys(hvJoin).filter(k => hvJoin[k]).length, $("cd").value.trim(), cenSig(), $("ow").value.trim(), rows.length, rows.length ? listSum(rows) : 0, $("cn").value.trim(), $("cu").value.trim(), lookOf(), ["ct", "cl", "pn", "pa", "pm", "pd"].map(k => $(k).value.trim()).join("~"), pick("st"), picks("sh"), qrImg.length + qrImg.slice(-32), photo.length + photo.slice(-32), symImg.length + symImg.slice(-32)].join("|");
+const nowOf = () => [pick("ord"), Object.keys(hvJoin).filter(k => hvJoin[k]).length, $("cd").value.trim(), cenSig(), $("ow").value.trim(), rows.length, rows.length ? listSum(rows) : 0, $("cn").value.trim(), $("cu").value.trim(), lookOf(), ["ct", "cl", "pn", "pa", "pm", "pd"].map(k => $(k).value.trim()).join("~"), pick("st"), pick("ink"), picks("sh"), qrImg.length + qrImg.slice(-32), photo.length + photo.slice(-32), symImg.length + symImg.slice(-32)].join("|");
 $("go").addEventListener("click", () => VPPDF.phone ? makeAll() : printPart(0));
 $("wzstop").addEventListener("click", () => { stopIt = true; $("wzpn").textContent = "এই ফাইলটি শেষ হলে থামবে।"; });
 $("parts").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) printPart(+b.dataset.i); });
@@ -1544,10 +1562,10 @@ function plan() {
   const cm = cenMiss(); $("cen5").hidden = !cm; if (cm) $("cen5t").textContent = bn(cm) + "টি স্লিপে কেন্দ্রের নাম থাকবে না। ফাইল নেওয়ার আগে লিখে দিন।";
   if (!n) { el.innerHTML = rows.length ? "এই বাছাইয়ে কোনো ভোটার নেই।" : '<span class="no">আগে ১ নম্বর ধাপে ভোটার তালিকা দিন।</span>'; return; }
   el.innerHTML = '<b class="big">' + bn(n) + "টি স্লিপ = " + bn(P.length) + "টি ফাইল</b>" + (P.length > 1 ? "<span>এক ফাইলে " + bn(FILE) + "টি স্লিপ।</span>" : "") +
-    (on ? "<span><b>১টি ফাইল নিতে ১টি ডাউনলোড লাগবে।</b> ৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড।</span>" +
+    (on && VPPAY.unl() ? "<span>✓ <b>আপনার ডাউনলোড আনলিমিটেড।</b> যত খুশি ফাইল নিন।</span>" : on ? "<span><b>১টি ফাইল নিতে ১টি ডাউনলোড লাগবে।</b> ৳" + bn(VPPAY.cfg.price) + "-এ " + bn(VPPAY.cfg.uses) + "টি ডাউনলোড, ৳" + bn(VPPAY.cfg.price2) + "-তে আনলিমিটেড।</span>" +
       (left ? "<span>আপনার বাকি আছে <b>" + bn(left) + "টি</b>" + (left < P.length ? '। <span class="no">সব ফাইল নিতে আরও ' + bn(P.length - left) + "টি লাগবে।</span>" : "।") + "</span>" : "") : "");
   if (!running) { delete $("go").dataset.t; if (!busy) $("go").textContent = P.length > 1 ? bn(P.length) + "টি ফাইল তৈরি করুন" : "ফাইল তৈরি করুন"; }
-  if (!ph) $("parts").innerHTML = P.map(([a, b], i) => '<div class="row"><div><b>' + (P.length > 1 ? "ফাইল " + bn(i + 1) : "স্লিপের ফাইল") + (DONE.has(a + "-" + b) ? " ✓" : "") + "</b><small>স্লিপ " + bn(a + 1) + "–" + bn(b) + " · " + bn(Math.ceil((b - a) / perNow())) + ' পাতা</small></div><button type="button" class="btn" data-i="' + i + '"' + (busy ? " disabled" : "") + ">🖨️ প্রিন্ট করুন" + (on ? "<small>১টি ডাউনলোড</small>" : "") + "</button></div>").join("") +
+  if (!ph) $("parts").innerHTML = P.map(([a, b], i) => '<div class="row"><div><b>' + (P.length > 1 ? "ফাইল " + bn(i + 1) : "স্লিপের ফাইল") + (DONE.has(a + "-" + b) ? " ✓" : "") + "</b><small>স্লিপ " + bn(a + 1) + "–" + bn(b) + " · " + bn(Math.ceil((b - a) / perNow())) + ' পাতা</small></div><button type="button" class="btn" data-i="' + i + '"' + (busy ? " disabled" : "") + ">🖨️ প্রিন্ট করুন" + (on && !VPPAY.unl() ? "<small>১টি ডাউনলোড</small>" : "") + "</button></div>").join("") +
     "<small>প্রিন্টার না থাকলে প্রিন্টের পাতায় <b>Save as PDF</b> বেছে নিন, তারপর ফাইলটি দোকানে দিন। কাগজ: A4।</small>";
 }
 function bigSize() { const x = document.querySelector('input[name="sz"][value="lg"]'); x.checked = true; x.dispatchEvent(new Event("change")); }
@@ -1565,16 +1583,19 @@ function showLeft() {
 }
 // how many downloads are left, on every step; a tap shows where they went
 function crdShow() {
-  const n = VPPAY.left(), L = VPPAY.log(); $("crd").hidden = false; $("crd").className = "crd" + (n ? "" : " z");
-  $("crdt").textContent = n ? "বাকি আছে " + bn(n) + "টি ডাউনলোড" : "এখন কোনো ডাউনলোড নেই"; $("crds").textContent = L.length ? "কোথায় কত গেছে দেখতে চাপুন" : "৳" + bn(VPPAY.cfg.price) + " = " + bn(VPPAY.cfg.uses) + "টি ফাইল, এক ফাইলে ৫০০ স্লিপ"; $("crdb").disabled = !L.length;
+  const n = VPPAY.left(), L = VPPAY.log(), U = VPPAY.unl(); $("crd").hidden = false; $("crd").className = "crd" + (n ? "" : " z");
+  $("crdy").textContent = U ? "অন্য কোড দিন" : "কোড দিন / কিনুন";
+  $("crdt").textContent = U ? "আনলিমিটেড: যত খুশি ফাইল" : n ? "বাকি আছে " + bn(n) + "টি ডাউনলোড" : "এখন কোনো ডাউনলোড নেই"; $("crds").textContent = L.length ? "কোথায় কত গেছে দেখতে চাপুন" : "৳" + bn(VPPAY.cfg.price) + " = " + bn(VPPAY.cfg.uses) + "টি ফাইল · ৳" + bn(VPPAY.cfg.price2) + " = যত খুশি ফাইল"; $("crdb").disabled = !L.length;
   const d = t => { const x = new Date(t); return bn(x.getDate()) + "/" + bn(x.getMonth() + 1) + " " + bn(x.getHours() % 12 || 12) + ":" + bn(String(x.getMinutes()).padStart(2, "0")) + (x.getHours() < 12 ? " AM" : " PM"); };
-  $("crdl").innerHTML = "<table>" + L.slice(0, 12).map(x => "<tr><td>" + d(x.t) + "</td><td>" + esc(x.w || "ডাউনলোড") + '</td><td class="' + (x.n > 0 ? "p" : "m") + '">' + (x.n > 0 ? "+" : "−") + bn(Math.abs(x.n)) + "</td><td>বাকি " + bn(x.l) + "</td></tr>").join("") + "</table><p>এই হিসাব শুধু এই ফোন বা কম্পিউটারের। অন্য যন্ত্রে এটি দেখা যাবে না।</p>";
+  $("crdl").innerHTML = "<table>" + L.slice(0, 12).map(x => "<tr><td>" + d(x.t) + "</td><td>" + esc(x.w || "ডাউনলোড") + '</td><td class="' + (x.n > 0 ? "p" : "m") + '">' + (x.l < 0 ? (x.n < 0 ? bn(-x.n) + "টি" : "✓") : (x.n > 0 ? "+" : "−") + bn(Math.abs(x.n))) + "</td><td>" + (x.l < 0 ? "আনলিমিটেড" : "বাকি " + bn(x.l)) + "</td></tr>").join("") + "</table><p>এই হিসাব শুধু এই ফোন বা কম্পিউটারের। অন্য যন্ত্রে এটি দেখা যাবে না।</p>";
 }
 $("crdb").addEventListener("click", () => { const o = $("crdl").hidden; $("crdl").hidden = !o; $("crdb").setAttribute("aria-expanded", o); });
 $("crdy").addEventListener("click", () => VPPAY.buy());
-addEventListener("vp-again", () => { $("er").textContent = ""; $("prtsum").hidden = false; $("prtsum").className = "stat ok"; $("prtsum").textContent = "একই ফাইল ৩০ মিনিটের মধ্যে আবার নিলেন, তাই ডাউনলোড কমেনি।"; });
+window.addEventListener("vp-left", () => { if (rows) hvShow(); $("hlgo").innerHTML = (VPPDF.phone ? "বাড়ির তালিকার ফাইল বানান" : "বাড়ির তালিকা প্রিন্ট করুন") + (VPPAY.on() && !VPPAY.unl() && !VPPDF.phone ? "<small>১টি ডাউনলোড লাগবে</small>" : ""); });
+addEventListener("vp-again", () => { $("er").textContent = ""; $("prtsum").hidden = false; $("prtsum").className = "stat ok"; if (VPPAY.unl()) { $("prtsum").hidden = true; return; } $("prtsum").textContent = "একই ফাইল ৩০ মিনিটের মধ্যে আবার নিলেন, তাই ডাউনলোড কমেনি।"; });
 showLeft();
-const perNow = () => ({ sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")]);
+VL.store.get("team").then(t => { if (t && t.T && t.T.paid && !VPPAY.unl()) VPPAY.pre = 2; });   // bought the voter hisab package: the ৳200 choice comes first
+const perNow = () => UP.includes(pick("ds")) ? 9 : { sm: 10, lg: 8, mn: 14 }[pick("sz") === "mn" && NEWD.includes(pick("ds")) ? "sm" : pick("sz")];
 const place = a => String(a || "").split(/[,;।]/).slice(0, 2).map(x => x.trim()).filter(Boolean).join(", ");
 const areaName = x => { x = String(x || "").trim(); return x.split("(").length > x.split(")").length ? x.slice(0, x.lastIndexOf("(")).trim() : x; };
 function houseSheet(list) {
@@ -1638,7 +1659,7 @@ async function housePages() {
   pages.forEach((p, i) => { const d = document.createElement("div"); d.className = "pg hsheet"; d.innerHTML = (i ? "" : head) + "<table>" + cols + th + "<tbody></tbody></table>" + '<div style="text-align:right;font-size:8pt;margin-top:3px">পাতা ' + bn(i + 1) + "/" + bn(pages.length) + "</div>"; d.querySelector("tbody").append(...p); sh.append(d); });
 }
 $("go").textContent = "ফাইল তৈরি করুন";
-{ const c = VPPAY.on() ? "<small>১টি ডাউনলোড লাগবে</small>" : "", ph = VPPDF.phone;
+{ const c = VPPAY.on() && !VPPAY.unl() ? "<small>১টি ডাউনলোড লাগবে</small>" : "", ph = VPPDF.phone;
   $("oneprint").textContent = ph ? "এই স্লিপের ফাইল নিন (ফ্রি)" : "এই স্লিপ প্রিন্ট করুন (ফ্রি)"; $("oneshare").textContent = "ছবি করে পাঠান (ফ্রি)";
   $("hlgo").innerHTML = (ph ? "বাড়ির তালিকার ফাইল বানান" : "বাড়ির তালিকা প্রিন্ট করুন") + (ph ? "" : c); }
 // ---------- extra option: the whole voter list put in order by house name, one PDF file, one download ----------
@@ -1652,7 +1673,7 @@ function hvShow() {
   const t = $("hvt"), b = $("hvgo"), ok = hvHas(); if (hvBusy) return;
   $("hvprev").hidden = $("hvm").hidden = !ok; $("hvst").textContent = "";
   b.disabled = rows.length > 0 && !ok;
-  b.innerHTML = rows.length ? (VPPDF.phone ? "পুরো তালিকার ফাইল বানান" : "পুরো তালিকা ডাউনলোড করুন") + "<small>PDF · ১টি ফাইল" + (VPPAY.on() ? " · ১টি ডাউনলোড" : "") + "</small>" : "আগে ভোটার তালিকা দিন";
+  b.innerHTML = rows.length ? (VPPDF.phone ? "পুরো তালিকার ফাইল বানান" : "পুরো তালিকা ডাউনলোড করুন") + "<small>PDF · ১টি ফাইল" + (VPPAY.on() && !VPPAY.unl() ? " · ১টি ডাউনলোড" : "") + "</small>" : "আগে ভোটার তালিকা দিন";
   if (!rows.length) { t.textContent = "এক বাড়ির সব ভোটার একসাথে, বাড়ির নাম অ-আ-ক-খ ধরে সাজানো। তালিকার PDF দিন, পুরো তালিকা ১টি ফাইলে নিন। প্রার্থীর তথ্য লাগবে না।"; return; }
   if (!ok) { t.textContent = "এই তালিকায় ঠিকানা নেই, তাই বাড়ি অনুযায়ী সাজানো যাবে না।"; return; }
   const v = hvBuild(), named = v.houses.filter(h => !h.none), rest = v.n - named.reduce((a, h) => a + h.m.length, 0);
@@ -1800,7 +1821,7 @@ if (location.hash === "#bari") setTimeout(() => $("bari").scrollIntoView({ block
 let making = false;
 // one A4 page: room between the slips for the knife, with a thin line in the middle of it
 function pageHTML(l, per) {
-  let cut = l.length > 1 ? '<i class="cut v"></i>' : ""; for (let k = 1; k < Math.ceil(l.length / 2); k++) cut += '<i class="cut h h' + k + '"></i>';
+  let cut = l.length > 1 ? '<i class="cut v"></i>' : ""; if (per === 9) cut = '<i class="cut v v1"></i><i class="cut v v2"></i>'; const nc = per === 9 ? 3 : 2; for (let k = 1; k < Math.ceil(l.length / nc); k++) cut += '<i class="cut h h' + k + '"></i>';
   return '<div class="pg gp g' + per + '">' + l.map(r => slipHTML(r)).join("") + cut + "</div>";
 }
 async function printList(list, per, meta) {
@@ -1818,7 +1839,7 @@ async function printList(list, per, meta) {
     await Promise.race([Promise.all([...pics.values()].map(x => x.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]);
   } catch (e) { setBusy(false); prog(); $("er").textContent = "স্লিপ তৈরি করা গেল না। আবার চাপুন।"; return; } finally { making = false; }
   const out = [...$("sheet").querySelectorAll(".slip")].filter(x => x.querySelector("[data-p][hidden]")).length;
-  if (out && pick("sz") !== "lg" && !noAsk && ((noAsk = true), confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।"))) {
+  if (out && pick("sz") !== "lg" && !UP.includes(pick("ds")) && !noAsk && ((noAsk = true), confirm(bn(out) + "টি স্লিপে জায়গা কম, তাই কিছু তথ্য বাদ যাচ্ছে।\n\nবড় মাপে (এক পাতায় ৮টি) ছাপাবেন? তাহলে বেশি তথ্য আঁটবে।"))) {
     const was = "|" + lookOf(); bigSize();
     try { const l = JSON.parse(localStorage.getItem("vp-pay-last") || "null"); if (l && l.k && l.k.endsWith(was)) { l.k = l.k.slice(0, -was.length) + "|" + lookOf(); localStorage.setItem("vp-pay-last", JSON.stringify(l)); } } catch (e) {}
     await printList(list, 8, meta); return; }
