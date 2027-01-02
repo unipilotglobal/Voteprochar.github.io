@@ -95,7 +95,7 @@
   </section>
 </main>
 <div id="vp-end"></div>
-<script src="assets/site.js?v=29"></script>
+<script src="assets/site.js?v=30"></script>
 <script src="assets/pay.js?v=13"></script>
 <script>
 // Prices. Slip prices come from assets/pay.js. Voter hisab prices are also in hisab.html and functions/api/team.js: change all three together.
@@ -115,9 +115,9 @@ const G = {
 function draw() {
   const c = VP.cand.get() || {}, who = "\nনাম: " + (c.n || "") + "\nপদ: " + (c.p || "") + "\nইউনিয়ন ও উপজেলা: " + [c.u, c.z].filter(Boolean).join(", ");
   document.querySelectorAll("[data-g]").forEach(u => {
-    u.innerHTML = G[u.dataset.g].map(([w, p, s, top]) => {
+    u.innerHTML = G[u.dataset.g].map(([w, p, s, top], i) => {
       const his = w.some(x => x.startsWith("ভোটার হিসাব")), msg = "আসসালামু আলাইকুম, আমি এই প্যাকেজটি নিতে চাই।\nপ্যাকেজ: " + w.join(" + ") + (his ? " (৩ মাস)" : "") + (p ? "\nমোট দাম: " + tk(p) : "\nদাম জানাবেন।") + "\nসাথে ফ্রি: " + FREE + who;
-      return '<li><a target="_blank" rel="noopener" href="https://wa.me/' + VP.WHATSAPP + "?text=" + encodeURIComponent(msg) + '"><strong>' + (top ? '<u class="top">' + top + "</u><br>" : "") + w.map(x => "<span>" + esc(x) + "</span>").join("<i> + </i>") + "<small>" + esc(s) + (his ? " · ৩ মাস" : "") + "</small>" + '</strong><span class="pr' + (p ? '">' + tk(p) : ' ask">দাম জেনে নিন') + '</span><em>+ ফ্রি ' + FREE + '</em><span class="go">' + icon("chat") + (p ? "এটি নিতে চাই" : "হোয়াটসঅ্যাপে জানুন") + "</span></a></li>";
+      return '<li><a data-w="' + u.dataset.g + i + '" target="_blank" rel="noopener" href="https://wa.me/' + VP.WHATSAPP + "?text=" + encodeURIComponent(msg) + '"><strong>' + (top ? '<u class="top">' + top + "</u><br>" : "") + w.map(x => "<span>" + esc(x) + "</span>").join("<i> + </i>") + "<small>" + esc(s) + (his ? " · ৩ মাস" : "") + "</small>" + '</strong><span class="pr' + (p ? '">' + tk(p) : ' ask">দাম জেনে নিন') + '</span><em>+ ফ্রি ' + FREE + '</em><span class="go">' + icon("chat") + (p ? "এটি নিতে চাই" : "হোয়াটসঅ্যাপে জানুন") + "</span></a></li>";
     }).join("");
   });
 }

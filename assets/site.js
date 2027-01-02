@@ -384,3 +384,23 @@ VP.held = function (u, z) { var f = function (t) { return String(t).normalize("N
   if (T && foot) { document.querySelectorAll(".big-cta").forEach(function (x) { x.remove(); });   // one video card is enough
     var w = document.createElement("section"), c = document.createElement("div"); w.className = "wrap"; w.append(c); foot.before(w); VP.videoCard(c, { t: T[0], b: T[1], m: "আসসালামু আলাইকুম। একটি প্রচার ভিডিও বানাতে চাই।" }); }
 })();
+
+/* ---- counting: how many visitors, which page, which WhatsApp button. Numbers only, see functions/api/stat.js and privacy.html ---- */
+(function () {
+  var send = function (o) { try { return navigator.sendBeacon("/api/stat", JSON.stringify(o)); } catch (e) { return false; } };
+  var own = false; try { own = !!localStorage.getItem("vp-dolk"); } catch (e) {}   // the owner's own phone is not a visitor
+  VP.tap = function (t) { if (!own) send({ t: t }); };
+  if (own || !/^https?:$/.test(location.protocol)) return;
+  var done = false, view = function () {
+    if (done || navigator.onLine === false) return; done = true;
+    var o = { p: document.body.dataset.page }, t = Date.now() + 216e5, d = new Date(t).toISOString().slice(0, 10), w = new Date(t - (new Date(t).getUTCDay() + 1) % 7 * 864e5).toISOString().slice(0, 10), s = null, can = false;
+    try { s = JSON.parse(localStorage.getItem("vp-seen") || "null"); localStorage.setItem("vp-seen", JSON.stringify({ d: d, w: w })); can = true; } catch (e) {}
+    if (can) { if (!s) o.f = 1; if (!s || s.d !== d) o.v = 1; if (!s || s.w !== w) o.w = 1; }
+    if (!send(o) && can) try { s ? localStorage.setItem("vp-seen", JSON.stringify(s)) : localStorage.removeItem("vp-seen"); } catch (e) {}
+  };
+  setTimeout(view, 400); addEventListener("pagehide", view); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") view(); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/' + VP.WHATSAPP + '"]'); if (!a) return;
+    VP.tap(a.dataset.w || (a.closest(".vppay") ? "pay" : a.closest(".tbuy") ? "payh" : a.closest(".vcard,.vplay") ? "ad" : "msg"));
+  }, true);
+})();

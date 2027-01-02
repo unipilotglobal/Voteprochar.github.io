@@ -378,7 +378,7 @@
 </div>
 
 <script src="assets/pay.js?v=13"></script>
-<script src="assets/site.js?v=29"></script>
+<script src="assets/site.js?v=30"></script>
 <script>
 { // the next phase-1 deadline, with the page that helps with it
   const i = VP.DUE.findIndex(d => daysTo(d[0]) >= 0), d = VP.DUE[i];
@@ -631,6 +631,7 @@ $("f").addEventListener("submit", e => {
     "ছবিগুলো এই চ্যাটেই পাঠাচ্ছি।"
   ].filter(Boolean).join("\n").replace(/(\n§)+\n/g,"\n\n").replace(/^§\n|\n§$/g,"");
   $("after").classList.add("on");
+  if (VP.WHATSAPP) VP.tap("order");
   if (VP.WHATSAPP) location.href = "https://wa.me/" + en(VP.WHATSAPP) + "?text=" + encodeURIComponent(msg);
 });
 }

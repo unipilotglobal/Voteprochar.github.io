@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ভিজিটরের হিসাব — ভোট প্রচার</title>
+<link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=14">
+<style>
+body{font-family:"SolaimanLipi","Noto Sans Bengali",sans-serif;background:#f4f6f5;margin:0;padding:16px;color:#1b2420;font-size:17px;line-height:1.45}
+main{max-width:640px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}main[hidden]{display:none}
+h1{font-size:26px;margin:0}h2{font-size:20px;margin:0 0 10px}section{background:#fff;border:1px solid #d5dcd8;border-radius:12px;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}button{font:inherit;font-weight:700;min-height:46px;border:2px solid #d5dcd8;border-radius:8px;background:#fff;color:#1b2420;padding:0 14px;cursor:pointer}
+.n{display:grid;grid-template-columns:1fr 1fr;gap:10px}.n div{background:#fff;border:1px solid #d5dcd8;border-radius:12px;padding:12px 14px}.n b{display:block;font-size:34px;line-height:1.2;color:#00513b}.n span{font-weight:700}.n small{display:block}
+small,.m{color:#5c6862;font-size:15.5px}.per{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.per button{padding:0 4px}.per button[aria-pressed=true]{background:#006a4e;border-color:#006a4e;color:#fff}
+.ch{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:1.5px solid #1b2420}.ch div{flex:1;min-width:0;white-space:nowrap;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13.5px}.ch i{display:block;width:100%;max-width:38px;background:#006a4e;border-radius:3px 3px 0 0}
+.ax{display:flex;gap:4px;font-size:13.5px;color:#5c6862;padding-top:4px}.ax span{flex:1;min-width:0;text-align:center;white-space:nowrap}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-top:1px solid #e7ebe9}.r:first-child{border-top:0}.r b{font-size:18px}.r u{grid-column:1/-1;height:7px;background:#e8f3ee;border-radius:4px;overflow:hidden}.r u i{display:block;height:100%;background:#006a4e;border-radius:4px}
+#e{color:#a11;margin:0}
+</style>
+</head>
+<body>
+<main id="no" hidden><section><h1>এই পাতা খোলা যাবে না</h1><p>আপনার নিজের গোপন লিংক দিয়ে একবার খুলুন। তারপর থেকে এই মোবাইলে এমনিতেই খুলবে।</p></section></main>
+<main id="pg" hidden>
+  <div class="top"><h1>ভিজিটরের হিসাব</h1><button type="button" id="re">↻ নতুন করে দেখুন</button></div>
+  <p id="e" role="status"></p>
+  <div class="n" id="n"></div>
+  <section><h2>প্রতিদিন কত জন (শেষ ১০ দিন)</h2><div class="ch" id="ch"></div><div class="ax" id="ax"></div></section>
+  <div class="per" role="group" aria-label="সময়" id="per"><button type="button" data-v="1">আজ</button><button type="button" data-v="7">৭ দিন</button><button type="button" data-v="30">৩০ দিন</button><button type="button" data-v="0">মোট</button></div>
+  <section><h2>হোয়াটসঅ্যাপ বোতামে চাপ</h2><div id="t"></div></section>
+  <section><h2>কোন পাতা কতবার খোলা হয়েছে</h2><div id="p"></div></section>
+  <p class="m">বাংলাদেশের সময়ে দিন ধরা। সপ্তাহ শনিবার থেকে। একজন দুটি মোবাইল ব্যবহার করলে দুজন ধরা হয়। বোতামে চাপ মানেই মেসেজ পাঠানো নয়। যে মোবাইলে এই পাতা খোলা হয়েছে, সেটি গোনা হয় না। কারো নাম বা নম্বর রাখা হয় না।</p>
+</main>
+<script>
+(function () {
+const $ = id => document.getElementById(id), bn = n => Number(n || 0).toLocaleString("bn-BD");
+const P = { home: "হোম", slip: "ভোটার স্লিপ", hisab: "ভোটার হিসাব", poster: "পোস্টার ও লিফলেট", package: "প্যাকেজ ও দাম", profile: "প্রোফাইল", khujun: "ভোট কবে", niyom: "মনোনয়ন ও নিয়ম", protik: "প্রতীক", koushol: "জয়ের কৌশল", votedin: "এজেন্ট ও ফল", tools: "ফ্রি টুল", app: "অ্যাপ নেওয়ার পাতা", shorto: "শর্তাবলি", privacy: "গোপনীয়তা নীতি" };
+const w = ["৫", "১০", "২০"], T = { v0: "১টি ভিডিও", v1: "৫টি ভিডিও", v2: "১০টি ভিডিও", s0: "স্লিপ ১০টি ফাইল (৳১০০)", s1: "স্লিপ আনলিমিটেড (৳৫০০)", vid0: "১০ ভিডিও + স্লিপ", pay: "স্লিপের TrxID পাঠানো", payh: "ভোটার হিসাবের TrxID পাঠানো", order: "ভিডিও অর্ডার ফর্ম", ad: "ভিডিওর বিজ্ঞাপন থেকে", msg: "সাধারণ হোয়াটসঅ্যাপ বোতাম" };
+w.forEach((x, i) => { T["h" + i] = "ভোটার হিসাব " + x + " জন"; T["sh" + i] = "স্লিপ + হিসাব " + x + " জন"; T["vid" + (i + 1)] = "১০ ভিডিও + হিসাব " + x + " জন"; T["all" + i] = "সব একসাথে, হিসাব " + x + " জন"; });
+let key = "", D = null, per = 1; const mm = /^#k=([\w-]{20,60})$/.exec(location.hash);
+try { if (mm) { localStorage.setItem("vp-dolk", mm[1]); history.replaceState(null, "", location.pathname); } key = localStorage.getItem("vp-dolk") || ""; } catch (e) { key = mm ? mm[1] : ""; }
+const back = n => new Date(Date.parse(D.today) - n * 864e5).toISOString().slice(0, 10), at = (d, k) => (D.rows.find(r => r.d === d && r.k === k) || { n: 0 }).n, tot = k => (D.sum.find(r => r.k === k) || { n: 0 }).n;
+const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("bn-BD", { day: "numeric", month: "short", timeZone: "UTC" });
+function list(pre, names) {
+  const m = {}; if (per) D.rows.filter(r => r.d >= back(per - 1)).forEach(r => { if (r.k.startsWith(pre)) m[r.k] = (m[r.k] || 0) + r.n; }); else D.sum.forEach(r => { if (r.k.startsWith(pre)) m[r.k] = r.n; });
+  const L = Object.entries(m).sort((a, b) => b[1] - a[1]), x = L.length ? L[0][1] : 1;
+  return L.length ? L.map(([k, n]) => '<div class="r"><span>' + (names[k.slice(pre.length)] || k.slice(pre.length)) + "</span><b>" + bn(n) + '</b><u><i style="width:' + Math.max(2, n / x * 100) + '%"></i></u></div>').join("") : '<p class="m" style="margin:0">এই সময়ে এখনো কিছু নেই।</p>';
+}
+function show() {
+  const first = D.sum.length ? D.sum.map(r => r.d).sort()[0] : D.today, taps = D.rows.filter(r => r.d === D.today && r.k.startsWith("t:")).reduce((a, r) => a + r.n, 0);
+  $("n").innerHTML = [["আজ", at(D.today, "v"), "জন ভিজিটর"], ["এই সপ্তাহে", at(D.week, "w"), "জন, শনিবার থেকে"], ["মোট", tot("f"), "জন, " + day(D.sum.some(r => r.k === "f") ? D.sum.find(r => r.k === "f").d : first) + " থেকে"], ["আজ হোয়াটসঅ্যাপে", taps, "বার চাপ"]].map(x => "<div><span>" + x[0] + "</span><b>" + bn(x[1]) + "</b><small>" + x[2] + "</small></div>").join("");
+  const L = []; for (let i = 9; i >= 0; i--) L.push([back(i), at(back(i), "v")]); const x = Math.max(1, ...L.map(a => a[1]));
+  $("ch").innerHTML = L.map(a => '<div title="' + day(a[0]) + ": " + bn(a[1]) + '">' + (a[1] ? "<span>" + bn(a[1]) + "</span>" : "") + '<i style="height:' + (a[1] ? Math.max(1.5, a[1] / x * 84) : 0) + '%"></i></div>').join(""); $("ax").innerHTML = L.map((a, i) => "<span>" + (i % 3 === 1 ? day(a[0]) : "") + "</span>").join("");
+  $("per").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === per)); $("t").innerHTML = list("t:", T); $("p").innerHTML = list("p:", P);
+}
+async function load() {
+  $("re").disabled = true; let x; try { x = await (await fetch("/api/stat", { method: "POST", body: JSON.stringify({ op: "get", key }) })).json(); } catch (e) {} $("re").disabled = false;
+  if (x && x.e === "off") { $("no").hidden = false; return; } $("pg").hidden = false; if (!x || !x.ok) { $("e").textContent = "হিসাব আনা গেল না। ইন্টারনেট দেখে আবার চাপুন।"; return; } $("e").textContent = ""; D = x; show();
+}
+$("re").addEventListener("click", load); $("per").addEventListener("click", e => { const b = e.target.closest("button"); if (b && D) { per = +b.dataset.v; show(); } }); load();
+})();
+</script>
+</body>
+</html>
