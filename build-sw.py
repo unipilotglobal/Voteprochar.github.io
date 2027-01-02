@@ -9,7 +9,7 @@ for p in pages:
         if u not in files: files.append(u)
 hs = re.search(r'assets/demolist\.js\?v=\w+', open("hisab.html", encoding="utf-8").read())
 if hs: files.append(hs.group(0))
-files += ["assets/fonts/solaimanlipi.woff2", "assets/icons/icon-192.png", "manifest.webmanifest"]
+files += ["assets/fonts/solaimanlipi2.woff2", "assets/icons/icon-192.png", "manifest.webmanifest"]
 h = hashlib.sha1(); kb = 0
 for f in files:
     b = open("index.html" if f == "./" else f.split("?")[0], "rb").read(); h.update(b); kb += len(b)
